@@ -97,4 +97,23 @@ t('double progression : toutes les séries au haut de la fourchette => la charge
   assert.strictEqual(P.nextLoad(ex, null).kg, null);
 });
 
+t('rattrapage : rien si tu t\'es entraîné hier ou aujourd\'hui', () => {
+  assert.deepStrictEqual(P.catchUp('2026-12-01', '2026-12-02'), { missed: 0, sets: 0, pct: 0, soft: false });
+  assert.strictEqual(P.catchUp('2026-12-02', '2026-12-02').sets, 0);
+});
+t('rattrapage : 1 jour sauté = +1 série, 3 jours = +2 séries, durée de course +10 % par jour (max +20 %)', () => {
+  const a = P.catchUp('2026-11-30', '2026-12-02'); assert.strictEqual(a.missed, 1); assert.strictEqual(a.sets, 1); assert.strictEqual(a.pct, 0.1);
+  const b = P.catchUp('2026-11-28', '2026-12-02'); assert.strictEqual(b.missed, 3); assert.strictEqual(b.sets, 2); assert.strictEqual(b.pct, 0.2);
+  assert.strictEqual(P.catchUp('2026-11-25', '2026-12-02').pct, 0.2);
+});
+t('rattrapage : plus de 7 jours sans séance = reprise douce (−1 série), jamais de surcharge', () => {
+  const r = P.catchUp('2026-11-20', '2026-12-02'); assert.strictEqual(r.soft, true); assert.strictEqual(r.sets, -1);
+});
+t('palier atteint (poids du corps) : toutes les séries au haut de la fourchette', () => {
+  const ex = { sets: 5, hi: 6 };
+  assert.strictEqual(P.isFull(ex, { reps: [6, 6, 6, 6, 6] }), true);
+  assert.strictEqual(P.isFull(ex, { reps: [6, 6, 6, 6, 5] }), false);
+  assert.strictEqual(P.isFull(ex, null), false);
+});
+
 console.log('\n' + n + ' tests OK');

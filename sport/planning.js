@@ -65,9 +65,22 @@
   function nextLoad(ex, last) {
     if (!last || !Number.isFinite(last.kg)) return { kg: null, up: 0 };
     const reps = last.reps || [];
-    const full = ex.hi && ex.sets && reps.length >= ex.sets && reps.slice(0, ex.sets).every((r) => r >= ex.hi);
+    const full = isFull(ex, last);
     if ((full || last.feel === 'facile') && ex.step) return { kg: Math.round((last.kg + ex.step) * 10) / 10, up: ex.step, last: last.kg };
     return { kg: last.kg, up: 0, last: last.kg };
   }
-  return { ZONES, blockedZones, sessionBlock, suggest, nextLoad, lockDays, diffDays, SORE_DAYS };
+  /* Palier atteint : toutes les séries au haut de la fourchette (pour les exercices au poids du corps aussi). */
+  function isFull(ex, last) {
+    const reps = (last && last.reps) || [];
+    return !!(ex.hi && ex.sets && reps.length >= ex.sets && reps.slice(0, ex.sets).every((r) => r >= ex.hi));
+  }
+  /* Rattrapage : après des jours sautés, un peu plus (+1 série dès 1 jour, +2 dès 3 jours, +10 % de durée par jour pour la course, plafonné à +20 %).
+     Au-delà de 7 jours sans séance (maladie, voyage) : reprise douce, −1 série. */
+  function catchUp(lastDate, date) {
+    if (!lastDate) return { missed: 0, sets: 0, pct: 0, soft: false };
+    const missed = Math.max(0, diffDays(lastDate, date) - 1);
+    if (missed >= 8) return { missed, sets: -1, pct: -0.2, soft: true };
+    return { missed, sets: missed >= 3 ? 2 : (missed >= 1 ? 1 : 0), pct: Math.min(0.2, 0.1 * missed), soft: false };
+  }
+  return { ZONES, blockedZones, sessionBlock, suggest, nextLoad, isFull, catchUp, lockDays, diffDays, SORE_DAYS };
 });

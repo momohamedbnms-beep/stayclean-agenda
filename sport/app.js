@@ -36,11 +36,10 @@ const params = new URLSearchParams(location.search);
 const AMI = params.has('ami');
 const AMI_NAME = (params.get('ami') || '').replace(/[^\p{L}\p{M} '-]/gu, '').slice(0, 30);
 const KEY = 'sp.state.v1';
-function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: { kcal: 2100 }, sore: {}, refused: { d: '', ids: [] }, tired: '', day: {}, waist: {} }; }
+function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: {}, sore: {}, refused: { d: '', ids: [] }, tired: '', day: {}, waist: {} }; }
 let S = emptyState();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(emptyState(), JSON.parse(raw)); } catch (e) { /* rien */ }
 if (!S.prefs) S.prefs = {};
-if (!S.prefs.kcal) S.prefs.kcal = 2100;
 if (!S.sore) S.sore = {};
 if (!S.refused) S.refused = { d: '', ids: [] };
 if (!S.day) S.day = {};
@@ -191,6 +190,7 @@ function plan(sid, date) {
   for (const e0 of s.ex) {
     if (ram && (e0.fin || e0.tot)) continue;
     const e = Object.assign({}, e0);
+    if (e.runKey && D.run && D.run[e.runKey]) { const T = D.run[e.runKey]; const r = T[Math.min(Math.max(w, 1), T.length) - 1]; e.min = r.min; e.spec = r.spec.slice(); }
     if (e.mode !== 'steady' && e.mode !== 'totale') e.sets = adj(e.sets);
     if (e.mode === 'circuit' && ram) e.sets = 2;
     if (e.vest) { const v = D.vest[tiers(w)]; if (!e.cardio) e.min = parseInt(v[2], 10); e.spec = (e.spec || []).concat([v[1].replace(/^./, (c) => c.toUpperCase())]); }
@@ -201,7 +201,12 @@ function plan(sid, date) {
     }
     exs.push(e);
   }
-  return { s, w, ram, exs };
+  const L = doneLog(); const cu = PL.catchUp(L.length ? L[L.length - 1].date : null, date || todayISO());
+  if (cu.sets || cu.pct) exs.forEach((e) => {
+    if (['reps', 'dist', 'timed', 'hold'].includes(e.mode) && !e.fin && e.sets >= 3) e.sets = Math.max(2, e.sets + cu.sets);
+    if (e.mode === 'steady' && e.runKey) e.min = Math.round(e.min * (1 + cu.pct));
+  });
+  return { s, w, ram, exs, cu };
 }
 function suggestKg(ex) { return PL.nextLoad(ex, S.loads[ex.id]); }
 
@@ -221,12 +226,13 @@ function avg7(date) { let s = 0, n = 0; for (let i = 0; i < 7; i++) { const v = 
 function nutrition() {
   const p = P(); const lw = lastWeight(); const kg = lw ? lw.kg : (p ? p.startKg : 106);
   const tdee = (10 * kg + 6.25 * ((p && p.heightCm) || 180) - 5 * ((p && p.age) || 25) + 5) * 1.5;
-  const muscle = !!(p && p.mode === 'muscle');
-  const target = muscle ? Math.min(2800, Math.max(1800, Math.round((S.prefs.kcal || 2100) / 50) * 50)) : Math.min(2600, Math.max(1800, Math.round((tdee - 1100) / 50) * 50));
+  const auto = Math.min(2600, Math.max(1800, Math.round((tdee - 1100) / 50) * 50));
+  const target = S.prefs.kcal ? Math.min(2800, Math.max(1500, Math.round(S.prefs.kcal / 50) * 50)) : auto;
   const ADD = [['+ 150 g skyr', 95], ['+ 30 g riz', 105], ['+ 1 banane', 105], ['+ 20 g flocons', 75]];
   let extra = target - D.day.kcal; const adds = []; let i = 0;
   while (extra >= 75 && i < 8) { const a = ADD[i % ADD.length]; adds.push(a[0]); extra -= a[1]; i++; }
-  return { target, adds, less: target < D.day.kcal - 100, muscle, protMin: 160, protMax: 170 };
+  const protMin = Math.round(1.6 * kg / 5) * 5;
+  return { target, adds, less: target < D.day.kcal - 100, protMin, protMax: protMin + 20 };
 }
 
 /* ===== Résumé pour la carte de l'agenda ===== */
@@ -346,7 +352,7 @@ function previewSheet(sid) {
   $('#sheet').className = 'sheet ' + s.cls;
   $('#sheet').innerHTML = `<div class="sh"><button class="ib close" data-act="close" aria-label="Fermer">${IC.x}</button>
       <span class="shn">${s.id.slice(1)}</span>${anim(s.pic, 'hero')}<h1>${esc(s.name)}</h1>
-      <div class="chips"><span>⏱ ${esc(s.dur)}</span><span>${pl.exs.length} exos</span>${pl.w <= 2 ? '<span>S1–2 : −1 série</span>' : ''}${b.info[sid] && !e ? `<span class="warn">${esc(statusTxt(b.info[sid]))}</span>` : ''}</div></div>
+      <div class="chips"><span>⏱ ${esc(s.dur)}</span><span>${pl.exs.length} exos</span>${pl.w <= 2 ? '<span>S1–2 : −1 série</span>' : ''}${b.info[sid] && !e ? `<span class="warn">${esc(statusTxt(b.info[sid]))}</span>` : ''}${pl.cu && pl.cu.sets > 0 ? `<span class="warn">Rattrapage +${pl.cu.sets} série${pl.cu.sets > 1 ? 's' : ''}</span>` : ''}</div></div>
     <div class="shb">${rows}
       ${e ? `<div class="donebox"><span>✓ Faite ${esc(dWhen(e.date))}</span><button data-act="undone" data-id="${esc(e.id)}">Annuler</button></div>`
           : `<button class="cta ${s.cls}" data-act="go" data-sid="${s.id}">${IC.play}<span>GO</span></button>
@@ -355,9 +361,15 @@ function previewSheet(sid) {
 }
 function openSheet() { $('#sheet').hidden = false; $('#sheet').scrollTop = 0; document.body.classList.add('locked'); }
 function closeSheet() { $('#sheet').hidden = true; document.body.classList.remove('locked'); }
+function recipesBlock() {
+  const rec = (r) => `<div class="rcp"><div class="mh"><b>${esc(r.name)}</b><i>${esc(r.when)}</i></div>
+    <div class="ri">${r.items.map((x) => `<span><b>${esc(x[0])}</b> ${esc(x[1])}</span>`).join('')}</div>
+    <ol>${r.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  return `<div class="bh"><h1>RECETTES</h1></div>${(D.recipes || []).map(rec).join('')}
+    <div class="supps"><b>À acheter</b>${(D.supps || []).map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div>`;
+}
 function dayRec(t) { return S.day[t] || { prot: 0, cre: false }; }
 function trackCard(n) {
-  if (!n.muscle) return '';
   const t = todayISO(); const d = dayRec(t); const pct = Math.min(100, Math.round(100 * d.prot / n.protMax));
   return `<div class="track"><div class="th"><b>Protéines</b><span>${d.prot} / ${n.protMin}–${n.protMax} g</span></div><div class="tbar${d.prot >= n.protMin ? ' ok' : ''}"><i style="width:${pct}%"></i></div>
     <div class="tb"><button data-act="prot" data-g="16">+16 skyr</button><button data-act="prot" data-g="25">+25 shake</button><button data-act="prot" data-g="40">+40 plat</button><button data-act="prot" data-g="-10" aria-label="Retirer 10 g">−10</button></div>
@@ -374,6 +386,7 @@ function renderFood() {
     ${trackCard(n)}
     ${n.adds.length ? `<div class="plus">Pour toi : ${n.adds.map(esc).join(' · ')}</div>` : ''}${n.less ? '<div class="plus">Pour toi : riz 60 g</div>' : ''}
     ${D.meals.map(meal).join('')}
+    ${recipesBlock()}
     <div class="swaps"><div><b>Poulet ⇄</b><span>dinde 300 g · bœuf 5 % 300 g · poisson 380 g · saumon 250 g</span></div>
     <div><b>Riz ⇄</b><span>pdt 400 g · pâtes 90 g · semoule 90 g · pain 120 g</span></div></div>
     <div class="rules"><div>⚖️<span>Tout pesé cru</span></div><div>💧<span>Zéro calorie liquide</span></div><div>🍕<span>1 repas libre / sem.</span></div><div>🍲<span>Chez maman : ½ légumes</span></div></div>
@@ -454,6 +467,8 @@ function exCard(e, A) {
   if (e.kg) { const k = A.kg[e.id]; const sg = suggestKg(e);
     kg = `<div class="xkg"><button class="stp" data-act="kg-" data-x="${esc(e.id)}" aria-label="Moins lourd">−</button><div><b>${k ? kgTxt(k) : (BW.includes(e.pic) ? 'PDC' : '? kg')}</b><small>${k ? 'kg' : (BW.includes(e.pic) ? 'poids du corps' : 'choisis ta charge')}</small></div><button class="stp" data-act="kg+" data-x="${esc(e.id)}" aria-label="Plus lourd">+</button></div>
       ${sg.last != null ? `<p class="xh2">${sg.up ? `▲ +${kgTxt(sg.up)} kg : tu avais fini toutes les séries en haut` : `Dernière fois : ${kgTxt(sg.last)} kg${e.hi ? ' · vise ' + e.hi + ' reps partout pour monter' : ''}`}</p>` : (e.hi ? `<p class="xh2">Vise ${e.hi} reps partout, puis la charge monte.</p>` : '')}`; }
+  if (!e.kg && e.mode === 'reps' && e.hi) { const l = S.loads[e.id];
+    kg = l && l.reps && l.reps.length ? `<p class="xh2">${PL.isFull(e, l) ? '▲ Palier atteint : passe à la variante plus dure' : 'Dernière fois : ' + l.reps.join(' · ') + ' · vise ' + e.hi + ' partout'}</p>` : `<p class="xh2">Vise ${e.hi} reps partout, puis la variante plus dure.</p>`; }
   const det = xDetail(e);
   return `<article class="xc lv-${e.lvl}${okCount(e, A) >= e.sets ? ' fin' : ''}"><div class="xhd">${anim(e.pic)}<div><b>${esc(e.name)}</b><em>${doseTxt(e)}${e.per ? ' ' + esc(e.per) : ''}</em>
       <span class="lvb">${lv[0]}${e.fin ? ' · ☠ FINISHER' : ''}${e.lastMax ? ' · 🔥 dernière à fond' : ''}</span></div></div>
@@ -467,6 +482,8 @@ function drawPlayer() {
   $('#player').className = 'player xp3 ' + s.cls;
   $('#player').innerHTML = `<div class="xtop"><button class="ib" data-act="p-quit" aria-label="Quitter">${IC.x}</button><div><b>${s.id} · ${esc(s.name)}</b><span>${done}/${total} séries</span></div></div>
     <div class="xbar"><i style="width:${total ? Math.round(100 * done / total) : 0}%"></i></div>
+    ${pl.cu && (pl.cu.sets || pl.cu.pct) ? `<div class="xcu">${pl.cu.soft ? 'Reprise douce : −1 série, tu reviens de loin.' : `Rattrapage : +${pl.cu.sets} série${pl.cu.sets > 1 ? 's' : ''} (${pl.cu.missed} jour${pl.cu.missed > 1 ? 's' : ''} sans séance)`}</div>` : ''}
+    <ol class="xsum">${pl.exs.map((e) => `<li><b>${esc(e.name)}</b> <span>${doseTxt(e)}</span></li>`).join('')}</ol>
     <div class="xwarm"><b>Échauffement</b><span>${s.warm.min} min · ${esc((s.warm.spec || []).join(' · '))}</span></div>
     ${pl.exs.map((e) => exCard(e, A)).join('')}
     <div class="xfoot">${nx ? `<div class="xnext">${still(nx.pic)}<div><small>PROCHAIN</small><b>${esc(nx.name)}</b><span>${doseTxt(nx)}${nx.kg && A.kg[nx.id] ? ' · ' + kgTxt(A.kg[nx.id]) + ' kg' : ''}</span></div></div>` : '<div class="xnext all"><b>Tout est coché ✓</b></div>'}
@@ -477,8 +494,14 @@ function finish() {
   const A = S.active; const pl = Player.pl; const t = Date.now(); const recs = [];
   for (const e of pl.exs) {
     const ok = A.ok[e.id] || []; const kgv = A.kg[e.id];
-    if (!e.kg || !ok.some(Boolean) || !Number.isFinite(kgv) || kgv < 0) continue;
+    const track = e.kg || (e.mode === 'reps' && e.hi);
+    if (!track || !ok.some(Boolean) || (e.kg && (!Number.isFinite(kgv) || kgv < 0))) continue;
     const done = []; for (let i = 0; i < e.sets; i++) if (ok[i]) done.push((A.reps[e.id] || [])[i] != null ? A.reps[e.id][i] : (e.hi || 0));
+    if (!e.kg) {   // poids du corps : on garde les répétitions, record = meilleure série
+      const mx = Math.max(...done); const pb = S.best[e.id] && S.best[e.id].reps;
+      if (pb != null && mx > pb) recs.push(e.name + ' ' + mx + ' reps'); if (pb == null || mx > pb) S.best[e.id] = { reps: mx, at: t };
+      S.loads[e.id] = { kg: 0, reps: done, hi: e.hi, at: t }; continue;
+    }
     const prevBest = (S.best[e.id] && S.best[e.id].kg) || (S.loads[e.id] && S.loads[e.id].kg) || null;
     if (kgv > 0 && prevBest != null && kgv > prevBest) recs.push(e.name + ' ' + kgTxt(kgv) + ' kg');
     if (kgv > 0 && (prevBest == null || kgv > prevBest)) S.best[e.id] = { kg: kgv, at: t };
@@ -568,7 +591,7 @@ document.addEventListener('click', (ev) => {
     /* nutrition, taille */
     case 'prot': { const t = todayISO(); const d = Object.assign({ prot: 0, cre: false }, S.day[t]); d.prot = Math.max(0, d.prot + (+b.dataset.g)); S.day[t] = d; saveLocal(); renderFood(); break; }
     case 'cre': { const t = todayISO(); const d = Object.assign({ prot: 0, cre: false }, S.day[t]); d.cre = !d.cre; S.day[t] = d; saveLocal(); renderFood(); break; }
-    case 'kcal-': case 'kcal+': S.prefs.kcal = Math.min(2800, Math.max(1800, (S.prefs.kcal || 2100) + (a === 'kcal+' ? 50 : -50))); saveLocal(); renderFood(); break;
+    case 'kcal-': case 'kcal+': S.prefs.kcal = Math.min(2800, Math.max(1500, (S.prefs.kcal || nutrition().target) + (a === 'kcal+' ? 50 : -50))); saveLocal(); renderFood(); break;
     case 'wa-': waistDraft = Math.round((waistDraft - 0.5) * 10) / 10; renderWeight(); break;
     case 'wa+': waistDraft = Math.round((waistDraft + 0.5) * 10) / 10; renderWeight(); break;
     case 'save-wa': { const t = todayISO(); if (!(waistDraft > 40 && waistDraft < 250)) return; S.waist[t] = waistDraft; saveLocal(); renderWeight(); toast('Tour de taille enregistré'); break; }
@@ -592,8 +615,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('online', () => { if (Acc.on) pull(); });
 
 /* ===== Démarrage ===== */
-if (!S.profile && !AMI) { const c = agendaConf(); if (c) { S.profile = defaultProfile(c.prenom); S.profile.mode = 'muscle'; } }
-if (S.profile && !AMI && !S.profile.mode) { S.profile.mode = 'muscle'; S.profileAt = Date.now(); S.dirtyDoc = true; saveLocal(); }
+if (!S.profile && !AMI) { const c = agendaConf(); if (c) S.profile = defaultProfile(c.prenom); }
 if (S.active && S.active.date !== todayISO()) {   // séance d'un autre jour jamais terminée : comptée si des séries ont été faites
   const A = S.active; const done = Object.values(A.ok || {}).reduce((n, a) => n + a.filter(Boolean).length, 0);
   if (done) S.log[A.id] = { id: A.id, date: A.date, sid: A.sid, done: true, sets: done, kg: A.kg, at: Date.now() };
