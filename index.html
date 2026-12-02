@@ -1734,6 +1734,8 @@ function confirmationText(bk) {
   var presta = (bk.prestations || []).map(function (p) { return p.nom; }).filter(Boolean).join(" + ");
   if (presta) L.push("🧽 " + presta);
   if (bk.total) L.push("💶 " + euro(bk.total));
+  /* 2/12/2026 : sans TVA / sans facture → petit rappel, paiement en espèces */
+  if (!bk.facture) { L.push(""); L.push("PS : le paiement se fait en espèces 💶, après l’intervention."); }
   L.push("");
   L.push("À très bientôt !");
   L.push("L’équipe StayClean 🚿✨");
@@ -7398,7 +7400,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-11-23g";
+var APP_BUILD = "2026-12-02c";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
