@@ -57,7 +57,7 @@ CUES = {
     "Leg curl": "Remonte en 3 s.", "Mollets debout": "1 s de pause en haut.", "Relevés de genoux suspendu": "Sans balancer.",
     "Finisher : traîneau lourd": "Plus lourd que J2. Sans traîneau : fermier.", "Nage continue": "Tranquille. Trouve ton souffle.",
     "Sprints dans l’eau": "25 m à fond.", "Marche": "Dehors ou sur tapis.", "Kettlebell swing lourd": "Plus lourd que J2.",
-    "Rowing australien": "Barre plus basse si c’est facile.", "Fentes arrière": "Buste droit.", "Curl, puis triceps poulie": "Curl puis triceps, sans pause.",
+    "Fentes arrière": "Buste droit.", "Curl, puis triceps poulie": "Curl puis triceps, sans pause.",
     "Marche inclinée, gilet lesté": "Sans tenir les barres. Tu dois pouvoir parler.",
 }
 LVL = {
@@ -70,14 +70,14 @@ LVL = {
     "Goblet squat lourd ou presse": "lourd", "Soulevé jambes tendues haltères": "lourd", "Fentes marchées haltères": "lourd",
     "Leg curl": "controle", "Mollets debout": "controle", "Relevés de genoux suspendu": "moyen", "Finisher : traîneau lourd": "lourd",
     "Nage continue": "facile", "Sprints dans l’eau": "explosif", "Marche": "facile", "Kettlebell swing lourd": "lourd",
-    "Rowing australien": "moyen", "Fentes arrière": "moyen", "Curl, puis triceps poulie": "controle", "Marche inclinée, gilet lesté": "endurance",
+    "Suspension à la barre": "gainage", "Rowing australien": "moyen", "Gainage creux": "gainage", "Négatives de tractions": "lourd", "Curl haltères": "controle",
+    "Planche latérale": "gainage", "Footing facile": "facile", "Fentes arrière": "moyen", "Curl, puis triceps poulie": "controle", "Marche inclinée, gilet lesté": "endurance",
 }
-STEP = {"Élévations latérales": 1, "Curl, puis triceps poulie": 1, "Kettlebell swing": 4, "Kettlebell swing lourd": 4, "Slam ballon": 2,
+STEP = {"Curl haltères": 2, "Élévations latérales": 1, "Curl, puis triceps poulie": 1, "Kettlebell swing": 4, "Kettlebell swing lourd": 4, "Slam ballon": 2,
         "Poussée de traîneau": 10, "Finisher : traîneau lourd": 10, "Finisher : marche du fermier lourde": 2, "Développé incliné haltères": 2,
         "Développé militaire haltères": 2, "Fentes marchées haltères": 2, "Soulevé jambes tendues haltères": 2, "Goblet squat lourd ou presse": 2}
-WARM = {"J1": (5, ["Rameur facile", "Épaules", "2 suspensions de 10 s"]), "J2": (7, ["Marche 5 min", "Trot 2 min"]),
-        "J3": (5, ["Corde 3 min", "Épaules", "10 pompes mains surélevées"]), "J4": (3, ["2 longueurs cool"]),
-        "J5": (5, ["Vélo facile", "10 squats", "10 ponts fessiers"]), "J6": (5, ["Marche 5 min", "Chevilles"])}
+WARM = {"J4": (5, ["Marche 5 min", "Mobilité des hanches"]), "J1": (5, ["Rameur facile", "Épaules", "2 suspensions de 10 s"]), "J2": (7, ["Marche 5 min", "Trot 2 min"]),
+        "J3": (5, ["Corde 3 min", "Épaules", "10 pompes mains surélevées"]), "J5": (5, ["Vélo facile", "10 squats", "10 ponts fessiers"]), "J6": (5, ["Marche 5 min", "Chevilles"])}
 SPECS = {"Nage continue": ["Tranquille"], "Marche": ["Dehors ou tapis"], "Marche inclinée, gilet lesté": ["Pente 10–12 %", "5 km/h"]}
 
 def secs(r):
@@ -105,7 +105,7 @@ def compile_ex(sid, e, used):
     used.add(eid)
     o = base_ex(eid, NAMES.get(e["n"], e["n"]), k, LVL.get(e["n"], "moyen"), rest=secs(e["r"]),
                 rir=1 if e.get("m") == "keep1" else (2 if e.get("m") in ("keep", None) else 0),
-                lastMax=e.get("m") == "max", kg=bool(e.get("w")), step=STEP.get(e["n"], 2.5), cue=CUES.get(e["n"], e.get("c", "")))
+                lastMax=e.get("m") == "max", kg=bool(e.get("w")), step=STEP.get(e["n"], 2.5), cue=CUES.get(e["n"], e.get("c", "")), grp=e.get("g", ""))
     m = re.match(r"^(\d+)\s*×\s*(.+)$", d)
     if m:
         o["sets"] = int(m.group(1)); rest = m.group(2).strip()
@@ -114,7 +114,7 @@ def compile_ex(sid, e, used):
         elif re.search(r"\d\s*m$", rest):
             o["mode"] = "dist"; o["dist"] = rest
         elif re.search(r"\d\s*s$", rest):
-            o["mode"] = "timed"; o["sec"] = int(re.match(r"(\d+)", rest).group(1))
+            o["mode"] = "timed"; o["sec"] = int(re.match(r"(\d+)", rest).group(1)); o["secTxt"] = rest; o["per"] = "par côté" if e.get("x") else ""
         else:
             o["mode"] = "reps"; o["reps"] = rest; o["per"] = "/ jambe" if e.get("x") else ""
             mr = re.match(r"^(\d+)(?:\s*[–-]\s*(\d+))?$", rest)
@@ -149,12 +149,12 @@ def compile_session(s):
                           "vest" if gil else "treadmill", "endurance", mode="steady", min=int(c["d"].split()[0]),
                           spec=["À plat", "5 km/h"] if calme else ["Pente 10 %", "5 km/h"], vest=gil, cue="Tu dois pouvoir parler.", cardio=True))
     w = WARM[s["id"]]
-    return {"id": s["id"], "cls": s["cls"], "color": s["color"], "name": s["name"], "nick": s["nick"], "dur": s["dur"], "pic": s["pic"],
+    return {"bonus": bool(s.get("bonus")), "short": s.get("short", s["name"]), "tags": s["tags"], "id": s["id"], "cls": s["cls"], "color": s["color"], "name": s["name"], "nick": s["nick"], "dur": s["dur"], "pic": s["pic"],
             "warm": {"min": w[0], "spec": w[1]}, "ex": ex, "old": old}
 
 # groupes musculaires sollicités (récupération) et séances lourdes (72 h au lieu de 48 h)
 ZONES = {"J1": (["dos", "bras"], True), "J2": (["cardio", "bas"], False), "J3": (["haut", "epaules"], True),
-         "J4": (["cardio"], False), "J5": (["bas"], True), "J6": (["cardio", "bas"], True)}
+         "J4": (["cardio"], False), "J5": (["bas"], False), "J6": (["cardio", "bas"], False)}
 sessions = [compile_session(s) for s in P.SESSIONS]
 for s_ in sessions:
     s_["zones"], s_["heavy"] = ZONES[s_["id"]]

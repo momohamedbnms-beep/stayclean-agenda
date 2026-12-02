@@ -74,13 +74,44 @@
     const reps = (last && last.reps) || [];
     return !!(ex.hi && ex.sets && reps.length >= ex.sets && reps.slice(0, ex.sets).every((r) => r >= ex.hi));
   }
-  /* Rattrapage : après des jours sautés, un peu plus (+1 série dès 1 jour, +2 dès 3 jours, +10 % de durée par jour pour la course, plafonné à +20 %).
+  function addISO(s, n) { return new Date(parseISO(s) + n * MS).toISOString().slice(0, 10); }
+  function dow(s) { return new Date(parseISO(s)).getUTCDay(); }
+  function isWeekend(s) { const d = dow(s); return d === 0 || d === 6; }
+  function weekStart(s) { return addISO(s, -((dow(s) + 6) % 7)); }
+
+  /* Rattrapage : après des jours de semaine sautés, un peu plus (+1 série dès 1 jour, +2 dès 3 jours,
+     +10 % de durée par jour pour la course, plafonné à +20 %). Le repos du week-end ne compte pas comme un jour sauté.
      Au-delà de 7 jours sans séance (maladie, voyage) : reprise douce, −1 série. */
   function catchUp(lastDate, date) {
     if (!lastDate) return { missed: 0, sets: 0, pct: 0, soft: false };
-    const missed = Math.max(0, diffDays(lastDate, date) - 1);
-    if (missed >= 8) return { missed, sets: -1, pct: -0.2, soft: true };
+    const gap = diffDays(lastDate, date) - 1;
+    let missed = 0;
+    for (let i = 1; i <= gap; i++) if (!isWeekend(addISO(lastDate, i))) missed++;
+    if (gap >= 8) return { missed: gap, sets: -1, pct: -0.2, soft: true };
     return { missed, sets: missed >= 3 ? 2 : (missed >= 1 ? 1 : 0), pct: Math.min(0.2, 0.1 * missed), soft: false };
   }
-  return { ZONES, blockedZones, sessionBlock, suggest, nextLoad, isFull, catchUp, lockDays, diffDays, SORE_DAYS };
+
+  /* La semaine (lundi → dimanche) : objectif minimum de séances, week-end au repos sauf s'il faut rattraper.
+     o = { date, log, ord: [ids dans l'ordre de la file], target, skipped: { date: true } }
+     Les jours de semaine restants sont remplis d'abord ; le week-end ne sert que si les jours de semaine ne suffisent pas.
+     Retourne { start, days, done, need, left, sched: [{date, sid}], shortfall, todayIn, doneToday, skipToday, weekendNeeded, byId }. */
+  function week(o) {
+    const start = weekStart(o.date);
+    const entries = (o.log || []).filter((e) => e && e.done && !e.del && e.date >= start && e.date <= o.date);
+    const byId = {}; entries.forEach((e) => { byId[e.sid] = e; });
+    const done = entries.length; const need = Math.max(0, o.target - done);
+    const left = o.ord.filter((id) => !byId[id]);
+    const doneToday = entries.some((e) => e.date === o.date);
+    const skipToday = !!(o.skipped && o.skipped[o.date]);
+    const days = []; for (let i = 0; i < 7; i++) days.push(addISO(start, i));
+    const avail = days.filter((d) => d > o.date || (d === o.date && !doneToday && !skipToday));
+    const wk = avail.filter((d) => !isWeekend(d)); const we = avail.filter(isWeekend);
+    let pick = wk.slice(0, need);
+    if (pick.length < need) pick = pick.concat(we.slice(0, need - pick.length));
+    pick.sort();
+    const sched = pick.map((d, i) => ({ date: d, sid: left.length ? left[i % left.length] : null }));
+    return { start, days, done, need, target: o.target, left, sched, shortfall: need - pick.length,
+      todayIn: pick.includes(o.date), doneToday, skipToday, weekendNeeded: pick.some(isWeekend), byId, entries };
+  }
+  return { ZONES, blockedZones, sessionBlock, suggest, nextLoad, isFull, catchUp, week, weekStart, isWeekend, addISO, dow, lockDays, diffDays, SORE_DAYS };
 });
