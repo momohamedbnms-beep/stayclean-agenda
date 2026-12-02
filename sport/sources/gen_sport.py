@@ -115,6 +115,9 @@ def compile_ex(sid, e, used):
             o["mode"] = "timed"; o["sec"] = int(re.match(r"(\d+)", rest).group(1))
         else:
             o["mode"] = "reps"; o["reps"] = rest; o["per"] = "/ jambe" if e.get("x") else ""
+            mr = re.match(r"^(\d+)(?:\s*[–-]\s*(\d+))?$", rest)
+            if mr:
+                o["lo"] = int(mr.group(1)); o["hi"] = int(mr.group(2) or mr.group(1))
     else:
         mm = re.match(r"^(\d+)\s*min", d)
         o["mode"] = "steady"; o["min"] = int(mm.group(1)) if mm else 10
@@ -146,7 +149,12 @@ def compile_session(s):
     return {"id": s["id"], "cls": s["cls"], "color": s["color"], "name": s["name"], "nick": s["nick"], "dur": s["dur"], "pic": s["pic"],
             "warm": {"min": w[0], "spec": w[1]}, "ex": ex, "old": old}
 
+# groupes musculaires sollicités (récupération) et séances lourdes (72 h au lieu de 48 h)
+ZONES = {"J1": (["haut", "dos", "epaules", "bras"], True), "J2": (["cardio", "bas"], False), "J3": (["bas"], True),
+         "J4": (["cardio"], False), "J5": (["haut", "bas", "bras"], False), "J6": (["cardio"], False)}
 sessions = [compile_session(s) for s in P.SESSIONS]
+for s_ in sessions:
+    s_["zones"], s_["heavy"] = ZONES[s_["id"]]
 keys = set()
 for s in sessions:
     keys.add(s["pic"])
