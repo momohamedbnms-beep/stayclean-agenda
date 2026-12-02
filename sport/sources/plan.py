@@ -70,12 +70,31 @@ FOODS = {
     "huile": ("Huile d’olive", 884, 0.0, 0.0, 100.0, 0.0),
     "pomme": ("Pomme", 52, 0.3, 13.8, 0.2, 2.4),
     "dattes": ("Dattes", 282, 2.5, 65.0, 0.4, 8.0),
+    "psyllium": ("Psyllium blond (téguments)", 200, 2.0, 3.0, 0.6, 85.0),   # estimation : surtout des fibres solubles
+    "chia": ("Graines de chia", 486, 16.5, 42.1, 30.7, 34.4),
 }
 MEALS = {
-    "bol": [("flocons", 80), ("skyr", 300), ("whey", 30), ("banane", 120), ("noix", 25)],
+    "bol": [("flocons", 80), ("skyr", 250), ("whey", 30), ("banane", 120), ("noix", 25), ("psyllium", 7), ("chia", 10)],
     "assiette": [("poulet", 300), ("riz", 90), ("legumes", 400), ("huile", 15)],
-    "shake": [("whey", 30), ("pomme", 150)],
+    "shake": [("whey", 30), ("skyr", 100), ("pomme", 150)],
 }
+
+
+# Deux plats qui calent + un dessert protéiné après la séance de 21 h. Recettes affichées dans l'appli.
+RECIPES = [
+    {"name": "Bol coupe-faim", "when": "matin · préparé la veille",
+     "items": [["80 g", "flocons d’avoine"], ["250 g", "skyr nature"], ["30 g", "whey vanille"], ["7 g", "psyllium blond"], ["10 g", "graines de chia"],
+               ["200 ml", "eau"], ["1", "banane"], ["25 g", "noix"], ["1 c. à c.", "cannelle"]],
+     "steps": ["Le soir : mélange flocons, skyr, whey, psyllium, chia et eau. Au frigo.",
+               "Le matin : ajoute la banane en rondelles, les noix et la cannelle.",
+               "Bois un grand verre d’eau avec : le psyllium gonfle. Commence à 4 g la première semaine."]},
+    {"name": "Shake épais du soir", "when": "après la séance · 21 h 30",
+     "items": [["30 g", "whey ou caséine micellaire"], ["100 g", "skyr nature"], ["1", "pomme"], ["200 ml", "eau"], ["6", "glaçons"]],
+     "steps": ["Mixe 1 minute : les glaçons et le skyr le rendent épais comme une crème.",
+               "Bois-le lentement, à la cuillère si tu veux. Caséine = digestion lente, tu tiens jusqu’au lendemain."]},
+]
+SUPPS = [["Whey isolate", "30 g · dans le bol", "efface la faim vite"], ["Caséine micellaire", "30 g · le soir", "digestion lente, tient la nuit"],
+         ["Psyllium blond", "5–7 g · dans le bol, avec beaucoup d’eau", "fibres : te calent"], ["Créatine monohydrate", "5 g · tous les jours", "force et récupération"]]
 
 
 def tot(items):

@@ -61,6 +61,8 @@ CUES = {
     "Marche inclinée, gilet lesté": "Sans tenir les barres. Tu dois pouvoir parler.",
 }
 LVL = {
+    "Tractions (ou négatives)": "lourd", "Rowing australien": "moyen", "Tirage vertical": "lourd", "Fractionné course": "explosif", "Sortie longue": "endurance",
+    "Pompes diamant": "moyen", "Squats": "moyen", "Fentes marchées": "moyen", "Relevés de jambes": "moyen", "Mountain climbers": "explosif",
     "Développé incliné haltères": "lourd", "Rowing australien lesté": "lourd", "Développé militaire haltères": "lourd",
     "Tirage vertical lourd": "lourd", "Pompes": "moyen", "Élévations latérales": "controle", "Suspension, puis négatives": "gainage",
     "Finisher : marche du fermier lourde": "lourd", "Rameur, fractionné": "explosif", "Kettlebell swing": "explosif",
@@ -73,9 +75,9 @@ LVL = {
 STEP = {"Élévations latérales": 1, "Curl, puis triceps poulie": 1, "Kettlebell swing": 4, "Kettlebell swing lourd": 4, "Slam ballon": 2,
         "Poussée de traîneau": 10, "Finisher : traîneau lourd": 10, "Finisher : marche du fermier lourde": 2, "Développé incliné haltères": 2,
         "Développé militaire haltères": 2, "Fentes marchées haltères": 2, "Soulevé jambes tendues haltères": 2, "Goblet squat lourd ou presse": 2}
-WARM = {"J1": (5, ["Rameur facile", "Épaules", "+ 2 séries légères"]), "J2": (5, ["Corde tranquille"]),
-        "J3": (5, ["Vélo facile", "10 squats", "10 ponts fessiers"]), "J4": (3, ["2 longueurs cool"]),
-        "J5": (5, ["Corde", "10 swings légers"]), "J6": (5, ["Marche à plat", "Sans gilet"])}
+WARM = {"J1": (5, ["Rameur facile", "Épaules", "2 suspensions de 10 s"]), "J2": (7, ["Marche 5 min", "Trot 2 min"]),
+        "J3": (5, ["Corde 3 min", "Épaules", "10 pompes mains surélevées"]), "J4": (3, ["2 longueurs cool"]),
+        "J5": (5, ["Vélo facile", "10 squats", "10 ponts fessiers"]), "J6": (5, ["Marche 5 min", "Chevilles"])}
 SPECS = {"Nage continue": ["Tranquille"], "Marche": ["Dehors ou tapis"], "Marche inclinée, gilet lesté": ["Pente 10–12 %", "5 km/h"]}
 
 def secs(r):
@@ -121,6 +123,7 @@ def compile_ex(sid, e, used):
     else:
         mm = re.match(r"^(\d+)\s*min", d)
         o["mode"] = "steady"; o["min"] = int(mm.group(1)) if mm else 10
+        if e.get("rk"): o["runKey"] = e["rk"]
         o["spec"] = SPECS.get(e["n"], []); o["vest"] = k == "vest"
     return o
 
@@ -150,8 +153,8 @@ def compile_session(s):
             "warm": {"min": w[0], "spec": w[1]}, "ex": ex, "old": old}
 
 # groupes musculaires sollicités (récupération) et séances lourdes (72 h au lieu de 48 h)
-ZONES = {"J1": (["haut", "dos", "epaules", "bras"], True), "J2": (["cardio", "bas"], False), "J3": (["bas"], True),
-         "J4": (["cardio"], False), "J5": (["haut", "bas", "bras"], False), "J6": (["cardio"], False)}
+ZONES = {"J1": (["dos", "bras"], True), "J2": (["cardio", "bas"], False), "J3": (["haut", "epaules"], True),
+         "J4": (["cardio"], False), "J5": (["bas"], True), "J6": (["cardio", "bas"], True)}
 sessions = [compile_session(s) for s in P.SESSIONS]
 for s_ in sessions:
     s_["zones"], s_["heavy"] = ZONES[s_["id"]]
@@ -185,7 +188,7 @@ def tot(items):
     return {k: round(t[k]) for k in ("kcal", "p", "c", "f", "fib")}
 
 FOODS_FR = {"flocons": "flocons d’avoine", "skyr": "skyr nature", "whey": "whey", "banane": "banane", "noix": "noix",
-            "poulet": "poulet (cru)", "riz": "riz (sec)", "legumes": "légumes", "huile": "huile d’olive", "pomme": "pomme", "dattes": "dattes"}
+            "poulet": "poulet (cru)", "riz": "riz (sec)", "legumes": "légumes", "huile": "huile d’olive", "pomme": "pomme", "dattes": "dattes", "psyllium": "psyllium blond", "chia": "graines de chia"}
 def items(lst):
     return [[{"banane": "1", "pomme": "1"}.get(n, f"{g} g"), FOODS_FR.get(n, n)] for n, g in lst]
 
@@ -200,7 +203,8 @@ COACH = [  # une phrase ; 1 = seulement pour Mohamed (rôle, mariage)
 
 data = {
     "sessions": sessions, "vest": P.VEST, "totale": P.TOTALE_LEVELS, "ramadanOrder": P.RAMADAN_ORDER,
-    "ramadan": ["2027-02-08", "2027-03-09"], "steps": plan.STEPS["mid"], "coach": COACH,
+    "ramadan": ["2027-02-08", "2027-03-09"], "steps": plan.STEPS["mid"], "coach": COACH, "run": P.RUN,
+    "recipes": plan.RECIPES, "supps": plan.SUPPS,
     "meals": [
         {"id": "bol", "name": "Le bol", "when": "10 h 30", "items": items(plan.MEALS["bol"]) + [["5 g", "créatine"]], "tot": tot(plan.MEALS["bol"]), "svg": ILL.get("bol", "")},
         {"id": "shake", "name": "Le shake", "when": "après la séance", "items": items(plan.MEALS["shake"]) + [["300 ml", "eau"]], "tot": tot(plan.MEALS["shake"]), "svg": ILL.get("shake", "")},
