@@ -59,3 +59,12 @@ Changer une séance : modifier `sport/sources/program.py`, puis `python3 sport/s
 - **Prise de muscle** (`profile.mode = 'muscle'`, appliqué au profil existant) : cible 2 100 kcal réglable, protéines 160–170 g à cocher, créatine 5 g cochable, tour de taille, plus de trajectoire de perte de poids. Le lien ami reste en mode perte de poids.
 - Les nouvelles données (courbatures, protéines, créatine, taille) restent **sur le téléphone** ; séances faites, charges et pesées gardent la synchro Supabase.
 - Tests : `python3 tests/sport/test_sport.py` (22 vérifications, sans réseau) + `node tests/sport/test_planning.js` (15).
+
+## v3.1 : performance au poids du corps, rattrapage, sèche (02/12/2026)
+
+- **Programme** (`sport/sources/program.py`) : J1 Tractions (dos, bras) · J2 Fractionné (course) · J3 Pompes (haut, épaules) · J4 L'eau (récupération) · J5 Jambes et gainage · J6 Sortie longue. Poids du corps d'abord ; une seule charge (haltères, tirage) là où c'est utile.
+- **Course vers 20 km** : `program.py` (`RUN`) donne, semaine par semaine (16 semaines), le fractionné (J2) et la sortie longue (J6) : course-marche, puis 5 km, 6, 7… jusqu'à 20 km. Pendant le Ramadan : pas de course intense (J1, J3, J4, J5).
+- **Rattrapage** (`SPPlan.catchUp`) : 1 jour sans séance = +1 série, 3 jours = +2 séries, +10 % de durée de course par jour (max +20 %). Après plus de 7 jours : reprise douce, −1 série.
+- **Poids du corps** : les répétitions sont gardées ; toutes les séries au haut de la fourchette = « palier atteint, passe à la variante plus dure ».
+- **Nutrition** : retour au mode sèche (calories selon le poids, réglables), 2 plats qui calent (bol coupe-faim préparé la veille, assiette) + shake épais du soir, recettes et liste de compléments (whey isolate, caséine micellaire, psyllium blond, créatine) dans l'onglet Assiette. Protéines : 1,6 g par kg minimum, à cocher.
+- Tests : `python3 tests/sport/test_sport.py` (28) et `node tests/sport/test_planning.js` (19).
