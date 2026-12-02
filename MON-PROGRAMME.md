@@ -68,3 +68,13 @@ Changer une séance : modifier `sport/sources/program.py`, puis `python3 sport/s
 - **Poids du corps** : les répétitions sont gardées ; toutes les séries au haut de la fourchette = « palier atteint, passe à la variante plus dure ».
 - **Nutrition** : retour au mode sèche (calories selon le poids, réglables), 2 plats qui calent (bol coupe-faim préparé la veille, assiette) + shake épais du soir, recettes et liste de compléments (whey isolate, caséine micellaire, psyllium blond, créatine) dans l'onglet Assiette. Protéines : 1,6 g par kg minimum, à cocher.
 - Tests : `python3 tests/sport/test_sport.py` (28) et `node tests/sport/test_planning.js` (19).
+
+## v3.2 : la semaine, niveau 1, supersets (02/12/2026)
+
+- **5 séances minimum par semaine** (lundi → dimanche), la 6e est un bonus. L'appli lit le journal des séances : elle sait ce qui est fait ou non. Le **week-end est au repos**, sauf si les jours de semaine restants ne suffisent plus à atteindre 5 : la séance manquante est alors reportée au samedi (puis dimanche). Logique : `SPPlan.week` (`sport/planning.js`).
+- **Accueil** : compteur `n/5`, bandeau des 7 jours (fait, sauté, prévu, week-end obligatoire en orange), message « il te manque… ». Boutons : 🔥 Courbatures · 🔁 Autre séance · 🚫 Pas de salle aujourd'hui (la séance est reportée dans la semaine) · 😴 Fatigué.
+- **Rattrapage** : le repos du week-end ne compte plus comme jours sautés (pas de surcharge le lundi).
+- **Niveau 1** : plus de tractions strictes. J1 « Tirage » = rowing australien, négatives de tractions, tirage vertical, curl, suspension. Carte « Niveau 1 » sur l'accueil : « Mes chiffres » (tractions et pompes maximum ; repères niveau 2 : 5 tractions, 25 pompes). Le niveau 2 sera construit avec ces chiffres (dans 2 à 3 mois).
+- **Supersets** (`g` dans `program.py`) : A1 puis A2 sans pause, repos après le tour. Bouton « On s'entraîne à 2 » : toi A1, ton ami A2, vous échangez à chaque série.
+- **Séances** : séries × répétitions affichées partout, aucun chrono. Natation retirée ; le 6e jour (bonus) devient « Footing et gainage ». Ordre de la file : Jambes, Tirage, Fractionné, Pompes, Longue, bonus. Récupération 48 h pour toutes les séances.
+- Tests : `python3 tests/sport/test_sport.py` (50) et `node tests/sport/test_planning.js` (28).

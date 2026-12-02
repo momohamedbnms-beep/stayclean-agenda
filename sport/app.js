@@ -1,8 +1,10 @@
-/* Mon Programme (« Le Camp ») — StayClean Agenda. Version 2 : le coach.
-   - Accueil = le tableau des 6 séances (J1 → J6). On fait la suivante, le jour qu'on veut ; une séance faite se barre
-     (croix rouge), même faite ailleurs (« Déjà faite » : aujourd'hui ou hier). Les 6 barrées = semaine bouclée, on repart.
-   - GO = le coach : un exercice à la fois, série par série (combien, lourd ou pas, à fond ou non), charge proposée,
-     repos chronométré, voix, minuteurs pour le gainage, la corde et les sprints.
+/* Mon Programme (« Le Camp ») — StayClean Agenda. Version 3.2 : la semaine.
+   - 5 séances minimum par semaine (lundi → vendredi), la 6e est un bonus. Le week-end est au repos, sauf si une séance
+     de la semaine n'a pas été faite : l'appli le sait (journal des séances) et reporte la séance au week-end.
+   - Accueil = la semaine (bandeau des 7 jours), les séances à faire, la suivante proposée. « Pas de salle aujourd'hui »
+     reporte la séance, « Autre séance » en propose une autre, les courbatures et la fatigue adaptent la proposition.
+   - Séance = tout visible d'un coup (séries × répétitions), supersets A1/A2, mode « On est 2 », aucun chrono.
+   - Niveau 1 (tirage vers les tractions) ; le niveau 2 viendra avec les maxs de pompes et de tractions.
    - Depuis l'agenda : même compte (cal_items : pesées partagées avec Mes Calories, programme dans settings/sport).
    - Lien ami « sport.html?ami=Prénom » : tout reste sur SON téléphone ; aucun compte, aucune lecture de l'agenda.
    Contenu des séances : sport/data.js (généré par sport/sources/gen_sport.py). */
@@ -36,13 +38,15 @@ const params = new URLSearchParams(location.search);
 const AMI = params.has('ami');
 const AMI_NAME = (params.get('ami') || '').replace(/[^\p{L}\p{M} '-]/gu, '').slice(0, 30);
 const KEY = 'sp.state.v1';
-function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: {}, sore: {}, refused: { d: '', ids: [] }, tired: '', day: {}, waist: {} }; }
+function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: {}, sore: {}, refused: { d: '', ids: [] }, tired: '', skip: {}, maxes: {}, day: {}, waist: {} }; }
 let S = emptyState();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(emptyState(), JSON.parse(raw)); } catch (e) { /* rien */ }
 if (!S.prefs) S.prefs = {};
 if (!S.sore) S.sore = {};
 if (!S.refused) S.refused = { d: '', ids: [] };
 if (!S.day) S.day = {};
+if (!S.skip) S.skip = {};
+if (!S.maxes) S.maxes = {};
 if (!S.waist) S.waist = {};
 if (!S.best) S.best = {};
 /* v1 → v2 : les charges étaient rangées par position (« J1:0 ») */
@@ -166,20 +170,29 @@ function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d
 function order(date) { return isRamadan(date) ? D.ramadanOrder : D.sessions.map((s) => s.id); }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
 function doneLog() { return Object.values(S.log).filter((e) => e && e.done && !e.del).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.at || 0) - (b.at || 0))); }
-/* Le tableau : les séances barrées du cycle en cours. Un cycle se ferme quand toutes sont faites. */
+/* La semaine (lundi → dimanche) : combien de séances faites, lesquelles restent, quels jours. */
+function target(date) { return isRamadan(date) ? 4 : 5; }
 function board() {
-  const t = todayISO(); const ord = order(t); const L = doneLog();
-  let cur = []; let set = new Set(); let closedOn = null;
-  for (const e of L) {
-    if (closedOn || set.has(e.sid)) { cur = []; set = new Set(); closedOn = null; }
-    cur.push(e); set.add(e.sid);
-    if (ord.every((id) => set.has(id))) closedOn = e.date;
-  }
-  if (closedOn && closedOn < t) { cur = []; set = new Set(); closedOn = null; }   // bouclée un jour d'avant : tableau neuf
-  const byId = {}; cur.forEach((e) => { byId[e.sid] = e; });
-  const sg = PL.suggest({ order: ord, sessions: D.sessions, done: new Set(Object.keys(byId)), log: L, sore: S.sore, date: t,
-    refused: S.refused && S.refused.d === t ? S.refused.ids : [], tired: S.tired === t });
-  return { ord, byId, next: sg.next, info: sg.info, rest: sg.rest, count: ord.filter((id) => byId[id]).length, full: !!closedOn, today: L.filter((e) => e.date === t) };
+  const t = todayISO(); const ord = order(t); const L = doneLog(); const tg = target(t);
+  const W = PL.week({ date: t, log: L, ord, target: tg, skipped: S.skip || {} });
+  const refused = S.refused && S.refused.d === t ? S.refused.ids : []; const tired = S.tired === t;
+  const args = { order: ord, sessions: D.sessions, done: new Set(Object.keys(W.byId)), log: L, sore: S.sore, date: t, refused, tired };
+  const sg = PL.suggest(args); let next = sg.next; let relaxed = false;
+  const mode = W.doneToday ? 'done' : (W.skipToday ? 'skip' : (W.todayIn ? (PL.isWeekend(t) ? 'must' : 'train') : (W.need === 0 ? 'ok' : 'rest')));
+  if (!next && mode === 'must') { const s2 = PL.suggest(Object.assign({}, args, { log: [] })); if (s2.next) { next = s2.next; relaxed = true; } }
+  return { ord, byId: W.byId, next, info: sg.info, rest: sg.rest, count: W.done, target: tg, need: W.need, mode, W, sched: W.sched, relaxed, full: W.need === 0, today: L.filter((e) => e.date === t), bonus: ord.slice(tg) };
+}
+const DAYN = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+function dayName(d) { return DAYN[PL.dow(d)]; }
+function shortName(id) { const s = sess(id); return s ? (s.short || s.name) : id; }
+function weekMsg(b) {
+  if (b.need === 0) return b.count + '/' + b.target + ' : semaine validée. Repos, le bonus est facultatif.';
+  const list = b.sched.map((x) => dayName(x.date) + ' ' + (x.sid ? shortName(x.sid) : '')).join(' · ');
+  const we = b.W.weekendNeeded;
+  let m = 'Il te manque ' + b.need + ' séance' + (b.need > 1 ? 's' : '') + ' : ' + list + '.';
+  if (we) m += ' Le week-end est nécessaire pour tenir ' + b.target + '.';
+  if (b.W.shortfall > 0) m = '⚠ Il te manque ' + b.need + ' séances mais il ne reste que ' + b.sched.length + ' jour' + (b.sched.length > 1 ? 's' : '') + ' : fais-en deux le même jour ou garde-les pour lundi.';
+  return m;
 }
 function tiers(w) { return w <= 2 ? 0 : (w <= 6 ? 1 : 2); }
 /* La séance d'un jour, compilée en étapes pour le coach */
@@ -201,6 +214,7 @@ function plan(sid, date) {
     }
     exs.push(e);
   }
+  const cnt = {}; exs.forEach((e) => { if (e.grp) { cnt[e.grp] = (cnt[e.grp] || 0) + 1; e.tag = e.grp + cnt[e.grp]; } });
   const L = doneLog(); const cu = PL.catchUp(L.length ? L[L.length - 1].date : null, date || todayISO());
   if (cu.sets || cu.pct) exs.forEach((e) => {
     if (['reps', 'dist', 'timed', 'hold'].includes(e.mode) && !e.fin && e.sets >= 3) e.sets = Math.max(2, e.sets + cu.sets);
@@ -242,8 +256,8 @@ function summary() {
   if (!agendaConf() && !fromAgenda) return;
   try {
     const b = board(); const t = todayISO(); const lw = lastWeight(); const n = b.next && sess(b.next);
-    const k = S.active && S.active.date === t ? 'active' : (b.today.length ? 'done' : (b.full ? 'rest' : 'go'));
-    localStorage.setItem('sp.summary.v1', JSON.stringify({ uid: Acc.uid || S.uid || null, date: t, k, sid: k === 'active' ? S.active.sid : (b.today.length ? b.today[b.today.length - 1].sid : null), next: n ? n.id + ' · ' + n.name : '', count: b.count, of: b.ord.length, kg: lw ? lw.kg : null, at: Date.now() }));
+    const k = S.active && S.active.date === t ? 'active' : (b.today.length ? 'done' : ((b.mode === 'train' || b.mode === 'must') ? 'go' : 'rest'));
+    localStorage.setItem('sp.summary.v1', JSON.stringify({ uid: Acc.uid || S.uid || null, date: t, k, sid: k === 'active' ? S.active.sid : (b.today.length ? b.today[b.today.length - 1].sid : null), next: n && (b.mode === 'train' || b.mode === 'must') ? n.id + ' · ' + n.name : '', count: b.count, of: b.target, kg: lw ? lw.kg : null, at: Date.now() }));
   } catch (e) { /* facultatif */ }
 }
 
@@ -288,33 +302,60 @@ function coachLine() {
   const L = (D.coach || []).filter((c) => !(AMI && c[1])); if (!L.length) return '';
   return L[(diffDays('2026-01-01', todayISO()) % L.length + L.length) % L.length][0];
 }
+function weekStrip(b, t) {
+  const L = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  return '<div class="wstrip">' + b.W.days.map((d, i) => {
+    const ents = b.W.entries.filter((e) => e.date === d); const pl = b.sched.find((x) => x.date === d);
+    let cls = ''; let txt = '';
+    if (ents.length) { cls = 'done'; txt = '✓ ' + shortName(ents[ents.length - 1].sid); }
+    else if (d < t) { cls = PL.isWeekend(d) ? 'off' : 'miss'; txt = PL.isWeekend(d) ? 'repos' : '–'; }
+    else if (d === t && S.skip[d]) { cls = 'miss'; txt = 'sauté'; }
+    else if (pl) { cls = 'plan' + (PL.isWeekend(d) ? ' must' : ''); txt = pl.sid ? shortName(pl.sid) : ''; }
+    else { cls = 'off'; txt = 'repos'; }
+    return `<div class="wd ${cls}${d === t ? ' today' : ''}"><i>${L[i]}</i><b>${+d.slice(8)}</b><small>${esc(txt)}</small></div>`;
+  }).join('') + '</div>';
+}
+function levelCard() {
+  const m = S.maxes || {};
+  return `<button class="lvlcard" data-act="maxes"><div><b>NIVEAU 1</b><span>Tractions ${m.pl != null ? m.pl : '?'} · Pompes ${m.pu != null ? m.pu : '?'}</span></div><em>Mes chiffres</em></button>`;
+}
 function renderHome() {
   const el = $('#tab-home'); const p = P();
-  if (!p) { el.innerHTML = `<div class="welcome">${anim('swing', 'hero')}<h1>LE CAMP</h1><p>6 séances. Le jour que tu veux.</p><button class="cta" data-act="profile">C’EST PARTI</button></div>`; return; }
+  if (!p) { el.innerHTML = `<div class="welcome">${anim('swing', 'hero')}<h1>LE CAMP</h1><p>5 séances par semaine.</p><button class="cta" data-act="profile">C’EST PARTI</button></div>`; return; }
   const t = todayISO(); const b = board(); const ram = isRamadan(t);
   const active = S.active && S.active.date === t ? S.active : null;
-  const tiles = b.ord.map((id) => {
-    const s = sess(id); const e = b.byId[id]; const inf = b.info[id];
-    const st = e ? 'done' : (id === b.next ? 'next' : (inf ? 'blk' : ''));
-    const sub = e ? '✓ ' + dWhen(e.date) : (inf ? statusTxt(inf) : s.dur);
-    return `<button class="tile ${s.cls} ${st}" data-act="preview" data-sid="${id}">
-      <span class="tn">${id.slice(1)}</span>${e ? still(s.pic) : anim(s.pic)}
+  const tiles = b.ord.map((id, i) => {
+    const s = sess(id); const e = b.byId[id]; const inf = b.info[id]; const isB = b.bonus.includes(id);
+    const play = b.mode === 'train' || b.mode === 'must';
+    const pl = b.sched.find((x) => x.sid === id);
+    const st = e ? 'done' : (play && id === b.next ? 'next' : (inf ? 'blk' : ''));
+    const sub = e ? '✓ ' + dWhen(e.date) : (inf ? statusTxt(inf) : (pl ? 'prévue ' + dayName(pl.date) : (isB ? 'bonus' : s.dur)));
+    return `<button class="tile ${s.cls} ${st}${isB ? ' bonus' : ''}" data-act="preview" data-sid="${id}">
+      <span class="tn">${isB ? '+' : i + 1}</span>${e ? still(s.pic) : anim(s.pic)}
       <span class="tl"><b>${esc(s.name)}</b><small>${esc(sub)}</small></span>
       ${e ? '<svg class="cross" viewBox="0 0 100 100" aria-label="faite"><path d="M20 20 80 80M80 20 20 80"/></svg>' : ''}${st === 'next' && !active ? '<span class="nx">GO</span>' : ''}</button>`;
   }).join('');
+  const nx = b.next && sess(b.next);
   let cta = '';
-  if (active) { const s = sess(active.sid); cta = `<button class="cta ${s.cls}" data-act="resume">${IC.play}<span>REPRENDRE · ${s.id}</span></button>`; }
-  else if (b.full) cta = `<div class="bravo"><b>${b.ord.length}/${b.ord.length} ✓</b><span>Semaine bouclée. Repos quand tu veux.</span></div>`;
-  else if (b.next) { const s = sess(b.next); cta = `<button class="cta ${s.cls}" data-act="go" data-sid="${s.id}">${IC.play}<span>GO · ${s.id} ${esc(s.name)}</span></button>`; }
-  else if (b.rest) cta = `<div class="restbox"><b>Repos aujourd’hui</b><span>Tout est en récupération ou refusé. Marche, étirements, sommeil. Une tuile reste cliquable si tu veux quand même y aller.</span></div>`;
+  if (active) { const s = sess(active.sid); cta = `<button class="cta ${s.cls}" data-act="resume">${IC.play}<span>REPRENDRE · ${esc(s.name)}</span></button>`; }
+  else if (b.mode === 'done') cta = `<div class="bravo"><b>${b.count}/${b.target} ✓</b><span>Séance du jour faite. ${b.need === 0 ? 'Semaine validée.' : 'Repos, on continue demain.'}</span></div>`;
+  else if (b.mode === 'skip') cta = `<div class="restbox"><b>Pas de salle aujourd’hui</b><span>${esc(weekMsg(b))}</span></div><button class="link" data-act="unskip">Finalement j’y vais</button>`;
+  else if ((b.mode === 'train' || b.mode === 'must') && nx) cta = `${b.mode === 'must' ? `<div class="mustbox">Rattrapage obligatoire : ${b.need} séance${b.need > 1 ? 's' : ''} à caser avant dimanche soir.${b.relaxed ? ' Tes muscles ne sont pas tout à fait reposés : fais-la plus légère.' : ''}</div>` : ''}<button class="cta ${nx.cls}" data-act="go" data-sid="${nx.id}">${IC.play}<span>GO · ${esc(nx.name)}</span></button>`;
+  else if (b.mode === 'train' || b.mode === 'must') cta = `<div class="restbox"><b>Rien de dispo sans forcer</b><span>Tout est en récupération ou refusé. Une tuile reste cliquable si tu veux quand même y aller.</span></div>`;
+  else cta = `<div class="restbox"><b>Repos aujourd’hui</b><span>${esc(weekMsg(b))}</span></div>${nx ? `<button class="ghost wide" data-act="go" data-sid="${nx.id}">Faire quand même : ${esc(nx.name)}</button>` : ''}`;
   const sore = Object.keys(S.sore).filter((z) => PL.diffDays(S.sore[z], t) >= 0 && PL.diffDays(S.sore[z], t) < PL.SORE_DAYS);
-  const acts = (active || b.full) ? '' : `<div class="quick"><button data-act="sore-open">${sore.length ? '🔥 Courbatures : ' + sore.map((z) => ZN[z]).join(', ') : '🔥 Courbatures'}</button>
-    <button data-act="refuse"${b.next ? '' : ' disabled'}>Pas aujourd’hui</button>
+  const play = b.mode === 'train' || b.mode === 'must';
+  const acts = (active || b.mode === 'done') ? '' : `<div class="quick"><button data-act="sore-open">${sore.length ? '🔥 Courbatures : ' + sore.map((z) => ZN[z]).join(', ') : '🔥 Courbatures'}</button>
+    <button data-act="refuse"${play && b.next ? '' : ' disabled'}>🔁 Autre séance</button>
+    <button data-act="skip"${b.mode === 'skip' ? ' disabled' : ''}>🚫 Pas de salle aujourd’hui</button>
     <button data-act="tired" class="${S.tired === t ? 'on' : ''}">${S.tired === t ? '😴 Fatigué ✓' : '😴 Fatigué'}</button></div>`;
   const lw = lastWeight(); const n = nutrition();
-  el.innerHTML = `<div class="bh"><h1>TA SEMAINE</h1><span class="cnt"><b>${b.count}</b>/${b.ord.length}</span></div>
+  el.innerHTML = `<div class="bh"><h1>TA SEMAINE</h1><span class="cnt"><b>${b.count}</b>/${b.target}</span></div>
     ${ram ? '<p class="ram">🌙 Ramadan : 4 séances</p>' : ''}
-    <div class="board">${tiles}</div>${cta}${acts}
+    ${weekStrip(b, t)}${(b.mode === 'train' || b.mode === 'must' || b.mode === 'done') ? `<p class="wmsg">${esc(weekMsg(b))}</p>` : ''}
+    ${cta}${acts}
+    <div class="board">${tiles}</div>
+    ${levelCard()}
     <p class="coach">${esc(coachLine())}</p>
     <div class="minis"><button class="mini" data-act="tab" data-tab="weight">${IC.scale}<b>${lw ? kgTxt(lw.kg) : '—'}<small> kg</small></b></button>
     <button class="mini" data-act="tab" data-tab="food">${IC.food}<b>${n.target.toLocaleString('fr-BE')}<small> kcal</small></b></button></div>`;
@@ -341,17 +382,30 @@ function soreSheet() {
 function doseTxt(x) {
   if (x.mode === 'reps') return `${x.sets}<i>×</i>${esc(x.reps)}`;
   if (x.mode === 'dist') return `${x.sets}<i>×</i>${esc(x.dist)}`;
-  if (x.mode === 'timed') return `${x.sets}<i>×</i>${x.sec} s`;
+  if (x.mode === 'timed') return `${x.sets}<i>×</i>${esc(x.secTxt || x.sec + ' s')}`;
   if (x.mode === 'hold') return `${x.sets}<i>×</i>max`;
   if (x.mode === 'steady') return `${x.min} min`;
   return `${x.sets} tours`;
 }
+function maxSheet() {
+  const m = S.maxes || {}; const pu = m.pu != null ? m.pu : 0; const pl = m.pl != null ? m.pl : 0;
+  maxDraft = maxDraft || { pu, pl };
+  const row = (k, lab, goal) => `<div class="maxrow"><div><b>${lab}</b><small>repère niveau 2 : ${goal}</small></div><div class="mxc"><button class="stp" data-act="mx-" data-k="${k}" aria-label="Moins">−</button><b>${maxDraft[k]}</b><button class="stp" data-act="mx+" data-k="${k}" aria-label="Plus">+</button></div></div>`;
+  $('#sheet').className = 'sheet sN';
+  $('#sheet').innerHTML = `<div class="sh flat"><button class="ib close" data-act="close" aria-label="Fermer">${IC.x}</button><h1>MES CHIFFRES</h1></div>
+    <div class="shb"><p class="hint">Le maximum que tu fais d’affilée, bien propre. Niveau 1 maintenant : rowing australien, négatives, tirage vertical. Quand ces chiffres montent (dans 2 à 3 mois), tu les donnes à Claude et on construit le niveau 2.</p>
+    ${row('pl', 'Tractions (strictes)', 5)}${row('pu', 'Pompes (propres)', 25)}
+    <button class="cta" data-act="mx-save">ENREGISTRER</button>
+    ${(m.hist || []).length ? `<div class="mxh">${m.hist.slice(-5).reverse().map((h) => `<span>${esc(dShort(h.d))} : ${h.pl} tractions · ${h.pu} pompes</span>`).join('')}</div>` : ''}</div>`;
+  openSheet();
+}
+let maxDraft = null;
 function previewSheet(sid) {
   const t = todayISO(); const pl = plan(sid, t); const s = pl.s; const b = board(); const e = b.byId[sid];
-  const rows = pl.exs.map((x) => `<div class="row lv-${x.lvl}">${still(x.pic)}<div><b>${esc(x.name)}</b><span class="lvb">${LV[x.lvl][0]}${x.fin ? ' · ☠ FINISHER' : ''}</span></div><em>${doseTxt(x)}</em></div>`).join('');
+  const rows = pl.exs.map((x) => `<div class="row lv-${x.lvl}">${still(x.pic)}<div><b>${x.tag ? `<u class="tg">${x.tag}</u> ` : ''}${esc(x.name)}</b><span class="lvb">${LV[x.lvl][0]}${x.fin ? ' · ☠ FINISHER' : ''}</span></div><em>${doseTxt(x)}</em></div>`).join('');
   $('#sheet').className = 'sheet ' + s.cls;
   $('#sheet').innerHTML = `<div class="sh"><button class="ib close" data-act="close" aria-label="Fermer">${IC.x}</button>
-      <span class="shn">${s.id.slice(1)}</span>${anim(s.pic, 'hero')}<h1>${esc(s.name)}</h1>
+      <span class="shn">${order(t).indexOf(s.id) + 1}</span>${anim(s.pic, 'hero')}<h1>${esc(s.name)}</h1>
       <div class="chips"><span>⏱ ${esc(s.dur)}</span><span>${pl.exs.length} exos</span>${pl.w <= 2 ? '<span>S1–2 : −1 série</span>' : ''}${b.info[sid] && !e ? `<span class="warn">${esc(statusTxt(b.info[sid]))}</span>` : ''}${pl.cu && pl.cu.sets > 0 ? `<span class="warn">Rattrapage +${pl.cu.sets} série${pl.cu.sets > 1 ? 's' : ''}</span>` : ''}</div></div>
     <div class="shb">${rows}
       ${e ? `<div class="donebox"><span>✓ Faite ${esc(dWhen(e.date))}</span><button data-act="undone" data-id="${esc(e.id)}">Annuler</button></div>`
@@ -470,22 +524,38 @@ function exCard(e, A) {
   if (!e.kg && e.mode === 'reps' && e.hi) { const l = S.loads[e.id];
     kg = l && l.reps && l.reps.length ? `<p class="xh2">${PL.isFull(e, l) ? '▲ Palier atteint : passe à la variante plus dure' : 'Dernière fois : ' + l.reps.join(' · ') + ' · vise ' + e.hi + ' partout'}</p>` : `<p class="xh2">Vise ${e.hi} reps partout, puis la variante plus dure.</p>`; }
   const det = xDetail(e);
-  return `<article class="xc lv-${e.lvl}${okCount(e, A) >= e.sets ? ' fin' : ''}"><div class="xhd">${anim(e.pic)}<div><b>${esc(e.name)}</b><em>${doseTxt(e)}${e.per ? ' ' + esc(e.per) : ''}</em>
+  return `<article class="xc lv-${e.lvl}${okCount(e, A) >= e.sets ? ' fin' : ''}"><div class="xhd">${anim(e.pic)}<div><b>${e.tag ? `<u class="tg">${e.tag}</u> ` : ''}${esc(e.name)}</b><em>${doseTxt(e)}${e.per ? ' ' + esc(e.per) : ''}</em>
       <span class="lvb">${lv[0]}${e.fin ? ' · ☠ FINISHER' : ''}${e.lastMax ? ' · 🔥 dernière à fond' : ''}</span></div></div>
     ${det ? `<p class="xdet">${esc(det)}</p>` : ''}${e.cue ? `<p class="cue">${esc(e.cue)}</p>` : ''}
     ${e.rest ? `<p class="xrest">Repos ${fmtRest(e.rest)} entre les séries</p>` : ''}${kg}<div class="${useReps ? 'xrows' : 'xchips'}">${rows}</div></article>`;
+}
+function cardsHtml(pl, A) {
+  const duo = !!S.prefs.duo; let out = ''; let i = 0; const ex = pl.exs;
+  while (i < ex.length) {
+    const g = ex[i].grp;
+    if (!g) { out += exCard(ex[i], A); i++; continue; }
+    let j = i; while (j < ex.length && ex[j].grp === g) j++;
+    const grp = ex.slice(i, j); const rest = Math.max(...grp.map((e) => e.rest || 0));
+    const tags = grp.map((e) => e.tag);
+    out += `<section class="ss"><div class="ssh"><b>SUPERSET ${g}</b><span>${grp.length > 1 ? tags.join(' puis ') + ', sans pause' : 'une seule'}${rest ? ' · repos ' + fmtRest(rest) + ' après le tour' : ''}</span></div>
+      ${duo && grp.length > 1 ? `<p class="ssd">À deux : toi ${tags[0]}, ton ami ${tags[1]}. Vous échangez à chaque série, comme ça personne n’attend.</p>` : ''}
+      ${grp.map((e) => exCard(e, A)).join('')}</section>`;
+    i = j;
+  }
+  return out;
 }
 function drawPlayer() {
   const A = S.active; const pl = Player.pl; const s = pl.s; const sc = $('#player').scrollTop;
   const total = pl.exs.reduce((n, e) => n + e.sets, 0); const done = pl.exs.reduce((n, e) => n + okCount(e, A), 0);
   const nx = pl.exs.find((e) => okCount(e, A) < e.sets);
   $('#player').className = 'player xp3 ' + s.cls;
-  $('#player').innerHTML = `<div class="xtop"><button class="ib" data-act="p-quit" aria-label="Quitter">${IC.x}</button><div><b>${s.id} · ${esc(s.name)}</b><span>${done}/${total} séries</span></div></div>
+  $('#player').innerHTML = `<div class="xtop"><button class="ib" data-act="p-quit" aria-label="Quitter">${IC.x}</button><div><b>${esc(s.name)}</b><span>${done}/${total} séries</span></div></div>
     <div class="xbar"><i style="width:${total ? Math.round(100 * done / total) : 0}%"></i></div>
     ${pl.cu && (pl.cu.sets || pl.cu.pct) ? `<div class="xcu">${pl.cu.soft ? 'Reprise douce : −1 série, tu reviens de loin.' : `Rattrapage : +${pl.cu.sets} série${pl.cu.sets > 1 ? 's' : ''} (${pl.cu.missed} jour${pl.cu.missed > 1 ? 's' : ''} sans séance)`}</div>` : ''}
-    <ol class="xsum">${pl.exs.map((e) => `<li><b>${esc(e.name)}</b> <span>${doseTxt(e)}</span></li>`).join('')}</ol>
+    <ol class="xsum">${pl.exs.map((e) => `<li><b>${e.tag ? `<u class="tg">${e.tag}</u> ` : ''}${esc(e.name)}</b> <span>${doseTxt(e)}</span></li>`).join('')}</ol>
+    <button class="duo${S.prefs.duo ? ' on' : ''}" data-act="duo">👥 On s’entraîne à 2 ${S.prefs.duo ? '✓' : ''}</button>
     <div class="xwarm"><b>Échauffement</b><span>${s.warm.min} min · ${esc((s.warm.spec || []).join(' · '))}</span></div>
-    ${pl.exs.map((e) => exCard(e, A)).join('')}
+    ${cardsHtml(pl, A)}
     <div class="xfoot">${nx ? `<div class="xnext">${still(nx.pic)}<div><small>PROCHAIN</small><b>${esc(nx.name)}</b><span>${doseTxt(nx)}${nx.kg && A.kg[nx.id] ? ' · ' + kgTxt(A.kg[nx.id]) + ' kg' : ''}</span></div></div>` : '<div class="xnext all"><b>Tout est coché ✓</b></div>'}
       <button class="cta done" data-act="p-finish">TERMINER LA SÉANCE</button></div>`;
   $('#player').scrollTop = sc;
@@ -511,14 +581,14 @@ function finish() {
   const mins = Math.max(1, Math.round((t - A.startedAt) / 60000));
   S.log[A.id] = { id: A.id, date: A.date, sid: A.sid, done: true, sets, of, kg: A.kg, min: mins, at: t };
   S.active = null; changed(true);
-  const b = board(); const nx = b.next && sess(b.next);
+  const b = board();
   endedView = true;
   $('#player').className = 'player ' + pl.s.cls + ' ended';
-  $('#player').innerHTML = `<div class="endv"><div class="burst">✓</div><h1>${pl.s.id} BOUCLÉE</h1>
+  $('#player').innerHTML = `<div class="endv"><div class="burst">✓</div><h1>SÉANCE FAITE</h1>
     <div class="kpis"><div><b>${mins}</b><span>min</span></div><div><b>${sets}</b><span>séries</span></div><div><b>${recs.length}</b><span>record${recs.length > 1 ? 's' : ''}</span></div></div>
     ${recs.length ? `<div class="recs">${recs.map((r) => `<span>🏆 ${esc(r)}</span>`).join('')}</div>` : ''}
     <p class="coach">${esc(coachLine())}</p>
-    ${b.full ? `<div class="bravo"><b>${b.ord.length}/${b.ord.length} ✓</b><span>Semaine bouclée. Repos quand tu veux.</span></div>` : (nx ? `<div class="nextc">${still(nx.pic)}<div><small>LA PROCHAINE</small><b>${nx.id} · ${esc(nx.name)}</b><span>${esc(nx.dur)}</span></div></div>` : (b.rest ? '<div class="restbox"><b>Demain : récupération</b><span>Les zones travaillées se reposent. L’appli te proposera une séance adaptée.</span></div>' : ''))}
+    ${b.need === 0 ? `<div class="bravo"><b>${b.count}/${b.target} ✓</b><span>Semaine validée. Le bonus est facultatif.</span></div>` : `<div class="restbox"><b>${b.count}/${b.target} cette semaine</b><span>${esc(weekMsg(b))}</span></div>`}
     <button class="cta" data-act="p-close">FERMER</button></div>`;
 }
 function closePlayer() { Player.on = false; $('#player').hidden = true; document.body.classList.remove('locked'); endedView = false; render(); }
@@ -587,6 +657,13 @@ document.addEventListener('click', (ev) => {
     case 'sore-clear': S.sore = {}; saveLocal(); closeSheet(); changed(false); break;
     case 'sore-ok': closeSheet(); changed(false); break;
     case 'refuse': { const t = todayISO(); const bd = board(); if (!bd.next) break; const ids = S.refused && S.refused.d === t ? S.refused.ids.slice() : []; ids.push(bd.next); S.refused = { d: t, ids }; changed(false); break; }
+    case 'skip': { const t = todayISO(); S.skip[t] = true; changed(false); toast('Noté : on rattrape plus tard dans la semaine.'); break; }
+    case 'unskip': { delete S.skip[todayISO()]; changed(false); break; }
+    case 'duo': S.prefs.duo = !S.prefs.duo; saveLocal(); drawPlayer(); break;
+    case 'maxes': maxDraft = null; maxSheet(); break;
+    case 'mx-': case 'mx+': { const k = b.dataset.k; maxDraft[k] = Math.max(0, Math.min(200, maxDraft[k] + (a === 'mx+' ? 1 : -1))); maxSheet(); break; }
+    case 'mx-save': { const t = todayISO(); const m = S.maxes; const hist = (m.hist || []).filter((h) => h.d !== t); hist.push({ d: t, pl: maxDraft.pl, pu: maxDraft.pu });
+      S.maxes = { pl: maxDraft.pl, pu: maxDraft.pu, at: Date.now(), hist }; maxDraft = null; closeSheet(); changed(false); toast('Chiffres enregistrés'); break; }
     case 'tired': { const t = todayISO(); S.tired = S.tired === t ? '' : t; changed(false); break; }
     /* nutrition, taille */
     case 'prot': { const t = todayISO(); const d = Object.assign({ prot: 0, cre: false }, S.day[t]); d.prot = Math.max(0, d.prot + (+b.dataset.g)); S.day[t] = d; saveLocal(); renderFood(); break; }
@@ -624,5 +701,5 @@ if (S.active && S.active.date !== todayISO()) {   // séance d'un autre jour jam
 render(); summary();
 if (!S.profile) profileSheet();
 connect().then(() => { summary(); if (!Player.on) render(); });
-window.__SP = { get S() { return S; }, Acc, board, plan, suggestKg, nutrition, planKg, pull, push, render, Player, startPlayer, drawPlayer, finish };
+window.__SP = { get S() { return S; }, Acc, board, weekMsg, plan, suggestKg, nutrition, planKg, pull, push, render, Player, startPlayer, drawPlayer, finish };
 })();
