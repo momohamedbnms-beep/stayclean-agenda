@@ -47,3 +47,15 @@ Mes Calories ne lit plus que `settings/main` (elle ignorait déjà le reste ; co
 | `tests/sport/test_sport.py` | Banc d'essai (41 vérifications) : lien ami sans réseau, séance barrée « hier », coach de bout en bout, reprise après fermeture, charges et records, semaine bouclée puis tableau neuf, migration v1, compte relié avec faux Supabase, 2e appareil, carte de l'accueil. |
 
 Changer une séance : modifier `sport/sources/program.py`, puis `python3 sport/sources/gen_sport.py .` depuis la racine du dépôt (Python 3, aucune dépendance).
+
+## v3 : programme adaptatif (02/12/2026)
+
+- **File, pas calendrier** : `sport/planning.js` (logique pure, testée avec `node tests/sport/test_planning.js`). La séance proposée est la première de la file qui n'est ni faite, ni en récupération, ni en courbatures, ni refusée aujourd'hui. Une séance sautée ou remplacée **reste dans la file**, elle n'est jamais perdue : sauter des jours ne décale rien.
+- **Récupération** : chaque séance a ses groupes musculaires (`zones`, dans `gen_sport.py`). Jamais le même groupe à moins de 48 h de sa dernière séance faite, 72 h après une séance lourde (J1, J3). Le cardio n'est jamais bloqué par une séance faite.
+- **Statuts** (sur les tuiles) : faite · à caser (récupération) · courbatures · pas aujourd'hui · trop fatigué. Toutes les tuiles restent cliquables : on peut toujours lancer une séance à la place d'une autre.
+- **Boutons** de l'accueil : 🔥 Courbatures (zones : haut du corps, bas du corps, dos, bras, épaules, cardio, bloquées 48 h), « Pas aujourd'hui » (sans justification), 😴 Fatigué (seulement du cardio proposé).
+- **La séance** : tout est affiché d'un coup, on coche les séries, charge et répétitions réelles réglables. **Aucun chrono, son, vibration ni écran forcé** : le téléphone reste à toi. L'exercice suivant reste affiché en bas.
+- **Double progression** : chaque exercice à répétitions a une fourchette (`lo`–`hi`). Toutes les séries au haut de la fourchette : la charge monte de son pas à la séance suivante.
+- **Prise de muscle** (`profile.mode = 'muscle'`, appliqué au profil existant) : cible 2 100 kcal réglable, protéines 160–170 g à cocher, créatine 5 g cochable, tour de taille, plus de trajectoire de perte de poids. Le lien ami reste en mode perte de poids.
+- Les nouvelles données (courbatures, protéines, créatine, taille) restent **sur le téléphone** ; séances faites, charges et pesées gardent la synchro Supabase.
+- Tests : `python3 tests/sport/test_sport.py` (22 vérifications, sans réseau) + `node tests/sport/test_planning.js` (15).
