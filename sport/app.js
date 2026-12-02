@@ -186,10 +186,10 @@ const DAYN = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 function dayName(d) { return DAYN[PL.dow(d)]; }
 function shortName(id) { const s = sess(id); return s ? (s.short || s.name) : id; }
 function weekMsg(b) {
-  if (b.need === 0) return b.count + '/' + b.target + ' : semaine validée. Repos, le bonus est facultatif.';
+  if (b.need === 0) return b.count + '/' + b.target + ' : semaine validée.' + (b.W.left.length ? ' Bonus samedi si tu veux.' : '');
   const list = b.sched.map((x) => dayName(x.date) + ' ' + (x.sid ? shortName(x.sid) : '')).join(' · ');
   const we = b.W.weekendNeeded;
-  let m = 'Il te manque ' + b.need + ' séance' + (b.need > 1 ? 's' : '') + ' : ' + list + '.';
+  let m = (b.count ? b.count + ' faite' + (b.count > 1 ? 's' : '') + '. ' : '') + 'Il te manque ' + b.need + ' séance' + (b.need > 1 ? 's' : '') + ' : ' + list + '.';
   if (we) m += ' Le week-end est nécessaire pour tenir ' + b.target + '.';
   if (b.W.shortfall > 0) m = '⚠ Il te manque ' + b.need + ' séances mais il ne reste que ' + b.sched.length + ' jour' + (b.sched.length > 1 ? 's' : '') + ' : fais-en deux le même jour ou garde-les pour lundi.';
   return m;
@@ -302,18 +302,50 @@ function coachLine() {
   const L = (D.coach || []).filter((c) => !(AMI && c[1])); if (!L.length) return '';
   return L[(diffDays('2026-01-01', todayISO()) % L.length + L.length) % L.length][0];
 }
+function unknownDays(b, t) { return b.W.days.filter((d) => d < t && !PL.isWeekend(d) && !b.W.entries.some((e) => e.date === d) && !S.skip[d]); }
+function bonusDay(b, t) {
+  const sat = b.W.days[5]; if (sat < t || b.W.entries.some((e) => e.date === sat) || b.sched.some((x) => x.date === sat)) return null;
+  const rest = b.W.left.filter((id) => !b.sched.some((x) => x.sid === id));
+  return rest.length ? { date: sat, sid: rest[0] } : null;
+}
 function weekStrip(b, t) {
-  const L = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  const L = ['L', 'M', 'M', 'J', 'V', 'S', 'D']; const bd = bonusDay(b, t);
   return '<div class="wstrip">' + b.W.days.map((d, i) => {
     const ents = b.W.entries.filter((e) => e.date === d); const pl = b.sched.find((x) => x.date === d);
     let cls = ''; let txt = '';
-    if (ents.length) { cls = 'done'; txt = '✓ ' + shortName(ents[ents.length - 1].sid); }
-    else if (d < t) { cls = PL.isWeekend(d) ? 'off' : 'miss'; txt = PL.isWeekend(d) ? 'repos' : '–'; }
-    else if (d === t && S.skip[d]) { cls = 'miss'; txt = 'sauté'; }
+    if (ents.length) { cls = 'done'; txt = '✓ ' + ents.map((e) => shortName(e.sid)).join('+'); }
+    else if (S.skip[d] && d <= t) { cls = 'miss'; txt = 'sauté'; }
+    else if (d < t) { cls = PL.isWeekend(d) ? 'off' : 'ask'; txt = PL.isWeekend(d) ? 'repos' : '?'; }
     else if (pl) { cls = 'plan' + (PL.isWeekend(d) ? ' must' : ''); txt = pl.sid ? shortName(pl.sid) : ''; }
+    else if (bd && bd.date === d) { cls = 'bonusd'; txt = 'bonus'; }
     else { cls = 'off'; txt = 'repos'; }
-    return `<div class="wd ${cls}${d === t ? ' today' : ''}"><i>${L[i]}</i><b>${+d.slice(8)}</b><small>${esc(txt)}</small></div>`;
+    return `<button class="wd ${cls}${d === t ? ' today' : ''}" data-act="day" data-d="${d}"><i>${L[i]}</i><b>${+d.slice(8)}</b><small>${esc(txt)}</small></button>`;
   }).join('') + '</div>';
+}
+function askBox(b, t) {
+  const u = unknownDays(b, t); if (!u.length) return '';
+  const names = u.map((d) => ({ 'lun.': 'lundi', 'mar.': 'mardi', 'mer.': 'mercredi', 'jeu.': 'jeudi', 'ven.': 'vendredi' }[dayName(d)] || dayName(d)));
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] : names[0];
+  return `<button class="askbox" data-act="day" data-d="${u[0]}"><b>${esc(list.charAt(0).toUpperCase() + list.slice(1))} : tu t’es entraîné ?</b><span>Touche le jour dans le bandeau et coche la séance faite. Sinon : « pas d’entraînement ».</span></button>`;
+}
+/* Un jour de la semaine : cocher la séance faite ce jour-là (aujourd'hui ou avant), annuler, ou dire « pas d'entraînement ». */
+function daySheet(d) {
+  const t = todayISO(); const b = board(); const ents = b.W.entries.filter((e) => e.date === d);
+  const label = (d === t ? 'Aujourd’hui' : ({ 'lun.': 'Lundi', 'mar.': 'Mardi', 'mer.': 'Mercredi', 'jeu.': 'Jeudi', 'ven.': 'Vendredi', 'sam.': 'Samedi', 'dim.': 'Dimanche' }[dayName(d)])) + ' ' + dShort(d);
+  let body = '';
+  if (d > t) {
+    const pl = b.sched.find((x) => x.date === d); const bd = bonusDay(b, t);
+    body = `<p class="hint">${pl && pl.sid ? 'Prévu : ' + esc(sess(pl.sid).name) + (PL.isWeekend(d) ? ' (rattrapage)' : '') : (bd && bd.date === d ? 'Bonus si tu veux : ' + esc(sess(bd.sid).name) : 'Repos.')}</p>`;
+  } else {
+    const done = ents.map((e) => `<div class="dday on"><b>✓ ${esc(sess(e.sid).name)}</b><button data-act="day-undo" data-id="${esc(e.id)}" data-d="${d}">Annuler</button></div>`).join('');
+    const others = b.ord.filter((id) => !b.byId[id]).map((id) => `<button class="dday" data-act="day-mark" data-sid="${id}" data-d="${d}"><b>${esc(sess(id).name)}</b><span>${b.bonus.includes(id) ? 'bonus' : 'cocher'}</span></button>`).join('');
+    const elsewhere = b.ord.filter((id) => b.byId[id] && b.byId[id].date !== d).map((id) => `<div class="dday off"><b>${esc(sess(id).name)}</b><span>faite ${esc(dWhen(b.byId[id].date))}</span></div>`).join('');
+    body = `<p class="hint">Quelle séance as-tu faite ${d === t ? 'aujourd’hui' : 'ce jour-là'} ? Touche-la pour la barrer.</p>${done}${others}${elsewhere}
+      ${ents.length ? '' : `<button class="ghost wide${S.skip[d] ? ' on' : ''}" data-act="day-skip" data-d="${d}">${S.skip[d] ? '✓ Pas d’entraînement ce jour-là' : 'Pas d’entraînement ce jour-là'}</button>`}`;
+  }
+  $('#sheet').className = 'sheet sN';
+  $('#sheet').innerHTML = `<div class="sh flat"><button class="ib close" data-act="close" aria-label="Fermer">${IC.x}</button><h1>${esc(label.toUpperCase())}</h1></div><div class="shb">${body}</div>`;
+  openSheet();
 }
 function levelCard() {
   const m = S.maxes || {};
@@ -352,7 +384,7 @@ function renderHome() {
   const lw = lastWeight(); const n = nutrition();
   el.innerHTML = `<div class="bh"><h1>TA SEMAINE</h1><span class="cnt"><b>${b.count}</b>/${b.target}</span></div>
     ${ram ? '<p class="ram">🌙 Ramadan : 4 séances</p>' : ''}
-    ${weekStrip(b, t)}${(b.mode === 'train' || b.mode === 'must' || b.mode === 'done') ? `<p class="wmsg">${esc(weekMsg(b))}</p>` : ''}
+    ${weekStrip(b, t)}${askBox(b, t)}${(b.mode === 'train' || b.mode === 'must' || b.mode === 'done') ? `<p class="wmsg">${esc(weekMsg(b))}</p>` : ''}
     ${cta}${acts}
     <div class="board">${tiles}</div>
     ${levelCard()}
@@ -410,7 +442,7 @@ function previewSheet(sid) {
     <div class="shb">${rows}
       ${e ? `<div class="donebox"><span>✓ Faite ${esc(dWhen(e.date))}</span><button data-act="undone" data-id="${esc(e.id)}">Annuler</button></div>`
           : `<button class="cta ${s.cls}" data-act="go" data-sid="${s.id}">${IC.play}<span>GO</span></button>
-             <div class="already"><span>Déjà faite ?</span><button data-act="mark" data-sid="${s.id}" data-d="${t}">Aujourd’hui</button><button data-act="mark" data-sid="${s.id}" data-d="${addDays(t, -1)}">Hier</button></div>`}</div>`;
+             <div class="already"><span>Déjà faite ?</span>${b.W.days.filter((d) => d <= t).map((d) => `<button data-act="mark" data-sid="${s.id}" data-d="${d}">${d === t ? 'Auj.' : dayName(d) + ' ' + (+d.slice(8))}</button>`).join('')}</div>`}</div>`;
   openSheet();
 }
 function openSheet() { $('#sheet').hidden = false; $('#sheet').scrollTop = 0; document.body.classList.add('locked'); }
@@ -641,8 +673,8 @@ document.addEventListener('click', (ev) => {
       startPlayer(b.dataset.sid, true); break;
     }
     case 'resume': startPlayer(A.sid, false); break;
-    case 'mark': { const d = b.dataset.d; const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid: b.dataset.sid, done: true, manual: true, at: Date.now() };
-      closeSheet(); changed(true); toast('✗ ' + b.dataset.sid + ' barrée'); break; }
+    case 'mark': { const d = b.dataset.d; const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid: b.dataset.sid, done: true, manual: true, at: Date.now() }; delete S.skip[d];
+      closeSheet(); changed(true); toast('✓ ' + sess(b.dataset.sid).name + ' barrée'); break; }
     case 'undone': { const e = Object.values(S.log).find((x) => x.id === b.dataset.id); if (e) { e.del = true; e.at = Date.now(); } closeSheet(); changed(true); break; }
     case 'profile': profileSheet(); break;
     case 'share': share(); break;
@@ -657,6 +689,11 @@ document.addEventListener('click', (ev) => {
     case 'sore-clear': S.sore = {}; saveLocal(); closeSheet(); changed(false); break;
     case 'sore-ok': closeSheet(); changed(false); break;
     case 'refuse': { const t = todayISO(); const bd = board(); if (!bd.next) break; const ids = S.refused && S.refused.d === t ? S.refused.ids.slice() : []; ids.push(bd.next); S.refused = { d: t, ids }; changed(false); break; }
+    case 'day': daySheet(b.dataset.d); break;
+    case 'day-mark': { const d = b.dataset.d; const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid: b.dataset.sid, done: true, manual: true, at: Date.now() };
+      delete S.skip[d]; changed(true); toast('✓ ' + sess(b.dataset.sid).name + ' barrée'); const u = unknownDays(board(), todayISO()); if (u.length) daySheet(u[0]); else closeSheet(); break; }
+    case 'day-undo': { const e = S.log[b.dataset.id]; if (e) { e.del = true; e.at = Date.now(); } changed(true); daySheet(b.dataset.d); break; }
+    case 'day-skip': { const d = b.dataset.d; if (S.skip[d]) delete S.skip[d]; else S.skip[d] = true; changed(false); const u = unknownDays(board(), todayISO()); if (S.skip[d] && u.length) daySheet(u[0]); else closeSheet(); break; }
     case 'skip': { const t = todayISO(); S.skip[t] = true; changed(false); toast('Noté : on rattrape plus tard dans la semaine.'); break; }
     case 'unskip': { delete S.skip[todayISO()]; changed(false); break; }
     case 'duo': S.prefs.duo = !S.prefs.duo; saveLocal(); drawPlayer(); break;
@@ -701,5 +738,5 @@ if (S.active && S.active.date !== todayISO()) {   // séance d'un autre jour jam
 render(); summary();
 if (!S.profile) profileSheet();
 connect().then(() => { summary(); if (!Player.on) render(); });
-window.__SP = { get S() { return S; }, Acc, board, weekMsg, plan, suggestKg, nutrition, planKg, pull, push, render, Player, startPlayer, drawPlayer, finish };
+window.__SP = { get S() { return S; }, Acc, board, weekMsg, daySheet, plan, suggestKg, nutrition, planKg, pull, push, render, Player, startPlayer, drawPlayer, finish };
 })();

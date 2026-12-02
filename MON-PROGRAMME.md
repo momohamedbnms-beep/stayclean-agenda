@@ -78,3 +78,11 @@ Changer une séance : modifier `sport/sources/program.py`, puis `python3 sport/s
 - **Supersets** (`g` dans `program.py`) : A1 puis A2 sans pause, repos après le tour. Bouton « On s'entraîne à 2 » : toi A1, ton ami A2, vous échangez à chaque série.
 - **Séances** : séries × répétitions affichées partout, aucun chrono. Natation retirée ; le 6e jour (bonus) devient « Footing et gainage ». Ordre de la file : Jambes, Tirage, Fractionné, Pompes, Longue, bonus. Récupération 48 h pour toutes les séances.
 - Tests : `python3 tests/sport/test_sport.py` (50) et `node tests/sport/test_planning.js` (28).
+
+## v3.3 : jours cliquables (02/12/2026)
+
+- Chaque jour du bandeau est un bouton : on y coche la séance faite ce jour-là (aujourd'hui ou un jour passé de la semaine), on l'annule, ou on note « pas d'entraînement ce jour-là ».
+- Jour de semaine passé sans rien de noté : « ? » et un encart « Lundi et mardi : tu t'es entraîné ? » en haut de l'accueil.
+- Samedi : bonus (la 6e séance) quand les 5 tiennent du lundi au vendredi ; obligatoire seulement s'il faut rattraper.
+- « Déjà faite ? » dans l'aperçu d'une séance : tous les jours de la semaine jusqu'à aujourd'hui.
+- Tests : 60 (écran) + 28 (logique).

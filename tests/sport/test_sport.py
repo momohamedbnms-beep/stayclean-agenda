@@ -59,6 +59,23 @@ with sync_playwright() as p:
     check('lundi : nouvelle semaine, 0/5', pg.evaluate("[__SP.board().count, __SP.board().mode]") == [0, 'train'])
     check('lundi : première séance = jambes (J5)', nxt(pg) == 'J5')
 
+    # 1 bis. jours passés non renseignés : on coche lundi et mardi après coup, samedi redevient un bonus
+    pg = page(seed('2026-12-02'))
+    check('jours passés : lundi et mardi marqués « ? »', pg.locator('.wstrip .wd.ask').count() == 2)
+    check('jours passés : question affichée', 'Lundi et mardi' in pg.inner_text('.askbox'), pg.inner_text('.askbox'))
+    pg.click('.askbox'); pg.click('[data-act="day-mark"][data-sid="J5"]')
+    pg.click('[data-act="day-mark"][data-sid="J1"]')
+    check('lundi et mardi cochés : 2/5', pg.evaluate("__SP.board().count") == 2)
+    check('lundi = jambes, mardi = tirage', pg.evaluate("Object.values(__SP.S.log).filter(e=>!e.del).map(e=>e.date+e.sid).sort().join()") == '2026-11-30J5,2026-12-01J1')
+    check('aujourd\'hui : fractionné, puis jeudi et vendredi, pas de week-end obligatoire', pg.evaluate("__SP.board().sched.map(x=>x.date.slice(8)+x.sid).join()") == '02J2,03J3,04J6' and pg.locator('.wd.must').count() == 0)
+    check('samedi affiché en bonus', 'bonus' in pg.inner_text('.wstrip .wd >> nth=5'))
+    check('plus de question une fois les jours renseignés', pg.locator('.askbox').count() == 0)
+    pg.click('.wstrip .wd >> nth=0'); pg.click('[data-act="day-undo"]')
+    check('annuler une séance cochée', pg.evaluate("__SP.board().count") == 1)
+    pg.click('[data-act="day-skip"]')
+    check('« pas d\'entraînement ce jour-là » enregistré', pg.evaluate("!!__SP.S.skip['2026-11-30']") and pg.locator('.wstrip .wd.miss').count() == 1)
+    check('aucune erreur JS (jours)', not pg.errs, pg.errs)
+
     # 2. séance affichée d'un coup : supersets A1/A2, aucun chrono ni bouton play
     pg = page(seed('2026-12-02'))
     pg.evaluate("__SP.startPlayer('J1', true)"); pg.wait_for_timeout(200)
