@@ -37,7 +37,7 @@ with sync_playwright() as p:
     # pas de salle aujourd'hui : la séance manquante est reportée, le week-end devient nécessaire
     pg.click('[data-act="skip"]')
     check('« pas de salle » : mode saut', pg.evaluate("__SP.board().mode") == 'skip')
-    msg = pg.inner_text('.wmsg'); check('« pas de salle » : le week-end est annoncé', 'sam.' in msg and 'week-end' in msg, msg)
+    msg = pg.inner_text('.restbox'); check('« pas de salle » : le week-end est annoncé', 'sam.' in msg and 'week-end' in msg, msg)
     check('« pas de salle » : un jour de week-end marqué obligatoire', pg.locator('.wstrip .wd.must').count() == 1)
     pg.click('[data-act="unskip"]'); check('« finalement j\'y vais » : retour en mode séance', pg.evaluate("__SP.board().mode") == 'train')
     # courbatures bas du corps : J2 (course) bloquée, J3 (pompes) proposée, J2 reste dans la file
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     check('samedi, 4 faites : avertissement visible', pg.locator('.mustbox').count() == 1)
     five = dict(four); five.update(done('J6', '2026-12-04'))
     pg = page(seed('2026-12-05', five))
-    check('samedi, 5 faites : repos, semaine validée', pg.evaluate("__SP.board().mode") == 'ok' and 'validée' in pg.inner_text('.wmsg'))
+    check('samedi, 5 faites : repos, semaine validée', pg.evaluate("__SP.board().mode") == 'ok' and 'validée' in pg.inner_text('.restbox'))
     check('samedi, 5 faites : aucune obligation', pg.locator('.mustbox').count() == 0)
     pg = page(seed('2026-12-07'))
     check('lundi : nouvelle semaine, 0/5', pg.evaluate("[__SP.board().count, __SP.board().mode]") == [0, 'train'])
