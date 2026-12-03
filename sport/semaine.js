@@ -1,11 +1,12 @@
 /* Mon Programme v4 — le moteur de la semaine (logique pure, testée par tests/sport/test_semaine.js).
-   Semaine type : lun S1 · mar S2 · mer S3 · jeu S4 · ven repos/Bonus · sam S5 · dim Récup.
+   Semaine type (v4.1, étude hybride) : lun S3 Jambes · mar S1 Poussée · mer S4 HIIT · jeu S2 Tirage · ven S5 Sortie longue · sam S6 Bonus · dim Repos.
+   Jambes et course jamais collées (48 h) ; l'ordre reste libre (bouton « Changer »).
    - 5 séances obligatoires (S1–S5) à faire avant dimanche soir ; une séance obligatoire n'est jamais supprimée.
    - Check-in du jour : fait (journal), pas fait (ck[date] = {st:'miss'}), changer (ck[date] = {st:'swap', sid}).
    - Une séance à rattraper va sur le prochain jour libre (repos, bonus, récup, ou jour dont la séance est déjà faite).
    - Plus de séances à rattraper que de jours : fusion en version courte (bloc force uniquement) sur le dernier jour libre.
-   - Garde-fous (avertissements, jamais bloquants) : jambes la veille de la sortie longue, même groupe deux jours de suite,
-     plus de 3 jours d'affilée avec séance obligatoire (hors semaine type).
+   - Garde-fous (avertissements, jamais bloquants) : jambes (S3) collées à une séance de course (S4, S5) → frein de fatigue
+     (volume jambes −25 %, tapis 15 min à 4,0 km/h) ; deux séances de course deux jours de suite.
    - Bonus (B, piscine P) : ne compte jamais dans les 5. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -19,10 +20,10 @@
   const diff = (a, b) => Math.round((parse(b) - parse(a)) / MS);
   const dow = (s) => new Date(parse(s)).getUTCDay();
   const monday = (s) => add(s, -((dow(s) + 6) % 7));
-  const TPL = ['S1', 'S2', 'S3', 'S4', 'B', 'S5', 'R'];
+  const TPL = ['S3', 'S1', 'S4', 'S2', 'S5', 'B', 'R'];
   const MAND = ['S1', 'S2', 'S3', 'S4', 'S5'];
-  const BONUS = ['B', 'P'];
-  const GRP = { S1: 'tirage', S2: 'course', S3: 'jambes', S4: 'poussee', S5: 'course' };
+  const BONUS = ['B'];
+  const GRP = { S1: 'poussee', S2: 'tirage', S3: 'jambes', S4: 'course', S5: 'course' };
   const GRPN = { tirage: 'tirage (dos, biceps)', course: 'course', jambes: 'jambes', poussee: 'poussée (pecs, épaules)' };
   const isMand = (id) => MAND.includes(id);
   const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
@@ -30,19 +31,12 @@
   /* Avertissements si on met `sids` le jour i (layout = séances par jour, indices 0 = lundi … 6 = dimanche). */
   function guards(layout, i, sids) {
     const w = []; const prev = i > 0 ? layout[i - 1] : []; const next = i < 6 ? layout[i + 1] : [];
-    if (sids.includes('S3') && next.includes('S5')) w.push('Jambes la veille de la sortie longue : tes jambes seront lourdes demain.');
-    if (sids.includes('S5') && prev.includes('S3')) w.push('Sortie longue le lendemain des jambes : tes jambes seront lourdes.');
+    const run = (x) => x === 'S4' || x === 'S5'; const near = prev.concat(next);
+    if ((sids.includes('S3') && near.some(run)) || (sids.some(run) && near.includes('S3'))) w.push('Jambes collées à une séance de course : frein de fatigue (jambes −25 %, tapis 15 min à 4,0 km/h).');
     for (const s of sids) {
-      const g = GRP[s]; if (!g) continue;
-      if (prev.some((x) => x !== s && GRP[x] === g) || prev.includes(s)) w.push('Même groupe que la veille : ' + GRPN[g] + '.');
-      if (next.some((x) => x !== s && GRP[x] === g) || next.includes(s)) w.push('Même groupe que le lendemain : ' + GRPN[g] + '.');
-    }
-    const isTpl = sids.length === 1 && TPL[i] === sids[0];
-    if (sids.some(isMand) && !isTpl) {
-      let n = 1;
-      for (let j = i - 1; j >= 0 && layout[j].some(isMand); j--) n++;
-      for (let j = i + 1; j < 7 && layout[j].some(isMand); j++) n++;
-      if (n > 3) w.push(n + ' jours d’affilée avec séance obligatoire : garde un jour de repos si tu peux.');
+      const g = GRP[s]; if (!g || s === 'S3') continue;
+      if (prev.some((x) => GRP[x] === g)) w.push('Même groupe que la veille : ' + GRPN[g] + '.');
+      if (next.some((x) => GRP[x] === g)) w.push('Même groupe que le lendemain : ' + GRPN[g] + '.');
     }
     return Array.from(new Set(w));
   }
@@ -110,7 +104,7 @@
   /* Ce que donnerait chaque séance si on la fait aujourd'hui à la place de celle prévue (bouton « Changer »). */
   function options(o) {
     const P = plan(o); const T = P.today; const out = [];
-    const cand = MAND.filter((id) => !P.done.includes(id)).concat(['B', 'P', 'R']);
+    const cand = MAND.filter((id) => !P.done.includes(id)).concat(P.bonusDone ? ['R'] : ['B', 'R']);
     for (const sid of cand) {
       if (T.sids.length === 1 && T.sids[0] === sid && !T.swapped) continue;
       const lay = P.layout.map((x, i) => (i > P.ti ? x.filter((y) => y !== sid) : x.slice())); lay[P.ti] = isMand(sid) ? [sid] : [];

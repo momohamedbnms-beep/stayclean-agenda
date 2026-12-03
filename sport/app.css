@@ -381,3 +381,18 @@ svg{display:block}
 .verdict.bad{color:#ffbf73}
 .qhist{display:grid;gap:6px}.qhist>div{display:flex;gap:10px;align-items:baseline;background:var(--pan);border-radius:12px;padding:9px 12px}.qhist b{font-family:Anton;font-weight:400;font-size:20px;min-width:44px}.qhist span{font-size:13px;font-weight:700;color:var(--soft)}
 .qxg i{font-style:normal;color:var(--mute)}
+/* ===== v4.1 : illustrations Workout Guide (CC BY-SA 4.0), blocs de l'étude ===== */
+.wg{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--frame,#24215c)}
+.wg img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.wg.two img.b{opacity:0;animation:wgswap 2.4s ease-in-out infinite}
+.wg.two img:first-child{animation:wgswap 2.4s ease-in-out infinite reverse}
+@keyframes wgswap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wg.two img.b{display:none}.wg.two img:first-child{animation:none}}
+.qxp .wg{width:64px}.qrow .wg{width:54px}.prow .wg{width:56px}.qst .wg{width:100%;aspect-ratio:auto;height:70px}
+.qit{display:grid;gap:6px}.qit>div{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}.qit .wg{width:48px}
+.qit b{display:block;font-weight:800;font-size:14px;line-height:1.2}.qit em{display:block;font-style:normal;font-weight:800;font-size:13px;color:var(--sc)}.qit small{display:block;font-size:12px;color:var(--soft)}
+.qlinechk{padding:8px}
+.qxm small.lv,.hint.lv{color:#9ff0c2;font-weight:700}
+.damp{margin:12px 12px 0;border-radius:14px;background:rgba(255,157,51,.16);color:#ffbf73;font-weight:800;font-size:13.5px;padding:10px 12px}
+.credit{margin:14px 16px 0;font-size:11px;color:var(--mute);text-align:center}
+.sheet.over{z-index:50}

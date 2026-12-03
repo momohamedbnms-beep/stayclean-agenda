@@ -101,3 +101,15 @@ Refonte complète d'après sa fiche « PROMPT – Mon app de sport ». Remplace 
 - **Tableau de bord** (onglet Poids) : poids moyen (3 dernières pesées), tour de taille, km de la semaine, tractions max, X/5 ; alerte si moins de 0,4 kg perdu en 2 semaines ; rappel du dimanche (pesée, taille, photos le 1er dimanche du mois) ; historique des 8 dernières semaines.
 - Bouton ⚠️ dans la séance : arrêt immédiat, médecin, 112.
 - Tests : `python3 tests/sport/test_sport.py` (41) et `node tests/sport/test_semaine.js` (14).
+
+## v4.1 : programme athlétique hybride (étude transmise le 03/12/2026)
+
+- **Profil corrigé** : 24 ans, 1,84 m, 103 kg → 86 kg athlétique sur 12 mois (déficit modéré 300–500 kcal/j selon l'étude, ici ~350 ; protéines 1,8 g/kg minimum, plafonnées à 190 g).
+- **Semaine type** (jambes et course jamais collées) : lun S3 Jambes, pliométrie & gainage · mar S1 Poussée & triceps · mer S4 Vitesse, HIIT & circuit + rappel bras · jeu S2 Tirage & biceps · ven S5 Sortie longue zone 2 + rappel tractions + prévention · sam S6 Bonus (natation, mobilité + tapis doux, ou footing zone 2 aux niveaux 3–4) · dim Repos. Ordre libre via « Changer ».
+- **Garde-fous** : jambes collées à une séance de course → frein de fatigue (volume jambes −25 %, tapis 15 min à 4,0 km/h) ; deux séances de course deux jours de suite → avertissement. La règle « 3 jours d'affilée » de la v4 est retirée (lundi → vendredi voulu).
+- **Séances** (`program4.py`) : échauffement RAMP → bloc principal (pliométrie / agilité toujours en premier) → tapis 15 % sans les poignées (S1 25–30 min, S2 25–35 min à 4,3–4,6 km/h ; S3, S4, S5 15–20 min à 4,0–4,2) → étirements ciblés 4 min. RIR, tempo et évolution niveaux 2–4 affichés sur chaque exercice. Interdits : négatives, élastiques, dips sur banc.
+- **Course** : HIIT niveau 1 4 → 6 × (2 min vite + 1 min 30 trot), niveau 2+ 4 × 4 min ; sortie longue 4,0 km en semaine 1, +8 % toutes les 2 semaines, −25 % une semaine sur 4, plafonds 6 / 10 / 15 / 18,5 km par niveau, 20 km en semaine 48, jamais plus de 1,10 × la plus longue des 30 derniers jours.
+- **Niveaux** : 5 critères (tractions, pompes, dips, sortie longue, saut en longueur sans élan) ; 4 sur 5 → niveau suivant, sinon 3 semaines de plus. Repère de poids par niveau : 99 / 95 / 90 / 86 kg.
+- **Illustrations** : Workout Guide (Bryl Lim, d'après Everkinetic), CC BY-SA 4.0, 2 poses animées par exercice, copiées dans `sport/img/` (crédit dans la séance et `sport/img/ATTRIBUTION.md`). Le générateur lit `WG_ASSETS` (par défaut un clone de github.com/bryllim/workout-guide dans /tmp/wg/repo) et garde les fichiers déjà copiés.
+- **Migration** (`prefs.v41`) : profil corrigé, codes de séance de la v4 du matin convertis (S1 tirage → S2, S2 course → S4, S4 poussée → S1), anciens codes J1…J6 aussi ; charges remises à zéro (exercices différents).
+- Tests : `python3 tests/sport/test_sport.py` (41) et `node tests/sport/test_semaine.js` (12).
