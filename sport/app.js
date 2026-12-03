@@ -822,6 +822,11 @@ if (!AMI && S.profile && !S.prefs.v4) {
   if (!S.level) S.level = { n: 1, start: '2026-11-30', test: 12, hist: [], at: Date.now() };
   S.prefs.v4 = true; S.dirtyDoc = true; saveLocal();
 }
+/* séances notées avec l'ancien programme (J1…J6) → codes v4 */
+(function () { const M = { J1: 'S1', J2: 'S2', J3: 'S4', J4: 'B', J5: 'S3', J6: 'S5' }; let ch = false;
+  Object.values(S.log).forEach((e) => { if (!e) return; const ids = e.sids || [e.sid]; if (ids.some((x) => M[x])) { e.sids = ids.map((x) => M[x] || x); e.sid = e.sids[0]; e.at = Date.now(); ch = true; } });
+  Object.values(S.log).forEach((e) => { if (e && (e.sids || [e.sid]).some((x) => !sess(x))) { e.sids = (e.sids || [e.sid]).filter((x) => sess(x)); if (!e.sids.length) e.del = true; else e.sid = e.sids[0]; ch = true; } });
+  if (ch) { S.dirtyDoc = true; saveLocal(); } })();
 checkLevel();
 render(); summary();
 if (!S.profile) profileSheet();

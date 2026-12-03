@@ -113,9 +113,14 @@ with sync_playwright() as p:
     check('historique : semaine du 7/12 à 4/5 avec la séance manquée', '4/5' in pg.inner_text('.qhist') and 'Longue' in pg.inner_text('.qhist'), pg.inner_text('.qhist'))
     check('km de la semaine', pg.evaluate("__SP.kmWeek('2026-12-14')") == 4.2)
 
+    # 5 bis. anciennes séances v3 (J1 = tirage, J5 = jambes) reprises en v4
+    pg = page(seed('2026-12-03', {'o1': {'id': 'o1', 'date': '2026-11-30', 'sid': 'J5', 'done': True, 'at': 1}, 'o2': {'id': 'o2', 'date': '2026-12-01', 'sid': 'J1', 'done': True, 'at': 1}}))
+    check('anciennes séances J5/J1 converties en S3/S1', pg.evaluate("__SP.wk().done.slice().sort().join()") == 'S1,S3' and not pg.errs, pg.errs)
+
     # 6. profil de la fiche, nutrition, douleur, migration
     pg = page("window.__SP_TODAY='2026-12-03'; localStorage.setItem('sp.state.v1', %s);" % json.dumps(json.dumps({'profile': {'name': 'Mohamed', 'startKg': 106, 'goalKg': 87, 'startDate': '2026-11-23', 'heightCm': 184, 'age': 24}, 'profileAt': 1, 'log': {}})))
     pr = pg.evaluate("__SP.S.profile")
+    pg3 = None
     check('migration : 102 kg → 83 kg en 5 mois, 1,83 m', pr['startKg'] == 102 and pr['goalKg'] == 83 and pr['heightCm'] == 183 and pr['goalMonths'] == 5, pr)
     check('trajectoire : ~0,9 kg par semaine', abs(pg.evaluate("__SP.planKg('2026-12-07')") - (102 - 19 * 7 / 152.2)) < 0.05)
     pg.click('.qtoday [data-act="open"]'); pg.click('[data-act="pain"]')
