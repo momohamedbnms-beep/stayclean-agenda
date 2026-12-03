@@ -159,21 +159,31 @@ sessions = [compile_session(s) for s in P.SESSIONS]
 for s_ in sessions:
     s_["zones"], s_["heavy"] = ZONES[s_["id"]]
 import program4 as P4
-S4 = []
+S4 = []; WG = set()
 for s0 in P4.SESSIONS:
-    o = json.loads(json.dumps(s0))
-    for e in o.get("force", []):
-        e["id"] = o["id"] + ":" + e["i"]; e["name"] = e.pop("n"); e["pic"] = e.pop("k"); e["cue"] = e.pop("c")
-    if o.get("circuit"):
-        o["circuit"]["id"] = o["id"] + ":circ"
-        for x in o["circuit"]["st"]: x["name"] = x.pop("n"); x["pic"] = x.pop("k")
+    o = json.loads(json.dumps(s0)); WG.add(o["pic"])
+    for bi, bl in enumerate(o["blocks"]):
+        bl["id"] = o["id"] + ":b" + str(bi)
+        for e in bl.get("ex", []):
+            e["id"] = o["id"] + ":" + e["i"]; e["name"] = e.pop("n"); e["pic"] = e.pop("k"); e["cue"] = e.pop("c"); WG.add(e["pic"])
+        for key in ("items", "st"):
+            for x in bl.get(key, []):
+                x["name"] = x.pop("n"); x["pic"] = x.pop("k"); x["cue"] = x.pop("c"); WG.add(x["pic"])
     S4.append(o)
+for extra in ("treadmill-incline-walk", "running"): WG.add(extra)
+# dessins Workout Guide (CC BY-SA 4.0) : 2 poses par exercice
+WGSRC = os.environ.get("WG_ASSETS", "/tmp/wg/repo/packages/workout-guide/assets")
+IMG = os.path.join(OUT, "img"); os.makedirs(IMG, exist_ok=True)
+wgf = {}
+for slug in sorted(WG):
+    n = 0
+    for fno in (1, 2):
+        src = os.path.join(WGSRC, slug, "frame-%d.svg" % fno); dst = os.path.join(IMG, "%s-%d.svg" % (slug, fno))
+        if os.path.exists(src): shutil.copy(src, dst); n += 1
+        elif os.path.exists(dst): n += 1
+    if not n: raise SystemExit("dessin manquant : " + slug)
+    wgf[slug] = n
 keys = set()
-for s in S4:
-    keys.add(s["pic"])
-    for e in s.get("force", []): keys.add(e["pic"])
-    for x in (s.get("circuit") or {}).get("st", []):
-        if x["pic"]: keys.add(x["pic"])
 for s in sessions:
     keys.add(s["pic"])
     for e in s["ex"]:
@@ -217,7 +227,7 @@ COACH = [  # une phrase ; 1 = seulement pour Mohamed (rôle, mariage)
 ]
 
 data = {
-    "sessions": S4, "levels": P4.LEVELS, "vest": P.VEST, "totale": P.TOTALE_LEVELS, "ramadanOrder": P.RAMADAN_ORDER,
+    "sessions": S4, "levels": P4.LEVELS, "wg": wgf, "vest": P.VEST, "totale": P.TOTALE_LEVELS, "ramadanOrder": P.RAMADAN_ORDER,
     "ramadan": ["2027-02-08", "2027-03-09"], "steps": plan.STEPS["mid"], "coach": COACH, "run": P.RUN,
     "recipes": plan.RECIPES, "supps": plan.SUPPS,
     "meals": [
@@ -236,6 +246,6 @@ for f in ("fig.py", "plan.py", "program.py", "program4.py", "gen_sport.py", "bui
     src = os.path.join(HERE, f); dst = os.path.join(OUT, "sources", f)
     if os.path.exists(src) and os.path.abspath(dst) != os.path.abspath(src):
         shutil.copy(src, dst)
-print("data.js : %.0f Ko · %d dessins · %d séances v4" % (len(js) / 1024, len(frames), len(S4)))
+print("data.js : %.0f Ko · %d séances · %d dessins Workout Guide" % (len(js) / 1024, len(S4), len(wgf)))
 for s in S4:
-    print(" ", s["id"], s["name"], "|", " · ".join(f'{e["name"]} {e["sets"]}×{e["lo"]}-{e["hi"]}{" kg" if e["kg"] else ""}' for e in s.get("force", [])))
+    print(" ", s["id"], s["name"], "|", " · ".join(f'{e["name"]} {e["sets"]}×{e["lo"]}-{e["hi"]}' for b in s["blocks"] for e in b.get("ex", [])))

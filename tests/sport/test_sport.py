@@ -1,10 +1,11 @@
-"""Tests de l'écran Mon Programme v4 (fiche du 03/12/2026).
+"""Tests de l'écran Mon Programme v4.1 (programme athlétique hybride, 03/12/2026).
+Semaine type : lun S3 Jambes · mar S1 Poussée · mer S4 HIIT · jeu S2 Tirage · ven S5 Longue · sam S6 Bonus · dim Repos.
 Lancer : python3 -m http.server 8765 (à la racine du dépôt), puis python3 tests/sport/test_sport.py"""
 import json, sys
 from playwright.sync_api import sync_playwright
 
 URL = 'http://127.0.0.1:8765/sport.html'
-PROFILE = {'name': 'Mohamed', 'startKg': 102, 'goalKg': 83, 'goalMonths': 5, 'startDate': '2026-11-30', 'heightCm': 183, 'age': 24}
+PROFILE = {'name': 'Mohamed', 'startKg': 103, 'goalKg': 86, 'goalMonths': 12, 'startDate': '2026-11-30', 'heightCm': 184, 'age': 24}
 ok = 0; fails = []
 def check(name, cond, info=''):
     global ok
@@ -13,14 +14,14 @@ def check(name, cond, info=''):
 def done(sid, date, **kw):
     i = 'x-' + date + sid
     return {i: dict({'id': i, 'date': date, 'sid': sid, 'sids': [sid], 'done': True, 'at': 1}, **kw)}
-def seed(today, log=None, **extra):
-    st = {'profile': PROFILE, 'profileAt': 1, 'log': log or {}, 'prefs': {'v4': True}, 'level': {'n': 1, 'start': '2026-11-30', 'test': 12, 'hist': [], 'at': 1}}
-    st.update(extra)
-    return "window.__SP_TODAY='%s'; localStorage.setItem('sp.state.v1', %s);" % (today, json.dumps(json.dumps(st)))
 def L(*pairs):
     out = {}
     for sid, d in pairs: out.update(done(sid, d))
     return out
+def seed(today, log=None, **extra):
+    st = {'profile': PROFILE, 'profileAt': 1, 'log': log or {}, 'prefs': {'v4': True, 'v41': True}, 'level': {'n': 1, 'start': '2026-11-30', 'test': 12, 'hist': [], 'at': 1}}
+    st.update(extra)
+    return "window.__SP_TODAY='%s'; localStorage.setItem('sp.state.v1', %s);" % (today, json.dumps(json.dumps(st)))
 
 with sync_playwright() as p:
     br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 390, 'height': 844})
@@ -30,102 +31,99 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: pg.errs.append(str(e)))
         pg.add_init_script(init); pg.goto(URL); pg.wait_for_timeout(400); return pg
     kinds = lambda pg: pg.evaluate("__SP.wk().days.map(d => d.kind + ':' + d.sids.join('+')).join(' ')")
+    heads = lambda pg: pg.eval_on_selector_all('#player .qb h2', 'els => els.map(e => e.childNodes[0].textContent.trim())')
 
-    # 1. jeudi : lundi S1 et mardi S2 faits, mercredi pas renseigné
-    pg = page(seed('2026-12-03', L(('S1', '2026-11-30'), ('S2', '2026-12-01'))))
-    check('semaine type et rattrapage : S3 dimanche (jamais la veille de S5)', kinds(pg) == 'done:S1 done:S2 unknown:S3 plan:S4 bonus:B plan:S5 catch:S3', kinds(pg))
-    check('compteur 2/5', pg.inner_text('.bh .cnt').replace(' ', '') == '2/5')
-    check('question pour mercredi', 'Mercredi' in pg.inner_text('.askbox'))
-    check('aujourd’hui : S4 Poussée avec Fait / Pas fait / Changer', 'Poussée' in pg.inner_text('.qtoday') and pg.locator('[data-act="ck-done"]').count() == 1 and pg.locator('[data-act="ck-miss"]').count() == 1 and pg.locator('[data-act="ck-change"]').count() == 1)
-    check('à rattraper : Jambes → dimanche', 'dimanche' in pg.inner_text('.qtodo'))
-    check('liste : S3 marquée à rattraper dimanche, pas « manquée »', 'dim.' in pg.inner_text('.qrow.sC'), pg.inner_text('.qrow.sC'))
-    # mercredi : coché après coup
-    pg.click('.askbox'); pg.click('[data-act="day-mark"][data-sid="S3"]'); pg.wait_for_timeout(150)
-    check('mercredi coché : 3/5, vendredi redevient bonus', pg.evaluate("__SP.wk().count") == 3 and kinds(pg).split(' ')[4] == 'bonus:B' and pg.locator('.qtodo').count() == 0, kinds(pg))
-    # pas fait aujourd'hui
+    # 1. la semaine : jeudi 10/12, lundi S3 et mardi S1 faits, mercredi pas renseigné
+    pg = page(seed('2026-12-10', L(('S3', '2026-12-07'), ('S1', '2026-12-08'))))
+    check('semaine type ; S4 rattrapée dimanche (pas collée à la sortie longue)', kinds(pg) == 'done:S3 done:S1 unknown:S4 plan:S2 plan:S5 bonus:B catch:S4', kinds(pg))
+    check('compteur 2/5 et question pour mercredi', pg.inner_text('.bh .cnt').replace(' ', '') == '2/5' and 'Mercredi' in pg.inner_text('.askbox'))
+    check('aujourd’hui : Tirage & biceps, boutons Fait / Pas fait / Changer', 'Tirage' in pg.inner_text('.qtoday') and pg.locator('.qtoday [data-act="ck-done"], .qtoday [data-act="ck-miss"], .qtoday [data-act="ck-change"]').count() == 3)
+    pg.click('.askbox'); pg.click('[data-act="day-mark"][data-sid="S4"]'); pg.wait_for_timeout(120)
+    check('mercredi coché : 3/5, plus rien à rattraper', pg.evaluate("__SP.wk().count") == 3 and pg.locator('.qtodo').count() == 0)
     pg.click('[data-act="ck-miss"]'); pg.wait_for_timeout(100)
-    check('« pas fait » : S4 rattrapée vendredi', kinds(pg).split(' ')[3:5] == ['miss:S4', 'catch:S4'], kinds(pg))
-    pg.click('.qtoday [data-act="ck-undo"]'); pg.wait_for_timeout(100)
-    check('annuler « pas fait »', pg.evaluate("__SP.wk().today.kind") == 'plan')
-    # changer : S5 aujourd'hui (lendemain des jambes) → avertissement, S4 reste à rattraper
-    pg.click('[data-act="ck-change"]'); pg.wait_for_timeout(100)
-    opt = pg.inner_text('[data-act="ck-swap"][data-sid="S5"]')
-    check('changer : garde-fou affiché pour S5 le lendemain des jambes', 'lendemain des jambes' in opt, opt)
-    check('changer : piscine et bonus proposés', pg.locator('[data-act="ck-swap"][data-sid="P"]').count() == 1 and pg.locator('[data-act="ck-swap"][data-sid="B"]').count() == 1)
-    pg.click('[data-act="ck-swap"][data-sid="S5"]'); pg.wait_for_timeout(100)
-    check('changer : S5 aujourd’hui, S4 à rattraper', pg.evaluate("__SP.wk().today.sids[0]") == 'S5' and pg.evaluate("__SP.wk().todo.some(x => x.sid === 'S4' && x.i != null)"), kinds(pg))
-    pg.click('.qtoday [data-act="ck-undo"]')
-    check('aucune erreur JS (accueil)', not pg.errs, pg.errs)
+    check('« pas fait » : Tirage rattrapé samedi', kinds(pg).split(' ')[5] == 'catch:S2', kinds(pg))
+    pg.click('.qtoday [data-act="ck-undo"]'); pg.click('[data-act="ck-change"]'); pg.wait_for_timeout(100)
+    check('« changer » : avertissement course deux jours de suite pour S5', 'Même groupe' in pg.inner_text('[data-act="ck-swap"][data-sid="S5"]'))
+    check('« changer » : séance bonus proposée, plus de piscine séparée', pg.locator('[data-act="ck-swap"][data-sid="B"]').count() == 1 and pg.locator('[data-act="ck-swap"][data-sid="P"]').count() == 0)
+    check('aucune erreur JS (semaine)', not pg.errs, pg.errs)
 
-    # 2. la séance S1 : un seul écran, dans l'ordre, sans minuteur
-    pg = page(seed('2026-11-30'))
-    pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(200)
-    heads = pg.eval_on_selector_all('.qb h2', 'els => els.map(e => e.textContent)')
-    order = [h for h in ['Échauffement', 'Force', 'Circuit', 'Tapis', 'Étirements'] if any(h in x for x in heads)]
-    check('ordre : échauffement → force → circuit → tapis → étirements', order == ['Échauffement', 'Force', 'Circuit', 'Tapis', 'Étirements'] and [i for i, x in enumerate(heads) if 'Tapis' in x][0] > [i for i, x in enumerate(heads) if 'Circuit' in x][0], heads)
-    check('6 exercices de force avec dessin, séries × reps, repos, objectif, dernière perf, conseil',
-          pg.locator('.qb .qx .qxp').count() >= 6 and pg.locator('.qxg').count() >= 6 and pg.locator('.qxm small').count() >= 6)
-    txt = pg.inner_text('#player')
-    check('pas de négatives ni d’élastiques', 'égative' not in txt and 'lastique' not in txt.replace('pas d’élastique', ''))
-    check('aucun minuteur ni bouton Démarrer / GO', pg.locator('[data-act="p-start"], .timer, [data-act="go"]').count() == 0 and 'Démarrer' not in txt)
-    check('tractions en singles : objectif 6 × 1', '6 séries d’1 rep' in txt)
-    check('tapis semaine 1 : 10 % et 20 min', '20 min · pente 10 %' in txt)
-    pg.fill('input[data-in="reps"][data-x="S1:chin"]', '1,1,1,1,1,1')
-    pg.fill('input[data-in="reps"][data-x="S1:lat"]', '12,12,12'); pg.fill('input[data-in="kg"][data-x="S1:lat"]', '40')
-    pg.fill('input[data-in="reps"][data-x="S1:aus"]', '9,9,8,8')
-    check('saisir des reps coche l’exercice', pg.locator('.qx.on').count() >= 3)
-    pg.locator('.tour').first.click(); check('tour de circuit coché', pg.locator('.tour.on').count() == 1)
-    pg.click('[data-act="p-finish"]'); pg.wait_for_timeout(200)
-    check('séance enregistrée, 1/5', pg.evaluate("__SP.wk().count") == 1 and '1/5' in pg.inner_text('.endv'))
-    check('perfs gardées', pg.evaluate("__SP.S.loads['S1:chin'].reps.length") == 6 and pg.evaluate("__SP.S.loads['S1:lat'].kg") == 40)
-    g = pg.evaluate("[__SP.goalOf(__SP.plan(['S1'],'2026-12-07').s.force[0],'2026-12-07').goal, __SP.goalOf(__SP.plan(['S1'],'2026-12-07').s.force[2],'2026-12-07').goal, __SP.goalOf(__SP.plan(['S1'],'2026-12-07').s.force[1],'2026-12-07').goal]")
-    check('progression tractions : 6 × 1 → 7 × 1', g[0] == '7 × 1', g)
-    check('progression charge : haut de fourchette partout → +5 kg', g[1].startswith('45 kg × 8'), g)
-    check('progression poids du corps : 9·9·8·8 → +1 rep', g[2] == '9·9·9·8 (+1)', g)
-    pg2 = page(seed('2026-12-07', L(('S1', '2026-11-30')), loads={'S1:aus': {'kg': 0, 'reps': [9, 9, 8, 8], 'at': 1}}))
-    pg2.click('.qtoday [data-act="open"]'); pg2.wait_for_timeout(150)
-    line = pg2.inner_text('.qx[data-x="S1:aus"] .qxg')
-    check('affichage « Dernière fois : X → Objectif aujourd’hui : X+1 »', 'Dernière fois : 9·9·8·8' in line and 'Objectif aujourd’hui : 9·9·9·8' in line, line)
-    check('aucune erreur JS (séance)', not pg2.errs, pg2.errs)
+    # 2. séance S3 (lundi) : RAMP → pliométrie à frais → force → tapis 15 % → étirements
+    pg = page(seed('2026-12-07'))
+    pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(250)
+    h = heads(pg)
+    check('ordre S3 : échauffement, pliométrie, force, tapis, étirements', [x.split(' ', 1)[1] if ' ' in x else x for x in h] == ['Échauffement RAMP', 'Pliométrie à frais', 'Force jambes (machines)', 'Tapis incliné 15 %', 'Étirements ciblés'], h)
+    names = pg.evaluate("[].concat(...__SP.plan(['S1','S2','S3','S4','S5','B'],'2026-12-07').blocks.map(b => (b.ex||[]).map(e=>e.name).concat((b.items||[]).map(i=>i.name)).concat((b.st||[]).map(i=>i.name))))")
+    check('aucun exercice négatif, élastique ou dips sur banc', not any(('négativ' in n.lower() or 'élastique' in n.lower() or 'sur banc' in n.lower()) for n in names), names)
+    check('leg curl ASSIS et mollets debout genou tendu', any('ASSIS' in n for n in names) and any('genou tendu' in n for n in names))
+    check('tapis après jambes : 15 min, 4,0–4,2 km/h, sans poignées', '15 min · pente 15 % · 4,0–4,2' in pg.inner_text('#player') and 'SANS tenir les poignées' in pg.inner_text('#player'))
+    check('illustrations Workout Guide chargées', pg.evaluate("[...document.querySelectorAll('#player .wg img')].slice(0,6).every(i => i.complete && i.naturalWidth > 0)"))
+    check('crédit CC BY-SA affiché', 'CC BY-SA 4.0' in pg.inner_text('.credit'))
+    check('aucun minuteur ni bouton Démarrer', pg.locator('.timer, [data-act="p-start"], [data-act="go"]').count() == 0 and 'Démarrer' not in pg.inner_text('#player'))
+    pg.click('[data-act="pain"]'); check('bouton douleur : arrêt et médecin', 'médecin' in pg.inner_text('.pain')); pg.click('[data-act="close"]')
 
-    # 3. fusion : samedi, S1 et S2 faites → dimanche S3 + S4 en version courte
-    pg = page(seed('2026-12-06', L(('S1', '2026-11-30'), ('S2', '2026-12-01'), ('S5', '2026-12-05'))))
-    check('dimanche : fusion S3 + S4', pg.evaluate("__SP.wk().today.kind") == 'fusion' and pg.evaluate("__SP.wk().today.sids.join()") == 'S3,S4')
+    # 3. séance S2 : clusters de tractions, saisie, progression
+    pg = page(seed('2026-12-10', L(('S3', '2026-12-07'), ('S1', '2026-12-08'), ('S4', '2026-12-09'))))
     pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(200)
     t2 = pg.inner_text('#player')
-    check('fusion : bloc force uniquement (pas de circuit ni de tapis)', 'FUSION' in t2 and pg.locator('.qb h2', has_text='Circuit').count() == 0 and pg.locator('.qb h2', has_text='Tapis').count() == 0 and pg.locator('.qb h2', has_text='Force').count() == 2)
+    check('tractions : 6 × 1 rep explosive', '6 × 1 rep explosive' in t2)
+    check('tapis après le haut : 25 min à 4,3–4,6 km/h', '25 min · pente 15 % · 4,3–4,6' in t2)
+    pg.fill('input[data-in="reps"][data-x="S2:chin"]', '1,1,1,1,1,1')
+    pg.fill('input[data-in="reps"][data-x="S2:dbrow"]', '10,10,10'); pg.fill('input[data-in="kg"][data-x="S2:dbrow"]', '20')
+    pg.fill('input[data-in="reps"][data-x="S2:aus"]', '9,9,8,8')
+    pg.click('[data-act="p-finish"]'); pg.wait_for_timeout(200)
+    check('séance enregistrée, 4/5', pg.evaluate("__SP.wk().count") == 4 and '4/5' in pg.inner_text('.endv'))
+    g = pg.evaluate("(() => { const ex = __SP.plan(['S2'],'2026-12-17').blocks.find(b => b.t === 'force').ex; return ex.map(e => e.goal); })()")
+    check('progression tractions : 7 × 1', g[0] == '7 × 1', g)
+    check('progression rowing : haut de fourchette → +2 kg', g[2].startswith('22 kg × 8'), g)
+    check('progression australiennes : +1 rep', g[1] == '9·9·9·8 (+1)', g)
+    check('aucune erreur JS (séance)', not pg.errs, pg.errs)
 
-    # 4. semaine test (semaine 12) : volume réduit, tests tractions/pompes/course
-    pg = page(seed('2027-02-15'))
-    check('semaine 12 : semaine test', pg.evaluate("__SP.plan(['S1'],'2027-02-15').test") and 'TEST' in pg.inner_text('.qtoday'))
+    # 4. fusion (dimanche) et frein de fatigue
+    pg = page(seed('2026-12-13', L(('S3', '2026-12-07'), ('S1', '2026-12-08'), ('S5', '2026-12-11'))))
+    check('dimanche : fusion S4 + S2', pg.evaluate("__SP.wk().today.kind") == 'fusion')
+    pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(200); h = heads(pg)
+    check('fusion : force et course uniquement (ni circuit, ni tapis)', not any('Circuit' in x or 'Tapis' in x for x in h) and any('Force' in x or 'bras' in x for x in h), h)
+    pg = page(seed('2026-12-12', L(('S1', '2026-12-08'), ('S4', '2026-12-09'), ('S2', '2026-12-10'), ('S5', '2026-12-11')), ck={'2026-12-12': {'st': 'swap', 'sid': 'S3', 'at': 1}}))
     pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(200)
-    check('test tractions affiché', pg.locator('input[data-in="test"][data-x="pl"]').count() == 1)
-    pg.fill('input[data-in="test"][data-x="pl"]', '7'); pg.click('[data-act="p-finish"]'); pg.wait_for_timeout(150)
-    check('résultat du test gardé', pg.evaluate("__SP.S.maxes.pl") == 7)
+    check('frein de fatigue : jambes le lendemain de la sortie longue', pg.locator('.damp').count() == 1 and '15 min · pente 15 % · 4,0 km/h' in pg.inner_text('#player'))
+    check('frein de fatigue : presse 4 → 3 séries', pg.evaluate("__SP.plan(['S3'],'2026-12-12').blocks.find(b=>b.t==='force').ex[0].n") == 3)
 
-    # 5. tableau de bord : poids moyen (3 pesées), alerte < 0,4 kg en 2 semaines, km, historique
-    W = {d: {'kg': kg, 'at': 1} for d, kg in [('2026-11-30', 102.0), ('2026-12-01', 101.8), ('2026-12-02', 101.9), ('2026-12-13', 101.7), ('2026-12-14', 101.6), ('2026-12-15', 101.8)]}
-    pg = page(seed('2026-12-16', dict(L(('S1', '2026-12-07'), ('S2', '2026-12-08'), ('S3', '2026-12-09'), ('S4', '2026-12-10')), **done('S5', '2026-12-14', km=4.2)), weights=W))
+    # 5. course : sortie longue sécurisée
+    pg = page(seed('2026-12-18', done('S5', '2026-12-11', km=3.5)))
+    check('sortie longue : plafond 1,10 × la plus longue des 30 jours', pg.evaluate("__SP.runGoal({t:'long'},'S5','2026-12-18').km") == 3.9)
+    check('sortie longue : 4,0 km en semaine 1, allégée en semaine 4, 20 km en semaine 48', pg.evaluate("[__SP.longKm(1), __SP.longKm(4), __SP.longKm(48)]") == [4, 3.2, 20])
+    check('HIIT niveau 1 : 4 × (2 min vite + 1 min 30) en semaine 1', pg.evaluate("__SP.runGoal({t:'inter'},'S4','2026-12-01').goal").startswith('4 × (2 min vite'))
+
+    # 6. semaine test (semaine 12) et passage de niveau (4 critères sur 5)
+    pg = page(seed('2027-02-15'))
+    check('semaine 12 : test de niveau', 'TEST' in pg.inner_text('.qtoday'))
+    pg.click('.qtoday [data-act="open"]'); pg.wait_for_timeout(150)
+    pg.fill('input[data-in="test"][data-x="broad"]', '210'); pg.click('[data-act="p-finish"]'); pg.wait_for_timeout(150)
+    check('test enregistré (saut en longueur)', pg.evaluate("__SP.S.maxes.broad") == 210)
+    pg = page(seed('2027-02-23', maxes={'hist': [{'d': '2027-02-16', 'pl': 5, 'pu': 36, 'dips': 9, 'km': 6.2}], 'at': 1}))
+    check('4 critères sur 5 validés : niveau 2', pg.evaluate("__SP.lvl().n") == 2)
+    pg = page(seed('2027-02-23', maxes={'hist': [{'d': '2027-02-16', 'pl': 3, 'pu': 36}], 'at': 1}))
+    check('moins de 4 critères : 3 semaines de plus', pg.evaluate("[__SP.lvl().n, __SP.lvl().test]") == [1, 15])
+
+    # 7. tableau de bord
+    W = {d: {'kg': kg, 'at': 1} for d, kg in [('2026-11-30', 103.0), ('2026-12-01', 102.8), ('2026-12-02', 102.9), ('2026-12-13', 102.7), ('2026-12-14', 102.6), ('2026-12-15', 102.8)]}
+    pg = page(seed('2026-12-16', dict(L(('S3', '2026-12-07'), ('S1', '2026-12-08'), ('S4', '2026-12-09'), ('S2', '2026-12-10')), **done('S5', '2026-12-14', km=4.2)), weights=W))
     pg.click('.nav__tab[data-tab="weight"]'); pg.wait_for_timeout(150)
-    dash = pg.inner_text('.dash')
-    check('poids moyen = moyenne des 3 dernières pesées', '101,7' in dash, dash)
-    check('alerte : moins de 0,4 kg en 2 semaines', '2 000 pas' in pg.inner_text('#tab-weight'))
-    check('historique : semaine du 7/12 à 4/5 avec la séance manquée', '4/5' in pg.inner_text('.qhist') and 'Longue' in pg.inner_text('.qhist'), pg.inner_text('.qhist'))
-    check('km de la semaine', pg.evaluate("__SP.kmWeek('2026-12-14')") == 4.2)
+    check('poids moyen = 3 dernières pesées', '102,7' in pg.inner_text('.dash'))
+    check('alerte < 0,4 kg en 2 semaines', '2 000 pas' in pg.inner_text('#tab-weight'))
+    check('historique : semaine du 7/12 à 4/5, sortie longue manquée', '4/5' in pg.inner_text('.qhist') and 'Longue' in pg.inner_text('.qhist'))
 
-    # 5 bis. anciennes séances v3 (J1 = tirage, J5 = jambes) reprises en v4
-    pg = page(seed('2026-12-03', {'o1': {'id': 'o1', 'date': '2026-11-30', 'sid': 'J5', 'done': True, 'at': 1}, 'o2': {'id': 'o2', 'date': '2026-12-01', 'sid': 'J1', 'done': True, 'at': 1}}))
-    check('anciennes séances J5/J1 converties en S3/S1', pg.evaluate("__SP.wk().done.slice().sort().join()") == 'S1,S3' and not pg.errs, pg.errs)
-
-    # 6. profil de la fiche, nutrition, douleur, migration
-    pg = page("window.__SP_TODAY='2026-12-03'; localStorage.setItem('sp.state.v1', %s);" % json.dumps(json.dumps({'profile': {'name': 'Mohamed', 'startKg': 106, 'goalKg': 87, 'startDate': '2026-11-23', 'heightCm': 184, 'age': 24}, 'profileAt': 1, 'log': {}})))
+    # 8. migration : chiffres corrigés et codes de séance du matin
+    old = {'profile': {'name': 'Mohamed', 'startKg': 102, 'goalKg': 83, 'goalMonths': 5, 'startDate': '2026-11-30', 'heightCm': 183, 'age': 24}, 'profileAt': 1, 'prefs': {'v4': True},
+           'log': {'a': {'id': 'a', 'date': '2026-11-30', 'sid': 'S1', 'sids': ['S1'], 'done': True, 'at': 1}, 'b': {'id': 'b', 'date': '2026-12-01', 'sid': 'S4', 'sids': ['S4'], 'done': True, 'at': 1}}}
+    pg = page("window.__SP_TODAY='2026-12-03'; localStorage.setItem('sp.state.v1', %s);" % json.dumps(json.dumps(old)))
     pr = pg.evaluate("__SP.S.profile")
-    pg3 = None
-    check('migration : 102 kg → 83 kg en 5 mois, 1,83 m', pr['startKg'] == 102 and pr['goalKg'] == 83 and pr['heightCm'] == 183 and pr['goalMonths'] == 5, pr)
-    check('trajectoire : ~0,9 kg par semaine', abs(pg.evaluate("__SP.planKg('2026-12-07')") - (102 - 19 * 7 / 152.2)) < 0.05)
-    pg.click('.qtoday [data-act="open"]'); pg.click('[data-act="pain"]')
-    check('douleur : arrêt et médecin', 'médecin' in pg.inner_text('.pain'))
-    check('aucune erreur JS (fin)', not pg.errs, pg.errs)
+    check('profil : 1,84 m, 103 → 86 kg sur 12 mois', [pr['heightCm'], pr['startKg'], pr['goalKg'], pr['goalMonths']] == [184, 103, 86, 12], pr)
+    check('codes du matin convertis (tirage → S2, poussée → S1)', pg.evaluate("__SP.wk().done.slice().sort().join()") == 'S1,S2')
+    n = pg.evaluate("__SP.nutrition()")
+    check('nutrition : déficit modéré, protéines ≥ 1,8 g/kg', 2700 <= n['target'] <= 3100 and n['protMin'] >= 180, n)
+    pg3 = page(seed('2026-12-03', {'o1': {'id': 'o1', 'date': '2026-11-30', 'sid': 'J5', 'done': True, 'at': 1}, 'o2': {'id': 'o2', 'date': '2026-12-01', 'sid': 'J1', 'done': True, 'at': 1}}))
+    check('anciennes séances J5/J1 → Jambes/Tirage', pg3.evaluate("__SP.wk().done.slice().sort().join()") == 'S2,S3' and not pg3.errs, pg3.errs)
     br.close()
 
 print('\n%d/%d vérifications OK' % (ok, ok + len(fails)))
