@@ -78,3 +78,26 @@ Changer une séance : modifier `sport/sources/program.py`, puis `python3 sport/s
 - **Supersets** (`g` dans `program.py`) : A1 puis A2 sans pause, repos après le tour. Bouton « On s'entraîne à 2 » : toi A1, ton ami A2, vous échangez à chaque série.
 - **Séances** : séries × répétitions affichées partout, aucun chrono. Natation retirée ; le 6e jour (bonus) devient « Footing et gainage ». Ordre de la file : Jambes, Tirage, Fractionné, Pompes, Longue, bonus. Récupération 48 h pour toutes les séances.
 - Tests : `python3 tests/sport/test_sport.py` (50) et `node tests/sport/test_planning.js` (28).
+
+## v3.3 : jours cliquables (02/12/2026)
+
+- Chaque jour du bandeau est un bouton : on y coche la séance faite ce jour-là (aujourd'hui ou un jour passé de la semaine), on l'annule, ou on note « pas d'entraînement ce jour-là ».
+- Jour de semaine passé sans rien de noté : « ? » et un encart « Lundi et mardi : tu t'es entraîné ? » en haut de l'accueil.
+- Samedi : bonus (la 6e séance) quand les 5 tiennent du lundi au vendredi ; obligatoire seulement s'il faut rattraper.
+- « Déjà faite ? » dans l'aperçu d'une séance : tous les jours de la semaine jusqu'à aujourd'hui.
+- Tests : 60 (écran) + 28 (logique).
+
+## v4 : la fiche de Mohamed (03/12/2026)
+
+Refonte complète d'après sa fiche « PROMPT – Mon app de sport ». Remplace les v3.x (file de séances, courbatures, supersets).
+- **Profil** : 1,83 m, ~102 kg au départ, objectif ~83 kg en 5 mois (trajectoire linéaire, déficit calculé : ~950 kcal/j). Niveau 1 à partir du lundi 30/11/2026. Migration automatique une fois (`prefs.v4`).
+- **Semaine type** (`sport/semaine.js`, testé par `node tests/sport/test_semaine.js`) : lun S1 Tirage · mar S2 Course qualité + agilité · mer S3 Bas du corps · jeu S4 Poussée · ven repos/⭐ Bonus · sam S5 Sortie longue · dim 🧘 Récup.
+- **Check-in du jour** : ✅ Fait · ❌ Pas fait (à rattraper) · 🔄 Changer (autre séance non faite, piscine, bonus, récup ; garde-fous affichés, meilleur jour proposé). Chaque jour du bandeau se touche pour corriger (coché, annulé, pas fait). Check-ins synchronisés (`ck`, pierres tombales `st: ''`).
+- **Rattrapage** : jamais supprimée, placée sur le prochain jour libre (repos, bonus, récup, jour libéré) en respectant les garde-fous ; trop de séances pour les jours restants → fusion de 2 séances en version courte (force uniquement) ; au-delà : manquée (historique).
+- **Garde-fous** (avertissements, jamais bloquants) : jambes la veille de la sortie longue ; même groupe deux jours de suite ; plus de 3 jours d'affilée avec séance obligatoire hors semaine type.
+- **Séances** (`sport/sources/program4.py`) : échauffement → force → circuit/finisher → tapis incliné (toujours à la fin ; semaines 1-2 : 10 %, 20 min ; puis +1 % et +5 min toutes les 2 semaines, plafonnés) → étirements. Pas d'élastiques, pas de négatives. Dessins partagés : presse = squat, dips = triceps, dead bug = relevés de jambes.
+- **Progression** : « Dernière fois : X → Objectif aujourd'hui : X+1 » ; charges : haut de fourchette partout → +pas (dips assistés : moins d'aide) ; poids du corps : +1 rep puis variante plus dure ; tractions : 6→8 singles, puis doubles, triples, puis 4 × 3. Course qualité : +1 répétition par semaine (6 → 12) ; sortie longue : +10 % max, −20 % toutes les 4 semaines.
+- **Niveaux** : semaine 12 = test (volume réduit, tests tractions / pompes / course) ; 2 critères sur 3 → niveau suivant (+1 série au bloc force, +1 tour de circuit), sinon 4 semaines de plus. Les séances détaillées du niveau 2 restent à écrire avec Mohamed.
+- **Tableau de bord** (onglet Poids) : poids moyen (3 dernières pesées), tour de taille, km de la semaine, tractions max, X/5 ; alerte si moins de 0,4 kg perdu en 2 semaines ; rappel du dimanche (pesée, taille, photos le 1er dimanche du mois) ; historique des 8 dernières semaines.
+- Bouton ⚠️ dans la séance : arrêt immédiat, médecin, 112.
+- Tests : `python3 tests/sport/test_sport.py` (41) et `node tests/sport/test_semaine.js` (14).
