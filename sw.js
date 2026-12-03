@@ -1,5 +1,5 @@
-var V = "stayclean-agenda-cache-v62";
-/* v61 (02/12/2026) : MON PROGRAMME v3.2 — semaine de 5 séances minimum (week-end seulement pour rattraper), tirage niveau 1, supersets, mode à 2. */
+var V = "stayclean-agenda-cache-v63";
+/* v63 (03/12/2026) : MON PROGRAMME v4 — fiche de Mohamed : semaine type S1–S5 + Bonus + Récup, check-in Fait / Pas fait / Changer, rattrapage, fusion, garde-fous, niveaux, tableau de bord. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */
 /* v58 (23/11/2026) : MON PROGRAMME (sport.html, « Le Camp ») remplace la carte MES CALORIES ; lien ami « sport.html?ami=1 ». */
 /* v57 (12/11/2026) : section « Vidéos à publier » retirée à la demande de Mohamed. */

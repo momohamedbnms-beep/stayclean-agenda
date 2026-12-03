@@ -158,7 +158,22 @@ ZONES = {"J1": (["dos", "bras"], True), "J2": (["cardio", "bas"], False), "J3": 
 sessions = [compile_session(s) for s in P.SESSIONS]
 for s_ in sessions:
     s_["zones"], s_["heavy"] = ZONES[s_["id"]]
+import program4 as P4
+S4 = []
+for s0 in P4.SESSIONS:
+    o = json.loads(json.dumps(s0))
+    for e in o.get("force", []):
+        e["id"] = o["id"] + ":" + e["i"]; e["name"] = e.pop("n"); e["pic"] = e.pop("k"); e["cue"] = e.pop("c")
+    if o.get("circuit"):
+        o["circuit"]["id"] = o["id"] + ":circ"
+        for x in o["circuit"]["st"]: x["name"] = x.pop("n"); x["pic"] = x.pop("k")
+    S4.append(o)
 keys = set()
+for s in S4:
+    keys.add(s["pic"])
+    for e in s.get("force", []): keys.add(e["pic"])
+    for x in (s.get("circuit") or {}).get("st", []):
+        if x["pic"]: keys.add(x["pic"])
 for s in sessions:
     keys.add(s["pic"])
     for e in s["ex"]:
@@ -202,7 +217,7 @@ COACH = [  # une phrase ; 1 = seulement pour Mohamed (rôle, mariage)
 ]
 
 data = {
-    "sessions": sessions, "vest": P.VEST, "totale": P.TOTALE_LEVELS, "ramadanOrder": P.RAMADAN_ORDER,
+    "sessions": S4, "levels": P4.LEVELS, "vest": P.VEST, "totale": P.TOTALE_LEVELS, "ramadanOrder": P.RAMADAN_ORDER,
     "ramadan": ["2027-02-08", "2027-03-09"], "steps": plan.STEPS["mid"], "coach": COACH, "run": P.RUN,
     "recipes": plan.RECIPES, "supps": plan.SUPPS,
     "meals": [
@@ -217,10 +232,10 @@ js = ("/* Généré par sport/sources/gen_sport.py — ne pas modifier à la mai
       "window.SP_FRAMES = " + json.dumps(frames, ensure_ascii=False, separators=(",", ":")) + ";\n")
 open(os.path.join(OUT, "data.js"), "w").write(js)
 open(os.path.join(OUT, "pics.css"), "w").write("/* Généré par sport/sources/gen_sport.py */\n" + fig.PIC_CSS + "\n")
-for f in ("fig.py", "plan.py", "program.py", "gen_sport.py", "build.py", "css.py"):
+for f in ("fig.py", "plan.py", "program.py", "program4.py", "gen_sport.py", "build.py", "css.py"):
     src = os.path.join(HERE, f); dst = os.path.join(OUT, "sources", f)
     if os.path.exists(src) and os.path.abspath(dst) != os.path.abspath(src):
         shutil.copy(src, dst)
-print("data.js : %.0f Ko · %d dessins · %d séances · repas illustrés : %s" % (len(js) / 1024, len(frames), len(sessions), bool(ILL)))
-for s in sessions:
-    print(" ", s["id"], " | ".join(f'{e["name"]} [{e["mode"]} {e.get("sets")}×{e.get("reps") or e.get("dist") or e.get("sec") or e.get("target") or e.get("min")} r{e["rest"]} {e["lvl"]}{" kg" if e["kg"] else ""}]' for e in s["ex"]))
+print("data.js : %.0f Ko · %d dessins · %d séances v4" % (len(js) / 1024, len(frames), len(S4)))
+for s in S4:
+    print(" ", s["id"], s["name"], "|", " · ".join(f'{e["name"]} {e["sets"]}×{e["lo"]}-{e["hi"]}{" kg" if e["kg"] else ""}' for e in s.get("force", [])))
