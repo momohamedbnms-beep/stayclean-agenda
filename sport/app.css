@@ -491,3 +491,8 @@ input,select,textarea{color:var(--txt)}
 .evo{display:block;color:#1E7A45!important;font-weight:700;margin-top:4px}
 .trkb{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:999px;background:#F1F5F9;color:#5A6B7C;font-weight:700;font-size:12.5px}
 .qx.trk .trkb{background:#FFF4D6;color:#8A6100}
+/* v5.2 : les deux poses alternent franchement (jamais deux dessins pâles superposés) */
+.wg.two img:first-child{animation:wgA 2.4s steps(1,end) infinite}.wg.two img.b{opacity:0;animation:wgB 2.4s steps(1,end) infinite}
+@keyframes wgA{0%{opacity:1}50%{opacity:0}100%{opacity:0}}@keyframes wgB{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+.wg img{filter:none!important;opacity:1}
+@media (prefers-reduced-motion:reduce){.wg.two img.b{display:none}.wg.two img:first-child{animation:none;opacity:1}}

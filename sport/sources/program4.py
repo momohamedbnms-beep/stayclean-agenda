@@ -116,7 +116,7 @@ SESSIONS = [
      "blocks": [
          {"t": "note", "title": "Rappel tractions (frais, avant de courir)", "sub": "10 min · loin de l’échec", "items": [
              it("Clusters tractions supination", "chin-up", "4 × 1–2 reps propres", "Concentrique vif, zéro négative."), it("Tractions australiennes", "inverted-row", "2 × 10")]},
-         warm([it("Marche active", "walking", "3 min"), it("Mobilité chevilles et hanches", "leg-swings-stretch", "2 min"), it("Lignes droites souples", "running", "2 × 60 m")], "6 min · souple"),
+         warm([it("Footing très lent", "running", "3 min"), it("Mobilité chevilles et hanches", "leg-swings-stretch", "2 min"), it("Lignes droites souples", "running", "2 × 60 m")], "6 min · souple"),
          {"t": "run", "run": {"t": "long", "c": "Zone 2 stricte : tu dois pouvoir faire des phrases complètes. Zéro « zone grise ». Marche si besoin."}},
          {"t": "note", "title": "Prévention course", "sub": "8 min · contrôlé", "items": [
              it("Mollets debout lents", "standing-calf-raise", "3 × 15"), it("Dead bug", "dead-bug", "3 × 40 s"), it("Planche latérale", "side-plank", "3 × 40 s")]},
@@ -124,17 +124,30 @@ SESSIONS = [
          stretch([it("Ischios", "hamstring-stretch", "2 × 30 s / côté"), it("Mollets", "wall-calf-stretch", "2 × 30 s / côté"), it("Fessiers et hanches", "worlds-greatest-stretch", "2 × 30 s / côté"), it("Psoas", "kneeling-hip-flexor-stretch", "2 × 30 s / côté")]),
      ]},
 
-    {"id": "B", "emoji": "⭐", "name": "S6 Bonus · récupération active", "short": "Bonus", "cls": "sK", "kind": "bonus", "pic": "swimming", "dur": "30–50 min",
+    # S6 (v5.2) : une vraie 6e séance, le samedi. Haut du corps (2e fréquence tractions / dips / bras, priorité de l'étude)
+    # + gainage + moteur aérobie en zone 2 (volume pour le 20 km), sans charger les jambes entre la sortie longue et les jambes du lundi.
+    {"id": "B", "emoji": "⭐", "name": "S6 · Haut du corps & moteur", "short": "S6", "cls": "sK", "kind": "bonus", "pic": "pull-up", "dur": "~65 min",
      "blocks": [
-         {"t": "note", "title": "Choisis une option (100 % facultatif)", "sub": "zéro culpabilité", "items": [
-             it("A · Natation souple", "swimming", "30–40 min", "Aisance respiratoire, zéro impact."),
-             it("B · Mobilité complète + tapis 15 % doux", "worlds-greatest-stretch", "20 min + 20–30 min à 4,0 km/h", "4 min max par groupe musculaire."),
-             it("C · Footing zone 2 très lent (niveaux 3–4)", "running", "25–35 min", "Seulement à partir du niveau 3.")]},
-         stretch([it("Pectoraux à la porte", "doorway-chest-stretch", "2 × 30 s"), it("Épaule croisée", "cross-body-shoulder-stretch", "2 × 30 s"), it("Hanches", "kneeling-hip-flexor-stretch", "2 × 30 s")]),
+         warm([it("Rameur", "rowing", "4 min"), it("Cercles d’épaules et omoplates", "arm-circles", "1 min"), it("Australiennes faciles", "inverted-row", "2 × 8")]),
+         {"t": "force", "title": "Force haut du corps (2e fréquence)", "sub": "séries classiques", "ex": [
+             ex("chin", "Tractions supination en clusters", "chin-up", "ladder", 5, 1, 3, rest="2 min", rir="zéro échec",
+                c="2e séance de tractions de la semaine : c’est la fréquence qui fait progresser. Jamais de négative."),
+             ex("dips", "Dips aux barres parallèles", "dip", "reps", 3, 6, 10, kg=True, step=-5, kgl="aide kg", rest="2 min", rir="RIR 1–2",
+                c="Buste quasi droit, 90°. Moins de 6 : machine dips assistée."),
+             ex("ohp", "Développé épaules haltères assis", "seated-dumbbell-press", "reps", 3, 8, 12, kg=True, step=2, rest="2 min", rir="RIR 1–2",
+                c="Dos calé, gainé, coudes sous les poignets, sans cambrer."),
+             ex("row", "Rowing haltère unilatéral", "one-arm-dumbbell-row", "reps", 3, 10, 12, kg=True, step=2, per="/ côté", rest="90 s", rir="RIR 1", c="Tire vers la hanche, dos plat."),
+             ex("icurl", "Curl incliné haltères", "incline-dumbbell-curl", "reps", 3, 10, 12, kg=True, step=1, rest="enchaîne", rir="RIR 0–1", c="Superset avec l’extension triceps."),
+             ex("ohtri", "Extension triceps au-dessus de la tête", "dumbbell-overhead-tricep-extension", "reps", 3, 10, 12, kg=True, step=1, rest="75 s", rir="RIR 0–1", c="Étirement complet derrière la tête."),
+         ]},
+         {"t": "circuit", "title": "Gainage athlète", "tours": 3, "min": "8", "rest": "45 s à la fin du tour", "st": [
+             it("Relevés de jambes suspendus", "hanging-leg-raise", "10"), it("Planche", "plank", "45 s"), it("Dead bug", "dead-bug", "12 / côté")]},
+         {"t": "run", "run": {"t": "easy", "c": "Zone 2 : tu peux parler en phrases complètes. Si les jambes tirent après la sortie longue : tapis 15 % à 4,5 km/h, même durée + 10 min."}},
+         stretch([it("Grand dorsal", "childs-pose", "2 × 30 s"), it("Pectoraux à la porte", "doorway-chest-stretch", "2 × 30 s / côté"), it("Mollets", "wall-calf-stretch", "2 × 30 s / côté"), it("Psoas", "kneeling-hip-flexor-stretch", "2 × 30 s / côté")]),
      ]},
 
     {"id": "R", "emoji": "🛌", "name": "Repos", "short": "Repos", "cls": "sN", "kind": "recup", "pic": "walking", "dur": "",
-     "blocks": [{"t": "note", "title": "Repos", "sub": "sommeil 7 à 9 h", "items": [it("Repos complet ou marche tranquille", "walking", "30–45 min")]}]},
+     "blocks": [{"t": "note", "title": "Repos", "sub": "sommeil 7 à 9 h", "items": [it("Repos complet : sommeil, protéines, eau", "walking", "la récupération fait partie du programme")]}]},
 ]
 
 # Niveaux trimestriels (12 semaines). Passage : au moins 4 critères sur 5, sinon 3 semaines de plus ciblées sur le critère manquant.
