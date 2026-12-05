@@ -60,8 +60,11 @@ with sync_playwright() as p:
     pg.click('[data-act="view"][data-v="mois"]'); pg.wait_for_timeout(100)
     check('vue mois : calendrier, légende sans « à renseigner », bilan', pg.locator('.md5:not(.out)').count() == 31 and 'renseigner' not in pg.inner_text('.leg5') and 'Décembre' in pg.inner_text('.sum5'))
     pg2 = page(seed('2026-12-13', {}, ck={'2026-12-12': {'st': 'miss', 'sid': 'B', 'at': 1}}))
-    check('bonus pas fait samedi : proposé dimanche', pg2.evaluate("__SP.wk().today.kind") == 'bonus')
-    check('aucune erreur JS (accueil)', not pg.errs and not pg2.errs, pg.errs + pg2.errs)
+    check('dimanche = repos, même si le samedi n’a pas été fait', pg2.evaluate("__SP.wk().today.kind") == 'recup')
+    pg4 = page(seed('2026-12-05', {'f': {'id': 'f', 'date': '2026-12-04', 'sid': 'S2', 'sids': ['S2'], 'done': True, 'at': 1}}))
+    check('pas de doublon : vendredi Tirage noté → jeudi compté Sortie longue, semaine 5/5', pg4.evaluate("__SP.wk().days.map(d => d.sids.join()).join('|')") == '|S1|S4|S5|S2|B|R' and pg4.evaluate("__SP.wk().count") == 5)
+    check('samedi = 6e séance (Haut du corps & moteur)', 'Haut du corps & moteur' in pg4.inner_text('.tcard'))
+    check('aucune erreur JS (accueil)', not pg.errs and not pg2.errs and not pg4.errs, pg.errs + pg2.errs + pg4.errs)
 
     # 2. séance S3 (lundi) : RAMP → pliométrie à frais → force → tapis 15 % → étirements
     pg = page(seed('2026-12-07'))

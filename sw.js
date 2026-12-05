@@ -1,5 +1,5 @@
-var V = "stayclean-agenda-cache-v66";
-/* v66 (05/12/2026) : MON PROGRAMME v5.1 — jours passés comptés faits par défaut, bonus reporté au dimanche, saisie des séries en un geste sur les exercices suivis, dessins visibles sur iPhone. */
+var V = "stayclean-agenda-cache-v67";
+/* v67 (05/12/2026) : MON PROGRAMME v5.2 — lundi→samedi, dimanche repos, rattrapage le samedi, vraie 6e séance (haut du corps + footing zone 2), plus de doublon de séance dans la semaine. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */
 /* v58 (23/11/2026) : MON PROGRAMME (sport.html, « Le Camp ») remplace la carte MES CALORIES ; lien ami « sport.html?ami=1 ». */
 /* v57 (12/11/2026) : section « Vidéos à publier » retirée à la demande de Mohamed. */

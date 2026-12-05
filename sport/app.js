@@ -181,7 +181,7 @@ const DL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'same
 function dayName(d) { return DN[WK.dow(d)]; }
 function dayLong(d) { return DL[WK.dow(d)]; }
 function weekMsg(W) {
-  if (W.count >= 5) return '5/5 ✅ Semaine validée.' + (W.bonusDone ? ' ⭐ Bonus fait.' : ' Le bonus est facultatif.');
+  if (W.count >= 5) return '5/5 ✅ Semaine validée.' + (W.bonusDone ? ' ⭐ 6e séance faite.' : ' La 6e séance du samedi est un plus.');
   return W.count + '/5 cette semaine. Reste à faire : ' + W.left.map((id) => sess(id).short).join(', ') + '.';
 }
 /* Niveaux trimestriels : test en semaine 12 ; au moins 4 critères sur 5 → niveau suivant, sinon 3 semaines de plus. */
@@ -218,7 +218,7 @@ function goalOf(e, date, damp) {
   const reps = L && Array.isArray(L.reps) && L.reps.length ? L.reps.slice(0, Math.max(n, L.reps.length)) : null;
   const lastTxt = reps ? (L.kg > 0 ? kgTxt(L.kg) + ' kg × ' : '') + reps.join('·') : '';
   if (e.t === 'ladder') {
-    if (!reps) { const r0 = (S.maxes.pl || 0) >= 4 ? 2 : 1; return { n: 6, last: '', goal: '6 × ' + r0 + ' rep' + (r0 > 1 ? 's' : '') + ' explosive' + (r0 > 1 ? 's (cluster 1+1)' : ''), nums: fill(6, r0) }; }
+    if (!reps) { const r0 = (S.maxes.pl || 0) >= 4 ? 2 : 1; return { n: e.sets, last: '', goal: e.sets + ' × ' + r0 + ' rep' + (r0 > 1 ? 's' : '') + ' explosive' + (r0 > 1 ? 's (cluster 1+1)' : ''), nums: fill(e.sets, r0) }; }
     const r = Math.max(...reps); const all = reps.every((x) => x >= r); const k = reps.length;
     if (!all) return { n: k, last: k + ' × ' + reps.join('·'), goal: k + ' × ' + r + ' (toutes propres)', nums: fill(k, r) };
     if (k < 8 && r <= 3) return { n: k + 1, last: k + ' × ' + r, goal: (k + 1) + ' × ' + r, nums: fill(k + 1, r) };
@@ -252,6 +252,10 @@ function longKm(w) {
 function longest30(date) { const from = addDays(date, -30); return doneLog().filter((e) => e.date >= from && e.date < date && (e.sids || [e.sid]).includes('S5') && +e.km > 0).reduce((m, e) => Math.max(m, +e.km), 0); }
 function runGoal(R, sid, date) {
   const w = weekNo(date); const L = S.loads[sid + ':run'];
+  if (R.t === 'easy') {
+    const min = w <= 4 ? 25 : (w <= 8 ? 30 : (w <= 12 ? 35 : 40));
+    return { goal: min + ' min de footing en zone 2', last: L && L.km ? kgTxt(L.km) + ' km' : '', min };
+  }
   if (R.t === 'inter') {
     if (lvl().n >= 2) return { goal: '4 × 4 min à 90–95 % FC max, 3 min de trot entre', last: L && L.reps ? L.reps + ' répétitions' : '', n: 4 };
     const n = w <= 2 ? 4 : (w <= 4 ? 5 : 6);
@@ -319,9 +323,10 @@ function nutrition() {
   const auto = Math.min(3200, Math.max(1800, Math.round((tdee - deficit()) / 50) * 50));
   const target = S.prefs.kcal ? Math.min(3200, Math.max(1500, Math.round(S.prefs.kcal / 50) * 50)) : auto;
   const ADD = [['+ 150 g skyr', 95], ['+ 30 g riz', 105], ['+ 1 banane', 105], ['+ 20 g flocons', 75]];
+  const plur = (t) => t.replace(/^\+ (\d+) banane$/, (m, k) => '+ ' + k + ' banane' + (+k > 1 ? 's' : ''));
   let extra = target - D.day.kcal; const adds = []; let i = 0;
   const cnt = ADD.map(() => 0); while (extra >= 75 && i < 12) { cnt[i % ADD.length]++; extra -= ADD[i % ADD.length][1]; i++; }
-  ADD.forEach((a, j) => { if (!cnt[j]) return; const m = a[0].match(/^\+\s*(\d+)\s*(.*)$/); adds.push(m && cnt[j] > 1 ? '+ ' + (+m[1] * cnt[j]) + ' ' + m[2] : (cnt[j] > 1 ? cnt[j] + ' × ' : '') + a[0]); });
+  ADD.forEach((a, j) => { if (!cnt[j]) return; const m = a[0].match(/^\+\s*(\d+)\s*(.*)$/); adds.push(plur(m && cnt[j] > 1 ? '+ ' + (+m[1] * cnt[j]) + ' ' + m[2] : (cnt[j] > 1 ? cnt[j] + ' × ' : '') + a[0])); });
   const protMin = Math.min(190, Math.round(1.8 * kg / 5) * 5);
   return { target, adds, less: target < D.day.kcal - 100, protMin, protMax: protMin + 20 };
 }
@@ -380,7 +385,7 @@ function coachLine() {
   return L[(diffDays('2026-01-01', todayISO()) % L.length + L.length) % L.length][0];
 }
 /* ===== Accueil v5 : Aujourd'hui · Semaine · Mois (comme l'agenda StayClean). Chaque jour s'ouvre et se corrige. ===== */
-const KST = { done: ['✅', 'Fait', 'ok'], miss: ['❌', 'Pas fait', 'no'], unknown: ['❓', 'À renseigner', 'ask'], plan: ['⏳', 'Prévu', 'plan'], catch: ['🔁', 'Rattrapage', 'catch'], bonus: ['⭐', 'Bonus facultatif', 'bonus'], recup: ['😴', 'Repos', 'rest'], rest: ['😴', 'Repos', 'rest'], none: ['', '—', 'rest'] };
+const KST = { done: ['✅', 'Fait', 'ok'], miss: ['❌', 'Pas fait', 'no'], unknown: ['❓', 'À renseigner', 'ask'], plan: ['⏳', 'Prévu', 'plan'], catch: ['🔁', 'Rattrapage', 'catch'], bonus: ['⭐', '6e séance', 'bonus'], recup: ['😴', 'Repos', 'rest'], rest: ['😴', 'Repos', 'rest'], none: ['', '—', 'rest'] };
 const MOISF = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const UI5 = { wk: 0, mo: null };
 function weekOf(date) { return WK.plan({ date: todayISO(), week: WK.monday(date), entries: entries(), ck: S.ck, start: trackFrom() }); }
@@ -418,7 +423,7 @@ function todayView() {
   const rest = W.left.map((id) => { const x = W.todo.find((z) => z.sid === id); const Dp = W.days.find((D) => D.sids.includes(id) && ['plan', 'catch'].includes(D.kind)); return `<span>${esc(sname(id))} · ${Dp ? (Dp.date === t ? 'aujourd’hui' : dayLong(Dp.date)) + (Dp.kind === 'catch' ? ' (rattrapage)' : '') : (x ? 'choisis un jour avec 🔄 Changer' : '')}</span>`; }).join('');
   return `<h2 class="dtitle">${esc(longDate(t))}</h2>${card}${yCard}${ask}
     <div class="wcard5"><div class="wc1"><b>Cette semaine</b><em>${W.count}/5${W.bonusDone ? ' · ⭐ bonus' : ''}</em></div><div class="pills5">${pills}</div>
-    ${W.left.length ? `<div class="rest5"><small>RESTE À FAIRE</small>${rest}</div>` : '<p class="ok5">✅ Semaine validée. Le bonus est facultatif.</p>'}</div>`;
+    ${W.left.length ? `<div class="rest5"><small>RESTE À FAIRE</small>${rest}</div>` : '<p class="ok5">✅ Semaine validée. La 6e séance du samedi est un plus.</p>'}</div>`;
 }
 function weekView() {
   const t = todayISO(); const mon = WK.add(WK.monday(t), 7 * UI5.wk); const W = weekOf(mon);
@@ -637,7 +642,7 @@ function doseTxt(e) {
   return e.n + ' × ' + (e.lo === e.hi ? e.lo : e.lo + '–' + e.hi) + (e.per ? ' ' + e.per : '');
 }
 /* ===== v5.1 : saisie rapide des perfs, seulement sur les exercices suivis ⭐ ===== */
-const TRK0 = ['S1:dips', 'S1:defpush', 'S1:incl', 'S2:chin', 'S2:aus', 'S2:dbrow', 'S3:press', 'S3:bulg'];
+const TRK0 = ['S1:dips', 'S1:defpush', 'S1:incl', 'S2:chin', 'S2:aus', 'S2:dbrow', 'S3:press', 'S3:bulg', 'B:chin', 'B:dips', 'B:ohp'];
 function trackList() { return Array.isArray(S.prefs.track) ? S.prefs.track : TRK0; }
 function isTracked(id) { return trackList().includes(id); }
 function histOf(id) { const h = S.hist && S.hist[id]; return h && Array.isArray(h.list) ? h.list : []; }
@@ -715,7 +720,7 @@ function blockHtml(b, A, pl) {
   }
   if (b.t === 'run') {
     const R = b.run; const k = b.sid + ':run';
-    return blk('🏃', b.pre + (R.t === 'inter' ? 'HIIT course (fractionné polarisé)' : 'Sortie longue zone 2'), R.t === 'inter' ? '20–24 min' : 'test de parole',
+    return blk('🏃', b.pre + (R.t === 'inter' ? 'HIIT course (fractionné polarisé)' : (R.t === 'easy' ? 'Moteur : footing zone 2' : 'Sortie longue zone 2')), R.t === 'inter' ? '20–24 min' : 'test de parole',
       `<div class="qx${A.ok[k] ? ' on' : ''}"><div class="qxp">${wg('running')}</div><div class="qxm"><b>${esc(b.goal.goal)}</b>
       <span class="qxg">${b.goal.last ? `<i>Dernière fois : ${esc(b.goal.last)}</i> → ` : ''}🎯 Objectif aujourd’hui</span><small>${esc(R.c)}</small>
       <div class="qin">${R.t === 'inter' ? `<label>répétitions faites<input data-in="runReps" inputmode="numeric" placeholder="${b.goal.n}" value="${esc(A.runReps || '')}"></label>` : ''}<label>km<input data-in="km" inputmode="decimal" placeholder="${R.t === 'long' ? esc(kgTxt(b.goal.km)) : ''}" value="${esc(A.km || '')}"></label></div></div>${chk(k, A)}</div>`);

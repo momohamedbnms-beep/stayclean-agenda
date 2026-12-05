@@ -137,3 +137,12 @@ Demande : les couleurs fatiguaient les yeux, l'aperçu de la semaine était inco
 - **Objectifs de départ calés sur le niveau** (« Mes chiffres ») : 70 % du max aux dips et aux pompes, tractions en clusters dès 4 tractions ; sans chiffre : « séries propres, note-les », jamais un nombre inventé.
 - **Dessins visibles sur iPhone** : trait recoloré dans les fichiers (le filtre CSS ne s'affichait pas sur Safari) ; crédit CC BY-SA mis à jour (« couleur modifiée »).
 - Tests : `python3 tests/sport/test_sport.py` (51) et `node tests/sport/test_semaine.js` (17).
+
+## v5.2 : lundi → samedi, vraie 6e séance, audit (05/12/2026)
+
+- **Semaine** : entraînement du lundi au samedi, **dimanche = repos, jamais planifié** (ni rattrapage). Une séance « pas faite » est proposée en rattrapage le samedi (à la place de la 6e séance) ou sur un jour libéré ; sinon elle reste dans « Reste à faire ».
+- **Plus de doublon** : un jour passé non signalé reçoit la séance prévue, ou, si elle est déjà faite ou notée ailleurs dans la semaine, la première séance obligatoire pas encore faite (ex. vendredi noté Tirage → jeudi compté Sortie longue).
+- **S6 (samedi) = vraie séance** (« Haut du corps & moteur », ~65 min) : tractions en clusters, dips, développé épaules, rowing, superset curl incliné / extension triceps, gainage athlète 3 tours, footing zone 2 de 25 à 40 min (ou tapis 15 % si les jambes tirent). Facultative, ne compte pas dans les 5. Exercices suivis par défaut : tractions, dips, développé.
+- **Audit des séances** : plus de « récupération active » ni de marche comme séance ; l'échauffement de la sortie longue démarre en footing très lent ; le dimanche affiche seulement « Repos ».
+- **Dessins** : les deux poses alternent franchement (plus de dessin pâle à mi-transition) ; « + 2 bananes ».
+- Tests : `python3 tests/sport/test_sport.py` (53) et `node tests/sport/test_semaine.js` (16).
