@@ -1,5 +1,7 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
+> **Version actuelle : v6 (05/12/2026).** Elle est décrite dans la dernière section, « v6 : refait de A à Z ». Les sections qui suivent racontent les versions précédentes.
+
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
 Rien à installer : Mon Programme utilise **ton compte** et **ton serveur Supabase** déjà réglés dans l'agenda, et la table `cal_items` de Mes Calories (aucun SQL à lancer).
@@ -146,3 +148,51 @@ Demande : les couleurs fatiguaient les yeux, l'aperçu de la semaine était inco
 - **Audit des séances** : plus de « récupération active » ni de marche comme séance ; l'échauffement de la sortie longue démarre en footing très lent ; le dimanche affiche seulement « Repos ».
 - **Dessins** : les deux poses alternent franchement (plus de dessin pâle à mi-transition) ; « + 2 bananes ».
 - Tests : `python3 tests/sport/test_sport.py` (53) et `node tests/sport/test_semaine.js` (16).
+
+## v6 : refait de A à Z (05/12/2026)
+
+Demande de Mohamed : « rechange mon programme, le système, la programmation, les séances manquées… c'est la dernière fois ». Tout ce qui précède dans ce document est de l'historique ; **cette section décrit l'appli telle qu'elle est**.
+
+### Les règles (les siennes)
+
+- Entraînement du **lundi au samedi**, **dimanche repos** (rien n'y est jamais planifié). **5 séances obligatoires** + **une 6e le samedi**, facultative.
+- Semaine type : lun 🦵 Jambes & abdos · mar 🔥 Poussée · mer ⚡ Vitesse & HIIT · jeu 💪 Tirage · ven 🏃 Sortie longue · sam ⭐ 6e séance (haut du corps & abdos).
+- **Un jour passé qu'il n'a pas signalé est compté fait.** Il ne signale que ce qu'il n'a pas fait. Jamais de « à renseigner », « manqué », « plus de place », fusion ou séance « légère ».
+- **Pas fait** → la séance passe au premier jour libre, en pratique le **samedi** (à la place de la 6e). **Changer** → il fait une autre séance ce jour-là ; celle qu'il déplace prend la place de l'autre (un échange). **Autre sport** : foot à 5 = séance Vitesse & HIIT ; natation, vélo = 6e séance.
+- Séance d'environ 75 min, sur **un seul écran**, sans minuteur ni bouton « Démarrer ».
+- Sa salle a deux pièces : **salle poids du corps** (barres, tapis de sol, rameurs, caisses, haltères jusqu'à 10 kg) puis **salle machines** (machines, haltères lourds, développé couché, tapis de course). Chaque séance fait tout le bloc 1, puis le bloc 2 : **un seul changement de salle**.
+- **Supersets** (1 traction + 2-3 dips, repos) partout où ça ne coûte rien. Poids du corps d'abord ; machines pour les jambes et le volume. Jamais d'élastiques, de négatives, de dips sur banc. Tapis incliné à la fin.
+
+### Le moteur de la semaine (`sport/semaine.js`, logique pure)
+
+- `plan(o)` : l'état des 7 jours (`done`, `miss`, `plan`, `catch`, `bonus`, `rest`, `none`). `fill(o)` : les jours passés non signalés → séances comptées faites.
+- **L'historique est figé** : à chaque ouverture, `settle()` (dans `app.js`) écrit dans le journal les jours passés non signalés, avec la séance que l'appli affichait ce jour-là (entrées `a-AAAA-MM-JJ`, `auto: true`). Corriger un jour ne modifie donc jamais les autres. C'était le défaut des v5 : la semaine se recalculait à chaque fois.
+- Le programme commence le lundi **30 novembre 2026** (`profile.startDate`) : le lundi Jambes y figure.
+- `options(o)` : ce qu'il peut choisir pour un jour, avec ce que le choix déplace (`moves`), les avertissements (jambes collées à une course, deux courses d'affilée) et les séances déjà faites qu'il peut refaire en plus (`again`).
+- Check-in : `ck[date] = { st: 'miss', sid }` ou `{ st: 'swap', sid, again? }`. Journal : `{ id, date, sid, sids, done, auto?, manual?, alt? }`.
+- **Ce qu'il a dit passe toujours avant une séance devinée** : une séance notée ou un « pas fait » retire la séance devinée du même jour, et un jour qu'il a corrigé n'est plus jamais deviné (`skip`). Entre deux appareils, les séances devinées portent `at: 1` : elles perdent contre toute vraie modification à la fusion ; avec un compte, l'appli attend la fusion avec le serveur avant de figer.
+
+### Le programme (`sport/sources/program6.py`)
+
+- Chaque séance : `zone(1, …)` puis `zone(2, …)`. Blocs : échauffement, sauts, `sup(lettre, …)` (superset ou triplé), force, circuit, course, tapis incliné, étirements.
+- **Un exercice = un identifiant = une progression**, quel que soit le jour (`chin`, `dips`, `pushup`, `bench`, `latpull`, `press`…). Tractions 4 jours par semaine, dips 3, pompes 3, abdos et obliques 4.
+- `ex(…)` : fourchette, charge (`kg`, `step`), paliers (`stages` : 7 séries de 1 à 3 → 5 séries de 3 à 5 → 4 séries de 5 à 8), `inc` (reps gagnées par séance), départ calé sur « Mes chiffres » (`mk`, `pct`). `rap(…)` : rappel facile dosé sur l'exercice principal.
+- Progression (`goalOf`) : +1 rep par séance sur la série la plus basse ; charge : toutes les séries en haut de la fourchette → +`step` kg et retour en bas ; séries pas toutes faites → on refait la même chose.
+- Semaines 4 et 8 **allégées** (une série en moins), semaine 12 = **test de niveau** (5 tractions, 25 pompes, 8 dips, 6 km, 205 cm en longueur ; 4 sur 5 → niveau 2).
+- **Course** (103 kg au départ) : sortie longue en course/marche, 3 km → 6 km (semaine 12) → 10 (24) → 15 (36) → 20 km (48) ; jamais plus de 10 % ou 0,5 km au-dessus de la plus longue sortie notée dans les 30 jours ; fractionné **en côte sur tapis** (moins de chocs), 6 × 1 min → 4 × 4 min.
+
+### L'appli (`sport/app.js`, `sport/app.css`, `sport.html`)
+
+- **Séances** : Aujourd'hui (bande de la semaine, carte du jour avec le résumé par salle, hier, demain, la semaine, le niveau) · Semaine · Mois. Chaque jour s'ouvre et se corrige. L'appli s'ouvre toujours sur Aujourd'hui.
+- **La séance** : salle 1 puis salle 2. Sur les exercices ⭐ (tractions, dips, pompes, développé couché, tirage vertical, presse ; ☆ pour en ajouter), **une case par série**, déjà réglée sur l'objectif : une touche = fait, une deuxième = corriger. Dans un superset, les cases des deux exercices sont l'une sous l'autre. « Tout fait comme prévu » remplit le reste.
+- **Progrès** : mes perfs (évolution par exercice, records), poids, tour de taille, semaines passées. **Assiette** : inchangée.
+- `app.css` réécrit de zéro (thème clair, une couleur d'action). `sport/pics.css` et la police Anton ne servent plus.
+- **Dessins** : Workout Guide (CC BY-SA 4.0), recolorés ; l'adresse porte la version (`?v=11`). C'est ce qui manquait en v5.1 : le téléphone gardait les anciens dessins blancs en cache.
+- **Mise à jour** : `sport/version.json` est relu à chaque retour sur l'appli ; version plus récente → rechargement (jamais pendant une séance). **À chaque livraison** : augmenter `VER` dans `app.js`, `sport/version.json`, les `?v=` de `sport.html` et le cache de `sw.js`.
+- Première ouverture après la mise à jour : un écran « Ton appli a été refaite » (4 lignes), une seule fois.
+
+### Tests
+
+- `node tests/sport/test_semaine.js` : 26 tests du moteur, dont une simulation de 300 × 6 semaines d'actions au hasard (l'historique ne bouge jamais tout seul, le dimanche n'est jamais planifié).
+- `python3 tests/sport/test_sport.py` (avec `python3 -m http.server 8765`) : 114 vérifications dans un navigateur à la taille d'un iPhone (semaine, corrections, échanges, séance, perfs, reprise des données v5, fusion avec le compte simulée, lien ami, dessins, mise en page).
+- Régénérer les séances : modifier `sport/sources/program6.py`, puis `python3 sport/sources/gen_sport.py .` (les dessins Workout Guide doivent être dans `WG_ASSETS`).

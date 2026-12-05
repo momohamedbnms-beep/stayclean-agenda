@@ -3,41 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mon Programme · Le Camp</title>
-<meta name="description" content="Six séances d’athlète, le jour que tu veux. Le coach te dit quoi faire, série par série.">
-<meta name="theme-color" content="#F4F9FD">
-<meta name="color-scheme" content="dark">
+<title>Mon Programme</title>
+<meta name="description" content="Mon programme de sport : 5 séances par semaine, une 6e le samedi. Tu ouvres, tu sais quoi faire.">
+<meta name="theme-color" content="#F2F6FA">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Le Camp">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon Programme">
 <meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="sport/icon-180.png">
 <link rel="icon" type="image/png" href="sport/icon-192.png">
 <link rel="manifest" href="sport/manifest.webmanifest">
-<link rel="preload" href="sport/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sport/pics.css?v=10">
-<link rel="stylesheet" href="sport/app.css?v=10">
+<link rel="preload" href="sport/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sport/app.css?v=11">
 <!-- même fichier que l'agenda (version figée + empreinte SRI) ; utilisé seulement si l'agenda est relié à un compte -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js" integrity="sha384-K1nraABOP/zFehpLIUksXebbs7jMpB8gYMlb+uhVKZcWT/9Vkq1+qhv6ndC+1Yuz" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="top" id="top"></header>
 <main class="app">
-  <section id="tab-home" class="screen" aria-label="Ta semaine"></section>
+  <section id="tab-home" class="screen" aria-label="Tes séances"></section>
+  <section id="tab-weight" class="screen" aria-label="Tes progrès" hidden></section>
   <section id="tab-food" class="screen" aria-label="Ton assiette" hidden></section>
-  <section id="tab-weight" class="screen" aria-label="Ton poids" hidden></section>
 </main>
 <nav class="nav" aria-label="Navigation">
-  <button type="button" class="nav__tab on" data-act="tab" data-tab="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M15 15l5 5M20 15l-5 5"/></svg><span>Séances</span></button>
+  <button type="button" class="nav__tab on" data-act="tab" data-tab="home"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-5"/></svg><span>Séances</span></button>
+  <button type="button" class="nav__tab" data-act="tab" data-tab="weight"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 4 3 5-8"/><path d="M15 6h4v4"/></svg><span>Progrès</span></button>
   <button type="button" class="nav__tab" data-act="tab" data-tab="food"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Assiette</span></button>
-  <button type="button" class="nav__tab" data-act="tab" data-tab="weight"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10a5 5 0 0 1 8 0M12 10.2l1.6-1.8"/></svg><span>Poids</span></button>
 </nav>
 <div id="sheet" class="sheet" hidden></div>
 <div id="player" class="player" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="sport/data.js?v=10"></script>
-<script src="sport/semaine.js?v=10"></script>
-<script src="sport/app.js?v=10"></script>
+<script src="sport/data.js?v=11"></script>
+<script src="sport/semaine.js?v=11"></script>
+<script src="sport/app.js?v=11"></script>
 </body>
 </html>

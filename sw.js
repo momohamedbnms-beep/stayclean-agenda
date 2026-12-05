@@ -1,4 +1,5 @@
-var V = "stayclean-agenda-cache-v67";
+var V = "stayclean-agenda-cache-v68";
+/* v68 (05/12/2026) : MON PROGRAMME v6 — refait de A à Z : semaine stable (jours passés figés, Jambes du lundi 30/11), échange de séances, programme en 2 salles avec supersets, abdos et obliques, nouveau design ; les dessins sont versionnés (?v=) et une seule version par dessin reste en cache. */
 /* v67 (05/12/2026) : MON PROGRAMME v5.2 — lundi→samedi, dimanche repos, rattrapage le samedi, vraie 6e séance (haut du corps + footing zone 2), plus de doublon de séance dans la semaine. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */
 /* v58 (23/11/2026) : MON PROGRAMME (sport.html, « Le Camp ») remplace la carte MES CALORIES ; lien ami « sport.html?ami=1 ». */
@@ -33,7 +34,7 @@ self.addEventListener("fetch", function (e) {
       if (res && res.ok && res.type === "basic") {
         var cp = res.clone();
         caches.open(V).then(function (c) {
-          if (url.search && /\.(js|css)$/.test(url.pathname)) {
+          if (url.search && /\.(js|css|svg)$/.test(url.pathname)) {
             c.keys().then(function (ks) {
               ks.forEach(function (k) { var u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) c.delete(k); });
             });
