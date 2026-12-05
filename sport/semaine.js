@@ -4,7 +4,7 @@
    - 5 séances obligatoires (S1–S5) à faire avant dimanche soir ; une séance obligatoire n'est jamais supprimée.
    - Check-in du jour : fait (journal), pas fait (ck[date] = {st:'miss'}), changer (ck[date] = {st:'swap', sid}).
    - Une séance à rattraper va sur le prochain jour libre (repos, bonus, récup, ou jour dont la séance est déjà faite).
-   - Plus de séances à rattraper que de jours : fusion en version courte (bloc force uniquement) sur le dernier jour libre.
+   - v5 : plus de fusion ; un jour passé non noté est « à renseigner », pas « manqué ».
    - Garde-fous (avertissements, jamais bloquants) : jambes (S3) collées à une séance de course (S4, S5) → frein de fatigue
      (volume jambes −25 %, tapis 15 min à 4,0 km/h) ; deux séances de course deux jours de suite.
    - Bonus (B, piscine P) : ne compte jamais dans les 5. */
@@ -41,76 +41,64 @@
     return Array.from(new Set(w));
   }
 
-  /* o = { date, entries: [{date, sids:[…]}], ck: {date: {st, sid}} }
-     Retourne { monday, days:[{date,i,tpl,sids,kind,warn,swapped}], today, done, count, bonusDone, todo:[{sid, i|null, fused}], left } */
+  /* o = { date: aujourd'hui, week: lundi de la semaine voulue (défaut : celle d'aujourd'hui), entries: [{date, sids}], ck: {date: {st, sid}} }
+     Jour passé non noté = « unknown » (à renseigner) ; « miss » seulement si Mohamed l'a dit.
+     Une séance pas encore faite est suggérée en rattrapage (« catch ») sur un jour libre à venir (samedi, dimanche, ou jour dont la
+     séance est déjà faite), en respectant les garde-fous. Pas de fusion : s'il n'y a pas de jour libre, elle reste dans « todo » (i: null).
+     Retourne { monday, days:[{date,i,tpl,planned,sids,kind,warn,swapped}], today, ti, done, count, bonusDone, todo, left, layout } */
   function plan(o) {
-    const t = o.date; const m = monday(t); const ti = diff(m, t); const ck = o.ck || {};
-    const days = []; for (let i = 0; i < 7; i++) days.push({ date: add(m, i), i, tpl: TPL[i], sids: [], kind: '', warn: [] });
+    const t = o.date; const m = o.week || monday(t); const ti = diff(m, t); const ck = o.ck || {};
+    const days = []; for (let i = 0; i < 7; i++) {
+      const d = add(m, i); const c = ck[d]; const sw = c && c.st === 'swap' && c.sid ? c.sid : null;
+      days.push({ date: d, i, tpl: TPL[i], planned: sw || TPL[i], swapped: !!sw, sids: [], kind: '', warn: [] });
+    }
     const byDay = days.map(() => []);
-    (o.entries || []).forEach((e) => { const i = diff(m, e.date); if (i >= 0 && i < 7 && e.date <= t) (e.sids || []).forEach((s) => { if (!byDay[i].includes(s)) byDay[i].push(s); }); });
+    (o.entries || []).forEach((e) => { const i = diff(m, e.date); if (i >= 0 && i < 7 && e.date <= t) (e.sids || []).forEach((x) => { if (!byDay[i].includes(x)) byDay[i].push(x); }); });
     const done = new Set([].concat(...byDay));
-    const layout = days.map(() => []);
-    for (let i = 0; i <= ti; i++) {
-      const D = days[i]; const c = ck[D.date];
-      if (byDay[i].length) { D.kind = 'done'; D.sids = byDay[i].slice(); layout[i] = D.sids.slice(); continue; }
-      if (c && c.st === 'miss') { D.kind = 'miss'; D.sids = c.sid ? [c.sid] : (isMand(TPL[i]) ? [TPL[i]] : []); continue; }
-      if (i < ti) { D.kind = isMand(TPL[i]) ? 'unknown' : 'rest'; D.sids = isMand(TPL[i]) ? [TPL[i]] : []; }
+    const layout = days.map(() => []); const pend = [];
+    for (const D of days) {
+      const c = ck[D.date];
+      if (byDay[D.i].length) { D.kind = 'done'; D.sids = byDay[D.i].slice(); layout[D.i] = D.sids.slice(); }
+      else if (c && c.st === 'miss') { D.kind = 'miss'; D.sids = [c.sid || D.planned]; }
+      else if (D.i < ti) { if (isMand(D.planned)) { D.kind = 'unknown'; D.sids = [D.planned]; } else { D.kind = 'rest'; D.sids = []; } }
+      else pend.push(D);
     }
-    const left = MAND.filter((id) => !done.has(id));
-    const assigned = new Set(); const free = [];
-    const startI = days[ti].kind ? ti + 1 : ti;
-    const sw = ck[t] && ck[t].st === 'swap' && ck[t].sid && !done.has(ck[t].sid) && !days[ti].kind ? ck[t].sid : null;
-    for (let i = startI; i < 7; i++) {
-      const D = days[i];
-      if (i === ti && sw) { D.kind = isMand(sw) ? 'plan' : (sw === 'R' ? 'recup' : 'bonus'); D.sids = [sw]; D.swapped = true; if (isMand(sw)) assigned.add(sw); layout[i] = isMand(sw) ? [sw] : []; continue; }
-      const tp = TPL[i];
-      if (isMand(tp) && left.includes(tp) && !assigned.has(tp)) { D.kind = 'plan'; D.sids = [tp]; assigned.add(tp); layout[i] = [tp]; }
-      else free.push(i);
+    const left = MAND.filter((id) => !done.has(id)); const assigned = new Set(); const free = [];
+    for (const D of pend) {
+      const p = D.planned;
+      if (isMand(p) && left.includes(p) && !assigned.has(p)) { D.kind = 'plan'; D.sids = [p]; assigned.add(p); layout[D.i] = [p]; }
+      else if (D.swapped && p === 'B') { D.kind = 'bonus'; D.sids = ['B']; }
+      else if (D.swapped && p === 'R') { D.kind = 'recup'; D.sids = ['R']; }
+      else free.push(D.i);
     }
-    const C = left.filter((id) => !assigned.has(id));
-    const todo = [];
-    const place = (sid, i) => { const D = days[i]; D.kind = 'catch'; D.sids = [sid]; layout[i] = [sid]; todo.push({ sid, i, fused: false }); };
-    const pick = (sid, list) => { const ok = list.find((i) => !guards(layout, i, [sid]).length); return ok != null ? ok : list[0]; };
-    let fl = free.slice();
-    if (C.length <= fl.length) {
-      for (const sid of C) { const i = pick(sid, fl); place(sid, i); fl = fl.filter((x) => x !== i); }
-    } else if (fl.length) {
-      const nf = fl.length;
-      const solo = C.slice(0, fl.length - 1); const fuse = C.slice(fl.length - 1, fl.length + 1);
-      for (const sid of solo) { const i = pick(sid, fl.slice(0, -1)); place(sid, i); fl = fl.filter((x) => x !== i); }
-      const last = fl[fl.length - 1]; fl = fl.filter((x) => x !== last);
-      days[last].kind = 'fusion'; days[last].sids = fuse.slice(); layout[last] = fuse.slice(); fuse.forEach((sid) => todo.push({ sid, i: last, fused: true }));
-      C.slice(nf + 1).forEach((sid) => todo.push({ sid, i: null, fused: false }));
-    } else {
-      const fut = days.filter((D) => D.i >= startI && (D.kind === 'plan' || D.kind === 'catch'));
-      const last = fut.length ? fut[fut.length - 1] : null;
-      const extra = last ? C.slice(0, 1) : [];
-      if (last) { last.kind = 'fusion'; last.sids = last.sids.concat(extra); layout[last.i] = last.sids.slice(); extra.forEach((sid) => todo.push({ sid, i: last.i, fused: true })); }
-      C.slice(extra.length).forEach((sid) => todo.push({ sid, i: null, fused: false }));
+    const C = left.filter((id) => !assigned.has(id)); const todo = []; let fl = free.slice();
+    for (const sid of C) {
+      if (!fl.length) { todo.push({ sid, i: null }); continue; }
+      const ok = fl.find((i) => !guards(layout, i, [sid]).length); const i = ok != null ? ok : fl[0];
+      const D = days[i]; D.kind = 'catch'; D.sids = [sid]; layout[i] = [sid]; todo.push({ sid, i }); fl = fl.filter((x) => x !== i);
     }
-    const bonusDone = BONUS.some((b) => done.has(b));
-    let bonusPlaced = days.some((D) => D.kind === 'bonus');
+    const bonusDone = BONUS.some((b) => done.has(b)); let bonusPlaced = days.some((D) => D.kind === 'bonus');
     for (const i of fl) {
       const D = days[i];
       if (D.tpl === 'R') { D.kind = 'recup'; D.sids = ['R']; }
       else if (!bonusDone && !bonusPlaced) { D.kind = 'bonus'; D.sids = ['B']; bonusPlaced = true; }
       else { D.kind = 'rest'; D.sids = []; }
     }
-    for (const D of days) if (D.i >= startI && ['plan', 'catch', 'fusion'].includes(D.kind)) D.warn = guards(layout, D.i, D.sids);
+    for (const D of pend) if (['plan', 'catch'].includes(D.kind)) D.warn = guards(layout, D.i, D.sids);
     const count = MAND.filter((id) => done.has(id)).length;
-    return { monday: m, days, today: days[ti], ti, done: Array.from(done), count, bonusDone, todo, left, layout };
+    return { monday: m, days, today: ti >= 0 && ti < 7 ? days[ti] : null, ti, done: Array.from(done), count, bonusDone, todo, left, layout };
   }
 
-  /* Ce que donnerait chaque séance si on la fait aujourd'hui à la place de celle prévue (bouton « Changer »). */
+  /* Séances possibles pour un jour (bouton « Changer »), avec avertissements et meilleur jour proposé. o.day = jour visé (défaut : aujourd'hui) */
   function options(o) {
-    const P = plan(o); const T = P.today; const out = [];
-    const cand = MAND.filter((id) => !P.done.includes(id)).concat(P.bonusDone ? ['R'] : ['B', 'R']);
+    const P = plan(Object.assign({}, o, { week: monday(o.day || o.date) })); const di = diff(P.monday, o.day || o.date); const T = P.days[di]; const out = [];
+    const cand = MAND.filter((id) => !P.done.includes(id) || (T.kind === 'done' && T.sids.includes(id))).concat(P.bonusDone ? ['R'] : ['B', 'R']);
     for (const sid of cand) {
-      if (T.sids.length === 1 && T.sids[0] === sid && !T.swapped) continue;
-      const lay = P.layout.map((x, i) => (i > P.ti ? x.filter((y) => y !== sid) : x.slice())); lay[P.ti] = isMand(sid) ? [sid] : [];
-      const warn = isMand(sid) ? guards(lay, P.ti, [sid]) : [];
+      if (T.sids.length === 1 && T.sids[0] === sid && T.kind !== 'done' && T.kind !== 'miss') continue;
+      const lay = P.layout.map((x, i) => (i !== di ? x.filter((y) => y !== sid) : x.slice())); lay[di] = isMand(sid) ? [sid] : [];
+      const warn = isMand(sid) ? guards(lay, di, [sid]) : [];
       let better = null;
-      if (warn.length) for (let i = P.ti + 1; i < 7; i++) { const D = P.days[i]; if (['bonus', 'recup', 'rest'].includes(D.kind) && !guards(P.layout, i, [sid]).length) { better = D.date; break; } }
+      if (warn.length) for (let i = Math.max(di + 1, P.ti); i < 7; i++) { const D = P.days[i]; if (i !== di && ['bonus', 'recup', 'rest'].includes(D.kind) && !guards(P.layout, i, [sid]).length) { better = D.date; break; } }
       out.push({ sid, warn, better });
     }
     return out;

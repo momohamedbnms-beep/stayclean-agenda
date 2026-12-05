@@ -179,13 +179,8 @@ const DL = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'same
 function dayName(d) { return DN[WK.dow(d)]; }
 function dayLong(d) { return DL[WK.dow(d)]; }
 function weekMsg(W) {
-  const t = todayISO(); const need = 5 - W.count;
-  if (need <= 0) return '5/5 ✅ Semaine validée.' + (W.bonusDone ? ' ⭐ Bonus fait.' : ' Le bonus est facultatif.');
-  const fut = W.days.filter((D) => D.date >= t && ['plan', 'catch', 'fusion'].includes(D.kind) && !(D.date === t && W.today.kind === 'done'));
-  const lost = W.todo.filter((x) => x.i == null).map((x) => sname(x.sid));
-  let m = W.count + '/5. Reste : ' + fut.map((D) => dayName(D.date) + ' ' + D.sids.map((s) => sess(s).short).join(' + ')).join(' · ') + '.';
-  if (lost.length) m += ' ❌ Plus de place cette semaine pour : ' + lost.join(', ') + '.';
-  return m;
+  if (W.count >= 5) return '5/5 ✅ Semaine validée.' + (W.bonusDone ? ' ⭐ Bonus fait.' : ' Le bonus est facultatif.');
+  return W.count + '/5 cette semaine. Reste à faire : ' + W.left.map((id) => sess(id).short).join(', ') + '.';
 }
 /* Niveaux trimestriels : test en semaine 12 ; au moins 4 critères sur 5 → niveau suivant, sinon 3 semaines de plus. */
 function lvl() { const L = S.level || {}; const p = P(); return { n: L.n || 1, start: L.start || WK.monday(p ? p.startDate : todayISO()), test: L.test || 12, hist: L.hist || [] }; }
@@ -316,7 +311,8 @@ function nutrition() {
   const target = S.prefs.kcal ? Math.min(3200, Math.max(1500, Math.round(S.prefs.kcal / 50) * 50)) : auto;
   const ADD = [['+ 150 g skyr', 95], ['+ 30 g riz', 105], ['+ 1 banane', 105], ['+ 20 g flocons', 75]];
   let extra = target - D.day.kcal; const adds = []; let i = 0;
-  while (extra >= 75 && i < 8) { const a = ADD[i % ADD.length]; adds.push(a[0]); extra -= a[1]; i++; }
+  const cnt = ADD.map(() => 0); while (extra >= 75 && i < 12) { cnt[i % ADD.length]++; extra -= ADD[i % ADD.length][1]; i++; }
+  ADD.forEach((a, j) => { if (!cnt[j]) return; const m = a[0].match(/^\+\s*(\d+)\s*(.*)$/); adds.push(m && cnt[j] > 1 ? '+ ' + (+m[1] * cnt[j]) + ' ' + m[2] : (cnt[j] > 1 ? cnt[j] + ' × ' : '') + a[0]); });
   const protMin = Math.min(190, Math.round(1.8 * kg / 5) * 5);
   return { target, adds, less: target < D.day.kcal - 100, protMin, protMax: protMin + 20 };
 }
@@ -374,109 +370,107 @@ function coachLine() {
   const L = (D.coach || []).filter((c) => !(AMI && c[1])); if (!L.length) return '';
   return L[(diffDays('2026-01-01', todayISO()) % L.length + L.length) % L.length][0];
 }
-/* ===== Accueil : la semaine, le check-in du jour, à rattraper ===== */
-const KIND = { done: '✅', miss: '❌', unknown: '?', plan: '', catch: '🔁', fusion: '🔀', bonus: '⭐', recup: '🧘', rest: '😴' };
-function weekStrip(W, t) {
-  const L = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-  return '<div class="wstrip">' + W.days.map((Dy, i) => {
-    let txt = Dy.sids.map((s) => (sess(s) ? sess(s).short : s)).join('+');
-    if (Dy.kind === 'unknown') txt = ''; if (Dy.kind === 'rest') txt = 'repos';
-    return `<button class="wd k-${Dy.kind}${Dy.date === t ? ' today' : ''}${Dy.warn.length ? ' warn' : ''}" data-act="day" data-d="${Dy.date}"><i>${L[i]}</i><b>${+Dy.date.slice(8)}</b><small>${KIND[Dy.kind] ? KIND[Dy.kind] + ' ' : ''}${esc(txt)}</small></button>`;
-  }).join('') + '</div>';
-}
-function askBox(W) {
-  const u = W.days.filter((Dy) => Dy.kind === 'unknown'); if (!u.length) return '';
-  const names = u.map((Dy) => dayLong(Dy.date)); const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] : names[0];
-  return `<button class="askbox" data-act="day" data-d="${u[0].date}"><b>❓ ${esc(list.charAt(0).toUpperCase() + list.slice(1))} : tu t’es entraîné ?</b><span>Touche pour dire ce que tu as fait. Sinon la séance passe en « à rattraper ».</span></button>`;
-}
+/* ===== Accueil v5 : Aujourd'hui · Semaine · Mois (comme l'agenda StayClean). Chaque jour s'ouvre et se corrige. ===== */
+const KST = { done: ['✅', 'Fait', 'ok'], miss: ['❌', 'Pas fait', 'no'], unknown: ['❓', 'À renseigner', 'ask'], plan: ['⏳', 'Prévu', 'plan'], catch: ['🔁', 'Rattrapage', 'catch'], bonus: ['⭐', 'Bonus facultatif', 'bonus'], recup: ['😴', 'Repos', 'rest'], rest: ['😴', 'Repos', 'rest'] };
+const MOISF = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const UI5 = { wk: 0, mo: null };
+function weekOf(date) { return WK.plan({ date: todayISO(), week: WK.monday(date), entries: entries(), ck: S.ck }); }
+function dayOf(date) { const W = weekOf(date); return { W, D: W.days[WK.diff(W.monday, date)] }; }
+function longDate(d) { const x = new Date(d + 'T12:00:00'); return DL[x.getDay()].replace(/^./, (c) => c.toUpperCase()) + ' ' + x.getDate() + ' ' + MOISF[x.getMonth()]; }
+function chip(kind, today) { const k = KST[kind] || KST.rest; return `<span class="chip5 ${k[2]}">${k[0]} ${today && kind === 'plan' ? 'Aujourd’hui' : k[1]}</span>`; }
+function sessName(D) { return D.sids.length ? D.sids.map((x) => sess(x).emoji + ' ' + sess(x).name).join(' + ') : '😴 Repos'; }
 function warnHtml(w) { return w && w.length ? `<div class="qwarn">${w.map((x) => `<span>⚠️ ${esc(x)}</span>`).join('')}</div>` : ''; }
-function todayCard(W, t) {
-  const T = W.today; const A = S.active && S.active.date === t ? S.active : null;
-  const btns = (miss) => `<div class="qbtn"><button class="ok" data-act="ck-done">✅ Fait</button>${miss ? '<button class="no" data-act="ck-miss">❌ Pas fait</button>' : ''}<button data-act="ck-change">🔄 Changer</button></div>`;
-  if (T.kind === 'done') {
-    return `<div class="qtoday done"><small>AUJOURD’HUI</small><h2>✅ ${esc(T.sids.map((s) => sess(s).emoji + ' ' + sess(s).name).join(' + '))}</h2>
-      <div class="qbtn"><button data-act="open" data-sids="${T.sids.join(',')}">📝 Noter mes perfs</button><button data-act="day" data-d="${t}">Corriger</button></div></div>`;
+function seg() {
+  const v = S.prefs.view || 'jour';
+  return `<div class="seg5">${[['jour', 'Aujourd’hui'], ['semaine', 'Semaine'], ['mois', 'Mois']].map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-act="view" data-v="${k}">${l}</button>`).join('')}</div>`;
+}
+function dayBtns(d, D, big) {
+  const t = todayISO(); if (d > t) return `<div class="qbtn"><button data-act="d-change" data-d="${d}">🔄 Changer</button></div>`;
+  if (D.kind === 'done') return `<div class="qbtn"><button data-act="d-clear" data-d="${d}">↺ Annuler « fait »</button><button data-act="d-change" data-d="${d}">🔄 Autre séance faite</button></div>`;
+  return `<div class="qbtn${big ? '' : ' sm'}"><button class="ok" data-act="d-done" data-d="${d}">✅ Fait</button><button class="no${D.kind === 'miss' ? ' on' : ''}" data-act="d-miss" data-d="${d}">❌ Pas fait</button><button data-act="d-change" data-d="${d}">🔄 Changer</button></div>`;
+}
+function todayView() {
+  const t = todayISO(); const W = weekOf(t); const T = W.today; const A = S.active && S.active.date === t ? S.active : null;
+  let card;
+  if (T.sids.length && T.kind !== 'rest' && T.kind !== 'recup') {
+    const pl = plan(T.sids, t); const s = pl.s;
+    card = `<div class="tcard"><div class="tc1">${wg(s.pic)}<div><b>${esc(sessName(T))}</b>${chip(T.kind, true)}<small>${esc(metaOf(pl))}</small></div></div>${warnHtml(T.warn)}
+      ${T.kind === 'done' ? '' : `<button class="cta5" data-act="open" data-sids="${T.sids.join(',')}">${A ? '▶ Reprendre la séance' : '👀 Voir la séance'}</button>`}
+      ${T.kind === 'done' ? `<button class="cta5 ghost5" data-act="open" data-sids="${T.sids.join(',')}">📝 Noter mes perfs</button>` : ''}${dayBtns(t, T, true)}</div>`;
+  } else card = `<div class="tcard"><div class="tc1">${wg('walking')}<div><b>😴 Repos</b>${chip('rest')}<small>Récupère, dors 7 à 9 h.</small></div></div>${dayBtns(t, T, true)}</div>`;
+  const y = addDays(t, -1); const Y = dayOf(y).D;
+  const yCard = `<div class="ycard"><div class="yc1"><small>HIER · ${esc(longDate(y))}</small><b>${esc(sessName(Y))}</b>${chip(Y.kind)}</div>${Y.kind === 'rest' || Y.kind === 'recup' ? `<div class="qbtn sm"><button data-act="d-change" data-d="${y}">🔄 J’ai fait une séance</button></div>` : dayBtns(y, Y, false)}</div>`;
+  const unk = W.days.filter((D) => D.kind === 'unknown' && D.date !== y);
+  const ask = unk.length ? `<button class="ask5" data-act="view" data-v="semaine">❓ ${unk.length} jour${unk.length > 1 ? 's' : ''} à renseigner cette semaine (${unk.map((D) => dayName(D.date)).join(', ')}) → ouvrir la semaine</button>` : '';
+  const pills = WK.MAND.map((id) => `<span class="pill5${W.done.includes(id) ? ' ok' : ''}">${sess(id).emoji}<i>${esc(sess(id).short)}</i></span>`).join('');
+  const rest = W.left.map((id) => { const x = W.todo.find((z) => z.sid === id); const Dp = W.days.find((D) => D.sids.includes(id) && ['plan', 'catch'].includes(D.kind)); return `<span>${esc(sname(id))} · ${Dp ? (Dp.date === t ? 'aujourd’hui' : dayLong(Dp.date)) + (Dp.kind === 'catch' ? ' (rattrapage)' : '') : (x ? 'choisis un jour avec 🔄 Changer' : '')}</span>`; }).join('');
+  return `<h2 class="dtitle">${esc(longDate(t))}</h2>${card}${yCard}${ask}
+    <div class="wcard5"><div class="wc1"><b>Cette semaine</b><em>${W.count}/5${W.bonusDone ? ' · ⭐ bonus' : ''}</em></div><div class="pills5">${pills}</div>
+    ${W.left.length ? `<div class="rest5"><small>RESTE À FAIRE</small>${rest}</div>` : '<p class="ok5">✅ Semaine validée. Le bonus est facultatif.</p>'}</div>`;
+}
+function weekView() {
+  const t = todayISO(); const mon = WK.add(WK.monday(t), 7 * UI5.wk); const W = weekOf(mon);
+  const lbl = 'Semaine du ' + (+mon.slice(8)) + ' ' + MOIS[+mon.slice(5, 7) - 1] + ' au ' + (+WK.add(mon, 6).slice(8)) + ' ' + MOIS[+WK.add(mon, 6).slice(5, 7) - 1];
+  const rows = W.days.map((D) => `<button class="drow${D.date === t ? ' tdy' : ''}" data-act="day" data-d="${D.date}"><span class="dd"><i>${DN[WK.dow(D.date)]}</i><b>${+D.date.slice(8)}</b></span>
+    ${D.sids.length ? wg(sess(D.sids[0]).pic, 'sm') : '<span class="nopic"></span>'}<span class="dn">${esc(sessName(D))}${D.warn.length ? ' <i class="w">⚠️</i>' : ''}</span>${chip(D.kind, D.date === t)}</button>`).join('');
+  return `<div class="nav5"><button data-act="wk-nav" data-d="-1" aria-label="Semaine précédente">‹</button><button class="lbl" data-act="wk-nav" data-d="0">${esc(lbl)}${UI5.wk ? '<span>revenir à aujourd’hui</span>' : ''}</button><button data-act="wk-nav" data-d="1" aria-label="Semaine suivante">›</button></div>
+    <div class="dlist">${rows}</div><p class="sum5"><b>${W.count}/5</b> séances obligatoires${W.bonusDone ? ' · ⭐ bonus fait' : ''}. Touche un jour pour le voir ou le corriger.</p>`;
+}
+function monthView() {
+  const t = todayISO(); const mc = UI5.mo || { y: +t.slice(0, 4), m: +t.slice(5, 7) - 1 }; UI5.mo = mc;
+  const first = new Date(mc.y, mc.m, 1, 12); const start = (first.getDay() + 6) % 7; const n = new Date(mc.y, mc.m + 1, 0).getDate();
+  const ds = (k) => mc.y + '-' + String(mc.m + 1).padStart(2, '0') + '-' + String(k).padStart(2, '0');
+  const map = {}; let w = WK.monday(ds(1)); while (w <= ds(n)) { weekOf(w).days.forEach((D) => { map[D.date] = D; }); w = WK.add(w, 7); }
+  let cells = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => `<div class="mh5">${x}</div>`).join('');
+  const tot = Math.ceil((start + n) / 7) * 7; const st = { done: 0, miss: 0, unknown: 0 };
+  for (let i = 0; i < tot; i++) {
+    const k = i - start + 1; if (k < 1 || k > n) { cells += '<div class="md5 out"></div>'; continue; }
+    const d = ds(k); const D = map[d] || { kind: 'rest', sids: [] }; if (st[D.kind] != null && D.sids.some(WK.isMand)) st[D.kind]++;
+    const lab = D.sids.length ? sess(D.sids[0]).emoji : '';
+    cells += `<button class="md5 k-${D.kind}${d === t ? ' tdy' : ''}" data-act="day" data-d="${d}"><span>${k}</span><i class="dot5"></i><em>${D.kind === 'rest' || D.kind === 'recup' ? '' : lab}</em></button>`;
   }
-  if (T.kind === 'miss') {
-    return `<div class="qtoday miss"><small>AUJOURD’HUI</small><h2>❌ Pas fait</h2><p>${T.sids.length ? esc(sname(T.sids[0])) + ' passe en à rattraper.' : ''}</p>
-      <div class="qbtn"><button data-act="ck-undo">Annuler</button><button data-act="ck-change">🔄 Faire une autre séance</button></div></div>`;
-  }
-  if (T.kind === 'rest') return `<div class="qtoday rest"><small>AUJOURD’HUI</small><h2>😴 Repos</h2><div class="qbtn"><button data-act="ck-change">🔄 Faire une séance quand même</button></div></div>`;
-  const pl = plan(T.sids, t); const s = pl.s;
-  const tag = T.kind === 'catch' ? '🔁 À RATTRAPER' : (T.kind === 'fusion' ? '🔀 FUSION · version courte (force uniquement)' : (T.kind === 'bonus' ? '⭐ BONUS · facultatif' : (T.kind === 'recup' ? '🧘 RÉCUPÉRATION' : (T.swapped ? '🔄 SÉANCE CHANGÉE' : 'SÉANCE DU JOUR'))));
-  const name = T.sids.map((x) => sess(x).emoji + ' ' + sess(x).name).join(' + ');
-  return `<div class="qtoday ${s.cls}"><small>${tag}${pl.test ? ' · 🧪 SEMAINE TEST' : ''}</small><h2>${esc(name)}</h2><p>${esc(metaOf(pl))}</p>${warnHtml(T.warn)}
-    <button class="cta ${s.cls}" data-act="open" data-sids="${T.sids.join(',')}">${A ? '▶ REPRENDRE LA SÉANCE' : '👀 VOIR LA SÉANCE'}</button>
-    ${btns(['plan', 'catch', 'fusion'].includes(T.kind))}${T.swapped ? '<button class="link" data-act="ck-undo">Revenir à la séance prévue</button>' : ''}</div>`;
-}
-function todoBox(W, t) {
-  const L = W.todo; if (!L.length) return '';
-  return `<div class="qtodo"><b>🔁 À RATTRAPER</b>${L.map((x) => `<span>${esc(sname(x.sid))} → ${x.i == null ? '<em>plus de place cette semaine</em>' : (W.days[x.i].date === t ? 'aujourd’hui' : dayLong(W.days[x.i].date)) + (x.fused ? ' (fusion)' : '')}</span>`).join('')}</div>`;
-}
-function weekList(W, t) {
-  const where = (id) => W.days.find((x) => x.sids.includes(id) && !['unknown', 'miss', 'done'].includes(x.kind));
-  return '<div class="qlist">' + WK.MAND.concat(['B']).map((id) => {
-    const s = sess(id); const Dy = where(id); let st = ''; let cls = '';
-    if (W.done.includes(id)) { const dd = W.days.find((x) => x.kind === 'done' && x.sids.includes(id)); st = '✅ ' + (dd ? dayName(dd.date) : ''); cls = 'done'; }
-    else if (id === 'B') { st = W.bonusDone ? '⭐ fait' : (Dy ? '⭐ ' + dayName(Dy.date) : 'facultatif'); cls = 'bonus'; }
-    else if (Dy && Dy.kind !== 'unknown' && Dy.kind !== 'miss') { st = (Dy.kind === 'catch' ? '🔁 ' : (Dy.kind === 'fusion' ? '🔀 ' : '')) + (Dy.date === t ? 'aujourd’hui' : dayName(Dy.date)); cls = Dy.kind; }
-    else { st = '❌ manquée'; cls = 'miss'; }
-    return `<button class="qrow ${s.cls} ${cls}" data-act="preview" data-sid="${id}">${wg(s.pic)}<span><b>${esc(s.emoji + ' ' + s.name)}</b><small>${esc(id)}</small></span><em>${esc(st)}</em></button>`;
-  }).join('') + '</div>';
-}
-function levelCard() {
-  const L = lvl(); const row = lvlRow(L.n); const m = S.maxes || {}; const tw = isTestWeek();
-  return `<button class="lvlcard" data-act="maxes"><div><b>NIVEAU ${L.n} · ${esc(row.name.toUpperCase())}${tw ? ' · 🧪 TEST' : ''}</b><span>Semaine ${lvlWeek()}/${L.test} · tractions ${m.pl != null ? m.pl : '?'} · pompes ${m.pu != null ? m.pu : '?'} · dips ${m.dips != null ? m.dips : '?'} · course ${m.km != null ? kgTxt(m.km) + ' km' : '?'}</span>
-    <span>Niveau ${row.to} : ${row.pl} tractions · ${row.pu} pompes · ${row.dips} dips · ${kgTxt(row.km)} km · ${row.broad} cm (4 sur 5)</span></div><em>Mes chiffres</em></button>`;
+  const isNow = mc.y === +t.slice(0, 4) && mc.m === +t.slice(5, 7) - 1;
+  return `<div class="nav5"><button data-act="mo-nav" data-d="-1" aria-label="Mois précédent">‹</button><button class="lbl" data-act="mo-nav" data-d="0">${MOISF[mc.m].replace(/^./, (c) => c.toUpperCase())} ${mc.y}${isNow ? '' : '<span>revenir à aujourd’hui</span>'}</button><button data-act="mo-nav" data-d="1" aria-label="Mois suivant">›</button></div>
+    <div class="mgrid5">${cells}</div>
+    <div class="leg5"><span><i class="dot5 k-done"></i>Fait</span><span><i class="dot5 k-miss"></i>Pas fait</span><span><i class="dot5 k-unknown"></i>À renseigner</span><span><i class="dot5 k-plan"></i>Prévu</span></div>
+    <p class="sum5">${MOISF[mc.m].replace(/^./, (c) => c.toUpperCase())} : <b>${st.done}</b> séance${st.done > 1 ? 's' : ''} faite${st.done > 1 ? 's' : ''} · <b>${st.miss}</b> pas faite${st.miss > 1 ? 's' : ''}${st.unknown ? ` · <b>${st.unknown}</b> à renseigner` : ''}</p>`;
 }
 function renderHome() {
   const el = $('#tab-home'); const p = P();
-  if (!p) { el.innerHTML = `<div class="welcome">${anim('swing', 'hero')}<h1>LE CAMP</h1><p>5 séances par semaine.</p><button class="cta" data-act="profile">C’EST PARTI</button></div>`; return; }
-  const t = todayISO(); const W = wk(t);
-  const lw = lastWeight(); const n = nutrition();
-  el.innerHTML = `<div class="bh"><h1>SEMAINE ${weekNo()}</h1><span class="cnt"><b>${W.count}</b>/5${W.bonusDone ? ' ⭐' : ''}</span></div>
-    ${isRamadan(t) ? '<p class="ram">🌙 Ramadan : séance après la rupture du jeûne, intensité modérée.</p>' : ''}
-    ${weekStrip(W, t)}${askBox(W)}
-    ${todayCard(W, t)}
-    <p class="wmsg">${esc(weekMsg(W))}</p>
-    ${todoBox(W, t)}
-    <h3 class="qh">CETTE SEMAINE</h3>${weekList(W, t)}
-    ${levelCard()}
-    <p class="coach">${esc(coachLine())}</p>
-    <div class="minis"><button class="mini" data-act="tab" data-tab="weight">${IC.scale}<b>${lw ? kgTxt(lw.kg) : '—'}<small> kg</small></b></button>
-    <button class="mini" data-act="tab" data-tab="food">${IC.food}<b>${n.target.toLocaleString('fr-BE')}<small> kcal</small></b></button></div>`;
+  if (!p) { el.innerHTML = `<div class="welcome">${wg('running')}<h1>Mon Programme</h1><p>5 séances par semaine.</p><button class="cta5" data-act="profile">C’est parti</button></div>`; return; }
+  const v = S.prefs.view || 'jour'; const lw = lastWeight(); const n = nutrition();
+  el.innerHTML = `<div class="v5">${seg()}${v === 'semaine' ? weekView() : (v === 'mois' ? monthView() : todayView())}
+    ${v === 'jour' ? `${levelCard()}<div class="minis"><button class="mini" data-act="tab" data-tab="weight">${IC.scale}<b>${lw ? kgTxt(lw.kg) : '—'}<small> kg</small></b></button>
+    <button class="mini" data-act="tab" data-tab="food">${IC.food}<b>${n.target.toLocaleString('fr-BE')}<small> kcal</small></b></button></div>` : ''}</div>`;
 }
 function sheet(title, body) {
   $('#sheet').className = 'sheet sN' + (Player.on ? ' over' : '');
   $('#sheet').innerHTML = `<div class="sh flat"><button class="ib close" data-act="close" aria-label="Fermer">${IC.x}</button><h1>${esc(title)}</h1></div><div class="shb">${body}</div>`;
   openSheet();
 }
-/* Un jour : ce qui a été fait (cocher, annuler) ou « pas fait » ; un jour futur : ce qui est prévu. */
+/* Un jour, passé ou futur : ce qui était prévu, ce qui a été fait, et tout se corrige. */
 function daySheet(d) {
-  const t = todayISO(); const W = wk(t); const Dy = W.days.find((x) => x.date === d);
-  const title = (d === t ? 'Aujourd’hui' : dayLong(d).replace(/^./, (c) => c.toUpperCase())) + ' ' + dShort(d);
-  if (d > t) {
-    const body = Dy.sids.length ? `<p class="hint">${Dy.kind === 'catch' ? '🔁 À rattraper : ' : (Dy.kind === 'fusion' ? '🔀 Fusion (force uniquement) : ' : 'Prévu : ')}${esc(Dy.sids.map((s) => sess(s).emoji + ' ' + sess(s).name).join(' + '))}</p>${warnHtml(Dy.warn)}
-      <button class="ghost wide" data-act="open" data-sids="${Dy.sids.join(',')}" data-view="1">👀 Voir la séance</button>` : '<p class="hint">😴 Repos.</p>';
-    sheet(title, body); return;
-  }
-  const logs = doneLog().filter((e) => e.date === d);
-  const done = logs.map((e) => `<div class="dday on"><b>✅ ${esc((e.sids || [e.sid]).map((s) => sname(s)).join(' + '))}</b><button data-act="day-undo" data-id="${esc(e.id)}" data-d="${d}">Annuler</button></div>`).join('');
-  const others = WK.MAND.concat(['B']).filter((id) => !W.done.includes(id)).map((id) => `<button class="dday" data-act="day-mark" data-sid="${id}" data-d="${d}"><b>${esc(sess(id).emoji + ' ' + sess(id).name)}</b><span>${WK.isMand(id) ? 'cocher' : (id === 'R' ? 'récup' : '⭐ bonus')}</span></button>`).join('');
-  const ck = S.ck[d]; const tpl = WK.TPL[(WK.dow(d) + 6) % 7];
-  sheet(title, `<p class="hint">Qu’as-tu fait ${d === t ? 'aujourd’hui' : 'ce jour-là'} ? Touche la séance pour la cocher.</p>${done}${others}
-    ${logs.length ? '' : `<button class="ghost wide${ck && ck.st === 'miss' ? ' on' : ''}" data-act="day-miss" data-d="${d}" data-sid="${WK.isMand(tpl) ? tpl : ''}">${ck && ck.st === 'miss' ? '❌ Pas fait (noté) · annuler' : '❌ Pas fait ce jour-là'}</button>`}`);
+  const t = todayISO(); const { D } = dayOf(d);
+  const s0 = D.sids.length ? sess(D.sids[0]) : null;
+  const head = `<div class="tcard"><div class="tc1">${wg(s0 ? s0.pic : 'walking')}<div><b>${esc(sessName(D))}</b>${chip(D.kind, d === t)}${D.swapped ? '<small>Séance changée pour ce jour</small>' : ''}</div></div>${warnHtml(D.warn)}${dayBtns(d, D, true)}</div>`;
+  const view = s0 && D.kind !== 'rest' ? (d === t && D.kind !== 'done' ? `<button class="cta5" data-act="open" data-sids="${D.sids.join(',')}">👀 Voir la séance</button>` : `<button class="cta5 ghost5" data-act="preview" data-sid="${D.sids[0]}">👀 Voir le contenu de la séance</button>`) : '';
+  const tip = d < t && D.kind === 'unknown' ? '<p class="hint">Tu t’es entraîné ce jour-là ? Touche ✅ Fait (ou 🔄 si tu as fait une autre séance), sinon ❌ Pas fait.</p>' : '';
+  sheet(longDate(d), `${tip}${head}${view}`);
 }
-/* « Changer » : une autre séance de la semaine, avec les garde-fous */
-function changeSheet() {
-  const t = todayISO(); const W = wk(t); const opts = WK.options({ date: t, entries: entries(), ck: S.ck });
-  const cur = W.today.sids.map((s) => sname(s)).join(' + ');
-  const rows = opts.map((o) => {
-    const s = sess(o.sid);
-    return `<button class="dday${o.warn.length ? ' wr' : ''}" data-act="ck-swap" data-sid="${o.sid}"><b>${esc(s.emoji + ' ' + s.name)}</b><span>${WK.isMand(o.sid) ? 'obligatoire' : (o.sid === 'R' ? 'récup' : '⭐ bonus')}</span>
-      ${o.warn.length ? `<i>${o.warn.map((w) => '⚠️ ' + esc(w)).join('<br>')}${o.better ? '<br>👉 Mieux : ' + esc(dayLong(o.better)) : ''}</i>` : ''}</button>`;
-  }).join('');
-  sheet('CHANGER', `<p class="hint">${cur ? 'Prévu : ' + esc(cur) + '. Elle reste à rattraper dans la semaine.' : 'Choisis ta séance.'} Pas de morale : choisis ce que tu as envie de faire.</p>${rows}`);
+/* « Changer » : la séance prévue (ou faite) pour un jour donné */
+function changeSheet(d) {
+  d = d || todayISO(); const t = todayISO(); const { D } = dayOf(d);
+  const opts = WK.options({ date: t, day: d, entries: entries(), ck: S.ck });
+  const rows = opts.map((o) => { const s = sess(o.sid);
+    return `<button class="dday${o.warn.length ? ' wr' : ''}" data-act="d-swap" data-d="${d}" data-sid="${o.sid}"><b>${esc(s.emoji + ' ' + s.name)}</b><span>${WK.isMand(o.sid) ? 'obligatoire' : (o.sid === 'R' ? 'repos' : '⭐ bonus')}</span>
+      ${o.warn.length ? `<i>${o.warn.map((w) => '⚠️ ' + esc(w)).join('<br>')}${o.better ? '<br>👉 Mieux : ' + esc(dayLong(o.better)) : ''}</i>` : ''}</button>`; }).join('');
+  const back = D.swapped ? `<button class="ghost wide" data-act="d-unswap" data-d="${d}">↺ Revenir à la séance prévue (${esc(sname(WK.TPL[(WK.dow(d) + 6) % 7]))})</button>` : '';
+  sheet('Changer · ' + longDate(d), `<p class="hint">${D.kind === 'done' ? 'Quelle séance as-tu faite ce jour-là ?' : (d <= t ? 'Choisis la séance de ce jour. Celle qui était prévue reste à faire dans la semaine.' : 'Choisis la séance prévue ce jour-là.')}</p>${rows}${back}`);
+}
+function levelCard() {
+  const L = lvl(); const row = lvlRow(L.n); const m = S.maxes || {}; const tw = isTestWeek();
+  return `<button class="lvlcard" data-act="maxes"><div><b>NIVEAU ${L.n} · ${esc(row.name.toUpperCase())}${tw ? ' · 🧪 TEST' : ''}</b><span>Semaine ${lvlWeek()}/${L.test} · tractions ${m.pl != null ? m.pl : '?'} · pompes ${m.pu != null ? m.pu : '?'} · dips ${m.dips != null ? m.dips : '?'} · course ${m.km != null ? kgTxt(m.km) + ' km' : '?'}</span>
+    <span>Niveau ${row.to} : ${row.pl} tractions · ${row.pu} pompes · ${row.dips} dips · ${kgTxt(row.km)} km · ${row.broad} cm (4 sur 5)</span></div><em>Mes chiffres</em></button>`;
 }
 function previewSheet(sid) {
   const t = todayISO(); const s = sess(sid); const pl = plan([sid], t); const W = wk(t); const rows = [];
@@ -775,6 +769,28 @@ document.addEventListener('click', (ev) => {
     case 'wa-': waistDraft = Math.round((waistDraft - 0.5) * 10) / 10; renderWeight(); break;
     case 'wa+': waistDraft = Math.round((waistDraft + 0.5) * 10) / 10; renderWeight(); break;
     case 'save-wa': { const t = todayISO(); if (!(waistDraft > 40 && waistDraft < 250)) return; S.waist[t] = waistDraft; saveLocal(); renderWeight(); toast('Tour de taille enregistré'); break; }
+    /* v5 : vues et jours */
+    case 'view': S.prefs.view = b.dataset.v; if (b.dataset.v === 'semaine') UI5.wk = 0; saveLocal(); closeSheet(); render(); break;
+    case 'wk-nav': UI5.wk = +b.dataset.d === 0 ? 0 : UI5.wk + (+b.dataset.d); render(); break;
+    case 'mo-nav': { const dd = +b.dataset.d; if (!dd) UI5.mo = null; else { const mc = UI5.mo; let m = mc.m + dd, y = mc.y; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } UI5.mo = { y, m }; } render(); break; }
+    case 'd-done': { const d = b.dataset.d; const { D } = dayOf(d); const ids = D.sids.filter((x) => x !== 'R');
+      if (!ids.length) { changeSheet(d); break; }
+      const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid: ids[0], sids: ids, done: true, manual: true, at: Date.now() };
+      if (S.ck[d] && S.ck[d].st === 'miss') S.ck[d] = { st: '', at: Date.now() };
+      if (d === todayISO() && S.active && S.active.date === d) S.active = null;
+      closeSheet(); changed(true); toast('✅ ' + longDate(d) + ' : ' + ids.map((x) => sess(x).short).join(' + ') + ' fait'); break; }
+    case 'd-miss': { const d = b.dataset.d; const { D } = dayOf(d);
+      S.ck[d] = S.ck[d] && S.ck[d].st === 'miss' ? { st: '', at: Date.now() } : { st: 'miss', sid: D.sids[0] || '', at: Date.now() };
+      closeSheet(); changed(true); toast(S.ck[d].st ? '❌ Noté : pas fait, à rattraper' : 'Effacé'); break; }
+    case 'd-clear': { const d = b.dataset.d; doneLog().filter((e) => e.date === d).forEach((e) => { e.del = true; e.at = Date.now(); });
+      if (S.ck[d] && S.ck[d].st === 'miss') S.ck[d] = { st: '', at: Date.now() }; closeSheet(); changed(true); toast('↺ Effacé'); break; }
+    case 'd-change': changeSheet(b.dataset.d); break;
+    case 'd-swap': { const d = b.dataset.d; const sid = b.dataset.sid; const { D } = dayOf(d);
+      if (D.kind === 'done') { doneLog().filter((e) => e.date === d).forEach((e) => { e.del = true; e.at = Date.now(); });
+        if (sid !== 'R') { const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid, sids: [sid], done: true, manual: true, at: Date.now() }; } }
+      S.ck[d] = { st: 'swap', sid, at: Date.now() };
+      closeSheet(); changed(true); toast('🔄 ' + longDate(d) + ' : ' + sname(sid)); break; }
+    case 'd-unswap': { const d = b.dataset.d; S.ck[d] = { st: '', at: Date.now() }; closeSheet(); changed(true); break; }
     /* v4 : check-in du jour, jours, changer */
     case 'open': closeSheet(); startPlayer(b.dataset.sids.split(','), false); break;
     case 'preview': previewSheet(b.dataset.sid); break;
@@ -857,5 +873,5 @@ checkLevel();
 render(); summary();
 if (!S.profile) profileSheet();
 connect().then(() => { summary(); if (!Player.on) render(); });
-window.__SP = { lvl, longKm, runGoal, dampFor, get S() { return S; }, Acc, board, wk, weekMsg, daySheet, plan, nutrition, planKg, goalOf, avg3, kmWeek, pull, push, render, Player, startPlayer, drawPlayer, finish };
+window.__SP = { UI5, weekOf, dayOf, lvl, longKm, runGoal, dampFor, get S() { return S; }, Acc, board, wk, weekMsg, daySheet, plan, nutrition, planKg, goalOf, avg3, kmWeek, pull, push, render, Player, startPlayer, drawPlayer, finish };
 })();
