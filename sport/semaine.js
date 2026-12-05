@@ -42,7 +42,8 @@
   }
 
   /* o = { date: aujourd'hui, week: lundi de la semaine voulue (défaut : celle d'aujourd'hui), entries: [{date, sids}], ck: {date: {st, sid}} }
-     Jour passé non noté = « unknown » (à renseigner) ; « miss » seulement si Mohamed l'a dit.
+     v5.1 : jour passé non signalé = fait (« done », auto) à partir de o.start ; avant o.start = « none » ; « miss » seulement s'il l'a dit.
+     Le bonus (6e séance, facultatif) va le samedi ; s'il n'a pas été fait samedi, il passe au dimanche.
      Une séance pas encore faite est suggérée en rattrapage (« catch ») sur un jour libre à venir (samedi, dimanche, ou jour dont la
      séance est déjà faite), en respectant les garde-fous. Pas de fusion : s'il n'y a pas de jour libre, elle reste dans « todo » (i: null).
      Retourne { monday, days:[{date,i,tpl,planned,sids,kind,warn,swapped}], today, ti, done, count, bonusDone, todo, left, layout } */
@@ -54,15 +55,20 @@
     }
     const byDay = days.map(() => []);
     (o.entries || []).forEach((e) => { const i = diff(m, e.date); if (i >= 0 && i < 7 && e.date <= t) (e.sids || []).forEach((x) => { if (!byDay[i].includes(x)) byDay[i].push(x); }); });
-    const done = new Set([].concat(...byDay));
     const layout = days.map(() => []); const pend = [];
     for (const D of days) {
       const c = ck[D.date];
       if (byDay[D.i].length) { D.kind = 'done'; D.sids = byDay[D.i].slice(); layout[D.i] = D.sids.slice(); }
       else if (c && c.st === 'miss') { D.kind = 'miss'; D.sids = [c.sid || D.planned]; }
-      else if (D.i < ti) { if (isMand(D.planned)) { D.kind = 'unknown'; D.sids = [D.planned]; } else { D.kind = 'rest'; D.sids = []; } }
+      else if (D.i < ti) {
+        // v5.1 : un jour passé non signalé compte comme fait (Mohamed ne signale que ce qu'il n'a pas fait), à partir du début du suivi
+        if (o.start && D.date < o.start) { D.kind = 'none'; D.sids = []; D.excused = D.planned; }
+        else if (D.planned !== 'R') { D.kind = 'done'; D.auto = true; D.sids = [D.planned]; layout[D.i] = isMand(D.planned) ? [D.planned] : []; }
+        else { D.kind = 'rest'; D.sids = []; }
+      }
       else pend.push(D);
     }
+    const done = new Set([].concat(...days.filter((D) => D.kind === 'done').map((D) => D.sids), days.filter((D) => D.excused && D.excused !== 'R').map((D) => D.excused)));
     const left = MAND.filter((id) => !done.has(id)); const assigned = new Set(); const free = [];
     for (const D of pend) {
       const p = D.planned;
@@ -80,8 +86,8 @@
     const bonusDone = BONUS.some((b) => done.has(b)); let bonusPlaced = days.some((D) => D.kind === 'bonus');
     for (const i of fl) {
       const D = days[i];
-      if (D.tpl === 'R') { D.kind = 'recup'; D.sids = ['R']; }
-      else if (!bonusDone && !bonusPlaced) { D.kind = 'bonus'; D.sids = ['B']; bonusPlaced = true; }
+      if (!bonusDone && !bonusPlaced && (D.tpl === 'B' || !days.some((x) => x.i > D.i && x.tpl === 'B' && fl.includes(x.i)))) { D.kind = 'bonus'; D.sids = ['B']; bonusPlaced = true; }
+      else if (D.tpl === 'R') { D.kind = 'recup'; D.sids = ['R']; }
       else { D.kind = 'rest'; D.sids = []; }
     }
     for (const D of pend) if (['plan', 'catch'].includes(D.kind)) D.warn = guards(layout, D.i, D.sids);
@@ -92,9 +98,9 @@
   /* Séances possibles pour un jour (bouton « Changer »), avec avertissements et meilleur jour proposé. o.day = jour visé (défaut : aujourd'hui) */
   function options(o) {
     const P = plan(Object.assign({}, o, { week: monday(o.day || o.date) })); const di = diff(P.monday, o.day || o.date); const T = P.days[di]; const out = [];
-    const cand = MAND.filter((id) => !P.done.includes(id) || (T.kind === 'done' && T.sids.includes(id))).concat(P.bonusDone ? ['R'] : ['B', 'R']);
+    const cand = T.kind === 'done' || T.kind === 'miss' ? MAND.concat(['B', 'R']) : MAND.filter((id) => !P.done.includes(id)).concat(P.bonusDone ? ['R'] : ['B', 'R']);
     for (const sid of cand) {
-      if (T.sids.length === 1 && T.sids[0] === sid && T.kind !== 'done' && T.kind !== 'miss') continue;
+      if (T.sids.length === 1 && T.sids[0] === sid) continue;
       const lay = P.layout.map((x, i) => (i !== di ? x.filter((y) => y !== sid) : x.slice())); lay[di] = isMand(sid) ? [sid] : [];
       const warn = isMand(sid) ? guards(lay, di, [sid]) : [];
       let better = null;
