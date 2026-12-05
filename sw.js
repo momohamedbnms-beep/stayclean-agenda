@@ -1,5 +1,5 @@
-var V = "stayclean-agenda-cache-v64";
-/* v64 (03/12/2026) : MON PROGRAMME v4.1 — programme athlétique hybride (étude), illustrations Workout Guide, 103 → 86 kg. */
+var V = "stayclean-agenda-cache-v65";
+/* v65 (05/12/2026) : MON PROGRAMME v5 — thème clair (agenda StayClean), vues Aujourd’hui / Semaine / Mois, chaque jour modifiable, plus de fusion. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */
 /* v58 (23/11/2026) : MON PROGRAMME (sport.html, « Le Camp ») remplace la carte MES CALORIES ; lien ami « sport.html?ami=1 ». */
 /* v57 (12/11/2026) : section « Vidéos à publier » retirée à la demande de Mohamed. */

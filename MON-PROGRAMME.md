@@ -113,3 +113,16 @@ Refonte complète d'après sa fiche « PROMPT – Mon app de sport ». Remplace 
 - **Illustrations** : Workout Guide (Bryl Lim, d'après Everkinetic), CC BY-SA 4.0, 2 poses animées par exercice, copiées dans `sport/img/` (crédit dans la séance et `sport/img/ATTRIBUTION.md`). Le générateur lit `WG_ASSETS` (par défaut un clone de github.com/bryllim/workout-guide dans /tmp/wg/repo) et garde les fichiers déjà copiés.
 - **Migration** (`prefs.v41`) : profil corrigé, codes de séance de la v4 du matin convertis (S1 tirage → S2, S2 course → S4, S4 poussée → S1), anciens codes J1…J6 aussi ; charges remises à zéro (exercices différents).
 - Tests : `python3 tests/sport/test_sport.py` (41) et `node tests/sport/test_semaine.js` (12).
+
+## v5 : suivi clair, thème calme (05/12/2026)
+
+Demande : les couleurs fatiguaient les yeux, l'aperçu de la semaine était incompréhensible (« plus de place cette semaine », fusions, « manquée » pour des jours jamais notés), et il fallait voir et corriger hier. Modèle demandé : l'agenda StayClean (vues jour / semaine / mois).
+- **Thème clair** repris de l'agenda StayClean : fond #F4F9FD, cartes blanches, texte #0F2233, accent bleu #3D96D6 ; vert doux = fait, rouge doux = pas fait, orange = à renseigner. Plus d'Anton ni de violet / rose. Dessins Workout Guide passés en trait foncé (filtre CSS) sur fond pâle.
+- **Onglet Séances = Aujourd'hui · Semaine · Mois** (`S.prefs.view`) :
+  - Aujourd'hui : séance du jour (Voir / ✅ Fait / ❌ Pas fait / 🔄 Changer), **Hier** avec les mêmes boutons, jours à renseigner, semaine en 5 pastilles et « Reste à faire ».
+  - Semaine : 7 jours en liste avec statut, flèches vers les semaines passées et futures.
+  - Mois : calendrier avec pastille par jour, légende, bilan du mois.
+- **Fiche jour** (n'importe quel jour) : séance prévue ou faite, Fait / Pas fait / Annuler / Changer (pour un jour passé : « autre séance faite »), voir le contenu.
+- **Moteur** (`semaine.js`) : semaine quelconque (`week`), jour passé non noté = « à renseigner », « pas fait » seulement s'il l'a dit, séance changée possible n'importe quel jour, **plus de fusion** ; une séance restante est suggérée en rattrapage sur un jour libre (samedi, dimanche, jour libéré), en respectant les garde-fous ; sinon elle reste dans « Reste à faire ».
+- Assiette : les compléments se cumulent au lieu de se répéter.
+- Tests : `python3 tests/sport/test_sport.py` (48) et `node tests/sport/test_semaine.js` (15).
