@@ -126,3 +126,14 @@ Demande : les couleurs fatiguaient les yeux, l'aperçu de la semaine était inco
 - **Moteur** (`semaine.js`) : semaine quelconque (`week`), jour passé non noté = « à renseigner », « pas fait » seulement s'il l'a dit, séance changée possible n'importe quel jour, **plus de fusion** ; une séance restante est suggérée en rattrapage sur un jour libre (samedi, dimanche, jour libéré), en respectant les garde-fous ; sinon elle reste dans « Reste à faire ».
 - Assiette : les compléments se cumulent au lieu de se répéter.
 - Tests : `python3 tests/sport/test_sport.py` (48) et `node tests/sport/test_semaine.js` (15).
+
+## v5.1 : « fait » par défaut, saisie rapide (05/12/2026)
+
+- **Jour passé = fait par défaut** (`semaine.js`, `start` = début du suivi, `prefs.trackFrom`, 1er décembre 2026) : Mohamed ne signale que le « pas fait ». Plus aucun « à renseigner ». Avant le début du suivi : rien (« none »), sans rattrapage. Fiche d'un jour passé : « compté fait automatiquement », boutons ❌ Pas fait / 🔄 Autre séance ; un jour « pas fait » : ↺ Finalement fait.
+- **Bonus** (6e séance, facultatif) le samedi ; pas fait samedi → proposé dimanche. Les 5 obligatoires comptent seules dans X/5.
+- **Corriger un jour fait** : toutes les séances sont proposées (« autre séance faite ce jour-là »).
+- **Saisie des perfs** seulement sur les exercices suivis ⭐ (par défaut : dips, pompes en déficit, développé incliné, tractions, australiennes, rowing haltère, presse, fentes bulgares ; « ☆ Suivre » / « retirer » sur chaque carte, `prefs.track`). Une case par série, déjà réglée sur l'objectif : une touche après la série, −/+ seulement si différent, « + » pour une série de plus. Charge préremplie avec la dernière. Les autres exercices : une simple case.
+- **Rien ne se perd** : les séries sont gardées à chaque touche ; une séance pas terminée est enregistrée au démarrage suivant (`savePerf`). Évolution des 4 dernières séances affichée (`S.hist`, synchronisée).
+- **Objectifs de départ calés sur le niveau** (« Mes chiffres ») : 70 % du max aux dips et aux pompes, tractions en clusters dès 4 tractions ; sans chiffre : « séries propres, note-les », jamais un nombre inventé.
+- **Dessins visibles sur iPhone** : trait recoloré dans les fichiers (le filtre CSS ne s'affichait pas sur Safari) ; crédit CC BY-SA mis à jour (« couleur modifiée »).
+- Tests : `python3 tests/sport/test_sport.py` (51) et `node tests/sport/test_semaine.js` (17).

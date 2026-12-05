@@ -17,9 +17,9 @@ t('jeudi, lundi-mardi-mercredi faits : 3/5, aujourd’hui S2', () => {
   const P = W.plan({ date: '2026-12-10', entries: E(['2026-12-07', 'S3'], ['2026-12-08', 'S1'], ['2026-12-09', 'S4']) });
   assert.strictEqual(P.count, 3); assert.deepStrictEqual(P.today.sids, ['S2']);
 });
-t('mercredi non renseigné : S4 rattrapée dimanche (pas collée à la sortie longue du vendredi)', () => {
+t('mercredi non signalé : compté comme fait (v5.1)', () => {
   const P = W.plan({ date: '2026-12-10', entries: E(['2026-12-07', 'S3'], ['2026-12-08', 'S1']) });
-  assert.strictEqual(kinds(P), 'done:S3 done:S1 unknown:S4 plan:S2 plan:S5 bonus:B catch:S4');
+  assert.strictEqual(kinds(P), 'done:S3 done:S1 done:S4 plan:S2 plan:S5 bonus:B recup:R'); assert.ok(P.days[2].auto); assert.strictEqual(P.count, 3);
 });
 t('« pas fait » : la séance passe en à rattraper', () => {
   const P = W.plan({ date: '2026-12-08', entries: E(['2026-12-07', 'S3']), ck: { '2026-12-08': { st: 'miss', sid: 'S1' } } });
@@ -30,18 +30,25 @@ t('« changer » : S2 aujourd’hui (mardi) à la place de S1, S1 replacée', ()
   assert.deepStrictEqual(P.today.sids, ['S2']); assert.ok(P.todo.some((x) => x.sid === 'S1' && x.i != null));
 });
 t('samedi, deux séances en retard : rattrapages proposés samedi et dimanche, pas de fusion', () => {
-  const P = W.plan({ date: '2026-12-12', entries: E(['2026-12-07', 'S3'], ['2026-12-08', 'S1'], ['2026-12-11', 'S5']) });
-  assert.deepStrictEqual(P.today.sids, ['S2']); assert.deepStrictEqual(P.days[6].sids, ['S4']);
+  const P = W.plan({ date: '2026-12-12', entries: [], ck: { '2026-12-09': { st: 'miss', sid: 'S4' }, '2026-12-10': { st: 'miss', sid: 'S2' } } });
+  assert.deepStrictEqual(P.today.sids.concat(P.days[6].sids).sort(), ['S2', 'S4']);
   assert.ok(!P.days.some((D) => D.kind === 'fusion'));
 });
-t('dimanche, rien de fait : un seul rattrapage proposé, le reste dans « reste à faire »', () => {
+t('dimanche, toute la semaine non signalée : 5/5 et bonus compté', () => {
   const P = W.plan({ date: '2026-12-13', entries: [] });
-  assert.strictEqual(P.today.kind, 'catch'); assert.strictEqual(P.todo.filter((x) => x.i == null).length, 4);
-  assert.ok(P.days.slice(0, 6).every((D) => D.kind === 'unknown' || D.kind === 'rest'), 'jours passés non notés = à renseigner');
+  assert.strictEqual(P.count, 5); assert.ok(P.bonusDone); assert.strictEqual(P.today.kind, 'recup');
 });
-t('semaine passée : jours non notés « à renseigner », jours notés gardés', () => {
+t('bonus pas fait samedi : il passe au dimanche', () => {
+  const P = W.plan({ date: '2026-12-13', entries: [], ck: { '2026-12-12': { st: 'miss', sid: 'B' } } });
+  assert.strictEqual(P.today.kind, 'bonus'); assert.strictEqual(P.count, 5);
+});
+t('avant le début du suivi (1er décembre) : rien à faire ni à rattraper', () => {
+  const P = W.plan({ date: '2026-12-05', start: '2026-12-01', entries: [] });
+  assert.strictEqual(P.days[0].kind, 'none'); assert.strictEqual(P.count, 5); assert.strictEqual(P.todo.length, 0);
+});
+t('semaine passée : jours non signalés comptés faits, « pas fait » gardé', () => {
   const P = W.plan({ date: '2026-12-16', week: '2026-12-07', entries: E(['2026-12-07', 'S3']), ck: { '2026-12-08': { st: 'miss' } } });
-  assert.strictEqual(P.days[0].kind, 'done'); assert.strictEqual(P.days[1].kind, 'miss'); assert.strictEqual(P.days[2].kind, 'unknown'); assert.strictEqual(P.today, null);
+  assert.strictEqual(P.days[0].kind, 'done'); assert.strictEqual(P.days[1].kind, 'miss'); assert.strictEqual(P.days[2].kind, 'done'); assert.ok(P.days[2].auto); assert.strictEqual(P.today, null);
 });
 t('semaine future : tout est prévu selon la semaine type', () => {
   const P = W.plan({ date: '2026-12-05', week: '2026-12-14', entries: [] });
@@ -52,8 +59,8 @@ t('séance changée un jour passé (hier) : le jour garde la séance choisie', (
   assert.strictEqual(P.days[4].kind, 'done'); assert.deepStrictEqual(P.days[4].sids, ['S2']);
 });
 t('bonus fait : ne compte pas dans les 5', () => {
-  const P = W.plan({ date: '2026-12-12', entries: E(['2026-12-07', 'S3'], ['2026-12-12', 'B']) });
-  assert.strictEqual(P.count, 1); assert.ok(P.bonusDone);
+  const P = W.plan({ date: '2026-12-07', entries: E(['2026-12-07', 'B']) });
+  assert.strictEqual(P.count, 0); assert.ok(P.bonusDone);
 });
 t('garde-fou : jambes collées à la course → frein de fatigue', () => {
   assert.ok(W.guards([[], [], [], [], ['S3'], ['S5'], []], 4, ['S3']).some((w) => /frein de fatigue/.test(w)));
@@ -69,6 +76,6 @@ t('changer : avertissement pour S5 le lendemain des jambes, bonus proposé', () 
 });
 t('bilan d’une semaine passée', () => {
   const r = W.summary(E(['2026-11-30', 'S3'], ['2026-12-02', 'S1'], ['2026-12-05', 'B']), '2026-11-30');
-  assert.strictEqual(r.count, 2); assert.deepStrictEqual(r.missed, ['S1', 'S2', 'S4', 'S5'].filter((x) => x !== 'S1')); assert.ok(r.bonus);
+  assert.strictEqual(r.count, 2); assert.ok(r.bonus);
 });
 console.log('\n' + n + ' tests OK');

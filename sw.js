@@ -1,5 +1,5 @@
-var V = "stayclean-agenda-cache-v65";
-/* v65 (05/12/2026) : MON PROGRAMME v5 — thème clair (agenda StayClean), vues Aujourd’hui / Semaine / Mois, chaque jour modifiable, plus de fusion. */
+var V = "stayclean-agenda-cache-v66";
+/* v66 (05/12/2026) : MON PROGRAMME v5.1 — jours passés comptés faits par défaut, bonus reporté au dimanche, saisie des séries en un geste sur les exercices suivis, dessins visibles sur iPhone. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */
 /* v58 (23/11/2026) : MON PROGRAMME (sport.html, « Le Camp ») remplace la carte MES CALORIES ; lien ami « sport.html?ami=1 ». */
 /* v57 (12/11/2026) : section « Vidéos à publier » retirée à la demande de Mohamed. */

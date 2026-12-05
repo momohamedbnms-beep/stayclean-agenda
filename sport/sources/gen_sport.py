@@ -179,7 +179,10 @@ for slug in sorted(WG):
     n = 0
     for fno in (1, 2):
         src = os.path.join(WGSRC, slug, "frame-%d.svg" % fno); dst = os.path.join(IMG, "%s-%d.svg" % (slug, fno))
-        if os.path.exists(src): shutil.copy(src, dst); n += 1
+        if os.path.exists(src):
+            # v5.1 : trait bleu nuit dans le fichier (le filtre CSS ne s'affiche pas sur iPhone)
+            svg = open(src, encoding="utf-8").read().replace('fill="#fff"', 'fill="#23405A"').replace('fill="#ffffff"', 'fill="#23405A"').replace('fill="white"', 'fill="#23405A"')
+            open(dst, "w", encoding="utf-8").write(svg); n += 1
         elif os.path.exists(dst): n += 1
     if not n: raise SystemExit("dessin manquant : " + slug)
     wgf[slug] = n
