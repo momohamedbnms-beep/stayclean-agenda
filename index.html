@@ -85,6 +85,19 @@ main{padding:16px 20px 100px}
 .full{background:var(--nuit);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:4px}
 .rdv{display:block;width:100%;text-align:left;margin-top:8px;background:var(--fond);border:1px solid var(--bordure);border-radius:12px;padding:10px 12px;overflow:hidden}
 .rdv:active{opacity:.7}
+/* 11/12/2026 : repassage = autre couleur (orange) */
+.rdv.rp,.bigrdv.rp{background:#FFF4E5;border:1.5px solid #F5B76B}
+.tag.rpt{background:#FDE7C8;color:#9A4A00;font-weight:700}
+.tag.crt{background:#E8EEFF;color:#3046A8;font-weight:700}
+.mday .dts i.rp{background:#F08A00}
+.paieseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.paieseg button{padding:10px 4px;border-radius:12px;font-size:13px;font-weight:700;border:1.5px solid var(--bordure);background:#fff;color:var(--nuit)}
+.paieseg button.on{border-color:#059669;background:#ECFDF5;color:#047857}
+.revsplit .rl{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--bordure)}
+.revsplit .rl:first-of-type{border-top:0}
+.revsplit .rl span{font-size:14px;font-weight:700}
+.revsplit .rl small{display:block;font-size:12px;font-weight:500;color:var(--gris)}
+.revsplit .rl b{font-size:18px}
 .rdv .l1{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
 .rdv .cl{display:block;font-size:14px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rdv .pr{display:block;font-size:12px;color:var(--gris);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -882,6 +895,12 @@ function placeBooking(parsed, bookings, settings) {
   var tStr = todayStr();
   function activeOn(d) { return bookings.filter(function (b) { return b.statut !== "annule" && b.date === d; }); }
   var dur = computeDuration(parsed.prestations, settings);
+  /* 11/12/2026 : un repassage est posé exactement au jour et à l'heure choisis (1 h), sans maximum par jour */
+  if (parsed.repassage) {
+    var dRp = parsed.date || addDaysStr(tStr, 1);
+    var hRp = parsed.heure || (parsed.creneau === "matin" ? settings.morningStart : settings.afternoonStart) || "10:00";
+    return { date: dRp, heure: hRp, dur: 60, shiftedDay: false, shiftedTime: false, dateOrigine: dRp, passe: dRp < tStr };
+  }
 
   /* 9/11/2026 : date passée = intervention oubliée (rattrapage). On la garde exactement à la date
      et l'heure données, sans la décaler ni appliquer le maximum par jour : elle compte dans le
@@ -939,6 +958,17 @@ function placeBooking(parsed, bookings, settings) {
   }
   return { date: date, heure: heure, dur: dur, shiftedDay: shiftedDay, shiftedTime: shiftedTime, dateOrigine: parsed.date };
 }
+
+/* 11/12/2026 : paiement hors cash = facture (TVA), carte prévue, ou payé autrement qu'en cash.
+   Un repassage ne se paie pas : jamais de « paiement en espèces » dans ses messages. */
+function bkHorsCash(b) {
+  if (!b) return false;
+  if (b.repassage) return true;
+  if (b.facture) return true;
+  if (b.pay && b.pay.statut === "paye" && b.pay.moyen) return b.pay.moyen !== "cash";
+  return b.paiementPrevu === "carte";
+}
+function bkModePaie(b) { return b.facture ? "facture" : (bkHorsCash(b) ? "carte" : "cash"); }
 
 function caActif(bookings) {
   return bookings.filter(function (b) { return b.statut !== "annule"; })
@@ -1190,7 +1220,7 @@ function buildBooking(parsed, placed) {
   if (!parsed.client) manquants.push("client");
   if (!parsed.telephone) manquants.push("téléphone");
   if (!parsed.adresse) manquants.push("adresse");
-  if (parsed.total == null) manquants.push("montant");
+  if (parsed.total == null && !parsed.repassage) manquants.push("montant");
   if (!parsed.date) manquants.push("date");
   return {
     booking: {
@@ -1206,7 +1236,10 @@ function buildBooking(parsed, placed) {
       facture: parsed.facture === true,
       remarques: parsed.remarques || "",
       statut: placed.passe ? "termine" : "confirme",
-      rattrapage: placed.passe ? true : undefined,
+      rattrapage: placed.passe && !parsed.repassage ? true : undefined,
+      repassage: parsed.repassage ? true : undefined,
+      repassageDe: parsed.repassageDe || undefined,
+      paiementPrevu: parsed.paiementPrevu || undefined,
       incomplet: manquants,
       creeLe: todayStr()
     },
@@ -1299,6 +1332,37 @@ function keyErrMsg() {
     : "Ajoute d'abord ta clé Gemini (gratuite) dans Réglages.";
 }
 
+/* 11/12/2026 : clients déjà enregistrés (dernier RDV de chacun) pour remplir téléphone et adresse */
+function clientsConnus() {
+  var m = {};
+  (DB.bookings || []).forEach(function (b) {
+    var n = String(b.client || "").trim();
+    if (!n || n === "À COMPLÉTER" || b.deleted) return;
+    var k = n.toLowerCase();
+    if (!m[k] || String(b.date || "") > String(m[k].date || "")) m[k] = b;
+  });
+  return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+}
+function clientsDatalist() {
+  return '<datalist id="m-clients">' + clientsConnus().slice(0, 300).map(function (b) {
+    return '<option value="' + esc(b.client) + '">' + esc((b.adresse || "") + (b.telephone ? " · " + b.telephone : "")) + "</option>";
+  }).join("") + "</datalist>";
+}
+document.addEventListener("input", function (e) {
+  if (!e.target || e.target.id !== "m-client") return;
+  var k = String(e.target.value || "").trim().toLowerCase(); if (!k) return;
+  var b = clientsConnus().filter(function (x) { return String(x.client).trim().toLowerCase() === k; })[0];
+  if (!b) return;
+  var t = document.getElementById("m-tel"), a = document.getElementById("m-adr");
+  if (t && !t.value && b.telephone) t.value = b.telephone;
+  if (a && !a.value && b.adresse) a.value = b.adresse;
+});
+document.addEventListener("change", function (e) {
+  if (!e.target || e.target.id !== "m-rep") return;
+  var tot = document.getElementById("m-total"), pr = document.getElementById("m-presta");
+  if (e.target.checked) { if (tot) tot.value = "0"; if (pr && !pr.value) pr.value = "Repassage"; }
+});
+
 function handleManuel() {
   function v(id) { var el = document.getElementById(id); return el ? el.value : ""; }
   var parsed = {
@@ -1310,10 +1374,18 @@ function handleManuel() {
     heure: v("m-heure") || null,
     prestations: v("m-presta") ? [{ nom: v("m-presta"), prix: v("m-total") ? Number(v("m-total")) : null }] : [],
     total: v("m-total") ? Number(v("m-total")) : null,
-    facture: document.getElementById("m-fac") ? document.getElementById("m-fac").checked : false,
+    facture: v("m-paie") === "facture",
+    paiementPrevu: v("m-paie") === "carte" ? "carte" : null,
+    repassage: !!(document.getElementById("m-rep") && document.getElementById("m-rep").checked),
+    repassageDe: ui.repassageDe || null,
     remarques: v("m-rem") || null
   };
-  ui.showManuel = false; ui.manuelDate = null;
+  if (parsed.repassage) {
+    parsed.total = 0; parsed.facture = false; parsed.paiementPrevu = null;
+    if (!parsed.prestations.length) parsed.prestations = [{ nom: "Repassage", prix: 0 }];
+    else parsed.prestations[0].prix = 0;
+  }
+  ui.showManuel = false; ui.manuelDate = null; ui.repassageDe = null;
   commitReservations([parsed]);
   renderAll();
 }
@@ -1759,7 +1831,7 @@ function confirmationText(bk) {
   if (presta) L.push("🧽 " + presta);
   if (bk.total) L.push("💶 " + euro(bk.total));
   /* 2/12/2026 : sans TVA / sans facture → petit rappel, paiement en espèces */
-  if (!bk.facture) { L.push(""); L.push("PS : le paiement se fait en espèces 💶, après l’intervention."); }
+  if (!bkHorsCash(bk)) { L.push(""); L.push("PS : le paiement se fait en espèces 💶, après l’intervention."); }
   L.push("");
   L.push("À très bientôt !");
   L.push("L’équipe StayClean 🚿✨");
@@ -4661,7 +4733,7 @@ function msgVeille(b) {
   var t = bonjour + " 👋\n\nC'est StayClean. Je reviens vers vous pour confirmer le nettoyage prévu demain, " + jour + (h ? " à " + h : "") +
     ". Est-ce que c'est toujours OK pour vous ?";
   /* 17/11 : seulement sans facture — paiement en espèces, dit avec l'émoji 💶 */
-  if (!b.facture) t += "\n\nPetite information : le paiement se fait uniquement en espèces 💶, le jour même après le nettoyage.";
+  if (!bkHorsCash(b)) t += "\n\nPetite information : le paiement se fait uniquement en espèces 💶, le jour même après le nettoyage.";
   t += "\n\nMerci et à demain !\nStayClean";
   return t;
 }
@@ -4683,7 +4755,7 @@ function veilleHtml() {
     var lien = tel ? "https://wa.me/" + tel + "?text=" + encodeURIComponent(m)
       : ml ? "mailto:" + ml + "?subject=" + encodeURIComponent("Confirmation de votre nettoyage de demain") + "&body=" + encodeURIComponent(m) : "";
     h += '<div class="vrow"><div><b>' + esc(String(b.heure || "").slice(0, 5)) + " · " + esc(b.client || "Client") + "</b><small>" +
-      (b.facture ? "Avec facture · confirmation simple" : "Sans facture · paiement en espèces") +
+      (b.repassage ? "🔁 Repassage" : b.facture ? "Avec facture · confirmation simple" : bkHorsCash(b) ? "💳 Carte · confirmation simple" : "Sans facture · paiement en espèces") +
       (tel ? "" : ml ? " · pas de numéro : à confirmer par mail" : " · ⚠️ ni numéro ni mail") + "</small></div>" +
       (lien ? '<a class="vbtn' + (ml ? " mail" : "") + '" href="' + esc(lien) + '"' + (tel ? ' target="_blank" rel="noopener"' : "") + ">" + (tel ? "WhatsApp" : "Par mail") + "</a>" : "") +
       '<button class="vbtn vcopie" data-act="veille-copier" data-id="' + esc(b.id) + '">Copier</button></div>';
@@ -4763,12 +4835,14 @@ function renderPlanningJour(st) {
   if (!dayB.length && !dayT.length) h += '<p class="libre" style="text-align:center;margin-top:28px;font-size:13px">Journ\u00e9e libre</p>';
   dayB.forEach(function (b) {
     var fin = fromMin(Math.min(toMin(b.heure) + (b.durationMin || 120), 1439));
-    h += '<button class="bigrdv" data-act="detail" data-id="' + b.id + '">' +
+    h += '<button class="bigrdv' + (b.repassage ? " rp" : "") + '" data-act="detail" data-id="' + b.id + '">' +
       '<span class="hr"><span class="hh tnum">' + esc(b.heure) + " – " + fin + '</span><span class="mt tnum"' + (b.statut === "termine" ? ' style="color:var(--bleu)"' : "") + ">" + euro(b.total) + "</span></span>" +
       '<span class="cl">' + esc(b.client) + "</span>" +
       '<span class="pr">' + esc(b.prestations.map(function (p) { return p.nom; }).join(" + ") || "Prestation \u00e0 pr\u00e9ciser") + "</span>" +
       (b.adresse ? '<span class="ad">📍 ' + esc(b.adresse) + "</span>" : "");
     var tags = "";
+    if (b.repassage) tags += '<span class="tag rpt">🔁 Repassage</span>';
+    else if (!b.facture && bkHorsCash(b)) tags += '<span class="tag crt">💳 Carte</span>';
     if (b.source === "site") tags += '<span class="tag site">🌐 R\u00e9serv\u00e9 sur le site</span>';
     if (b.statut === "termine") tags += '<span class="tag done">✓ Termin\u00e9</span>';
     if (b.incomplet && b.incomplet.length) tags += '<span class="tag todo">\u00c0 compl\u00e9ter</span>';
@@ -4825,7 +4899,7 @@ function renderPlanningMois(st) {
     if (cgM) h += '<span style="font-size:9px;font-weight:800">\u26d4</span>';
     else {
       h += '<span class="dts">';
-      for (var k = 0; k < Math.min(dayB.length, 3); k++) h += "<i></i>";
+      for (var k = 0; k < Math.min(dayB.length, 3); k++) h += (dayB[k] && dayB[k].repassage ? '<i class="rp"></i>' : "<i></i>");
       h += "</span>";
       if (sum > 0) h += '<span class="amt tnum">' + sum + "\u20ac</span>";
     }
@@ -4885,11 +4959,13 @@ function renderPlanningSemaine(st) {
     h += "</div>";
     if (cg) h += '<div class="cgline' + (cg.type === "travail" ? " wk" : "") + '"><span>' + congeIcone(cg) + " " + esc(cg.motif) + '</span><button data-act="cg-del" data-id="' + cg.id + '">Débloquer</button></div>';
     dayB.forEach(function (x) {
-      h += '<button class="rdv" data-act="detail" data-id="' + x.id + '">' +
+      h += '<button class="rdv' + (x.repassage ? " rp" : "") + '" data-act="detail" data-id="' + x.id + '">' +
         '<span class="l1"><span class="tnum">' + esc(x.heure) + '</span><span class="tnum"' + (x.statut === "termine" ? ' style="color:var(--bleu)"' : "") + ">" + euro(x.total) + "</span></span>" +
         '<span class="cl">' + esc(x.client) + "</span>" +
         '<span class="pr">' + esc(x.prestations.map(function (p) { return p.nom; }).join(" + ") || "Prestation à préciser") + "</span>";
       var tags = "";
+      if (x.repassage) tags += '<span class="tag rpt">🔁 Repassage</span>';
+      else if (!x.facture && bkHorsCash(x)) tags += '<span class="tag crt">💳 Carte</span>';
       if (x.source === "site") tags += '<span class="tag site">🌐 Site</span>';
       if (confs.indexOf(x) !== -1) tags += '<span class="tag conflit">⚠ Chevauche le RDV précédent</span>';
       if (x.statut === "termine") tags += '<span class="tag done">✓ Terminé</span>';
@@ -5168,7 +5244,11 @@ function periodStats(r) {
     .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
   var aVenir = sum(active.filter(function (b) { return b.date > tStr || (b.date === tStr && b.statut !== "termine"); }));
   var dCorr = caDeltaPlage(r.s, r.e), caTot = sum(active) + dCorr;
-  return { ca: caTot, corr: dCorr, nb: active.length, panier: active.length ? caTot / active.length : 0, aVenir: aVenir, bars: bars, parJour: parJour, repartition: repartition, annules: annul, caAnnule: sum(annul) };
+  /* 11/12/2026 : carte & facture (TVA) d'un côté, le reste = cash */
+  var horsCash = active.filter(function (b) { return !b.repassage && bkHorsCash(b); });
+  var nbInterv = active.filter(function (b) { return !b.repassage; }).length;
+  var caCarte = sum(horsCash);
+  return { ca: caTot, corr: dCorr, nb: nbInterv, panier: nbInterv ? caTot / nbInterv : 0, carte: caCarte, nbCarte: horsCash.length, cash: caTot - caCarte, nbCash: nbInterv - horsCash.length, nbRep: active.length - nbInterv, aVenir: aVenir, bars: bars, parJour: parJour, repartition: repartition, annules: annul, caAnnule: sum(annul) };
 }
 
 /* Records de tous les temps : meilleur jour / semaine / mois */
@@ -5256,6 +5336,11 @@ function renderRevenus() {
   }
   h += '<section class="card hero"><p class="k">Chiffre d\u2019affaires</p><p class="v grad tnum">' + euro(p.ca) + '</p>' +
     '<p class="s">' + p.nb + " intervention" + (p.nb > 1 ? "s" : "") + (p.nb ? " \u00b7 panier " + euro(p.panier) : "") + (p.aVenir > 0 ? " \u00b7 dont " + euro(p.aVenir) + " \u00e0 venir" : "") + deltaHtml + "</p>" + caCorrHtml(period, r) + "</section>";
+  h += '<section class="card sec revsplit"><p class="k">💳 Carte & facture · 💶 Cash</p>' +
+    '<div class="rl"><span>💳 Carte & facture (TVA)<small>' + p.nbCarte + " intervention" + (p.nbCarte > 1 ? "s" : "") + '</small></span><b class="tnum">' + euro(p.carte) + "</b></div>" +
+    '<div class="rl"><span>💶 Cash<small>' + p.nbCash + " intervention" + (p.nbCash > 1 ? "s" : "") + (p.corr ? " · avec ta correction du mois" : "") + '</small></span><b class="tnum">' + euro(p.cash) + "</b></div>" +
+    (p.nbRep ? '<p class="note" style="margin:6px 0 0">🔁 ' + p.nbRep + " repassage" + (p.nbRep > 1 ? "s" : "") + " (gratuit" + (p.nbRep > 1 ? "s" : "") + ", pas compté" + (p.nbRep > 1 ? "s" : "") + ")</p>" : "") +
+    '<p class="note" style="margin:6px 0 0">Choisis Cash, Carte ou Facture dans la fiche de chaque RDV.</p></section>';
   /* 9/11/2026 : rattraper une intervention oubliée, le chiffre d'affaires se met à jour aussitôt */
   var tdR = todayStr();
   h += '<button class="linkline" style="margin:0 0 14px" data-act="rattrapage" data-d="' + (r.e < tdR ? r.s : (r.s < tdR ? addDaysStr(tdR, -1) : tdR)) + '">＋ Ajouter une intervention oubliée</button>';
@@ -5519,18 +5604,22 @@ function renderModals() {
   }
 
   if (ui.showManuel) {
+    var rpDe = ui.repassageDe ? findBk(ui.repassageDe) : null;
+    var rpOn = !!rpDe;
     h += '<div class="overlay" id="ov-manuel"><div class="sheet">' +
-      '<div class="sheet-head"><h2>' + (ui.manuelDate ? "Réservation · " + humanDate(ui.manuelDate) : "Saisie manuelle") + '</h2><button class="x" data-act="close-manuel">×</button></div>' +
-      '<div class="fld"><label>Client</label><input id="m-client"></div>' +
-      '<div class="two"><div class="fld"><label>Téléphone</label><input id="m-tel" inputmode="tel"></div>' +
-      '<div class="fld"><label>Montant (€)</label><input id="m-total" type="number" inputmode="decimal"></div></div>' +
-      '<div class="fld"><label>Adresse</label><input id="m-adr"></div>' +
-      '<div class="fld"><label>Prestation</label><input id="m-presta" placeholder="Canapé 6/7 places — Premium"></div>' +
+      '<div class="sheet-head"><h2>' + (rpOn ? "🔁 Repassage · " + esc(rpDe.client) : ui.manuelDate ? "Réservation · " + humanDate(ui.manuelDate) : "Saisie manuelle") + '</h2><button class="x" data-act="close-manuel">×</button></div>' +
+      '<label class="rpchk" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF4E5;border:1.5px solid #F5B76B;font-weight:700;font-size:14px;color:#9A4A00"><input id="m-rep" type="checkbox" style="width:auto"' + (rpOn ? " checked" : "") + '>🔁 Repassage (client déjà nettoyé, gratuit)</label>' +
+      '<div class="fld"><label>Client <span style="font-weight:400;color:var(--gris)">(un client connu remplit le téléphone et l’adresse)</span></label><input id="m-client" list="m-clients" autocomplete="off" value="' + (rpOn ? esc(rpDe.client) : "") + '"></div>' +
+      clientsDatalist() +
+      '<div class="two"><div class="fld"><label>Téléphone</label><input id="m-tel" inputmode="tel" value="' + (rpOn ? esc(rpDe.telephone || "") : "") + '"></div>' +
+      '<div class="fld"><label>Montant (€)</label><input id="m-total" type="number" inputmode="decimal"' + (rpOn ? ' value="0"' : "") + '></div></div>' +
+      '<div class="fld"><label>Adresse</label><input id="m-adr" value="' + (rpOn ? esc(rpDe.adresse || "") : "") + '"></div>' +
+      '<div class="fld"><label>Prestation</label><input id="m-presta" placeholder="Canapé 6/7 places — Premium" value="' + (rpOn ? "Repassage" + (rpDe.prestations && rpDe.prestations.length ? " — " + esc(rpDe.prestations.map(function (p) { return p.nom; }).join(" + ")) : "") : "") + '"></div>' +
       '<div class="two"><div class="fld"><label>Date</label><input id="m-date" type="date" value="' + (ui.manuelDate || addDaysStr(todayStr(), 1)) + '"></div>' +
       '<div class="fld small"><label>Heure précise</label><input id="m-heure" type="time"></div></div>' +
       '<p class="note" style="margin:-4px 0 10px">Oublié d’encoder une intervention ? Mets sa date passée : elle est comptée comme réalisée dans le chiffre d’affaires de ce mois-là.</p>' +
       '<div class="fld"><label>Créneau (si pas d\u2019heure)</label><select id="m-creneau"><option value="apres-midi">Après-midi</option><option value="matin">Matin</option></select></div>' +
-      '<div class="fld" style="display:flex;align-items:center;gap:8px"><input id="m-fac" type="checkbox" style="width:auto"><label style="margin:0">Facture demandée</label></div>' +
+      '<div class="fld"><label>Paiement</label><select id="m-paie"><option value="cash">💶 Cash</option><option value="carte">💳 Carte</option><option value="facture">🧾 Facture (TVA)</option></select></div>' +
       '<div class="fld"><label>Remarques</label><input id="m-rem"></div>' +
       '<button class="btn-main" data-act="manuel-save">Planifier ce RDV</button>' +
       '<button class="linkline" data-act="manuel-ia">📸 ou coller une capture / un message et laisser l\u2019IA remplir la réservation →</button>' +
@@ -5541,7 +5630,7 @@ function renderModals() {
   if (bk) {
     h += '<div class="overlay" id="ov-detail"><div class="sheet">' +
       '<div class="sheet-head"><h2>' + esc(bk.client) + (bk.source === "site" ? ' <span class="tag site" style="vertical-align:middle">🌐 Site</span>' : "") + '</h2><button class="x" data-act="close-detail">×</button></div>' +
-      '<p class="hint">' + esc(bk.prestations.map(function (p) { return p.nom; }).join(" + ") || "Prestation à préciser") + ' · <b class="tnum" style="color:var(--nuit)">' + euro(bk.total) + "</b>" + (bk.facture ? " · avec facture" : "") + "</p>";
+      '<p class="hint">' + esc(bk.prestations.map(function (p) { return p.nom; }).join(" + ") || "Prestation à préciser") + ' · <b class="tnum" style="color:var(--nuit)">' + euro(bk.total) + "</b>" + (bk.repassage ? " · 🔁 repassage" : bk.facture ? " · avec facture" : bkHorsCash(bk) ? " · 💳 carte" : "") + "</p>";
 
     if (bk.incomplet && bk.incomplet.length) {
       h += '<div class="mini-analyse"><p class="t">⚡ Compléter avec un message ou une capture</p>' +
@@ -5557,7 +5646,10 @@ function renderModals() {
       '<div class="fld"><label>Client</label><input value="' + esc(bk.client) + '" data-bk="client" class="' + (!bk.client || bk.client === "À COMPLÉTER" ? "warn" : "") + '"></div>' +
       '<div class="fld"><label>Téléphone</label><input value="' + esc(bk.telephone) + '" data-bk="telephone" inputmode="tel" class="' + (!bk.telephone ? "warn" : "") + '"></div>' +
       '<div class="fld"><label>Adresse</label><input value="' + esc(bk.adresse) + '" data-bk="adresse" class="' + (!bk.adresse ? "warn" : "") + '"></div>' +
-      '<div class="fld"><label>Montant (€)</label><input type="number" value="' + bk.total + '" data-bk="total" inputmode="decimal" class="' + (!bk.total ? "warn" : "") + '"></div>' +
+      '<div class="fld"><label>Montant (€)</label><input type="number" value="' + bk.total + '" data-bk="total" inputmode="decimal" class="' + (!bk.total && !bk.repassage ? "warn" : "") + '"></div>' +
+      (bk.repassage ? '<p class="rem" style="background:#FFF4E5;color:#9A4A00">🔁 Repassage (gratuit)' + (bk.repassageDe && findBk(bk.repassageDe) ? " — suite au nettoyage du " + humanDate(findBk(bk.repassageDe).date) : "") + "</p>"
+        : '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:var(--gris)">Paiement</p><div class="paieseg">' +
+          [["cash", "💶 Cash"], ["carte", "💳 Carte"], ["facture", "🧾 Facture"]].map(function (o) { return '<button class="' + (bkModePaie(bk) === o[0] ? "on" : "") + '" data-act="bk-paie" data-id="' + bk.id + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>") +
       (bk.remarques ? '<p class="rem">' + esc(bk.remarques) + "</p>" : "");
     var acts = "";
     if (bk.telephone) acts += '<a href="tel:' + esc(bk.telephone.replace(/\s/g, "")) + '">Appeler</a>';
@@ -5580,6 +5672,7 @@ function renderModals() {
     if (bk.statut !== "termine") h += '<button class="b-done" data-act="mark-done" data-id="' + bk.id + '">✓ Marquer terminé</button>';
     else h += '<button class="b-open" data-act="mark-open" data-id="' + bk.id + '">Rouvrir</button>';
     h += '<button class="b-cancel" data-act="cancel" data-id="' + bk.id + '">Annuler le RDV</button></div>';
+    if (!bk.repassage) h += '<button class="btn-main" style="margin:0 0 10px;padding:12px;background:#F08A00;box-shadow:none" data-act="bk-repassage" data-id="' + bk.id + '">🔁 Programmer un repassage</button>';
     h += '<button class="linkline" style="color:var(--rouge)" data-act="bk-erase" data-id="' + bk.id + '">🗑 Supprimer (récupérable 30 jours)</button>';
     h += "</div></div>";
   }
@@ -6619,7 +6712,7 @@ document.addEventListener("click", function (e) {
     }
     case "rattrapage": ui.manuelDate = el.getAttribute("data-d") || addDaysStr(todayStr(), -1); ui.showDevis = false; ui.showManuel = true; renderModals(); break;
     case "manuel-ia": ui.showManuel = false; ui.manuelDate = null; ui.showDevis = true; renderModals(); break;
-    case "close-manuel": ui.showManuel = false; ui.manuelDate = null; renderModals(); break;
+    case "close-manuel": ui.showManuel = false; ui.manuelDate = null; ui.repassageDe = null; renderModals(); break;
     case "img-add": fileTarget = el.getAttribute("data-target") || "resa"; document.getElementById("filepick").click(); break;
     case "img-rm": {
       var tgt = el.getAttribute("data-target") || "resa";
@@ -6631,6 +6724,23 @@ document.addEventListener("click", function (e) {
     case "analyse": handleAnalyse(); break;
     case "manuel-save": handleManuel(); break;
     case "detail": ui.detailId = el.getAttribute("data-id"); ui.dImgs = []; renderModals(); break;
+    case "bk-paie": {
+      /* 11/12/2026 : Cash / Carte / Facture (TVA) — sert à séparer les revenus et aux messages */
+      var bP = findBk(el.getAttribute("data-id")); if (!bP) break;
+      var vP = el.getAttribute("data-v");
+      bP.facture = vP === "facture";
+      bP.paiementPrevu = vP === "carte" ? "carte" : null;
+      if (bP.pay && bP.pay.statut === "paye" && bP.pay.moyen && ((vP === "cash") !== (bP.pay.moyen === "cash"))) bP.pay.moyen = vP === "cash" ? "cash" : "carte";
+      save(); renderAll();
+      toast("ok", [vP === "cash" ? "💶 Paiement cash." : vP === "carte" ? "💳 Paiement par carte : compté dans « Carte & facture »." : "🧾 Avec facture (TVA) : compté dans « Carte & facture »."]);
+      break;
+    }
+    case "bk-repassage": {
+      var bR = findBk(el.getAttribute("data-id")); if (!bR) break;
+      ui.repassageDe = bR.id; ui.detailId = null; ui.manuelDate = addDaysStr(todayStr(), 1);
+      ui.showDevis = false; ui.showManuel = true; renderModals();
+      break;
+    }
     case "close-detail": ui.detailId = null; ui.dImgs = []; renderAll(); break;
     case "d-complete": handleCompleteDetail(); break;
     case "mark-done": { var b1 = findBk(el.getAttribute("data-id")); if (b1) { b1.statut = "termine"; if (window.SCB && SCB.onTermine) SCB.onTermine(b1); save(); siteSync(); renderAll(); } break; }
@@ -7432,7 +7542,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-11a";
+var APP_BUILD = "2026-12-11b";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
