@@ -445,8 +445,8 @@ button.wkc{display:block;width:100%;text-align:left}
 .pcard>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pcard b{font-size:15.5px;font-weight:800}
 .pcard small{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st{align-self:flex-start;margin-top:3px;font-style:normal;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--mute)}
-.st.ok{background:var(--green-s);color:var(--green-d)}.st.no{background:var(--amber-s);color:var(--amber-d)}
+.trd{align-self:flex-start;margin-top:3px;font-style:normal;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--mute)}
+.trd.ok{background:var(--green-s);color:var(--green-d)}.trd.no{background:var(--amber-s);color:var(--amber-d)}
 .spark{flex:none;width:96px;height:34px}
 .spark.big{display:block;width:100%;height:auto;margin-bottom:10px;background:var(--card);border-radius:14px}
 .spark polyline{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -492,13 +492,15 @@ button.lvl{display:block;width:100%;text-align:left;margin-top:0}
 .kgin.one input{width:92px;height:42px;font-size:17px}
 .fillb.all{display:block;width:100%;margin-top:12px}
 .alld.all{display:block;margin-top:12px;text-align:center}
-.hint2.top{margin:12px 16px 0;font-size:13px}
-.over{margin:14px 0 0;background:var(--green-s);color:var(--green-d);border-radius:14px;padding:12px}
-.over b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
-.over span{font-size:15.5px;font-weight:700}
+.hint2.tip{margin:12px 16px 0;font-size:13px}
+.ovr{margin:14px 0 0;background:var(--green-s);color:var(--green-d);border-radius:14px;padding:12px}
+.ovr b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.ovr span{font-size:15.5px;font-weight:700}
 /* coach */
 .aians{background:var(--blue-s);border-radius:var(--r);padding:14px;margin:12px 0}
 .aians p{font-size:15.5px;line-height:1.45;margin-bottom:12px}
 .ban .btn{margin-top:8px;background:rgba(255,255,255,.7)}
 @media (max-width:359px){.row4 .btn{font-size:12.5px}.wk1 em{font-size:14.5px}.spark{width:74px}.stp1 em{font-size:17px}.blks b{font-size:12.5px}.cmps select{font-size:13px}}
 .hero .beat,.hero .btn.add,.hero .btn.coachb,.hero .xacts{margin-top:0}
+.shb>.btn.big+.btn.big,.shb>.btn.big+.hint,.shb>.fld+.btn.big{margin-top:8px}
+.shb>.btn.big+.hint{margin-top:8px}

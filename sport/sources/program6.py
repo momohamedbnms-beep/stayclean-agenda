@@ -222,7 +222,7 @@ SESSIONS = [
      "blocks": zone(1,
          warm([RAMEUR, EPAULES, SUSP, AUS_FACILE]),
          sup("A", "force", 6, "90 s après les deux", [chin(6), dips_rappel(6)]),
-         sup("B", "volume", 4, "75 s", [pushup(4), aus(4)]),
+         sup("B", "volume + épaules larges", 4, "75 s après les trois", [pushup(4), aus(4), latr(4)]),   # v7 : épaules plus larges (élévations latérales 3 fois par semaine)
          sup("C", "abdos & obliques", 3, "45 s après les trois", [
              knee(),
              ex("bicy", "Crunch vélo", "bicycle-crunch", 3, 16, 20, c="Coude vers le genou opposé, lentement, le bas du dos reste au sol."),

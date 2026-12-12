@@ -581,7 +581,15 @@ function dayBtns(d, D) {
 function beatHtml(pl) {
   const ex = allEx(pl).filter((e) => !e.ref && e.goal); const T = trackList(); const rows = [];
   pl.blocks.filter((b) => b.t === 'run').forEach((b) => rows.push([b.run.t === 'inter' ? 'Fractionné en côte' : 'Sortie longue', b.goal.last, b.goal.goal]));
-  ex.filter((e) => T.includes(e.id)).concat(ex.filter((e) => !T.includes(e.id))).forEach((e) => { if (!rows.some((r) => r[3] === e.id)) rows.push([e.name.split(',')[0], e.last, e.goal, e.id]); });
+  const easy = pl.light || pl.ram || pl.mod === 'light';   // semaine ou séance allégée : on n'affiche pas un « avant » qui ferait croire à un recul
+  const short = (e) => {   // la charge si elle monte, sinon le total de répétitions (ou de secondes)
+    const L = lastOf(e.id, pl.date); const u = ' ' + (e.per || 'reps'); const tot = e.nums ? sum(e.nums) : 0;
+    if (!L || !tot) return ['', e.goal.split(' · ')[0].split(' (')[0]];
+    if (e.gkg != null && L.kg > 0 && e.gkg > L.kg) return [kgTxt(L.kg) + ' kg', kgTxt(e.gkg) + ' kg'];
+    const kg = e.kg && L.kg > 0 ? kgTxt(L.kg) + ' kg · ' : ''; const d = tot - sum(L.reps);
+    return [easy ? '' : kg + sum(L.reps) + u, (easy ? kg : '') + tot + u + (d > 0 && !easy ? ' (+' + d + ')' : '')];
+  };
+  ex.filter((e) => T.includes(e.id)).concat(ex.filter((e) => !T.includes(e.id))).forEach((e) => { if (!rows.some((r) => r[3] === e.id)) { const x = short(e); rows.push([e.name.split(',')[0], x[0], x[1], e.id]); } });
   return rows.length ? `<div class="beat"><h3>🎯 À battre aujourd’hui</h3>${rows.slice(0, 3).map((r) => `<div><b>${esc(r[0])}</b><span>${r[1] ? esc(r[1]) + ' → ' : ''}<u>${esc(r[2])}</u></span></div>`).join('')}</div>` : '';
 }
 function heroCard(d, D) {
@@ -594,7 +602,7 @@ function heroCard(d, D) {
     return `<div class="hero">${head(lab, esc(dur))}${warnHtml(D.warn)}
       ${d === t ? btn('pri big', 'open', A ? '▶ Reprendre la séance' : '👀 Voir la séance', ` data-sids="${D.sids.join(',')}" data-d="${d}"`) : btn('big', 'preview', '👀 Voir le contenu de la séance', ` data-sid="${D.sids[0]}" data-d="${d}"`)}
       ${d === t ? beatHtml(pl) : ''}${menuHtml(pl)}${dayBtns(d, D)}
-      ${d === t ? btn('coachb', 'coach', '🧑‍🏫 Coach : adapter ma séance') : ''}${more}</div>`;
+      ${d === t ? btn('coachb', 'coach', '🧑‍🏫 Coach : adapter ma séance') : ''}${d === t && !pl.mod && LEGS.includes(D.sids[0]) && nActs(addDays(d, -1), dayOf(addDays(d, -1)).D) > 1 ? '<p class="hint2">Hier, deux séances : si tes jambes sont lourdes, touche Coach puis « Séance allégée » (charges gardées, une série en moins).</p>' : ''}${more}</div>`;
   }
   if (D.kind === 'done') {
     const real = !D.alt && D.sids.length && D.sids[0] !== 'R';
@@ -618,8 +626,8 @@ function dayRow(D, label) {
 function weekCard(W) {
   const t = todayISO(); const fun = funCount(W.monday, WK.add(W.monday, 6));
   const rest = W.left.map((id) => { const Dp = W.days.find((D) => D.sids.includes(id) && ['plan', 'catch'].includes(D.kind)); return sess(id).short + (Dp ? ' (' + (Dp.date === t ? 'aujourd’hui' : dayLong(Dp.date)) + ')' : ' (à caser)'); });
-  return `<button class="card wkc" data-act="view" data-v="semaine"><div class="wk1"><b>Cette semaine</b><em>${W.count}/5 séances${fun ? ' · ' + fun + ' sport' + (fun > 1 ? 's' : '') + ' plaisir' : ''}</em></div>
-    <p>${W.left.length ? 'Reste : ' + esc(rest.join(' · ')) : '✅ Tes 5 séances sont faites.' + (W.bonusDone ? ' Et la 6e aussi.' : ' La 6e du samedi est un plus.')}</p></button>`;
+  return `<button class="card wkc" data-act="view" data-v="semaine"><div class="wk1"><b>Cette semaine</b><em>${W.count}/5 séances</em></div>
+    <p>${fun ? '➕ ' + fun + ' sport' + (fun > 1 ? 's' : '') + ' plaisir · ' : ''}${W.left.length ? 'Reste : ' + esc(rest.join(' · ')) : '✅ Tes 5 séances sont faites.' + (W.bonusDone ? ' Et la 6e aussi.' : ' La 6e du samedi est un plus.')}</p></button>`;
 }
 function todayView() {
   const t = todayISO(); const W = weekOf(t); const T = W.today;
@@ -715,15 +723,16 @@ function addSheet() {
   const place = !said && Dy.kind !== 'rest' && Dy.kind !== 'none';
   const have = Dy.extra.concat(Dy.kind === 'done' || ['plan', 'catch', 'bonus'].includes(Dy.kind) ? Dy.sids : []);
   const list = WK.TPL.filter((x) => x !== 'R' && !have.includes(x)); const left = list.filter((x) => !W.done.includes(x)); const again = list.filter((x) => W.done.includes(x));
-  const opt = (sid) => { const s = sess(sid); return `<button class="opt" data-act="x-add" data-d="${d}" data-sid="${sid}">${wg(s.pic, 'sm')}<span><b>${esc(s.emoji + ' ' + s.name)}</b><small>${d === t ? 'Elle s’ouvre : note tes perfs, puis « Séance faite ».' : 'Comptée faite ce jour-là, en plus.'}</small></span></button>`; };
+  const legsDay = have.some((x) => LEGS.includes(x)) || funOf(d).length > 0;
+  const opt = (sid) => { const s = sess(sid); return `<button class="opt" data-act="x-add" data-d="${d}" data-sid="${sid}">${wg(s.pic, 'sm')}<span><b>${esc(s.emoji + ' ' + s.name)}</b>${legsDay && LEGS.includes(sid) ? '<small>⚠️ Deux efforts pour les jambes le même jour : garde de la marge.</small>' : ''}</span></button>`; };
   sheet((d === t ? 'Ajouter · aujourd’hui' : 'Ajouter · ' + longDate(d)), `
     <h3 class="sub first">Un sport plaisir</h3>
     <div class="seg3">${Object.keys(FUN).map((k) => `<button class="${A.k === k ? 'on' : ''}" data-act="f-k" data-k="${k}">${FUN[k][0]} ${FUN[k][1].replace('Autre sport', 'Autre')}</button>`).join('')}</div>
     ${A.k === 'autre' ? `<label class="fld">Quel sport ?<input data-in="fname" maxlength="30" value="${esc(A.name)}" placeholder="Boxe, natation, vélo…"></label>` : ''}
     ${btn('pri big', 'f-plus', '➕ En plus de ma séance')}
     ${place ? btn('big', 'f-place', '🔁 À la place de ma séance') + `<p class="hint">À la place : ${A.k === 'autre' ? 'il compte comme ta 6e séance' : 'il compte comme ta séance Vitesse & HIIT'}, et la séance du jour se recase dans la semaine.</p>` : ''}
-    ${left.length ? `<h3 class="sub">Une séance du programme, en plus</h3>${left.map(opt).join('')}` : ''}
-    ${again.length ? `<h3 class="sub">Refaire une séance déjà faite cette semaine</h3>${again.map(opt).join('')}` : ''}`);
+    ${left.length || again.length ? `<h3 class="sub">Une séance du programme, en plus</h3><p class="hint">${d === t ? 'Elle s’ouvre : tu notes tes perfs, puis « Séance faite ».' : 'Elle est comptée faite ce jour-là, en plus de l’autre.'}</p>` : ''}${left.map(opt).join('')}
+    ${again.length ? `<h3 class="sub">${left.length ? 'Ou refaire' : 'Refaire'} une séance déjà faite cette semaine</h3>${again.map(opt).join('')}` : ''}`);
 }
 function logExtra(d, sid) { const id = 'e-' + d + '-' + uid(); S.log[id] = { id, date: d, sid, sids: [sid], done: true, manual: true, extra: true, at: Date.now() }; return id; }
 function twoMsg(d) { const n = nActs(d, dayOf(d).D); return n > 1 ? ' ' + n + ' séances ' + (d === todayISO() ? 'aujourd’hui' : 'ce jour-là') + '.' : ''; }
@@ -799,7 +808,7 @@ function aiPrompt(q) {
   const t = todayISO(); const W = weekOf(t); const T = W.today; const open = ['plan', 'catch', 'bonus'].includes(T.kind); const sid = open ? T.sids[0] : '';
   const opts = open ? WK.options(wo({ day: t })).filter((o) => !o.again && o.sid !== 'R').map((o) => o.sid + ' = ' + sess(o.sid).name) : [];
   const perfs = KEYX.map((id) => { const h = histOf(id); return h.length ? perfName(id) + ' : ' + perfTxt(id, h[h.length - 1]) : ''; }).filter(Boolean);
-  return 'Tu es le coach sportif de ' + ((P() && P().name) || 'l’utilisateur') + ' dans son appli d’entraînement. Tu réponds en français, tu le tutoies, en 2 phrases maximum, sans morale.\n'
+  return 'Tu es le coach sportif d’un sportif amateur, dans son appli d’entraînement. Tu réponds en français, tu le tutoies, en 2 phrases maximum, sans morale.\n'   // aucun nom, aucune donnée personnelle : seulement l'entraînement
     + 'RÈGLES STRICTES : tu ne parles que d’entraînement. Jamais de diagnostic médical. Si son message évoque une douleur vive, une douleur à la poitrine, des vertiges ou un essoufflement anormal : action "arret" et tu lui dis de consulter un médecin. '
     + 'Tu ne donnes JAMAIS de chiffre sur la nourriture, les calories, le poids ou le corps, et tu ne commentes pas son alimentation. On ne baisse jamais les charges : on enlève une série ou on raccourcit.\n'
     + 'CONTEXTE : séance prévue aujourd’hui : ' + (sid ? sess(sid).name : 'aucune') + '. Séances faites cette semaine : ' + W.count + '/5. Séances encore possibles aujourd’hui à la place : ' + (opts.join(' ; ') || 'aucune') + '. Dernières perfs : ' + (perfs.join(' ; ') || 'aucune encore') + '.\n'
@@ -901,8 +910,10 @@ function stepDates() {
 }
 function stepDue() { const L = stepDates(); const last = L.length ? L[L.length - 1] : null; const next = last ? addDays(last, 10) : todayISO(); return { last, next, due: todayISO() >= next }; }
 function yr(d) { return d.slice(0, 4) !== todayISO().slice(0, 4) ? ' ' + d.slice(0, 4) : ''; }
-function phImg(id, cls) { return `<img class="ph ${cls || ''}" data-ph="${esc(id)}" alt="" decoding="async">`; }
-function hydrate(root) { (root || document).querySelectorAll('img[data-ph]:not([src])').forEach((im) => { phUrl(im.dataset.ph).then((u) => { if (u) im.src = u; else im.classList.add('miss'); }); }); }
+/* Une image : en vignette (t) dans les listes, en grand seulement quand il l'ouvre. */
+function phImg(id, cls, t) { return `<img class="ph ${cls || ''}" data-ph="${esc(id)}"${t ? ' data-t="1"' : ''} alt="" decoding="async">`; }
+function phThumb(id) { return PH.get(id + ':t').then((t) => t || phUrl(id).then((d) => (d ? PH.thumb(id, d) : null))); }
+function hydrate(root) { (root || document).querySelectorAll('img[data-ph]:not([src])').forEach((im) => { (im.dataset.t ? phThumb(im.dataset.ph) : phUrl(im.dataset.ph)).then((u) => { if (u) im.src = u; else im.classList.add('miss'); }); }); }
 function phUsed() { const o = {}; Object.keys(S.steps).forEach((d) => Object.values(stepPh(d)).forEach((id) => { o[id] = 1; })); REFS.forEach(([k]) => { const r = (S.refs || {})[k]; if (r && r.ph) o[r.ph] = 1; }); return o; }
 function newPhId() { return 'p' + Date.now().toString(36) + uid().slice(0, 4); }
 function stepCard() {
@@ -925,9 +936,9 @@ function photoNote() {
 }
 function photosBlock() {
   const L = stepDates().slice().reverse(); const due = stepDue(); const R = S.refs || {};
-  const ref = ([k, lab]) => { const r = R[k]; return `<button class="reft${r && r.ph ? '' : ' empty'}" data-act="ref" data-k="${k}">${r && r.ph ? phImg(r.ph) : '<i>＋</i>'}<b>${lab}</b>${r && r.cap ? `<small>${esc(r.cap)}</small>` : ''}</button>`; };
+  const ref = ([k, lab]) => { const r = R[k]; return `<button class="reft${r && r.ph ? '' : ' empty'}" data-act="ref" data-k="${k}">${r && r.ph ? phImg(r.ph, '', 1) : '<i>＋</i>'}<b>${lab}</b>${r && r.cap ? `<small>${esc(r.cap)}</small>` : ''}</button>`; };
   const row = (d) => { const s = stepRec(d); const w = S.weights[d]; const ph = stepPh(d); const first = ph.face || ph.profil || ph.dos; const n = Object.keys(ph).length;
-    return `<button class="stp1" data-act="step" data-d="${d}">${first ? phImg(first) : '<span class="noph">📷</span>'}<span><b>${esc(longDate(d) + yr(d))}</b><small>${n ? n + ' photo' + (n > 1 ? 's' : '') : 'pas de photo'}${s && s.note ? ' · ' + esc(s.note.slice(0, 36)) : ''}</small></span><em>${w ? fr(w.kg) + '<i> kg</i>' : ''}</em></button>`; };
+    return `<button class="stp1" data-act="step" data-d="${d}">${first ? phImg(first, '', 1) : '<span class="noph">📷</span>'}<span><b>${esc(longDate(d) + yr(d))}</b><small>${n ? n + ' photo' + (n > 1 ? 's' : '') : 'pas de photo'}${s && s.note ? ' · ' + esc(s.note.slice(0, 36)) : ''}</small></span><em>${w ? fr(w.kg) + '<i> kg</i>' : ''}</em></button>`; };
   return `<section class="pblk${S.prefs.blur ? ' blur' : ''}"><h2>📸 Mes photos</h2>
     <div class="refs">${REFS.map(ref).join('')}</div>
     ${btn(due.due ? 'pri big' : 'big', 'step-new', due.due ? '📸 Faire mon point d’étape' : '📸 Nouveau point d’étape')}
@@ -942,7 +953,7 @@ function stepSheet(d) {
   const t = todayISO(); const date = d || (stepDraft ? stepDraft.d : t); const lw = lastWeight();
   if (!stepDraft || d) { const s = stepRec(date); const w = S.weights[date]; stepDraft = { d: date, kg: w ? fr(w.kg) : '', note: s ? s.note || '' : '', ph: Object.assign({}, s ? s.ph : {}), was: !!(s || w), fresh: [] }; }
   const Dr = stepDraft;
-  const tile = ([k, lab]) => `<label class="pht${Dr.ph[k] ? ' has' : ''}">${Dr.ph[k] ? phImg(Dr.ph[k]) : '<i>📷</i>'}<b>${lab}</b><input class="vh" type="file" accept="image/*" data-file="step" data-k="${k}"></label>`;
+  const tile = ([k, lab]) => `<label class="pht${Dr.ph[k] ? ' has' : ''}">${Dr.ph[k] ? phImg(Dr.ph[k], '', 1) : '<i>📷</i>'}<b>${lab}</b><input class="vh" type="file" accept="image/*" data-file="step" data-k="${k}"></label>`;
   sheet(Dr.was ? 'Point d’étape · ' + dShort(Dr.d) : 'Nouveau point d’étape', `
     <label class="fld">Date<input type="date" data-in="step-d" value="${Dr.d}" max="${t}"></label>
     <label class="fld kgf">Mon poids (kg)<input data-in="step-kg" inputmode="decimal" autocomplete="off" placeholder="${lw ? esc(fr(lw.kg)) : ''}" value="${esc(Dr.kg)}"></label>
@@ -1035,7 +1046,7 @@ function spark(vals, big) {
 }
 function pcard(id) {
   const h = histOf(id); const last = h[h.length - 1]; const tr = trend(h);
-  return `<button class="pcard" data-act="perf" data-x="${esc(id)}"><span><b>${esc(perfName(id))}</b><small>${last ? esc(perfTxt(id, last)) + ' · ' + esc(dShort(last.d)) : 'pas encore noté'}</small>${tr ? `<i class="st ${tr[1]}">${tr[0]}</i>` : ''}</span>${spark(h.map(sc))}</button>`;
+  return `<button class="pcard" data-act="perf" data-x="${esc(id)}"><span><b>${esc(perfName(id))}</b><small>${last ? esc(perfTxt(id, last)) + ' · ' + esc(dShort(last.d)) : 'pas encore noté'}</small>${tr ? `<i class="trd ${tr[1]}">${tr[0]}</i>` : ''}</span>${spark(h.map(sc))}</button>`;
 }
 function otherPerfs() { return Object.keys(S.hist || {}).filter((id) => histOf(id).length && exMap()[id] && !KEYX.includes(id)); }
 function perfsBlock() {
@@ -1061,7 +1072,7 @@ function perfAllSheet() { sheet('Tous mes exercices', `<div class="pcards">${oth
 /* ----- Ma feuille de route : niveau, blocs d'un mois, dates des tests, « à ce rythme », bilans ----- */
 const LV = [['pl', 'Tractions', 'chin'], ['pu', 'Pompes', 'pushup'], ['dips', 'Dips', 'dips'], ['km', 'Sortie longue (km)', 'S5:run']];
 function lvPts(k, hid) {   // ce qu'il a fait de mieux, jour par jour : ses séries et ses tests
-  const by = {}; histOf(hid).forEach((x) => { by[x.d] = Math.max(by[x.d] || 0, Math.max.apply(null, x.reps)); });
+  const by = {}; if (k !== 'pu') histOf(hid).forEach((x) => { by[x.d] = Math.max(by[x.d] || 0, Math.max.apply(null, x.reps)); });   // pompes : seul un maximum d'affilée compte
   ((S.maxes && S.maxes.hist) || []).forEach((m) => { if (m[k] != null) by[m.d] = Math.max(by[m.d] || 0, m[k]); });
   return Object.keys(by).sort().map((d) => ({ d, v: by[d] }));
 }
@@ -1079,7 +1090,7 @@ function projTxt(k, hid, target) {
   if (k === 'km') { const d = kmWeekOf(target); return d ? 'selon ton plan de course : semaine du ' + dShort(d) + yr(d) : ''; }
   const p = projDate(lvPts(k, hid), target);
   if (p.st === 'ok') return 'à ce rythme : vers le ' + dShort(p.date) + yr(p.date);
-  if (p.st === 'few') return 'encore ' + p.n + ' séance' + (p.n > 1 ? 's' : '') + ' notée' + (p.n > 1 ? 's' : '') + ' pour estimer la date';
+  if (p.st === 'few') return k === 'pu' ? 'ton maximum d’affilée se mesure au test (ou note-le ici en touchant la carte)' : 'encore ' + p.n + ' séance' + (p.n > 1 ? 's' : '') + ' notée' + (p.n > 1 ? 's' : '') + ' pour estimer la date';
   return p.st === 'far' ? 'encore loin : une rep de plus à chaque séance' : 'pas de progrès sur les dernières séances : à relancer';
 }
 /* Tests de niveau à venir. Le premier est en semaine 10 (avant le ramadan), puis des cycles de 12 semaines. */
@@ -1230,6 +1241,12 @@ function redraw(id) {
   if (el) el.outerHTML = blockHtml(b, S.active, Player.pl, false); else drawPlayer();
 }
 /* Enregistre ce qui a été noté (à la fin de la séance, ou si elle est restée ouverte). */
+/* Perf notée avec une ancienne version (une seule ligne, sans historique) → premier point de l'historique. */
+function legacyHist(id, before) {
+  const L = S.loads[id]; if (!L || !Array.isArray(L.reps) || !L.reps.length || histOf(id).length || (L.d && L.d >= before)) return;
+  const d0 = L.d || (L.at > 1e12 ? new Date(L.at).toISOString().slice(0, 10) : ''); const e = { d: d0 && d0 < before ? d0 : addDays(before, -1), kg: L.kg || 0, reps: L.reps.slice() }; if (L.full === false) e.f = 0;
+  S.hist[id] = { list: [e], at: 1 };
+}
 function runDone(A, b) {   // ce qu'il a couru : ce qu'il a tapé, sinon l'objectif du jour s'il a coché ✓
   const k = b.sid + ':run'; const km = numIn(A.km); const rr = parseInt(A.runReps, 10); const ok = !!(A.ok && A.ok[k]);
   if (b.run.t === 'long') return km != null && km > 0 ? km : (ok && b.goal && b.goal.km > 0 ? b.goal.km : null);
@@ -1239,6 +1256,7 @@ function runDone(A, b) {   // ce qu'il a couru : ce qu'il a tapé, sinon l'objec
 function savePerf(A, pl) {
   const now = Date.now(); const recs = []; const up = {}; const MK = { chin: 'pl', pushup: 'pu', dips: 'dips' }; const res = { recs, up: 0, same: 0, down: 0 }; if (!S.hist) S.hist = {};
   const keep = (id, entry) => {   // une ligne par exercice et par jour ; tout l'historique est gardé
+    legacyHist(id, A.date);
     const before = histOf(id).filter((x) => x.d < A.date); const prev = before[before.length - 1];
     const list = histOf(id).filter((x) => x.d !== A.date).concat([entry]).sort((a, b) => (a.d < b.d ? -1 : (a.d > b.d ? 1 : 0)));
     S.hist[id] = { list, at: now }; if (prev) { const c = sc(entry) - sc(prev); if (c > 0) res.up++; else if (c < 0) res.down++; else res.same++; }
@@ -1269,9 +1287,12 @@ function savePerf(A, pl) {
     keep(k, { d: A.date, kg: 0, reps: [v] });
     if (b.run.t === 'long' && v > (S.maxes.km || 0)) up.km = v;
   });
-  if (Object.keys(up).length) S.maxes = Object.assign({}, S.maxes, up, { at: now });   // « Mes chiffres » suit ce qu'il fait vraiment
   const T = {}; Object.keys(CRIT).forEach((k) => { const v = numIn(A.test && A.test[k]); if (v != null && v > 0) T[k] = v; });
-  if (Object.keys(T).length) { const m = S.maxes; const hist = (m.hist || []).filter((h) => h.d !== A.date).concat([Object.assign({ d: A.date }, T)]); S.maxes = Object.assign({}, m, T, { at: now, hist }); }
+  if (Object.keys(up).length || Object.keys(T).length) {   // « Mes chiffres » suit ce qu'il fait vraiment, et chaque nouveau maximum est daté
+    const m = S.maxes; const same = (m.hist || []).find((h) => h.d === A.date) || {};
+    const hist = (m.hist || []).filter((h) => h.d !== A.date).concat([Object.assign({}, same, { d: A.date }, up, T)]).sort((a, b) => (a.d < b.d ? -1 : (a.d > b.d ? 1 : 0)));
+    S.maxes = Object.assign({}, m, up, T, { at: now, hist });
+  }
   return res;
 }
 function itemsHtml(items) {
@@ -1327,7 +1348,7 @@ function drawPlayer() {
   if (pl.ram) h += '<p class="ban">🌙 Ramadan : tes charges ne bougent pas, une série en moins. Fais ta séance à l’heure qui te va.</p>';
   if (pl.mod && MODS[pl.mod]) h += `<p class="ban">${MODS[pl.mod][0]} ${MODS[pl.mod][1]} (coach). ${MODS[pl.mod][2]}</p>`;
   h += beatHtml(pl);
-  if (!S.prefs.hintTri) h += '<p class="hint2 top">✓ = fait comme prévu : l’objectif monte la prochaine fois. Retouche pour « pas tout » (½). Sur les exercices ⭐, une case par série.</p>';
+  if (!S.prefs.hintTri) h += '<p class="hint2 tip">✓ = fait comme prévu : l’objectif monte la prochaine fois. Retouche pour « pas tout » (½). Sur les exercices ⭐, une case par série.</p>';
   h += sessionHtml(pl, A, false);
   h += `<div class="pfoot">${btn('pri big', 'p-finish', '✅ Séance faite')}</div><p class="credit">Dessins : Workout Guide (Bryl Lim, d’après Everkinetic), CC BY-SA 4.0, couleur modifiée.</p>`;
   $('#player').className = 'player'; $('#player').innerHTML = h;
@@ -1346,7 +1367,7 @@ function finish() {
   $('#player').className = 'player ended';
   $('#player').innerHTML = `<div class="endv"><div class="burst">✓</div><h1>Séance faite</h1>
     ${recs.length ? `<div class="recs">${recs.map((r) => `<span>🏆 Record · ${esc(r)}</span>`).join('')}</div>` : ''}
-    ${ov ? `<div class="over"><b>Surcharge</b><span>${R.up} exercice${R.up > 1 ? 's' : ''} en hausse${R.same ? ' · ' + R.same + ' tenu' + (R.same > 1 ? 's' : '') : ''}${R.down ? ' · ' + R.down + ' à reprendre' : ''}</span></div>` : ''}
+    ${ov ? `<div class="ovr"><b>Surcharge</b><span>${R.up} exercice${R.up > 1 ? 's' : ''} en hausse${R.same ? ' · ' + R.same + ' tenu' + (R.same > 1 ? 's' : '') : ''}${R.down ? ' · ' + R.down + ' à reprendre' : ''}</span></div>` : ''}
     <div class="bravo"><b>${W.count}/5</b><span>${esc(weekMsg(W))}${n > 1 ? ' ' + n + ' séances ' + (A.date === todayISO() ? 'aujourd’hui' : 'ce jour-là') + '.' : ''}</span></div>
     <p class="coach">« ${esc(coachLine())} »</p>${btn('pri big', 'p-close', 'Fermer')}</div>`;
 }
@@ -1525,7 +1546,7 @@ document.addEventListener('input', (ev) => {
 /* Une photo choisie (galerie ou appareil) : réduite ici, rangée dans le téléphone, puis sauvegardée dans SON compte. Jamais ailleurs. */
 document.addEventListener('change', (ev) => {
   const f = ev.target.closest('input[data-file]'); if (!f || !f.files || !f.files[0]) return; const kind = f.dataset.file; const k = f.dataset.k;
-  PH.resize(f.files[0]).then((data) => { const id = newPhId(); return PH.put(id, data).then(() => id); }).then((id) => {
+  PH.resize(f.files[0]).then((data) => { const id = newPhId(); return PH.put(id, data).then(() => PH.thumb(id, data)).then(() => id); }).then((id) => {
     PH.persist(); const cloud = !AMI && !!agendaConf();
     if (kind === 'step') {
       if (!stepDraft) { PH.del(id); return; }
@@ -1590,6 +1611,7 @@ if (!S.prefs.v6) {
 if (!S.prefs.v7) {
   let ch = false;
   if (!AMI && S.level && S.level.n === 1 && S.level.test === 12 && !(S.level.hist || []).length) { S.level = Object.assign({}, S.level, { test: 10, at: Date.now() }); ch = true; }
+  Object.keys(S.loads || {}).forEach((id) => legacyHist(id, todayISO()));
   if (!histOf('S5:run').length) { const by = {}; doneLog().forEach((e) => { if ((e.sids || [e.sid]).includes('S5') && +e.km > 0) by[e.date] = { d: e.date, kg: 0, reps: [+e.km] }; }); if (Object.keys(by).length) S.hist['S5:run'] = { list: Object.keys(by).sort().map((d) => by[d]), at: 1 }; }
   S.prefs.v7 = true; if (ch) S.dirtyDoc = true; saveLocal();
 }

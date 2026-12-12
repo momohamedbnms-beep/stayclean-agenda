@@ -3,6 +3,8 @@
      réduction retire au passage les données cachées de la photo (lieu, appareil).
    - Elle est rangée dans le téléphone (IndexedDB), jamais dans le code du site ni dans une adresse publique.
    - Avec un compte, sport/app.js la sauvegarde en morceaux dans SES lignes privées (voir « spph- » dans app.js).
+   - Les listes n'affichent que des vignettes (360 px, rangées sous « <id>:t ») : le téléphone n'ouvre jamais toutes les grandes
+     photos à la fois, et il n'en garde que quelques-unes en mémoire.
    Ce fichier ne fait que ranger, relire, effacer et réduire : il ne sait rien du reste de l'appli. */
 (function (root) {
   'use strict';
@@ -22,13 +24,30 @@
     }));
   }
   /* id → image (texte « data:image/jpeg;base64,… »). Si le téléphone refuse d'écrire, la photo reste au moins en mémoire. */
-  function put(id, data) { mem.set(id, data); return tx('readwrite', (s) => s.put(data, id)).then(() => true, () => false); }
+  const isT = (id) => String(id).slice(-2) === ':t';
+  function remember(id, data) {   // en mémoire : toutes les vignettes, mais seulement les 6 dernières grandes photos
+    mem.delete(id); mem.set(id, data);
+    if (!isT(id)) { const big = Array.from(mem.keys()).filter((k) => !isT(k)); while (big.length > 6) mem.delete(big.shift()); }
+  }
+  function put(id, data) { remember(id, data); return tx('readwrite', (s) => s.put(data, id)).then(() => true, () => false); }
   function get(id) {
     if (mem.has(id)) return Promise.resolve(mem.get(id));
-    return tx('readonly', (s) => s.get(id)).then((v) => { if (v) mem.set(id, v); return v || null; }, () => null);
+    return tx('readonly', (s) => s.get(id)).then((v) => { if (v) remember(id, v); return v || null; }, () => null);
   }
-  function del(id) { mem.delete(id); return tx('readwrite', (s) => s.delete(id)).then(() => true, () => false); }
-  function keys() { return tx('readonly', (s) => s.getAllKeys()).then((k) => k || [], () => []); }
+  function del(id) { mem.delete(id); mem.delete(id + ':t'); return tx('readwrite', (s) => { s.delete(id); return s.delete(id + ':t'); }).then(() => true, () => false); }   // la photo et sa vignette
+  function keys() { return tx('readonly', (s) => s.getAllKeys()).then((k) => (k || []).filter((id) => !isT(id)), () => []); }   // les photos (sans les vignettes)
+  function shrink(data, max, quality) {
+    return new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => { try { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight, 1)); const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', quality || 0.7)); } catch (e) { rej(e); } };
+      im.onerror = () => rej(new Error('image illisible')); im.src = data;
+    });
+  }
+  /* La vignette d'une photo : relue si elle existe, sinon fabriquée (à partir de `full` s'il est fourni) puis rangée. */
+  function thumb(id, full) {
+    return get(id + ':t').then((t) => t || (full ? Promise.resolve(full) : get(id)).then((d) => (d ? shrink(d, 360).then((s) => put(id + ':t', s).then(() => s)) : null))).catch(() => null);
+  }
   /* Réduit une photo de la galerie ou de l'appareil photo. → Promise<texte data:image/jpeg> */
   function resize(file, max, quality) {
     return new Promise((res, rej) => {
@@ -51,5 +70,5 @@
   function chunks(s, n) { const o = []; for (let i = 0; i < s.length; i += n) o.push(s.slice(i, i + n)); return o; }
   /* Demande au téléphone de ne pas effacer ces données tout seul (quand il le permet). */
   function persist() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* rien */ } }
-  root.SPPhotos = { put, get, del, keys, resize, chunks, persist };
+  root.SPPhotos = { put, get, del, keys, thumb, resize, chunks, persist };
 })(typeof self !== 'undefined' ? self : this);
