@@ -262,7 +262,7 @@ function P() { return S.profile; }
 
 
 /* ===== Le programme v6 : semaine, jours passés, niveaux (moteur de la semaine : sport/semaine.js) ===== */
-const VER = 12;
+const VER = 13;
 function weekNo(date) { const p = P(); if (!p) return 1; return Math.max(1, Math.floor(diffDays(WK.monday(p.startDate), date || todayISO()) / 7) + 1); }
 function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d >= D.ramadan[0] && d <= D.ramadan[1]; }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
@@ -282,7 +282,13 @@ function doneLog() { return Object.values(S.log).filter((e) => e && e.done && !e
 function entries() { return doneLog().map((e) => ({ date: e.date, sids: (e.sids || [e.sid]).filter(sess), auto: !!e.auto, alt: e.alt || '', extra: !!e.extra })).filter((e) => e.sids.length); }
 function startDay() { const p = P(); return p && /^\d{4}-\d{2}-\d{2}$/.test(p.startDate || '') ? p.startDate : todayISO(); }
 /* Jours qu'il a corrigés lui-même (une séance devinée y a été retirée) : l'appli n'y devine plus rien. */
-function skipDays() { const o = {}; Object.values(S.log).forEach((e) => { if (e && e.auto && e.del) o[e.date] = 1; }); return o; }
+/* Exception (v7) : un jour où il n'y a qu'une séance « en plus », sans « pas fait » ni séance notée par lui, n'a pas été corrigé par lui.
+   C'est la trace d'un appareil resté sur l'ancienne version, qui ne connaît pas les séances « en plus » : la séance du jour y est de nouveau comptée faite. */
+function skipDays() {
+  const o = {}; const extra = {}; const base = {}; doneLog().forEach((e) => { if (e.extra) extra[e.date] = 1; else if (!e.auto) base[e.date] = 1; });
+  Object.values(S.log).forEach((e) => { if (e && e.auto && e.del && !(extra[e.date] && !base[e.date] && !(S.ck[e.date] && S.ck[e.date].st === 'miss'))) o[e.date] = 1; });
+  return o;
+}
 function wo(x) { return Object.assign({ date: todayISO(), entries: entries(), ck: S.ck, start: startDay(), skip: skipDays() }, x); }
 function weekOf(date) { return WK.plan(wo({ week: WK.monday(date || todayISO()) })); }
 function wk(date) { return weekOf(date); }
@@ -296,7 +302,8 @@ function settle() {
   const live = doneLog(); const said = {}; live.forEach((e) => { if (!e.auto && !e.extra) said[e.date] = 1; });   // une séance « en plus » ne dit rien de la séance du jour
   live.forEach((e) => { if (e.auto && (said[e.date] || (S.ck[e.date] && S.ck[e.date].st === 'miss'))) { e.del = true; e.at = now; ch = true; } });
   /* « at: 1 » : une séance devinée perd toujours contre une vraie modification lors de la fusion entre appareils */
-  WK.fill(wo()).forEach((e) => { const id = 'a-' + e.date; S.log[id] = { id, date: e.date, sid: e.sids[0], sids: e.sids, done: true, auto: true, at: 1 }; ch = true; });
+  WK.fill(wo()).forEach((e) => { const id = 'a-' + e.date; const old = S.log[id];   // un jour remis en « compté fait » doit l'emporter sur son ancienne suppression lors de la fusion
+    S.log[id] = { id, date: e.date, sid: e.sids[0], sids: e.sids, done: true, auto: true, at: old && old.del ? (old.at || 0) + 1 : 1 }; ch = true; });
   if (ch) S.dirtyDoc = true; return ch;
 }
 const DN = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
