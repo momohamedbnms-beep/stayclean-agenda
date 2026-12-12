@@ -382,15 +382,6 @@ button.wkc{display:block;width:100%;text-align:left}
 .pblk>h2{font-size:19px;font-weight:800;letter-spacing:-.2px;margin:0 2px 10px}
 .ph{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft)}
 .ph.miss{opacity:.25}
-.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.reft{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--sh);padding:0 4px 7px}
-.reft .ph{position:absolute;inset:0}
-.reft i{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-style:normal;font-size:26px;color:var(--blue)}
-.reft b,.reft small{position:relative;z-index:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:800}
-.reft small{font-size:11.5px;font-weight:600}
-.reft:not(.empty) b,.reft:not(.empty) small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)}
-.reft:not(.empty)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.reft.empty{border:2px dashed #C9D5DF;box-shadow:none;background:transparent;color:var(--mute)}
 .steps{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
 .stp1{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:8px 12px 8px 8px;text-align:left}
 .stp1 .ph,.stp1 .noph{flex:none;width:52px;height:64px;border-radius:10px}
@@ -400,7 +391,6 @@ button.wkc{display:block;width:100%;text-align:left}
 .stp1 small{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stp1 em{flex:none;font-style:normal;font-size:19px;font-weight:800;color:var(--blue-d);white-space:nowrap}
 .stp1 em i{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
-.blur .steps .ph,.blur .refs .ph{filter:blur(12px)}
 .hint.lock{margin-top:12px;margin-bottom:0}
 .chart .hit{fill:transparent;cursor:pointer}
 .fld{display:block;font-weight:700;font-size:13px;color:var(--mute);margin-bottom:12px}
@@ -504,3 +494,53 @@ button.lvl{display:block;width:100%;text-align:left;margin-top:0}
 .hero .beat,.hero .btn.add,.hero .btn.coachb,.hero .xacts{margin-top:0}
 .shb>.btn.big+.btn.big,.shb>.btn.big+.hint,.shb>.fld+.btn.big{margin-top:8px}
 .shb>.btn.big+.hint{margin-top:8px}
+/* ----- v7.1 (12/12/2026) · Progrès en trois vues. Photos : une seule ligne datée, du départ à l'objectif. ----- */
+.seg3.pv{margin:0 0 14px}
+.seg3.pv button{font-size:15px}
+.lead{margin:0 2px 12px;font-size:15px;line-height:1.45;color:var(--txt2)}
+.ba{display:block;width:100%;margin:0 0 12px;padding:8px 8px 7px;text-align:center}
+.ba .cmp2{margin-bottom:5px}
+.ba>small{font-size:12.5px;font-weight:700;color:var(--mute)}
+.tl{position:relative;display:flex;flex-direction:column;gap:10px;margin:16px 0 4px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:10px;top:34px;bottom:34px;width:2px;border-radius:2px;background:#CBD8E3}
+.tl1{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:86px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:8px 12px 8px 8px;text-align:left}
+.tl1 .dot{position:absolute;left:-24px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--bg);font-style:normal}
+.tl1 .ph,.tl1 .noph{flex:none;width:56px;height:70px;border-radius:10px}
+.tl1 .noph{display:grid;place-items:center;border:2px dashed #C9D5DF;color:var(--blue);font-size:22px;font-weight:700}
+.tl1>span:not(.noph){flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tl1 small{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-d)}
+.tl1 b{font-size:16px;font-weight:800;line-height:1.25}
+.tl1 em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--mute);line-height:1.3}
+.tl1 u{text-decoration:none;font-size:12.5px;font-weight:700;color:var(--amber-d)}
+.tl1 u.n{color:var(--mute)}
+.tl1.next,.tl1.empty{background:transparent;box-shadow:none;border:2px dashed #C9D5DF}
+.tl1.next .dot,.tl1.empty .dot{background:var(--bg);box-shadow:inset 0 0 0 2px #9DB3C6,0 0 0 3px var(--bg)}
+.tl1.next small{color:var(--mute)}
+.tl1.next .noph{border:0;background:var(--soft);color:var(--mute)}
+.tl1.next.due{border:2px solid var(--blue);background:var(--blue-s)}
+.tl1.next.due small{color:var(--blue-d)}
+.tl1.next.due .dot{background:var(--blue);box-shadow:0 0 0 3px var(--bg)}
+.tl1.next.due .noph{background:var(--card)}
+.tl1.mini{min-height:40px;background:transparent;box-shadow:none;padding:4px 12px}
+.tl1.mini b{font-size:14px;font-weight:700;color:var(--mute)}
+.tl1.mini .dot{width:10px;height:10px;left:-22px;margin-top:-5px;background:#9DB3C6}
+.tl1.goal .dot{left:-30px;width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;background:var(--bg);box-shadow:none;font-size:17px;line-height:1}
+.tl1.goal small{color:var(--green-d)}
+.pht.big{width:62%;margin:0 auto 10px;text-align:center}
+.pht.big:not(.has) b{padding:0 10px;font-size:13.5px;line-height:1.35}
+.phts.two{grid-template-columns:repeat(2,1fr);width:62%;margin:0 auto 10px}
+.lnk.ctr{display:block;width:100%;text-align:center;margin:-2px 0 8px}
+.hint.dh{margin:-6px 2px 12px;font-size:13px;color:var(--blue-d)}
+.hint.dq{background:var(--amber-s);color:var(--amber-d);border-radius:13px;padding:10px 12px;font-weight:600}
+.phrow.sm{margin-bottom:10px}
+.phv.one{width:min(100%,calc(58vh * 3 / 4));margin-left:auto;margin-right:auto}
+.fld input[type=date]{min-height:50px;text-align:left}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left}
+.phrow.sm .phv{width:44%}
+.wnow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:2px 2px 12px}
+.wnow b{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1px}
+.wnow i{font-style:normal;font-size:18px;font-weight:700;color:var(--mute)}
+.wnow small{flex-basis:100%;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.stp1.w{min-height:58px;padding:8px 14px}
+.stp1.w small{font-size:12.5px}
+@media (max-width:359px){.tl{padding-left:24px}.tl::before{left:8px}.tl1 .dot{left:-21px}.tl1.mini .dot{left:-19px}.tl1.goal .dot{left:-27px}.tl1 b{font-size:15px}.tl1 .ph,.tl1 .noph{width:50px;height:64px}.seg3.pv button{font-size:13.5px}.pht.big,.phts.two{width:70%}}
