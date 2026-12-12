@@ -303,7 +303,7 @@ with sync_playwright() as p:
     tap(pg, '[data-act="view"][data-v="jour"]')
     check('version : fichier version.json = version de l’appli', pg.evaluate("fetch('sport/version.json').then(r => r.json()).then(j => j.v === __SP.VER)"))
     html = urllib.request.urlopen(URL).read().decode('utf-8')
-    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=12') == 5 and 'sport/photos.js' in html and 'pics.css' not in html)
+    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=13') == 5 and 'sport/photos.js' in html and 'pics.css' not in html)
     check('aucune erreur JavaScript (9)', not pg.errs, pg.errs)
     # =====================================================================================================
     # v7 (12/12/2026)
@@ -361,6 +361,13 @@ with sync_playwright() as p:
     check('autre sport sans nom : on le demande', 'nom du sport' in toast(pg))
     pg.fill('#sheet [data-in="fname"]', 'Boxe'); tap(pg, '#sheet [data-act="f-place"]')
     check('boxe à la place de la séance du jour : compte comme 6e séance, Tirage se recase', week(pg) == 'done:S3 done:S1 done:S4 done:B plan:S5 catch:S2 rest:' and 'Boxe' in pg.inner_text('.hero'), week(pg))
+    # un appareil resté sur l'ancienne version a retiré la séance du jour à cause d'une séance « en plus » : la v7 la remet
+    old6 = {'a-2026-12-08': {'id': 'a-2026-12-08', 'date': '2026-12-08', 'sid': 'S1', 'sids': ['S1'], 'done': True, 'auto': True, 'del': True, 'at': 500},
+            'e-2026-12-08-zz': {'id': 'e-2026-12-08-zz', 'date': '2026-12-08', 'sid': 'S2', 'sids': ['S2'], 'done': True, 'manual': True, 'extra': True, 'at': 400}}
+    pg = page(seed('2026-12-10', log=old6))
+    check('séance du jour retirée par une ancienne version à cause d’une séance en plus : de nouveau comptée faite', week(pg).split(' ')[1] == 'done:S1' and pg.evaluate("__SP.weekOf().days[1].extra.join()") == 'S2' and pg.evaluate("(() => { const e = __SP.S.log['a-2026-12-08']; return !e.del && e.at > 500; })()"), week(pg))
+    pg = page(seed('2026-12-10', log=old6, ck={'2026-12-08': {'st': 'miss', 'sid': 'S1', 'at': 600}}))
+    check('… mais un vrai « pas fait » reste un « pas fait »', week(pg).split(' ')[1] == 'miss:S1' and pg.evaluate("__SP.weekOf().days[1].extra.join()") == 'S2', week(pg))
     check('aucune erreur JavaScript (10)', not pg.errs, pg.errs)
 
     # ---------- 11. Surcharge progressive : une touche par exercice, l'objectif monte ; rouvrir ne fausse rien ----------

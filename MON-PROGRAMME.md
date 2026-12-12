@@ -238,8 +238,8 @@ Un téléphone neuf lit les lignes « sport-… » avant d'écrire : il ne peut 
 ### Tests
 
 - `node tests/sport/test_semaine.js` : 30 tests du moteur (dont 4 pour les séances en plus).
-- `python3 tests/sport/test_sport.py` (serveur local `python3 -m http.server 8765`) : 246 vérifications dans un navigateur. Scénarios 1 à 9 : la base v6. 10 : deux séances par jour. 11 : surcharge en une touche. 12 : point d'étape, photos, comparaison, confidentialité. 13 : compte (photos en morceaux, autre appareil, suppression partout, historique complet). 14 : coach et IA simulée. 15 : feuille de route, ramadan, blocs. 16 : mise en page à 320, 390 et 430 px.
+- `python3 tests/sport/test_sport.py` (serveur local `python3 -m http.server 8765`) : 248 vérifications dans un navigateur. Scénarios 1 à 9 : la base v6. 10 : deux séances par jour. 11 : surcharge en une touche. 12 : point d'étape, photos, comparaison, confidentialité. 13 : compte (photos en morceaux, autre appareil, suppression partout, historique complet). 14 : coach et IA simulée. 15 : feuille de route, ramadan, blocs. 16 : mise en page à 320, 390 et 430 px.
 
 ### Mettre en ligne
 
-`VER` dans `sport/app.js`, `sport/version.json`, les `?v=` de `sport.html` (5 fichiers) et le cache de `sw.js` montent ensemble (v7 : 12 et cache v69). `sport/data.js` se régénère avec `python3 sport/sources/gen_sport.py .`, jamais à la main.
+`VER` dans `sport/app.js`, `sport/version.json`, les `?v=` de `sport.html` (5 fichiers) et le cache de `sw.js` montent ensemble (v7 : 13 et cache v70). `sport/data.js` se régénère avec `python3 sport/sources/gen_sport.py .`, jamais à la main.
