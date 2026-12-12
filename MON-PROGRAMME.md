@@ -1,6 +1,6 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
-> **Version actuelle : v6 (05/12/2026).** Elle est décrite dans la dernière section, « v6 : refait de A à Z ». Les sections qui suivent racontent les versions précédentes.
+> **Version actuelle : v7 (12/12/2026).** Elle est décrite dans la dernière section, « v7 : points d'étape, deux séances par jour, coach » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
 
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
@@ -196,3 +196,50 @@ Demande de Mohamed : « rechange mon programme, le système, la programmation, l
 - `node tests/sport/test_semaine.js` : 26 tests du moteur, dont une simulation de 300 × 6 semaines d'actions au hasard (l'historique ne bouge jamais tout seul, le dimanche n'est jamais planifié).
 - `python3 tests/sport/test_sport.py` (avec `python3 -m http.server 8765`) : 114 vérifications dans un navigateur à la taille d'un iPhone (semaine, corrections, échanges, séance, perfs, reprise des données v5, fusion avec le compte simulée, lien ami, dessins, mise en page).
 - Régénérer les séances : modifier `sport/sources/program6.py`, puis `python3 sport/sources/gen_sport.py .` (les dessins Workout Guide doivent être dans `WG_ASSETS`).
+
+## v7 : points d'étape, deux séances par jour, coach (12/12/2026)
+
+Demande de Mohamed du 12/12 : un objectif **visuel** (son image objectif), des photos tous les 10 jours, des pesées qu'on peut ouvrir, deux séances le même jour, la surcharge progressive obligatoire, une IA qui adapte, et une appli plus simple. La base v6 ne bouge pas.
+
+### Ce qui a changé pour lui
+
+- **Accueil** : la bande de la semaine, la carte du jour (« Voir la séance », « 🎯 À battre aujourd'hui », les deux salles), la carte « 📸 Point d'étape » quand c'est le jour, une ligne « Cette semaine ». Hier et demain s'ouvrent par la bande. Onglets : Aujourd'hui · Progrès · Assiette.
+- **Point d'étape tous les 10 jours** (à partir de sa dernière pesée) : poids au clavier, 3 photos guidées (face, profil, dos), une note. Dans Progrès : la frise des points d'étape (chacun s'ouvre : photos, poids, bilan de la période, modifier, supprimer), « Comparer » (côte à côte + curseur), les repères épinglés (Départ, Étape 1, Objectif 🏁), la courbe de ses pesées. **Supprimés : tour de taille, « plan », « kg perdus », objectif en kilos, rappel du dimanche.**
+- **Deux séances le même jour** : « ➕ Ajouter une séance ou un sport » sur la carte du jour et sur chaque jour passé. Sport plaisir (foot à 5, basket, autre) **en plus** (par défaut) ou **à la place** de la séance ; ou une séance du programme en plus. Rien ne s'efface, le jour affiche « 2 séances », la semaine « 4/5 séances · ➕ 1 sport plaisir ».
+- **Surcharge progressive sur tous les exercices** : ✓ = fait comme prévu (l'objectif monte la fois suivante), ½ = pas tout (même objectif), cases série par série sur les exercices ⭐. Charge tapée une fois. On ne baisse jamais la charge ; 3 séances sans progrès = une série de plus. Fin de séance : « Surcharge : 5 exercices en hausse, 2 tenus ».
+- **Mes perfs** : une carte par exercice clé (force) et par course, avec courbe, tendance, record ; tout l'historique en touchant la carte. **Feuille de route** : blocs d'un mois (Base, Volume, Intensité et test), niveau en barres, « à ce rythme », dates des tests, bilans (10 jours, 1, 3, 6 mois).
+- **Coach** (bouton sur la carte du jour) : pas en forme, courbatures, mal quelque part, peu de temps, pas de salle, sport ce soir → séance allégée (charges gardées, une série en moins), courte (45 min), dehors, échangée ou reportée, d'une touche. IA en texte libre si une clé est réglée dans l'agenda.
+- **Programme** : test du niveau 1 avancé à la **semaine 10** (1er au 7 février 2027, avant le ramadan ; 6 km ce jour-là) ; pendant le ramadan, charges gardées et une série en moins ; élévations latérales ajoutées à la 6e séance (épaules plus larges).
+
+### Règles à ne jamais enfreindre
+
+- **Photos privées.** Réduites sur le téléphone (1080 px, JPEG : l'original et ses données cachées ne sont pas gardés), rangées dans le téléphone (IndexedDB, `sport/photos.js`), sauvegardées dans SES lignes privées du compte. **Jamais dans le dépôt, jamais dans une adresse publique, jamais envoyées à une IA.** Supprimer une photo la supprime partout.
+- **Aucun chiffre calculé sur le corps ou la nourriture** : ni kilos à atteindre, ni vitesse de perte, ni date pour un physique, ni calories. L'appli montre ses pesées, ses photos, ses performances. Le coach IA a la même consigne, et une réponse qui parle de calories ou de poids n'est jamais affichée.
+- Ne pas toucher à `index.html` (l'agenda) ; repartir de `main` en ligne au moment de l'envoi.
+
+### Données (en plus de la v6)
+
+| Où | Quoi |
+|---|---|
+| `S.fun` | Sports plaisir faits en plus (`{ id, date, k: foot/basket/autre, name, at, del? }`). |
+| `S.log[...].extra` | Séance du programme faite en plus ce jour-là (le moteur la compte sans toucher à la séance du jour). |
+| `S.steps[date]` | Point d'étape : note et noms des photos (`ph: { face, profil, dos }`). La pesée reste dans `S.weights` (partagée avec Mes Calories). |
+| `S.refs` | Repères : `{ depart, etape1, objectif: { ph, cap }, at }`. |
+| `S.mod[date]` | Réglage du coach pour ce jour : `light`, `short` ou `out`. |
+| `S.hist[exercice]` | **Tout** l'historique (plus seulement 12 séances), une ligne par jour ; `f: 0` = séries pas toutes faites. Courses : `S5:run`, `S4:run`. |
+| IndexedDB `sp-photos` | Les photos (`<id>`) et leurs vignettes (`<id>:t`). |
+| `cal_items`, `settings/sport` | Comme avant, avec les 12 dernières séances par exercice (une ligne fait moins de 100 Ko). |
+| `cal_items`, `settings/sport-x` | Points d'étape, repères, sports plaisir, réglages du coach. |
+| `cal_items`, `settings/sport-h-AAAAa|b` | Tout l'historique des perfs, par semestre. |
+| `cal_items`, `settings/spph-<photo>-<n>` | Une photo, en morceaux de 90 000 caractères. Protégées ligne par ligne (RLS) : son compte seulement. |
+
+Un téléphone neuf lit les lignes « sport-… » avant d'écrire : il ne peut pas écraser le compte avec du vide. À surveiller plus tard : le journal des séances (`log`) reste dans `settings/sport` et grossit d'environ 45 Ko par an ; il faudra l'archiver par semestre comme l'historique avant d'approcher 100 Ko.
+
+### Tests
+
+- `node tests/sport/test_semaine.js` : 30 tests du moteur (dont 4 pour les séances en plus).
+- `python3 tests/sport/test_sport.py` (serveur local `python3 -m http.server 8765`) : 246 vérifications dans un navigateur. Scénarios 1 à 9 : la base v6. 10 : deux séances par jour. 11 : surcharge en une touche. 12 : point d'étape, photos, comparaison, confidentialité. 13 : compte (photos en morceaux, autre appareil, suppression partout, historique complet). 14 : coach et IA simulée. 15 : feuille de route, ramadan, blocs. 16 : mise en page à 320, 390 et 430 px.
+
+### Mettre en ligne
+
+`VER` dans `sport/app.js`, `sport/version.json`, les `?v=` de `sport.html` (5 fichiers) et le cache de `sw.js` montent ensemble (v7 : 12 et cache v69). `sport/data.js` se régénère avec `python3 sport/sources/gen_sport.py .`, jamais à la main.

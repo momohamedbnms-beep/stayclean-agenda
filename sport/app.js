@@ -31,7 +31,6 @@ function diffDays(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 864e5)
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 function dShort(s) { const d = new Date(parseISO(s)); return d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()]; }
 const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
-function dWhen(s) { const t = todayISO(); if (s === t) return 'aujourd’hui'; if (s === addDays(t, -1)) return 'hier'; return JOURS[new Date(parseISO(s)).getUTCDay()] + ' ' + dShort(s); }
 function fr(n, dec) { const d = dec == null ? 1 : dec; return Number(n).toLocaleString('fr-BE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function kgTxt(n) { return Number.isInteger(n) ? String(n) : fr(n, 1); }
 function num(v) { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.').replace(/\s/g, '')); return Number.isFinite(n) ? n : null; }
@@ -906,7 +905,7 @@ function stepPh(d) { const s = stepRec(d); return s && s.ph ? s.ph : {}; }
 function stepDates() {
   const o = {}; Object.keys(S.weights).forEach((d) => { if (S.weights[d] && Number.isFinite(S.weights[d].kg)) o[d] = 1; });
   Object.keys(S.steps).forEach((d) => { const s = stepRec(d); if (s && (s.note || Object.keys(s.ph || {}).length)) o[d] = 1; });
-  return Object.keys(o).sort();
+  return Object.keys(o).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
 }
 function stepDue() { const L = stepDates(); const last = L.length ? L[L.length - 1] : null; const next = last ? addDays(last, 10) : todayISO(); return { last, next, due: todayISO() >= next }; }
 function yr(d) { return d.slice(0, 4) !== todayISO().slice(0, 4) ? ' ' + d.slice(0, 4) : ''; }
@@ -1190,12 +1189,6 @@ function chk(k, A) { return `<button class="chk${A.ok[k] ? ' on' : ''}" data-act
 /* Une touche par exercice : ✓ fait comme prévu (l'objectif montera) → ½ pas tout (même objectif la prochaine fois) → rien. */
 function tri(k, A) { const v = A.ok[k]; return `<button class="chk${v === 2 ? ' half' : (v ? ' on' : '')}" data-act="x-ok" data-k="${esc(k)}" data-tri="1" aria-label="Fait comme prévu">${v === 2 ? '½' : '✓'}</button>`; }
 function doseTxt(e) { return e.n + ' × ' + (e.lo === e.hi ? e.lo : e.lo + '–' + e.hi) + (e.per ? ' ' + e.per : ''); }
-function ruleTxt(e) {
-  if (e.kg && e.step > 0) return 'Quand tu fais ' + e.hi + ' partout : +' + kgTxt(e.step) + ' kg.';
-  if (e.stages) return 'Une rep de plus à chaque séance, sans jamais forcer.';
-  if (e.harder) return 'Quand tu fais ' + e.hi + ' partout : ' + e.harder + '.';
-  return '';
-}
 function setTarget(e, i, A) {
   if (e.nums && e.nums.length) return e.nums[Math.min(i, e.nums.length - 1)];
   const cur = A.sets[e.id] || []; for (let j = i - 1; j >= 0; j--) if (cur[j] != null) return cur[j];
@@ -1546,7 +1539,7 @@ document.addEventListener('input', (ev) => {
 /* Une photo choisie (galerie ou appareil) : réduite ici, rangée dans le téléphone, puis sauvegardée dans SON compte. Jamais ailleurs. */
 document.addEventListener('change', (ev) => {
   const f = ev.target.closest('input[data-file]'); if (!f || !f.files || !f.files[0]) return; const kind = f.dataset.file; const k = f.dataset.k;
-  PH.resize(f.files[0]).then((data) => { const id = newPhId(); return PH.put(id, data).then(() => PH.thumb(id, data)).then(() => id); }).then((id) => {
+  PH.resize(f.files[0]).then((data) => { const id = newPhId(); return PH.put(id, data).then((ok) => { if (!ok) throw new Error('stockage'); return PH.thumb(id, data); }).then(() => id); }).then((id) => {
     PH.persist(); const cloud = !AMI && !!agendaConf();
     if (kind === 'step') {
       if (!stepDraft) { PH.del(id); return; }
@@ -1555,7 +1548,7 @@ document.addEventListener('change', (ev) => {
     } else if (kind === 'ref') {
       const r = (S.refs || {})[k]; if (r && r.ph) phDrop(r.ph); if (cloud) S.phUp[id] = 1; setRef(k, { ph: id }); changed(false); phFlush(); refSheet(k);
     }
-  }).catch(() => toast('Cette image n’a pas pu être lue. Essaie avec une autre.'));
+  }).catch((e) => toast(e && e.message === 'stockage' ? 'Ton téléphone a refusé de garder la photo (navigation privée ou mémoire pleine).' : 'Cette image n’a pas pu être lue. Essaie avec une autre.'));
 });
 document.addEventListener('submit', (ev) => { const f = ev.target.closest('[data-form="profile"]'); if (!f) return; ev.preventDefault(); saveProfile(f); });
 /* Nouvelle version en ligne ? L'appli se recharge toute seule (jamais pendant une séance). */

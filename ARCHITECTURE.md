@@ -57,6 +57,7 @@ Application web installable (PWA), en JavaScript sans framework, hébergée sur 
 
 - L'accueil affiche **MON PROGRAMME** à la place de MES CALORIES ; le bouton ouvre `sport.html` (même appli installée, flèche ‹ de retour).
 - Mon Programme lit sur l'appareil, sans les modifier : `DB.settings.sync` (serveur), la session Supabase de l'agenda et `DB.cpt.profil` (prénom). Avec `?ami=1`, il ne lit rien de l'agenda et n'appelle aucun serveur.
+- v7 (12/12/2026) : le Coach de Mon Programme lit aussi, sans les modifier, le fournisseur et la clé IA de l'agenda (`DB.settings.provider`, `apiKey`, `geminiKey`) pour son texte libre : il n'envoie que l'entraînement (jamais le poids, les photos ni le prénom). Les photos de progression ne passent jamais par l'agenda ni par le dépôt : IndexedDB `sp-photos` sur l'appareil, et lignes privées `settings/spph-…` de `cal_items` (voir `MON-PROGRAMME.md`, section v7).
 - Il écrit `sp.summary.v1` dans localStorage : le résumé de la carte de l'accueil.
 - Ses données vivent dans `cal_items` (pesées partagées avec Mes Calories, programme dans `settings/sport`), jamais dans `agenda_state`.
 
