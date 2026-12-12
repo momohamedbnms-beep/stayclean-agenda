@@ -1,6 +1,6 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
-> **Version actuelle : v7 (12/12/2026).** Elle est décrite dans la dernière section, « v7 : points d'étape, deux séances par jour, coach » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
+> **Version actuelle : v7.1 (12/12/2026, soir).** La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
 
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
@@ -203,8 +203,8 @@ Demande de Mohamed du 12/12 : un objectif **visuel** (son image objectif), des p
 
 ### Ce qui a changé pour lui
 
-- **Accueil** : la bande de la semaine, la carte du jour (« Voir la séance », « 🎯 À battre aujourd'hui », les deux salles), la carte « 📸 Point d'étape » quand c'est le jour, une ligne « Cette semaine ». Hier et demain s'ouvrent par la bande. Onglets : Aujourd'hui · Progrès · Assiette.
-- **Point d'étape tous les 10 jours** (à partir de sa dernière pesée) : poids au clavier, 3 photos guidées (face, profil, dos), une note. Dans Progrès : la frise des points d'étape (chacun s'ouvre : photos, poids, bilan de la période, modifier, supprimer), « Comparer » (côte à côte + curseur), les repères épinglés (Départ, Étape 1, Objectif 🏁), la courbe de ses pesées. **Supprimés : tour de taille, « plan », « kg perdus », objectif en kilos, rappel du dimanche.**
+- **Accueil** : la bande de la semaine, la carte du jour (« Voir la séance », « 🎯 À battre aujourd'hui », les deux salles), la carte « 📸 Point d'étape » quand c'est le jour (v7.1 : « 📸 Ta photo du mois » ou « ⚖️ Ta pesée »), une ligne « Cette semaine ». Hier et demain s'ouvrent par la bande. Onglets : Aujourd'hui · Progrès · Assiette.
+- **Point d'étape tous les 10 jours** (**remplacé le soir même par la v7.1, voir la dernière section** ; à partir de sa dernière pesée) : poids au clavier, 3 photos guidées (face, profil, dos), une note. Dans Progrès : la frise des points d'étape (chacun s'ouvre : photos, poids, bilan de la période, modifier, supprimer), « Comparer » (côte à côte + curseur), les repères épinglés (Départ, Étape 1, Objectif 🏁), la courbe de ses pesées. **Supprimés : tour de taille, « plan », « kg perdus », objectif en kilos, rappel du dimanche.**
 - **Deux séances le même jour** : « ➕ Ajouter une séance ou un sport » sur la carte du jour et sur chaque jour passé. Sport plaisir (foot à 5, basket, autre) **en plus** (par défaut) ou **à la place** de la séance ; ou une séance du programme en plus. Rien ne s'efface, le jour affiche « 2 séances », la semaine « 4/5 séances · ➕ 1 sport plaisir ».
 - **Surcharge progressive sur tous les exercices** : ✓ = fait comme prévu (l'objectif monte la fois suivante), ½ = pas tout (même objectif), cases série par série sur les exercices ⭐. Charge tapée une fois. On ne baisse jamais la charge ; 3 séances sans progrès = une série de plus. Fin de séance : « Surcharge : 5 exercices en hausse, 2 tenus ».
 - **Mes perfs** : une carte par exercice clé (force) et par course, avec courbe, tendance, record ; tout l'historique en touchant la carte. **Feuille de route** : blocs d'un mois (Base, Volume, Intensité et test), niveau en barres, « à ce rythme », dates des tests, bilans (10 jours, 1, 3, 6 mois).
@@ -223,13 +223,13 @@ Demande de Mohamed du 12/12 : un objectif **visuel** (son image objectif), des p
 |---|---|
 | `S.fun` | Sports plaisir faits en plus (`{ id, date, k: foot/basket/autre, name, at, del? }`). |
 | `S.log[...].extra` | Séance du programme faite en plus ce jour-là (le moteur la compte sans toucher à la séance du jour). |
-| `S.steps[date]` | Point d'étape : note et noms des photos (`ph: { face, profil, dos }`). La pesée reste dans `S.weights` (partagée avec Mes Calories). |
-| `S.refs` | Repères : `{ depart, etape1, objectif: { ph, cap }, at }`. |
+| `S.steps[date]` | Les photos de ce jour-là : `ph: { face, profil, dos }` (noms des photos), `note` (ancienne v7, lecture seule), `q: 1` = date à vérifier (photo reprise de l'ancienne case « Départ »), `del: true` = supprimée. La pesée reste dans `S.weights` (partagée avec Mes Calories). |
+| `S.refs` | Les images qu'il vise : `{ objectif: { ph }, etape1: { ph } (son « 1er objectif », s'il en a rangé une en v7), at }`. `depart` n'existe plus : `migrateRefs()` en fait une photo datée. |
 | `S.mod[date]` | Réglage du coach pour ce jour : `light`, `short` ou `out`. |
 | `S.hist[exercice]` | **Tout** l'historique (plus seulement 12 séances), une ligne par jour ; `f: 0` = séries pas toutes faites. Courses : `S5:run`, `S4:run`. |
 | IndexedDB `sp-photos` | Les photos (`<id>`) et leurs vignettes (`<id>:t`). |
 | `cal_items`, `settings/sport` | Comme avant, avec les 12 dernières séances par exercice (une ligne fait moins de 100 Ko). |
-| `cal_items`, `settings/sport-x` | Points d'étape, repères, sports plaisir, réglages du coach. |
+| `cal_items`, `settings/sport-x` | Photos datées (`steps`), images objectif (`refs`), sports plaisir, réglages du coach. |
 | `cal_items`, `settings/sport-h-AAAAa|b` | Tout l'historique des perfs, par semestre. |
 | `cal_items`, `settings/spph-<photo>-<n>` | Une photo, en morceaux de 90 000 caractères. Protégées ligne par ligne (RLS) : son compte seulement. |
 
@@ -238,8 +238,39 @@ Un téléphone neuf lit les lignes « sport-… » avant d'écrire : il ne peut 
 ### Tests
 
 - `node tests/sport/test_semaine.js` : 30 tests du moteur (dont 4 pour les séances en plus).
-- `python3 tests/sport/test_sport.py` (serveur local `python3 -m http.server 8765`) : 248 vérifications dans un navigateur. Scénarios 1 à 9 : la base v6. 10 : deux séances par jour. 11 : surcharge en une touche. 12 : point d'étape, photos, comparaison, confidentialité. 13 : compte (photos en morceaux, autre appareil, suppression partout, historique complet). 14 : coach et IA simulée. 15 : feuille de route, ramadan, blocs. 16 : mise en page à 320, 390 et 430 px.
+- `python3 tests/sport/test_sport.py` (serveur local `python3 -m http.server 8765`) : 308 vérifications dans un navigateur (248 en v7). Scénarios 1 à 9 : la base v6. 10 : deux séances par jour. 11 : surcharge en une touche. 12, 12 bis, 12 ter : Progrès v7.1 (voir plus bas). 13 : compte (photos en morceaux, autre appareil, suppression partout, historique complet). 14 : coach et IA simulée. 15 : feuille de route, ramadan, blocs. 16 : mise en page à 320, 390 et 430 px.
 
 ### Mettre en ligne
 
-`VER` dans `sport/app.js`, `sport/version.json`, les `?v=` de `sport.html` (5 fichiers) et le cache de `sw.js` montent ensemble (v7 : 13 et cache v70). `sport/data.js` se régénère avec `python3 sport/sources/gen_sport.py .`, jamais à la main.
+`VER` dans `sport/app.js`, `sport/version.json`, les `?v=` de `sport.html` (5 fichiers) et le cache de `sw.js` montent ensemble (v7 : 13 et cache v70 ; v7.1 : 14 et cache v71). `sport/data.js` se régénère avec `python3 sport/sources/gen_sport.py .`, jamais à la main.
+
+## v7.1 : Progrès refait (12/12/2026, soir)
+
+Retour de Mohamed quelques heures après la v7 : « Départ, Étape 1, Objectif : j'ai rien compris », « Nouveau point d'étape, comparer deux dates, flouter les vignettes : je sais pas ce que tu as voulu faire », « je peux même pas mettre la date », « c'est tellement mal organisé ». Ce qu'il veut, avec ses mots : **« j'ai besoin de savoir quand j'ai commencé […] puis il y en aura un mi-janvier, chaque mois, puis l'objectif, la photo que j'y mets à la fin »**.
+
+### Ce qui a changé pour lui
+
+- **Progrès = trois vues**, une seule à la fois : **📸 Photos · ⚖️ Poids · 💪 Perfs**. Il arrive toujours sur Photos.
+- **Photos = une seule ligne, de haut en bas** : `Départ` (sa première photo, **avec sa date**) → chaque photo suivante (date, « 1 mois après », poids du jour) → `Prochaine photo` (date) → `Objectif` 🏁 (l'image qu'il range lui-même, à la fin). Un seul bouton : « 📸 Ajouter une photo ». Dès qu'il a deux photos, l'avant / après s'affiche tout seul en haut (« Départ · 15 nov. » à côté de « Dernière photo · 12 déc. »).
+- **Chaque photo a une date qu'il choisit et peut changer** (champ date dans la fiche ; jamais dans le futur). Pour une photo de la galerie, la date de prise de vue est lue **sur le téléphone** et proposée (« Date lue dans la photo. Tu peux la changer. »). Profil et dos : facultatifs, derrière un lien.
+- **Une photo par mois**, le même jour du mois que son départ (départ le 12 décembre → 12 janvier, 12 février…). Il peut en ajouter quand il veut. Accueil : « 📸 Ta photo du mois » le jour venu.
+- **Poids** : sa dernière pesée en grand, « ⚖️ Noter ma pesée », la prochaine dans 10 jours, la courbe, la liste. Chaque pesée s'ouvre (avec la photo de ce jour-là s'il y en a une), se corrige, se supprime. Accueil : « ⚖️ Ta pesée » 10 jours après la dernière.
+- **Perfs** : « Mes perfs » et « Ma feuille de route » de la v7, inchangés.
+- **Disparus de l'écran** : les mots « point d'étape » et « repère », les trois cases Départ / Étape 1 / Objectif, les légendes, « Comparer deux dates », « Comparer avec aujourd'hui », « Flouter les vignettes », la note. La comparaison existe toujours (côte à côte + curseur), ouverte depuis l'avant / après du haut ou depuis une photo.
+
+### Rien n'est perdu
+
+- `migrateRefs()` (au démarrage et après chaque lecture du compte) : l'image rangée dans l'ancienne case « Départ » devient une photo datée. La date se lit dans la légende qu'il avait tapée (`capDate()` : « mi-novembre », « 15/11 », « début décembre 2025 »… ; jamais dans le futur) ; sans date lisible, c'est le jour même, avec « 📅 Vérifie la date » jusqu'à ce qu'il l'ouvre et l'enregistre. Jamais de doublon, même si un autre appareil renvoie l'ancienne case.
+- Une image rangée dans « Étape 1 » est gardée : elle apparaît avant l'objectif (« 1er objectif », puis « Objectif final »). Sans elle, une seule ligne « Objectif ».
+- Supprimer une photo ne supprime plus la pesée du même jour, et inversement.
+- Mêmes lignes dans le compte qu'en v7 (`sport-x`, `spph-…`) : aucun changement côté serveur.
+
+### Règles (en plus de celles de la v7)
+
+- Ne jamais redessiner la fiche pendant qu'il règle une date (le sélecteur de l'iPhone se fermerait) : la saisie met seulement le brouillon à jour.
+- Une nouvelle photo sur une date qui en a déjà une : l'appli demande avant de remplacer. Déplacer une photo sur une date déjà prise : refusé.
+- Toujours aucun chiffre calculé sur son corps : la vue Poids montre ses pesées, rien d'autre (ni écart, ni rythme, ni objectif).
+
+### Tests
+
+`python3 tests/sport/test_sport.py` : 308 vérifications. Scénario 12 : la ligne (vide, première photo, changer la date, date lue dans la photo, deuxième photo, avant / après, profil et dos, remplacement confirmé, objectif, photo du mois en janvier, suppression, confidentialité). 12 bis : reprise des anciennes cases (dont l'ancien réglage « flouter », le ménage des photos orphelines et `capDate`). 12 ter : la vue Poids. 13 : en plus, l'ancienne case « Départ » lue depuis le compte. 16 : mise en page des trois vues et de leurs fiches à 320, 390 et 430 px.

@@ -8,8 +8,9 @@
    - Lien ami « sport.html?ami=Prénom » : tout reste sur SON téléphone.
    Contenu des séances : sport/data.js (généré par sport/sources/gen_sport.py depuis program6.py).
    v7 (12/12/2026) :
-   - Progrès refait : un point d'étape tous les 10 jours (pesée + 3 photos privées, sport/photos.js), chaque pesée s'ouvre, comparaison,
-     repères (Départ, Étape 1, Objectif), mes perfs (courbes), feuille de route et bilans. Plus d'objectif en kilos ni de tour de taille.
+   - Progrès (refait en v7.1, le 12/12 au soir) : trois vues. Photos = une ligne de photos datées, du départ à l'objectif, une par mois
+     (photos privées, sport/photos.js) ; Poids = une pesée tous les 10 jours, chacune s'ouvre ; Perfs = courbes, feuille de route, bilans.
+     Plus d'objectif en kilos ni de tour de taille.
    - Deux séances le même jour : séance du programme « en plus » (entrée extra: true) ou sport plaisir (S.fun) ; rien ne s'efface.
    - Surcharge progressive sur TOUS les exercices de force : ✓ = fait comme prévu → l'objectif monte ; « À battre aujourd'hui ».
    - Coach : adaptations immédiates (allégée, courte, reportée, autre séance) et IA en texte libre avec la clé de l'agenda.
@@ -131,7 +132,7 @@ function mergeHist(a, b) {
 /* La ligne « sport » ne garde que les 12 dernières séances par exercice ; tout l'historique part dans « sport-h-… ». */
 function trimDoc(doc) { const h = {}; Object.keys(doc.hist || {}).forEach((k) => { const v = doc.hist[k]; h[k] = v && Array.isArray(v.list) ? { list: v.list.slice(-12), at: v.at || 0 } : v; }); return Object.assign({}, doc, { hist: h }); }
 /* Lignes en plus (même table privée, kind « settings ») :
-   « sport-x » : points d'étape, repères, sports plaisir, réglages du coach · « sport-h-2026b » : tout l'historique des perfs, par semestre. */
+   « sport-x » : photos datées (steps), images objectif (refs), sports plaisir, réglages du coach · « sport-h-2026b » : tout l'historique des perfs, par semestre. */
 const semOf = (d) => d.slice(0, 4) + (+d.slice(5, 7) <= 6 ? 'a' : 'b');
 function xDocs() {
   const o = { 'sport-x': { v: 1, steps: S.steps, refs: S.refs, fun: S.fun, mod: S.mod } };
@@ -143,6 +144,7 @@ function xMerge(id, data) {
   if (id === 'sport-x') {
     S.steps = mergeMap(S.steps, data.steps); S.fun = mergeMap(S.fun, data.fun); S.mod = mergeMap(S.mod, data.mod);
     if (data.refs && (data.refs.at || 0) > ((S.refs || {}).at || 0)) S.refs = data.refs;
+    migrateRefs();   // une image restée dans l'ancienne case « Départ » (autre appareil) devient une photo datée
   } else if (id.indexOf('sport-h-') === 0 && data.ex) S.hist = mergeHist(S.hist, data.ex);
 }
 const hashOf = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + ':' + h; };
@@ -262,7 +264,7 @@ function P() { return S.profile; }
 
 
 /* ===== Le programme v6 : semaine, jours passés, niveaux (moteur de la semaine : sport/semaine.js) ===== */
-const VER = 13;
+const VER = 14;
 function weekNo(date) { const p = P(); if (!p) return 1; return Math.max(1, Math.floor(diffDays(WK.monday(p.startDate), date || todayISO()) / 7) + 1); }
 function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d >= D.ramadan[0] && d <= D.ramadan[1]; }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
@@ -858,8 +860,8 @@ function coachApply(R) {
 function tourSheet() {
   const li = (ic, t, d) => `<div class="tour1"><span>${ic}</span><div><b>${t}</b><small>${d}</small></div></div>`;
   sheet('Ce qui a changé', `<p class="hint">Cinq nouveautés, et l’appli est plus simple qu’avant.</p>
-    ${li('📸', 'Un point d’étape tous les 10 jours', 'Ta pesée et 3 photos, rangées dans Progrès. Tu touches une date : tu revois tes photos et ton poids, tu compares deux dates. Tes photos restent privées.')}
-    ${li('🏁', 'Ton image objectif en ligne d’arrivée', 'Dans Progrès, range tes repères : Départ, Étape 1, Objectif. Plus aucun objectif en kilos, plus de tour de taille.')}
+    ${li('📸', 'Une photo par mois', 'Dans Progrès, une seule ligne de photos datées : ton départ, une photo chaque mois, et ton objectif au bout. Tes photos restent privées.')}
+    ${li('⚖️', 'Une pesée tous les 10 jours', 'Un bouton, 10 secondes. Tu touches une pesée pour la revoir ou la corriger. Aucun objectif en kilos, pas de tour de taille.')}
     ${li('➕', 'Deux séances le même jour', 'Une séance le matin, un foot ou un basket le soir : touche « Ajouter ». Rien ne s’efface, la semaine compte les deux.')}
     ${li('🎯', 'À battre aujourd’hui', 'Chaque exercice a son objectif. ✓ = fait comme prévu, et l’objectif monte la fois suivante. On ne baisse jamais la charge.')}
     ${li('🧑‍🏫', 'Coach', 'Pas en forme, peu de temps, mal quelque part ? Touche « Coach » : la séance s’adapte ou se recase toute seule.')}
@@ -903,10 +905,14 @@ function renderFood() {
     ${ram ? '<div class="plus">🌙 Iftar : 3 dattes, soupe, l’assiette (riz 70 g) · Soirée : 200 g skyr · Suhoor : le bol</div>' : ''}`;
 }
 
-/* ===== Progrès v7 : mes photos (un point d'étape tous les 10 jours), mes perfs, ma feuille de route =====
-   Aucun objectif en kilos, aucun « plan », aucun tour de taille : ses pesées, ses photos, ses performances. */
+/* ===== Progrès v7.1 (12/12/2026, refait à la demande de Mohamed : « j'ai rien compris ») : trois vues simples =====
+   📸 Photos : UNE ligne de photos datées, de haut en bas : son départ → une photo par mois → son objectif à la fin.
+   ⚖️ Poids  : un bouton, une pesée tous les 10 jours, chaque pesée s'ouvre.
+   💪 Perfs  : ses exercices et sa feuille de route (inchangés).
+   Aucun objectif en kilos, aucun « plan », aucun tour de taille. Plus de « point d'étape », de cases sans date ni de réglages. */
 const POSES = [['face', 'Face'], ['profil', 'Profil'], ['dos', 'Dos']];
-const REFS = [['depart', 'Départ', 'Ta photo de départ.'], ['etape1', 'Étape 1', 'Le physique que tu veux retrouver en premier.'], ['objectif', 'Objectif 🏁', 'Ton image objectif : la ligne d’arrivée.']];
+/* Ce qu'il vise, à la fin de la ligne. (Une image rangée dans l'ancienne case « Étape 1 » est gardée : c'est son 1er objectif.) */
+function goalList() { const R = S.refs || {}; const two = !!(R.etape1 && R.etape1.ph); return (two ? [['etape1', '1er objectif', 'En chemin', '🎯']] : []).concat([['objectif', two ? 'Objectif final' : 'Objectif', 'La ligne d’arrivée', '🏁']]); }
 function stepRec(d) { const s = S.steps[d]; return s && !s.del ? s : null; }
 function stepPh(d) { const s = stepRec(d); return s && s.ph ? s.ph : {}; }
 function stepDates() {
@@ -914,124 +920,215 @@ function stepDates() {
   Object.keys(S.steps).forEach((d) => { const s = stepRec(d); if (s && (s.note || Object.keys(s.ph || {}).length)) o[d] = 1; });
   return Object.keys(o).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
 }
-function stepDue() { const L = stepDates(); const last = L.length ? L[L.length - 1] : null; const next = last ? addDays(last, 10) : todayISO(); return { last, next, due: todayISO() >= next }; }
+function photoDates() { return Object.keys(S.steps).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Object.keys(stepPh(d)).length).sort(); }
+function mainPh(d) { const ph = stepPh(d); return ph.face || ph.profil || ph.dos || ''; }
+function addMonths(d, k) { const m0 = +d.slice(5, 7) - 1 + k; const y = +d.slice(0, 4) + Math.floor(m0 / 12); const m = ((m0 % 12) + 12) % 12; const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(Math.min(+d.slice(8, 10), last)).padStart(2, '0'); }
+/* Une photo par mois, le même jour du mois que son départ (départ mi-décembre → mi-janvier, mi-février…). Une pesée tous les 10 jours. */
+function photoDue() {
+  const L = photoDates(); const t = todayISO(); if (!L.length) return { first: null, last: null, next: t, n: 0, due: true };
+  const first = L[0]; const last = L[L.length - 1]; const min = addDays(last, 15); let next = first; let i = 0;
+  while (next < min && i < 600) { i++; next = addMonths(first, i); }
+  return { first, last, next, n: L.length, due: t >= next };
+}
+function weighDue() { const lw = lastWeight(); const last = lw ? lw.d : null; const next = last ? addDays(last, 10) : todayISO(); return { last, next, due: todayISO() >= next }; }
 function yr(d) { return d.slice(0, 4) !== todayISO().slice(0, 4) ? ' ' + d.slice(0, 4) : ''; }
+/* Le poids d'un jour de photo : la pesée de ce jour-là, sinon la plus proche à 5 jours près. */
+function kgNear(d) {
+  if (S.weights[d] && Number.isFinite(S.weights[d].kg)) return { kg: S.weights[d].kg, d };
+  let best = null; weights().forEach((w) => { const n = Math.abs(diffDays(w.d, d)); if (n <= 5 && (!best || n < best.n)) best = { kg: w.kg, d: w.d, n }; }); return best;
+}
+function sinceTxt(d0, d) {
+  const n = diffDays(d0, d); const pl = (x, w) => x + ' ' + w + (x > 1 && w !== 'mois' ? 's' : '') + ' après';
+  if (n < 7) return pl(Math.max(1, n), 'jour'); if (n < 25) return pl(Math.round(n / 7), 'semaine'); return pl(Math.max(1, Math.round(n / 30.44)), 'mois');
+}
 /* Une image : en vignette (t) dans les listes, en grand seulement quand il l'ouvre. */
 function phImg(id, cls, t) { return `<img class="ph ${cls || ''}" data-ph="${esc(id)}"${t ? ' data-t="1"' : ''} alt="" decoding="async">`; }
 function phThumb(id) { return PH.get(id + ':t').then((t) => t || phUrl(id).then((d) => (d ? PH.thumb(id, d) : null))); }
 function hydrate(root) { (root || document).querySelectorAll('img[data-ph]:not([src])').forEach((im) => { (im.dataset.t ? phThumb(im.dataset.ph) : phUrl(im.dataset.ph)).then((u) => { if (u) im.src = u; else im.classList.add('miss'); }); }); }
-function phUsed() { const o = {}; Object.keys(S.steps).forEach((d) => Object.values(stepPh(d)).forEach((id) => { o[id] = 1; })); REFS.forEach(([k]) => { const r = (S.refs || {})[k]; if (r && r.ph) o[r.ph] = 1; }); return o; }
+function phUsed() { const o = {}; Object.keys(S.steps).forEach((d) => Object.values(stepPh(d)).forEach((id) => { o[id] = 1; })); Object.values(S.refs || {}).forEach((r) => { if (r && typeof r === 'object' && r.ph) o[r.ph] = 1; }); return o; }
 function newPhId() { return 'p' + Date.now().toString(36) + uid().slice(0, 4); }
+/* Lit une date dans un petit texte : « mi-novembre », « 15 novembre », « début octobre 2025 », « 15/11 ». → 'AAAA-MM-JJ' ou ''.
+   Un mois sans jour = le 15. Jamais dans le futur : « mi-décembre » tapé le 12 décembre = aujourd'hui. */
+function capDate(cap) {
+  const t = todayISO(); const s = String(cap || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); let day = 0; let mon = 0; let year = 0;
+  const m1 = /(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?!\d)/.exec(s);
+  if (m1) { day = +m1[1]; mon = +m1[2]; year = m1[3] ? (+m1[3] < 100 ? 2000 + +m1[3] : +m1[3]) : 0; }
+  else {
+    const M = /\b(janvier|janv|fevrier|fevr|fev|mars|avril|avr|mai|juin|juillet|juil|aout|septembre|octobre|oct|novembre|nov|decembre|dec)\b/.exec(s); if (!M) return '';
+    mon = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'].findIndex((p) => M[1].indexOf(p) === 0) + 1;
+    const before = s.slice(0, M.index); const dm = /(\d{1,2})\s*(?:er)?\s*$/.exec(before); const ym = /\b(20\d{2})\b/.exec(s); year = ym ? +ym[1] : 0;
+    day = dm ? +dm[1] : (/debut\s*(?:de\s*)?$/.test(before) ? 1 : (/fin\s*(?:de\s*)?$/.test(before) ? 28 : 15));
+  }
+  if (!(mon >= 1 && mon <= 12 && day >= 1 && day <= 31)) return '';
+  const iso = (y) => y + '-' + String(mon).padStart(2, '0') + '-' + String(Math.min(day, new Date(Date.UTC(y, mon, 0)).getUTCDate())).padStart(2, '0');
+  if (!year) { year = +t.slice(0, 4); if (iso(year) > t) { if (iso(year).slice(0, 7) === t.slice(0, 7)) return t; year--; } }
+  const d = iso(year); return d <= t && d >= '2015-01-01' ? d : '';
+}
+/* L'ancienne case « Départ » (une image sans date) devient sa première photo DATÉE. La date se lit dans la légende qu'il avait
+   tapée (« mi-novembre ») ; sinon c'est le jour même, avec « vérifie la date » : il la corrige d'une touche. Rien n'est perdu. */
+function migrateRefs() {
+  const R = S.refs || {}; const r = R.depart; if (!r || typeof r !== 'object') return false; const now = Date.now();
+  if (r.ph && !Object.keys(S.steps).some((d) => Object.values(stepPh(d)).includes(r.ph))) {
+    const guess = capDate(r.cap); let d = guess || todayISO(); let i = 0; while (Object.keys(stepPh(d)).length && i++ < 90) d = addDays(d, -1);
+    const old = stepRec(d); S.steps[d] = { date: d, note: (old && old.note) || '', ph: { face: r.ph }, at: now }; if (!guess) S.steps[d].q = 1;
+  }
+  const R2 = Object.assign({}, R); delete R2.depart; R2.at = now; S.refs = R2; return true;
+}
+/* Accueil : une carte quand c'est le jour de la photo du mois, sinon quand c'est le jour de la pesée. */
 function stepCard() {
-  if (!P()) return ''; const s = stepDue(); if (!s.due) return '';
-  return `<button class="card stepc" data-act="step-new"><span>📸</span><div><b>Point d’étape · 2 minutes</b><small>${s.last ? 'Le dernier date du ' + esc(dShort(s.last)) + '. ' : ''}Ta pesée et 3 photos : tu te vois avancer.</small></div></button>`;
+  if (!P()) return ''; const p = photoDue(); const w = weighDue();
+  const card = (act, ic, t, s) => `<button class="card stepc" data-act="${act}"><span>${ic}</span><div><b>${t}</b><small>${s}</small></div></button>`;
+  if (p.due) return card('step-new', '📸', p.last ? 'Ta photo du mois' : 'Ta photo de départ', p.last ? 'La dernière date du ' + esc(dShort(p.last) + yr(p.last)) + '. Même endroit, même lumière : 1 minute.' : 'Elle marque le jour où tu as commencé. 1 minute.');
+  if (w.due) return card('w-new', '⚖️', 'Ta pesée', (w.last ? 'La dernière date du ' + esc(dShort(w.last) + yr(w.last)) + '. ' : '') + '10 secondes.');
+  return '';
 }
-function wchart() {   // ses pesées, rien d'autre ; chaque point s'ouvre
-  const W = weights(); const X0 = 34; const X1 = 350; const Y0 = 14; const Y1 = 150; const ys = W.map((x) => x.kg); const lo = Math.floor(Math.min.apply(null, ys) - 1); const hi = Math.ceil(Math.max.apply(null, ys) + 1);
-  const d0 = W[0].d; const span = Math.max(1, diffDays(d0, W[W.length - 1].d)); const x = (d) => X0 + (X1 - X0) * diffDays(d0, d) / span; const y = (kg) => Y1 - (Y1 - Y0) * (kg - lo) / (hi - lo);
-  const step = (hi - lo) > 12 ? 5 : ((hi - lo) > 5 ? 2 : 1); let g = '';
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${X0 - 5}" y="${y(v) + 4}" class="gt" text-anchor="end">${v}</text>`;
-  const pts = W.map((w) => `${x(w.d).toFixed(1)},${y(w.kg).toFixed(1)}`).join(' ');
-  return `<svg class="chart" viewBox="0 0 360 170" role="img" aria-label="Tes pesées">${g}<polyline points="${pts}" class="wl"/>${W.map((w) => `<circle cx="${x(w.d).toFixed(1)}" cy="${y(w.kg).toFixed(1)}" r="4" class="wd"/><circle cx="${x(w.d).toFixed(1)}" cy="${y(w.kg).toFixed(1)}" r="15" class="hit" data-act="step" data-d="${w.d}"/>`).join('')}<text x="${X0}" y="166" class="gt">${esc(dShort(d0))}</text><text x="${X1}" y="166" class="gt" text-anchor="end">${esc(dShort(W[W.length - 1].d))}</text></svg>`;
+/* ----- 📸 Photos : la ligne, de haut en bas : Départ (daté) → une photo par mois → la prochaine → l'objectif ----- */
+function photosView() {
+  const L = photoDates(); const p = photoDue(); const R = S.refs || {}; const last = L[L.length - 1]; const wait = Object.keys(S.phUp).length;
+  const row = (d, i) => { const w = kgNear(d); const n = Object.keys(stepPh(d)).length; const s = stepRec(d);
+    return `<button class="tl1${i === 0 ? ' first' : ''}" data-act="step" data-d="${d}"><i class="dot"></i>${phImg(mainPh(d), '', 1)}<span><small>${i === 0 ? 'Départ' : esc(sinceTxt(L[0], d))}</small><b>${esc(longDate(d) + yr(d))}</b>${w ? `<em>${fr(w.kg)} kg</em>` : ''}${s && s.q ? '<u>📅 Vérifie la date</u>' : (n > 1 ? `<u class="n">${n} photos</u>` : '')}</span></button>`; };
+  const start = L.length ? '' : '<button class="tl1 first empty" data-act="step-new"><i class="dot"></i><span class="noph">＋</span><span><small>Départ</small><b>Ta première photo</b><em>Elle marque le jour où tu as commencé</em></span></button>';
+  const next = !L.length ? '<div class="tl1 mini"><i class="dot"></i><span><b>Puis une photo chaque mois</b></span></div>' : `<button class="tl1 next${p.due ? ' due' : ''}" data-act="step-new"><i class="dot"></i><span class="noph">${p.due ? '📸' : '＋'}</span><span><small>${p.due ? 'C’est le moment' : 'Prochaine photo'}</small><b>${p.due ? 'Ta photo du mois' : esc(longDate(p.next) + yr(p.next))}</b>${p.due ? '' : '<em>Une photo par mois</em>'}</span></button>`;
+  const goal = ([k, lab, sub, ic]) => { const r = R[k]; const has = !!(r && r.ph);
+    return `<button class="tl1 goal${has ? '' : ' empty'}" data-act="ref" data-k="${k}"><i class="dot">${ic}</i>${has ? phImg(r.ph, '', 1) : '<span class="noph">＋</span>'}<span><small>${sub}</small><b>${lab}</b>${has ? '' : '<em>Ajoute l’image du physique que tu vises</em>'}</span></button>`; };
+  const fig = (d, lab) => `<figure>${phImg(mainPh(d))}<figcaption>${lab} · ${esc(dShort(d) + yr(d))}</figcaption></figure>`;
+  const pair = L.length > 1 ? `<button class="card ba" data-act="cmp"><div class="cmp2">${fig(L[0], 'Départ')}${fig(last, 'Dernière photo')}</div><small>Touche pour comparer en grand</small></button>` : '';
+  return `${L.length ? '' : '<p class="lead">Ta ligne de photos : ton départ, une photo chaque mois, et ton objectif au bout.</p>'}${pair}
+    ${btn((p.due ? 'pri ' : '') + 'big', 'step-new', L.length ? '📸 Ajouter une photo' : '📸 Ajouter ma photo de départ')}
+    <div class="tl">${start}${L.map(row).join('')}${next}${goalList().map(goal).join('')}</div>
+    <p class="hint lock">🔒 Tes photos sont privées : ${Acc.on ? (wait ? 'dans ton téléphone, sauvegarde dans ton compte en cours' : 'dans ton téléphone et sauvegardées dans ton compte ✓') : 'elles restent dans ton téléphone'}. Jamais sur le site.</p>`;
 }
-function photoNote() {
-  const n = Object.keys(phUsed()).length; const wait = Object.keys(S.phUp).length;
-  if (!n) return '<p class="hint lock">🔒 Tes photos restent privées : dans ton téléphone, et sauvegardées dans ton compte quand l’agenda y est relié. Jamais sur le site.</p>';
-  return `<p class="hint lock">🔒 ${n} photo${n > 1 ? 's' : ''} privée${n > 1 ? 's' : ''} · ${Acc.on ? (wait ? 'sauvegarde dans ton compte en cours (' + wait + ' en attente)' : 'sauvegardées dans ton compte ✓') : 'gardées dans ce téléphone'}</p>
-    <button class="lnk" data-act="blur">${S.prefs.blur ? '👁 Afficher les vignettes' : '🙈 Flouter les vignettes'}</button>`;
-}
-function photosBlock() {
-  const L = stepDates().slice().reverse(); const due = stepDue(); const R = S.refs || {};
-  const ref = ([k, lab]) => { const r = R[k]; return `<button class="reft${r && r.ph ? '' : ' empty'}" data-act="ref" data-k="${k}">${r && r.ph ? phImg(r.ph, '', 1) : '<i>＋</i>'}<b>${lab}</b>${r && r.cap ? `<small>${esc(r.cap)}</small>` : ''}</button>`; };
-  const row = (d) => { const s = stepRec(d); const w = S.weights[d]; const ph = stepPh(d); const first = ph.face || ph.profil || ph.dos; const n = Object.keys(ph).length;
-    return `<button class="stp1" data-act="step" data-d="${d}">${first ? phImg(first, '', 1) : '<span class="noph">📷</span>'}<span><b>${esc(longDate(d) + yr(d))}</b><small>${n ? n + ' photo' + (n > 1 ? 's' : '') : 'pas de photo'}${s && s.note ? ' · ' + esc(s.note.slice(0, 36)) : ''}</small></span><em>${w ? fr(w.kg) + '<i> kg</i>' : ''}</em></button>`; };
-  return `<section class="pblk${S.prefs.blur ? ' blur' : ''}"><h2>📸 Mes photos</h2>
-    <div class="refs">${REFS.map(ref).join('')}</div>
-    ${btn(due.due ? 'pri big' : 'big', 'step-new', due.due ? '📸 Faire mon point d’étape' : '📸 Nouveau point d’étape')}
-    <p class="hint">${due.due ? 'Ta pesée et 3 photos : même endroit, même lumière, même short.' : 'Prochain point d’étape : ' + esc(longDate(due.next)) + '. Un tous les 10 jours.'}</p>
-    ${L.length ? `<div class="steps">${L.map(row).join('')}</div>` : ''}
-    ${L.length ? btn('wide', 'cmp', '↔ Comparer deux dates') : ''}
-    ${weights().length > 1 ? wchart() : ''}${photoNote()}</section>`;
-}
-/* Un point d'étape : la pesée du jour (clavier), 3 photos guidées, une note. */
-let stepDraft = null;
+/* Ajouter ou modifier une photo : la photo, SA DATE (toujours modifiable), et le poids de ce jour-là s'il le connaît. */
+let stepDraft = null;   // { d, d0 : date d'origine quand il modifie une photo déjà rangée, kg, ph, fresh : photos choisies pendant la saisie, more, dTouched, exif }
 function stepSheet(d) {
-  const t = todayISO(); const date = d || (stepDraft ? stepDraft.d : t); const lw = lastWeight();
-  if (!stepDraft || d) { const s = stepRec(date); const w = S.weights[date]; stepDraft = { d: date, kg: w ? fr(w.kg) : '', note: s ? s.note || '' : '', ph: Object.assign({}, s ? s.ph : {}), was: !!(s || w), fresh: [] }; }
-  const Dr = stepDraft;
-  const tile = ([k, lab]) => `<label class="pht${Dr.ph[k] ? ' has' : ''}">${Dr.ph[k] ? phImg(Dr.ph[k], '', 1) : '<i>📷</i>'}<b>${lab}</b><input class="vh" type="file" accept="image/*" data-file="step" data-k="${k}"></label>`;
-  sheet(Dr.was ? 'Point d’étape · ' + dShort(Dr.d) : 'Nouveau point d’étape', `
-    <label class="fld">Date<input type="date" data-in="step-d" value="${Dr.d}" max="${t}"></label>
-    <label class="fld kgf">Mon poids (kg)<input data-in="step-kg" inputmode="decimal" autocomplete="off" placeholder="${lw ? esc(fr(lw.kg)) : ''}" value="${esc(Dr.kg)}"></label>
-    <div class="phts">${POSES.map(tile).join('')}</div>
-    <p class="hint">Touche une case pour prendre la photo ou la choisir dans ta galerie. Même endroit, même lumière, même short. Elles restent privées.</p>
-    <label class="fld">Note (facultatif)<input data-in="step-note" maxlength="140" value="${esc(Dr.note)}" placeholder="Comment tu te sens, ce qui a changé…"></label>
-    ${btn('pri big', 'step-save', 'Enregistrer')}`);
+  const t = todayISO();
+  if (d) { const ph = stepPh(d); stepDraft = { d, d0: d, kg: '', ph: Object.assign({}, ph), fresh: [], more: !!(ph.profil || ph.dos) }; }
+  else if (!stepDraft) stepDraft = { d: t, d0: '', kg: '', ph: {}, fresh: [], more: false };
+  const Dr = stepDraft; const w = S.weights[Dr.d]; const none = !photoDates().length;
+  const tile = ([k, lab], big) => `<label class="pht${big ? ' big' : ''}${Dr.ph[k] ? ' has' : ''}">${Dr.ph[k] ? phImg(Dr.ph[k], '', big ? 0 : 1) : '<i>📷</i>'}<b>${Dr.ph[k] ? (big ? 'Changer la photo' : lab) : (big ? 'Touche ici pour prendre ta photo ou la choisir dans ta galerie' : lab)}</b><input class="vh" type="file" accept="image/*" data-file="step" data-k="${k}"></label>`;
+  sheet(Dr.d0 ? 'Photo du ' + dShort(Dr.d0) + yr(Dr.d0) : (none ? 'Ma photo de départ' : 'Ajouter une photo'), `
+    ${tile(POSES[0], true)}
+    ${Dr.more ? `<div class="phts two">${tile(POSES[1])}${tile(POSES[2])}</div>` : '<button class="lnk ctr" data-act="step-more">＋ Ajouter aussi profil et dos (facultatif)</button>'}
+    <label class="fld">Date de la photo<input type="date" data-in="step-d" value="${esc(Dr.d)}" max="${t}"></label>
+    ${Dr.exif ? '<p class="hint dh">📅 Date lue dans la photo. Tu peux la changer.</p>' : ''}
+    <label class="fld">Mon poids ce jour-là, en kg (facultatif)<input data-in="step-kg" inputmode="decimal" autocomplete="off" placeholder="${w && Number.isFinite(w.kg) ? esc(fr(w.kg)) : ''}" value="${esc(Dr.kg)}"></label>
+    ${btn('pri big', 'step-save', 'Enregistrer')}
+    ${Dr.d0 ? btn('wide del', 'step-del', '🗑 Supprimer cette photo', ` data-d="${Dr.d0}"`) : ''}`);
   hydrate($('#sheet'));
 }
 function saveStep() {
-  const Dr = stepDraft; if (!Dr) return; const kg = num(Dr.kg); const now = Date.now(); const old = stepPh(Dr.d);
+  const Dr = stepDraft; if (!Dr) return; const kg = num(Dr.kg); const now = Date.now();
+  if (!Object.keys(Dr.ph).length) { toast('Ajoute d’abord ta photo.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(Dr.d) || Dr.d > todayISO() || Dr.d < '2000-01-01') { toast('Vérifie la date de la photo.'); return; }
   if (Dr.kg.trim() && !(kg > 40 && kg < 300)) { toast('Vérifie ton poids.'); return; }
-  if (kg == null && !Object.keys(Dr.ph).length && !Dr.note.trim()) { toast('Mets ton poids ou une photo.'); return; }
+  const moved = !!Dr.d0 && Dr.d0 !== Dr.d; const there = !Dr.d0 || moved ? stepPh(Dr.d) : {};   // des photos déjà rangées à la date choisie ?
+  if (Object.keys(there).length) {
+    if (moved) { toast('Tu as déjà une photo à cette date. Choisis une autre date.'); return; }
+    if (!confirm('Tu as déjà une photo le ' + dShort(Dr.d) + yr(Dr.d) + '. La remplacer ?')) return;
+    Object.values(there).forEach(phDrop);
+  }
+  if (Dr.d0) { const before = stepPh(Dr.d0); Object.keys(before).forEach((k) => { if (before[k] !== Dr.ph[k]) phDrop(before[k]); }); }   // photo remplacée : l'ancienne est supprimée partout
+  const keep = stepRec(Dr.d0 || Dr.d);
+  if (moved) S.steps[Dr.d0] = { date: Dr.d0, del: true, ph: {}, at: now };
+  S.steps[Dr.d] = { date: Dr.d, note: keep ? keep.note || '' : '', ph: Object.assign({}, Dr.ph), at: now };
   if (kg != null) { S.weights[Dr.d] = { kg: r1(kg), at: now }; S.dirtyW[Dr.d] = 1; }
-  Object.keys(old).forEach((k) => { if (old[k] !== Dr.ph[k]) phDrop(old[k]); });   // photo remplacée : l'ancienne est supprimée partout
-  S.steps[Dr.d] = { date: Dr.d, note: Dr.note.trim().slice(0, 140), ph: Object.assign({}, Dr.ph), at: now };
-  stepDraft = null; closeSheet(); changed(false); phFlush(); toast('📸 Point d’étape enregistré');
+  stepDraft = null; closeSheet(); changed(false); phFlush(); toast('📸 Photo enregistrée');
 }
-function delStep(d) {
-  Object.values(stepPh(d)).forEach(phDrop); const now = Date.now();
-  if (S.steps[d]) S.steps[d] = { date: d, del: true, ph: {}, at: now };
-  if (S.weights[d]) { delete S.weights[d]; S.dirtyW[d] = 1; }
-  closeSheet(); changed(false); phFlush(); toast('Point d’étape supprimé');
+function delStep(d) {   // la photo seulement : la pesée de ce jour-là, s'il y en a une, reste dans « Poids »
+  dropDraft(); Object.values(stepPh(d)).forEach(phDrop); S.steps[d] = { date: d, del: true, ph: {}, at: Date.now() };
+  closeSheet(); changed(false); phFlush(); toast('Photo supprimée');
 }
 function stepView(d) {
-  const s = stepRec(d); const w = S.weights[d]; const ph = stepPh(d); const L = stepDates(); const i = L.indexOf(d); const prev = i > 0 ? L[i - 1] : null;
-  const pics = POSES.filter(([k]) => ph[k]).map(([k, lab]) => `<figure class="phv" data-act="zoom" data-ph="${esc(ph[k])}">${phImg(ph[k])}<figcaption>${lab}</figcaption></figure>`).join('');
-  sheet(longDate(d) + yr(d), `<div class="stepv"><div class="kgv"><b>${w ? fr(w.kg) : '—'}</b><small>kg</small></div>${s && s.note ? `<p class="note">« ${esc(s.note)} »</p>` : ''}</div>
-    ${pics ? `<div class="phrow">${pics}</div>` : '<p class="hint">Pas de photo ce jour-là. Touche « Modifier » pour en ajouter.</p>'}
-    ${bilanHtml(prev || addDays(d, -10), d, prev ? 'Depuis le point d’étape du ' + dShort(prev) : 'Les 10 jours d’avant')}
-    <div class="row2">${btn('', 'step-edit', '✏️ Modifier', ` data-d="${d}"`)}${btn('', 'cmp', '↔ Comparer', ` data-d="${d}"`)}</div>
-    ${btn('wide del', 'step-del', '🗑 Supprimer ce point d’étape', ` data-d="${d}"`)}`);
+  const ph = stepPh(d); const n = Object.keys(ph).length; if (!n) { wDraft = null; weighSheet(d); return; }
+  const L = photoDates(); const i = L.indexOf(d); const prev = i > 0 ? L[i - 1] : null; const w = kgNear(d); const s = stepRec(d);
+  const pics = POSES.filter(([k]) => ph[k]).map(([k, lab]) => `<figure class="phv${n === 1 ? ' one' : ''}" data-act="zoom" data-ph="${esc(ph[k])}">${phImg(ph[k])}${n > 1 ? `<figcaption>${lab}</figcaption>` : ''}</figure>`).join('');
+  sheet((i === 0 ? 'Départ · ' : '') + longDate(d) + yr(d), `
+    ${s && s.q ? '<p class="hint dq">📅 Vérifie la date de cette photo : si ce n’est pas la bonne, touche « Changer la date » plus bas.</p>' : ''}
+    ${n > 1 ? `<div class="phrow">${pics}</div>` : pics}
+    ${w || (s && s.note) ? `<div class="stepv">${w ? `<div class="kgv"><b>${fr(w.kg)}</b><small>kg${w.d !== d ? ' · pesée du ' + esc(dShort(w.d)) : ''}</small></div>` : ''}${s && s.note ? `<p class="note">« ${esc(s.note)} »</p>` : ''}</div>` : ''}
+    ${prev ? bilanHtml(prev, d, 'Depuis la photo du ' + dShort(prev) + yr(prev)) : ''}
+    ${L.length > 1 ? btn('wide', 'cmp', i === 0 ? '↔ Comparer avec ma dernière photo' : '↔ Comparer avec mon départ', ` data-d="${d}"`) : ''}
+    ${btn('wide', 'step-edit', '✏️ Changer la date, le poids ou la photo', ` data-d="${d}"`)}`);
   hydrate($('#sheet'));
 }
 function zoom(id) {
   let z = $('#zoom'); if (!z) { z = document.createElement('div'); z.id = 'zoom'; z.className = 'zoom'; z.dataset.act = 'zoom-x'; document.body.appendChild(z); }
   z.innerHTML = phImg(id); z.hidden = false; hydrate(z);
 }
-/* Mes repères : Départ, Étape 1, Objectif. Il y range lui-même ses images (elles ne sont jamais dans le site). */
+/* Son objectif : l'image qu'il range lui-même à la fin de la ligne. Ouverte, elle s'affiche à côté de sa dernière photo. */
 function refSheet(k) {
-  const r = (S.refs || {})[k]; const R = REFS.find((x) => x[0] === k); if (!R) return;
-  sheet('Repère · ' + R[1].replace(' 🏁', ''), `${r && r.ph ? `<figure class="phv one" data-act="zoom" data-ph="${esc(r.ph)}">${phImg(r.ph)}</figure>` : `<p class="hint">${R[2]} Choisis-la dans ta galerie : elle reste privée.</p>`}
-    <label class="btn big${r && r.ph ? '' : ' pri'}">📷 ${r && r.ph ? 'Changer la photo' : 'Choisir la photo'}<input class="vh" type="file" accept="image/*" data-file="ref" data-k="${k}"></label>
-    <label class="fld">Légende (facultatif)<input data-in="ref-cap" data-k="${k}" maxlength="40" value="${esc(r ? r.cap || '' : '')}" placeholder="Une date, un moment…"></label>
-    ${r && r.ph ? `<div class="row2">${btn('', 'cmp-ref', '↔ Comparer avec aujourd’hui', ` data-k="${k}"`)}${btn('', 'ref-del', '🗑 Retirer', ` data-k="${k}"`)}</div>` : ''}`);
+  if (k !== 'objectif' && k !== 'etape1') return; const G = goalList().find((x) => x[0] === k) || [k, 'Objectif'];
+  const r = (S.refs || {})[k]; const has = !!(r && r.ph); const L = photoDates(); const last = L[L.length - 1]; const lp = last ? mainPh(last) : '';
+  sheet((k === 'objectif' ? '🏁' : '🎯') + ' Mon ' + G[1].toLowerCase(), `${has ? (lp ? `<div class="cmp2"><figure data-act="zoom" data-ph="${esc(lp)}">${phImg(lp)}<figcaption>Ta dernière photo · ${esc(dShort(last) + yr(last))}</figcaption></figure><figure data-act="zoom" data-ph="${esc(r.ph)}">${phImg(r.ph)}<figcaption>${G[1]}</figcaption></figure></div>`
+      : `<figure class="phv one" data-act="zoom" data-ph="${esc(r.ph)}">${phImg(r.ph)}</figure><p class="hint">Quand tu auras ajouté une photo de toi, elle s’affichera ici, à côté de ton objectif.</p>`)
+    : '<p class="hint">Choisis dans ta galerie l’image du physique que tu vises. Elle reste à la fin de ta ligne de photos. Elle est privée, comme les autres.</p>'}
+    <label class="btn big${has ? '' : ' pri'}">📷 ${has ? 'Changer l’image' : 'Choisir l’image'}<input class="vh" type="file" accept="image/*" data-file="ref" data-k="${k}"></label>
+    ${has ? btn('wide del', 'ref-del', '🗑 Retirer cette image', ` data-k="${k}"`) : ''}`);
   hydrate($('#sheet'));
 }
 function setRef(k, patch) { const R = Object.assign({}, S.refs || {}); R[k] = Object.assign({}, R[k], patch); R.at = Date.now(); S.refs = R; }
-/* Comparer : deux dates (ou un repère), même pose, côte à côte puis au curseur. */
+/* Comparer en grand : deux photos côte à côte, puis au curseur. */
 let cmp = null;
 function cmpOpts() {
-  const o = [];
-  REFS.forEach(([k, lab]) => { const r = (S.refs || {})[k]; if (r && r.ph) o.push({ key: 'ref:' + k, lab: lab.replace(' 🏁', '') + (r.cap ? ' · ' + r.cap : ''), ph: () => r.ph }); });
-  stepDates().forEach((d) => { const ph = stepPh(d); if (!Object.keys(ph).length) return; const w = S.weights[d]; o.push({ key: d, lab: dShort(d) + yr(d) + (w ? ' · ' + fr(w.kg) + ' kg' : ''), ph: (pose) => ph[pose] || ph.face || ph.profil || ph.dos }); });
+  const o = []; const L = photoDates();
+  L.forEach((d, i) => { const ph = stepPh(d); const w = kgNear(d); o.push({ key: d, lab: (i === 0 ? 'Départ · ' : '') + dShort(d) + yr(d) + (w ? ' · ' + fr(w.kg) + ' kg' : ''), ph: (pose) => ph[pose] || ph.face || ph.profil || ph.dos }); });
+  goalList().forEach(([k, lab]) => { const r = (S.refs || {})[k]; if (r && r.ph) o.push({ key: 'ref:' + k, lab, ph: () => r.ph }); });
   return o;
 }
 function cmpSheet(a, b) {
-  const O = cmpOpts(); if (O.length < 2) { sheet('Comparer', '<p class="hint">Il faut deux photos pour comparer : deux points d’étape avec photo, ou un repère et un point d’étape.</p>'); return; }
+  const O = cmpOpts(); if (O.length < 2) { sheet('Comparer', '<p class="hint">Il faut deux photos pour comparer.</p>'); return; }
   const dated = O.filter((x) => x.key.indexOf('ref:') !== 0);
   if (!cmp) cmp = { a: (dated[0] || O[0]).key, b: (dated[dated.length - 1] || O[O.length - 1]).key, pose: 'face', x: 50 };
   if (a) cmp.a = a; if (b) cmp.b = b;
   if (!O.some((x) => x.key === cmp.a)) cmp.a = O[0].key;
   if (!O.some((x) => x.key === cmp.b) || cmp.b === cmp.a) cmp.b = (O.slice().reverse().find((x) => x.key !== cmp.a) || O[0]).key;
-  const A = O.find((x) => x.key === cmp.a); const B = O.find((x) => x.key === cmp.b);
+  const A = O.find((x) => x.key === cmp.a); const B = O.find((x) => x.key === cmp.b); const poses = dated.some((x) => Object.keys(stepPh(x.key)).length > 1);
   const sel = (k, cur) => `<select data-in="cmp-${k}" aria-label="${k === 'a' ? 'Avant' : 'Après'}">${O.map((x) => `<option value="${esc(x.key)}"${x.key === cur ? ' selected' : ''}>${esc(x.lab)}</option>`).join('')}</select>`;
   sheet('Comparer', `<div class="cmps">${sel('a', cmp.a)}<span>↔</span>${sel('b', cmp.b)}</div>
-    <div class="seg3">${POSES.map(([k, lab]) => `<button class="${cmp.pose === k ? 'on' : ''}" data-act="cmp-pose" data-k="${k}">${lab}</button>`).join('')}</div>
+    ${poses ? `<div class="seg3">${POSES.map(([k, lab]) => `<button class="${cmp.pose === k ? 'on' : ''}" data-act="cmp-pose" data-k="${k}">${lab}</button>`).join('')}</div>` : ''}
     <div class="cmp2"><figure>${phImg(A.ph(cmp.pose))}<figcaption>${esc(A.lab)}</figcaption></figure><figure>${phImg(B.ph(cmp.pose))}<figcaption>${esc(B.lab)}</figcaption></figure></div>
     <h3 class="sub">Avant / après, au doigt</h3>
     <div class="cmpx" style="--x:${cmp.x}%">${phImg(B.ph(cmp.pose), 'a')}${phImg(A.ph(cmp.pose), 'b')}<i></i></div>
     <input class="rng" type="range" min="0" max="100" value="${cmp.x}" data-in="cmp-x" aria-label="Curseur avant / après">`);
   hydrate($('#sheet'));
+}
+/* ----- ⚖️ Poids : un bouton, la courbe, et chaque pesée s'ouvre (avec la photo de ce jour-là s'il y en a une) ----- */
+function wchart() {   // ses pesées, rien d'autre ; chaque point s'ouvre
+  const W = weights(); const X0 = 34; const X1 = 350; const Y0 = 14; const Y1 = 150; const ys = W.map((x) => x.kg); const lo = Math.floor(Math.min.apply(null, ys) - 1); const hi = Math.ceil(Math.max.apply(null, ys) + 1);
+  const d0 = W[0].d; const span = Math.max(1, diffDays(d0, W[W.length - 1].d)); const x = (d) => X0 + (X1 - X0) * diffDays(d0, d) / span; const y = (kg) => Y1 - (Y1 - Y0) * (kg - lo) / (hi - lo);
+  const step = (hi - lo) > 12 ? 5 : ((hi - lo) > 5 ? 2 : 1); let g = '';
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${X0 - 5}" y="${y(v) + 4}" class="gt" text-anchor="end">${v}</text>`;
+  const pts = W.map((w) => `${x(w.d).toFixed(1)},${y(w.kg).toFixed(1)}`).join(' ');
+  return `<svg class="chart" viewBox="0 0 360 170" role="img" aria-label="Tes pesées">${g}<polyline points="${pts}" class="wl"/>${W.map((w) => `<circle cx="${x(w.d).toFixed(1)}" cy="${y(w.kg).toFixed(1)}" r="4" class="wd"/><circle cx="${x(w.d).toFixed(1)}" cy="${y(w.kg).toFixed(1)}" r="15" class="hit" data-act="w-open" data-d="${w.d}"/>`).join('')}<text x="${X0}" y="166" class="gt">${esc(dShort(d0) + yr(d0))}</text><text x="${X1}" y="166" class="gt" text-anchor="end">${esc(dShort(W[W.length - 1].d) + yr(W[W.length - 1].d))}</text></svg>`;
+}
+let wDraft = null;   // { d, kg, kg0 : ce que la case contenait à l'ouverture, was : une pesée déjà notée qu'il a ouverte }
+function weighSheet(d) {
+  const t = todayISO();
+  if (d || !wDraft) { const date = d || t; const w = S.weights[date]; const kg = w && Number.isFinite(w.kg) ? fr(w.kg) : ''; wDraft = { d: date, kg, kg0: kg, was: !!d && !!kg }; }
+  const Dr = wDraft; const lw = lastWeight(); const ph = stepPh(Dr.d);
+  const pics = Dr.was ? POSES.filter(([k]) => ph[k]).map(([k]) => `<figure class="phv" data-act="zoom" data-ph="${esc(ph[k])}">${phImg(ph[k])}</figure>`).join('') : '';
+  sheet(Dr.was ? 'Pesée du ' + dShort(Dr.d) + yr(Dr.d) : 'Ma pesée', `
+    ${pics ? `<div class="phrow sm">${pics}</div>` : ''}
+    <label class="fld kgf">Mon poids (kg)<input data-in="w-kg" inputmode="decimal" autocomplete="off" placeholder="${lw ? esc(fr(lw.kg)) : ''}" value="${esc(Dr.kg)}"></label>
+    ${Dr.was ? '' : `<label class="fld">Date<input type="date" data-in="w-d" value="${esc(Dr.d)}" max="${t}"></label>`}
+    ${btn('pri big', 'w-save', 'Enregistrer')}${Dr.was ? btn('wide del', 'w-del', '🗑 Supprimer cette pesée', ` data-d="${Dr.d}"`) : ''}`);
+  hydrate($('#sheet'));
+}
+function saveWeigh() {
+  const Dr = wDraft; if (!Dr) return; const kg = num(Dr.kg);
+  if (!(kg > 40 && kg < 300)) { toast('Vérifie ton poids.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(Dr.d) || Dr.d > todayISO() || Dr.d < '2000-01-01') { toast('Vérifie la date.'); return; }
+  S.weights[Dr.d] = { kg: r1(kg), at: Date.now() }; S.dirtyW[Dr.d] = 1; wDraft = null; closeSheet(); changed(false); toast('⚖️ Pesée enregistrée');
+}
+function delWeigh(d) { if (S.weights[d]) { delete S.weights[d]; S.dirtyW[d] = 1; } wDraft = null; closeSheet(); changed(false); toast('Pesée supprimée'); }
+function weighView() {
+  const W = weights(); const lw = W[W.length - 1]; const w = weighDue();
+  const row = (x) => `<button class="stp1 w" data-act="w-open" data-d="${x.d}"><span><b>${esc(longDate(x.d) + yr(x.d))}</b>${Object.keys(stepPh(x.d)).length ? '<small>📷 photo ce jour-là</small>' : ''}</span><em>${fr(x.kg)}<i> kg</i></em></button>`;
+  return `${lw ? `<div class="wnow"><b>${fr(lw.kg)}</b><i>kg</i><small>${esc(longDate(lw.d) + yr(lw.d))}</small></div>` : '<p class="lead">Une pesée tous les 10 jours. Tu notes ton poids, c’est tout.</p>'}
+    ${btn((w.due ? 'pri ' : '') + 'big', 'w-new', '⚖️ Noter ma pesée')}
+    ${lw ? `<p class="hint">${w.due ? 'C’est le moment : ta dernière pesée date du ' + esc(dShort(lw.d) + yr(lw.d)) + '.' : 'Prochaine pesée : ' + esc(longDate(w.next).toLowerCase() + yr(w.next)) + '. Une tous les 10 jours.'}</p>` : ''}
+    ${W.length > 1 ? wchart() : ''}
+    ${W.length ? `<h3 class="sub">Toutes mes pesées</h3><div class="steps">${W.slice().reverse().map(row).join('')}</div>` : ''}`;
 }
 
 /* ----- Mes perfs : une carte par exercice clé (force) et par course, avec sa courbe, son record, sa tendance ----- */
@@ -1138,7 +1235,7 @@ function bilanSheet(n) {
   const t = todayISO(); const from = addDays(t, -n); const title = { 10: 'Bilan des 10 jours', 30: 'Bilan du mois', 90: 'Bilan des 3 mois', 180: 'Bilan des 6 mois' }[n] || 'Bilan';
   const L = stepDates().filter((d) => Object.keys(stepPh(d)).length); const inP = L.filter((d) => d >= from); const a = n >= 180 ? L[0] : inP[0]; const b = L[L.length - 1];
   const fig = (d) => { const ph = stepPh(d); const w = S.weights[d]; return `<figure>${phImg(ph.face || ph.profil || ph.dos)}<figcaption>${esc(dShort(d) + yr(d))}${w ? ' · ' + fr(w.kg) + ' kg' : ''}</figcaption></figure>`; };
-  const pics = a && b && a !== b ? `<div class="cmp2">${fig(a)}${fig(b)}</div>` : '<p class="hint">Deux points d’étape avec photo dans la période, et ton avant / après s’affiche ici.</p>';
+  const pics = a && b && a !== b ? `<div class="cmp2">${fig(a)}${fig(b)}</div>` : '<p class="hint">Deux photos dans la période, et ton avant / après s’affiche ici.</p>';
   const rows = KEYX.concat(Object.keys(RUNX)).map((id) => { const h = histOf(id); const inQ = h.filter((x) => x.d > from); if (!inQ.length) return ''; const prev = h.filter((x) => x.d <= from).slice(-1)[0] || inQ[0]; const last = inQ[inQ.length - 1];
     return `<div><b>${esc(perfName(id))}</b><span>${prev !== last ? esc(perfTxt(id, prev)) + ' → ' : ''}<u>${esc(perfTxt(id, last))}</u></span></div>`; }).join('');
   const row = lvlRow(lvl().n); const weak = LV.map(([k, lab]) => ({ lab, r: (S.maxes[k] || 0) / row[k], v: S.maxes[k] || 0, t: row[k], k })).sort((x, y) => x.r - y.r)[0];
@@ -1157,9 +1254,14 @@ function historyBox() {
   return out.length ? `<h3 class="sub">Semaines passées</h3><div class="qhist">${out.join('')}</div>` : '';
 }
 function kmWeek(date) { const m = WK.monday(date || todayISO()); const e = WK.add(m, 6); return r1(doneLog().filter((x) => x.date >= m && x.date <= e).reduce((a, x) => a + (+x.km || 0), 0)); }
+/* L'écran Progrès : trois vues, une seule à la fois. Il arrive toujours sur ses photos. */
+let pview = 'photos';
+const PVIEWS = [['photos', '📸 Photos'], ['poids', '⚖️ Poids'], ['perfs', '💪 Perfs']];
 function renderWeight() {
   const el = $('#tab-weight'); if (!P()) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="bh"><h1>Mes progrès</h1></div>${photosBlock()}${perfsBlock()}${roadBlock()}`;
+  el.innerHTML = `<div class="bh"><h1>Mes progrès</h1></div>
+    <div class="seg3 pv">${PVIEWS.map(([k, lab]) => `<button class="${pview === k ? 'on' : ''}" data-act="pview" data-k="${k}">${lab}</button>`).join('')}</div>
+    ${pview === 'perfs' ? perfsBlock() + roadBlock() : `<section class="pblk">${pview === 'poids' ? weighView() : photosView()}</section>`}`;
   hydrate(el);
 }
 
@@ -1411,7 +1513,7 @@ async function share() {
 /* ===== Actions ===== */
 /* Efface la séance DU JOUR (jamais une séance « en plus » ni un sport plaisir). */
 function wipeDay(d) { const now = Date.now(); doneLog().filter((e) => e.date === d && !e.extra).forEach((e) => { e.del = true; e.at = now; }); }
-function dropDraft() { if (!stepDraft) return; (stepDraft.fresh || []).forEach((id) => { PH.del(id); delete S.phUp[id]; }); stepDraft = null; saveLocal(); }   // point d'étape abandonné : ses photos ne restent nulle part
+function dropDraft() { if (!stepDraft) return; (stepDraft.fresh || []).forEach((id) => { PH.del(id); delete S.phUp[id]; }); stepDraft = null; saveLocal(); }   // saisie abandonnée : les photos choisies entre-temps ne restent nulle part
 /* La séance que l'appli affichait ce jour-là, sans tenir compte de ce qui y est noté. */
 function plannedFor(d) { const ck = Object.assign({}, S.ck); delete ck[d]; const T = WK.plan({ date: d, entries: entries().filter((e) => e.date !== d), ck, start: startDay(), raw: true }).today; return T && ['plan', 'catch', 'bonus'].includes(T.kind) ? T.sids[0] : ''; }
 function logDay(d, sid, alt) { const id = 'm-' + d + '-' + uid(); S.log[id] = { id, date: d, sid, sids: [sid], done: true, manual: true, at: Date.now() }; if (alt) S.log[id].alt = alt; return id; }
@@ -1420,24 +1522,28 @@ document.addEventListener('click', (ev) => {
   const a = b.dataset.act; const A = S.active; const t = todayISO();
   switch (a) {
     case 'tab': tab = b.dataset.tab; closeSheet(); render(); scrollTo(0, 0); break;
-    case 'close': if (!S.prefs.tour7) { S.prefs.tour7 = true; saveLocal(); } dropDraft(); addDraft = null; coach.view = ''; coach.ai = null; closeSheet(); if (Acc.on) pushSoon(); if (!Player.on) render(); break;
+    case 'close': if (!S.prefs.tour7) { S.prefs.tour7 = true; saveLocal(); } dropDraft(); addDraft = null; wDraft = null; coach.view = ''; coach.ai = null; closeSheet(); if (Acc.on) pushSoon(); if (!Player.on) render(); break;
     case 'tour-ok': S.prefs.tour7 = true; saveLocal(); closeSheet(); render(); break;
     case 'profile': profileSheet(); break;
     case 'share': share(); break;
     case 'go-agenda': location.href = 'index.html'; break;
-    /* v7 · points d'étape, photos, repères, comparaison */
-    case 'step-new': dropDraft(); stepSheet(t); break;
+    /* v7.1 · Progrès : ses trois vues, ses photos datées, son objectif, ses pesées, la comparaison */
+    case 'pview': pview = b.dataset.k; renderWeight(); scrollTo(0, 0); break;
+    case 'step-new': dropDraft(); stepSheet(); break;
+    case 'step-more': if (stepDraft) { stepDraft.more = true; stepSheet(); } break;
     case 'step': stepView(b.dataset.d); break;
     case 'step-edit': dropDraft(); stepSheet(b.dataset.d); break;
     case 'step-save': saveStep(); break;
-    case 'step-del': { const d = b.dataset.d; if (!confirm('Supprimer le point d’étape du ' + dShort(d) + ' (pesée et photos) ?')) return; delStep(d); break; }
+    case 'step-del': { const d = b.dataset.d; const n = Object.keys(stepPh(d)).length; if (!confirm('Supprimer ' + (n > 1 ? 'les ' + n + ' photos' : 'la photo') + ' du ' + dShort(d) + yr(d) + ' ?')) return; delStep(d); break; }
+    case 'w-new': wDraft = null; weighSheet(); break;
+    case 'w-open': wDraft = null; weighSheet(b.dataset.d); break;
+    case 'w-save': saveWeigh(); break;
+    case 'w-del': { const d = b.dataset.d; if (!confirm('Supprimer la pesée du ' + dShort(d) + yr(d) + ' ?')) return; delWeigh(d); break; }
     case 'zoom': zoom(b.dataset.ph); break;
     case 'zoom-x': b.hidden = true; b.innerHTML = ''; break;
-    case 'blur': S.prefs.blur = !S.prefs.blur; saveLocal(); renderWeight(); break;
     case 'ref': refSheet(b.dataset.k); break;
     case 'ref-del': { const k = b.dataset.k; const r = (S.refs || {})[k]; if (r && r.ph) phDrop(r.ph); setRef(k, { ph: '', cap: '' }); closeSheet(); changed(false); phFlush(); break; }
-    case 'cmp': cmp = null; cmpSheet(null, b.dataset.d || null); break;
-    case 'cmp-ref': { cmp = null; const L = cmpOpts().filter((x) => x.key.indexOf('ref:') !== 0); if (!L.length) { toast('Fais d’abord un point d’étape avec photo.'); break; } cmpSheet(L[L.length - 1].key, 'ref:' + b.dataset.k); break; }
+    case 'cmp': { cmp = null; const d = b.dataset.d || null; const L = photoDates(); if (d && L.length > 1 && d === L[0]) cmpSheet(d, L[L.length - 1]); else cmpSheet(null, d); break; }
     case 'cmp-pose': if (cmp) { cmp.pose = b.dataset.k; cmpSheet(); } break;
     /* v7 · perfs, bilans */
     case 'perf': perfSheet(b.dataset.x); break;
@@ -1533,9 +1639,15 @@ document.addEventListener('input', (ev) => {
   const el = ev.target.closest('[data-in]'); if (!el) return; const k = el.dataset.in; const v = el.value;
   if (k === 'fname') { if (addDraft) addDraft.name = v.slice(0, 30); return; }
   if (k === 'step-kg') { if (stepDraft) stepDraft.kg = v.slice(0, 8); return; }
-  if (k === 'step-note') { if (stepDraft) stepDraft.note = v.slice(0, 140); return; }
-  if (k === 'step-d') { if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= todayISO() && stepDraft && v !== stepDraft.d) { dropDraft(); stepSheet(v); } return; }
-  if (k === 'ref-cap') { setRef(el.dataset.k, { cap: v.slice(0, 40) }); saveLocal(); return; }
+  if (k === 'step-d') {   // la date de la photo : il la choisit librement ; la fiche n'est jamais redessinée pendant qu'il la règle
+    if (!stepDraft) return; stepDraft.d = v; stepDraft.dTouched = true; stepDraft.exif = false; const h = $('#sheet .dh'); if (h) h.remove();
+    const w = S.weights[v]; const kgEl = $('#sheet [data-in="step-kg"]'); if (kgEl) kgEl.placeholder = w && Number.isFinite(w.kg) ? fr(w.kg) : ''; return;
+  }
+  if (k === 'w-kg') { if (wDraft) wDraft.kg = v.slice(0, 8); return; }
+  if (k === 'w-d') {   // changer la date d'une pesée : si ce jour-là a déjà une pesée, elle s'affiche pour être corrigée
+    if (!wDraft) return; wDraft.d = v; if (wDraft.kg !== wDraft.kg0) return;
+    const w = S.weights[v]; wDraft.kg = wDraft.kg0 = w && Number.isFinite(w.kg) ? fr(w.kg) : ''; const kgEl = $('#sheet [data-in="w-kg"]'); if (kgEl) kgEl.value = wDraft.kg; return;
+  }
   if (k === 'coach-q') { coach.q = v.slice(0, 300); return; }
   if (k === 'cmp-a' || k === 'cmp-b') { if (cmp) { cmp[k.slice(4)] = v; cmpSheet(); } return; }
   if (k === 'cmp-x') { if (cmp) cmp.x = +v; const c = el.parentNode.querySelector('.cmpx'); if (c) c.style.setProperty('--x', (+v) + '%'); return; }
@@ -1545,13 +1657,16 @@ document.addEventListener('input', (ev) => {
 });
 /* Une photo choisie (galerie ou appareil) : réduite ici, rangée dans le téléphone, puis sauvegardée dans SON compte. Jamais ailleurs. */
 document.addEventListener('change', (ev) => {
-  const f = ev.target.closest('input[data-file]'); if (!f || !f.files || !f.files[0]) return; const kind = f.dataset.file; const k = f.dataset.k;
-  PH.resize(f.files[0]).then((data) => { const id = newPhId(); return PH.put(id, data).then((ok) => { if (!ok) throw new Error('stockage'); return PH.thumb(id, data); }).then(() => id); }).then((id) => {
+  const f = ev.target.closest('input[data-file]'); if (!f || !f.files || !f.files[0]) return; const kind = f.dataset.file; const k = f.dataset.k; const file = f.files[0];
+  Promise.all([PH.resize(file), kind === 'step' && k === 'face' ? PH.takenAt(file) : '']).then(([data, taken]) => { const id = newPhId(); return PH.put(id, data).then((ok) => { if (!ok) throw new Error('stockage'); return PH.thumb(id, data); }).then(() => [id, taken]); }).then(([id, taken]) => {
     PH.persist(); const cloud = !AMI && !!agendaConf();
     if (kind === 'step') {
       if (!stepDraft) { PH.del(id); return; }
       const old = stepDraft.ph[k]; if (old && stepDraft.fresh.includes(old)) { PH.del(old); delete S.phUp[old]; }
-      stepDraft.ph[k] = id; stepDraft.fresh.push(id); if (cloud) S.phUp[id] = 1; saveLocal(); stepSheet();
+      stepDraft.ph[k] = id; stepDraft.fresh.push(id); if (cloud) S.phUp[id] = 1;
+      /* une nouvelle photo prise un autre jour : sa date se règle toute seule (il peut toujours la changer) */
+      if (k === 'face' && !stepDraft.d0 && !stepDraft.dTouched) { const t = todayISO(); const ok = !!taken && taken <= t && taken >= '2015-01-01'; stepDraft.d = ok ? taken : t; stepDraft.exif = ok && taken !== t; }
+      saveLocal(); stepSheet();
     } else if (kind === 'ref') {
       const r = (S.refs || {})[k]; if (r && r.ph) phDrop(r.ph); if (cloud) S.phUp[id] = 1; setRef(k, { ph: id }); changed(false); phFlush(); refSheet(k);
     }
@@ -1615,6 +1730,8 @@ if (!S.prefs.v7) {
   if (!histOf('S5:run').length) { const by = {}; doneLog().forEach((e) => { if ((e.sids || [e.sid]).includes('S5') && +e.km > 0) by[e.date] = { d: e.date, kg: 0, reps: [+e.km] }; }); if (Object.keys(by).length) S.hist['S5:run'] = { list: Object.keys(by).sort().map((d) => by[d]), at: 1 }; }
   S.prefs.v7 = true; if (ch) S.dirtyDoc = true; saveLocal();
 }
+/* v7.1 (12/12/2026) : l'image qu'il avait rangée dans la case « Départ » devient sa première photo datée (rien n'est perdu). */
+if (migrateRefs()) saveLocal();
 /* Au passage à un nouveau bloc d'un mois (Volume, Intensité) : une seule fois, ce qui change. */
 function blockNote() {
   if (AMI || S.prefs.blk === 'off') return; const L = lvl(); const w = Math.min(lvlWeek(), L.test); const blk = blocksOf(L); const i = blk.findIndex((b) => w >= b[1] && w <= b[2]); const key = L.n + ':' + i;
@@ -1629,10 +1746,10 @@ if (!waitSync && settle()) saveLocal();
 checkLevel();
 render(); summary();
 if (!S.profile) profileSheet(); else if (!S.prefs.tour7) tourSheet(); else blockNote();
-/* Ménage : une photo qui n'est plus rattachée à rien (point d'étape abandonné) ne reste pas dans le téléphone. */
+/* Ménage : une photo qui n'est plus rattachée à rien (saisie abandonnée) ne reste pas dans le téléphone. */
 setTimeout(() => { if (stepDraft || !PH) return; const used = phUsed(); PH.keys().then((ks) => { let ch = false; ks.forEach((id) => { if (!used[id]) { PH.del(id); if (S.phUp[id]) { delete S.phUp[id]; ch = true; } } }); if (ch) saveLocal(); }); }, 9000);
 connect().then(() => { if (settle()) { saveLocal(); if (Acc.on) pushSoon(); } summary(); if (!Player.on) render(); });
 setTimeout(checkVersion, 4000);
 window.__SP = { VER, UI, weekOf, dayOf, lvl, longKm, runGoal, dampFor, get S() { return S; }, Acc, board, wk, weekMsg, daySheet, changeSheet, plan, menuOf, nutrition, goalOf, settle, kmWeek, pull, push, render, Player, startPlayer, drawPlayer, finish, entries,
-  stepDue, stepDates, bilan, projDate, roadmap, xDocs, mergeHist, trimDoc, aiParse, aiPrompt, funOf, lastOf, savePerf, phFlush, PH };
+  photoDue, weighDue, photoDates, stepDates, capDate, migrateRefs, addMonths, bilan, projDate, roadmap, xDocs, mergeHist, trimDoc, aiParse, aiPrompt, funOf, lastOf, savePerf, phFlush, PH };
 })();
