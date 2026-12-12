@@ -89,7 +89,8 @@ main{padding:16px 20px 100px}
 .rdv.rp,.bigrdv.rp{background:#FFF4E5;border:1.5px solid #F5B76B}
 .tag.rpt{background:#FDE7C8;color:#9A4A00;font-weight:700}
 .tag.crt{background:#E8EEFF;color:#3046A8;font-weight:700}
-.mday .dts i.rp{background:#F08A00}
+.mday .dts i.rp,.mday.full .dts i.rp{background:#F08A00!important}
+.dot.on.rp{background:#F08A00;border-color:#F08A00}
 .paieseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
 .paieseg button{padding:10px 4px;border-radius:12px;font-size:13px;font-weight:700;border:1.5px solid var(--bordure);background:#fff;color:var(--nuit)}
 .paieseg button.on{border-color:#059669;background:#ECFDF5;color:#047857}
@@ -4819,7 +4820,7 @@ function renderPlanningJour(st) {
   }
   if (!isPerso) {
     h += '<section class="card dayhead"><div class="l"><p class="t tnum grad">' + euro(caJour) + '</p><p class="s">' + dayB.length + " intervention" + (dayB.length > 1 ? "s" : "") + " ce jour</p></div><span class=\"dots\">";
-    for (var j = 0; j < DB.settings.maxPerDay; j++) h += '<i class="dot' + (j < dayB.length ? " on" : "") + '"></i>';
+    for (var j = 0; j < DB.settings.maxPerDay; j++) h += '<i class="dot' + (j < dayB.length ? " on" + (dayB[j] && dayB[j].repassage ? " rp" : "") : "") + '"></i>';
     h += "</span></section>";
     if (!cgJ && d >= todayStr()) {
       var wJ = siteFenetresJour(d);
@@ -4951,7 +4952,7 @@ function renderPlanningSemaine(st) {
     h += '<div class="day-head"><span class="t">' + JOURS[i] + " " + parseDateStr(d).getDate() + (isToday ? "<small>aujourd'hui</small>" : "") + "</span>";
     if (!isPersoW && !cg) {
       h += '<span class="dots">';
-      for (var j = 0; j < DB.settings.maxPerDay; j++) h += '<i class="dot' + (j < dayB.length ? " on" : "") + '"></i>';
+      for (var j = 0; j < DB.settings.maxPerDay; j++) h += '<i class="dot' + (j < dayB.length ? " on" + (dayB[j] && dayB[j].repassage ? " rp" : "") : "") + '"></i>';
       if (full) h += '<span class="full">COMPLET</span>';
       h += "</span>";
     }
@@ -7542,7 +7543,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-11b";
+var APP_BUILD = "2026-12-12a";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
