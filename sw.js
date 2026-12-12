@@ -1,4 +1,5 @@
-var V = "stayclean-agenda-cache-v68";
+var V = "stayclean-agenda-cache-v69";
+/* v69 (12/12/2026) : MON PROGRAMME v7 — points d'étape tous les 10 jours (pesée + photos privées, jamais dans ce cache ni dans le site), deux séances le même jour et sport plaisir, surcharge progressive en une touche, coach, Progrès refait ; nouveau fichier sport/photos.js. */
 /* v68 (05/12/2026) : MON PROGRAMME v6 — refait de A à Z : semaine stable (jours passés figés, Jambes du lundi 30/11), échange de séances, programme en 2 salles avec supersets, abdos et obliques, nouveau design ; les dessins sont versionnés (?v=) et une seule version par dessin reste en cache. */
 /* v67 (05/12/2026) : MON PROGRAMME v5.2 — lundi→samedi, dimanche repos, rattrapage le samedi, vraie 6e séance (haut du corps + footing zone 2), plus de doublon de séance dans la semaine. */
 /* v59 (23/11/2026) : MON PROGRAMME v2 — le coach (tableau des 6 séances à barrer, séance guidée série par série, voix, polices embarquées). */

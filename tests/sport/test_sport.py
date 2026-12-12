@@ -1,7 +1,7 @@
-"""Tests de l'écran Mon Programme v6 (05/12/2026).
+"""Tests de l'écran Mon Programme v7 (12/12/2026 ; scénarios 1 à 9 : la base v6, 10 à 16 : la v7).
 Semaine type : lun S3 Jambes · mar S1 Poussée · mer S4 HIIT · jeu S2 Tirage · ven S5 Longue · sam B (6e séance) · dim repos.
 Lancer : python3 -m http.server 8765 (à la racine du dépôt), puis python3 tests/sport/test_sport.py"""
-import json, sys, urllib.request
+import json, os, struct, sys, tempfile, urllib.request, zlib
 from playwright.sync_api import sync_playwright
 
 BASE = 'http://127.0.0.1:8765/'
@@ -13,7 +13,7 @@ def check(name, cond, info=''):
     if cond: ok += 1; print('OK  ', name)
     else: fails.append(name); print('FAIL', name, info)
 def seed(today, **extra):
-    st = {'profile': PROFILE, 'profileAt': 1, 'log': {}, 'ck': {}, 'maxes': {'pl': 0, 'pu': 5, 'at': 1}, 'prefs': {'v4': True, 'v41': True, 'tour6': True},
+    st = {'profile': PROFILE, 'profileAt': 1, 'log': {}, 'ck': {}, 'maxes': {'pl': 0, 'pu': 5, 'at': 1}, 'prefs': {'v4': True, 'v41': True, 'tour6': True, 'tour7': True, 'v7': True, 'blk': 'off'},
           'level': {'n': 1, 'start': '2026-11-30', 'test': 12, 'hist': [], 'at': 1}}
     st.update(extra)
     return "window.__SP_TODAY='%s'; if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('sp.state.v1', %s); sessionStorage.setItem('seeded', '1'); }" % (today, json.dumps(json.dumps(st)))
@@ -23,11 +23,11 @@ def entry(sid, date, **kw):
 
 with sync_playwright() as p:
     br = p.chromium.launch(); ctx = None
-    def page(init, url=URL):
+    def page(init, url=URL, w=390, keep=False):
         global ctx
-        if ctx: ctx.close()
-        ctx = br.new_context(viewport={'width': 390, 'height': 844}); ctx.route('**/cdn.jsdelivr.net/**', lambda r: r.abort())
-        pg = ctx.new_page(); pg.errs = []
+        if ctx and not keep: ctx.close()
+        ctx = br.new_context(viewport={'width': w, 'height': 844}); ctx.route('**/cdn.jsdelivr.net/**', lambda r: r.abort())
+        pg = ctx.new_page(); pg.errs = []; pg.set_default_timeout(5000)
         pg.on('pageerror', lambda e: pg.errs.append(str(e)))
         pg.on('console', lambda m: pg.errs.append(m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
         pg.add_init_script(init); pg.goto(url); pg.wait_for_timeout(350); return pg
@@ -46,17 +46,17 @@ with sync_playwright() as p:
     check('aucun « à renseigner », « plus de place », « manqué », « fusion »', not any(w in t.lower() for w in ['renseigner', 'plus de place', 'manqu', 'fusion', 'récup']), t)
     check('accueil : bande de la semaine avec lundi 30 coché', pg.locator('.strip .sd').count() == 7 and pg.locator('.strip .sd.k-done').count() == 5 and '30' in pg.inner_text('.strip .sd >> nth=0'))
     check('accueil : carte du jour, 6e séance facultative, 2 salles', '6e séance' in pg.inner_text('.hero') and 'Salle poids du corps' in pg.inner_text('.hero .menu') and 'Salle machines' in pg.inner_text('.hero .menu'))
-    check('accueil : hier et demain', 'Sortie longue' in pg.inner_text('.dlist .drow >> nth=0') and 'Repos' in pg.inner_text('.dlist .drow >> nth=1'))
-    check('accueil : 5/5 et niveau', '5/5' in pg.inner_text('.wkc') and 'Niveau 1' in pg.inner_text('.lvl') and '1 / 5' in pg.inner_text('.lvl').replace('\n', ' '))
+    check('accueil simplifié (v7) : la bande, la carte du jour, une ligne ; plus de liste hier/demain ni de niveau', pg.locator('#tab-home .dlist').count() == 0 and pg.locator('#tab-home .lvl').count() == 0 and pg.locator('#tab-home .coach').count() == 0)
+    check('accueil : 5/5 sur la ligne de la semaine', '5/5' in pg.inner_text('.wkc'))
     check('ses chiffres de départ : 1 traction, 5 pompes, 3 dips, 3 km', pg.evaluate("[__SP.S.maxes.pl, __SP.S.maxes.pu, __SP.S.maxes.dips, __SP.S.maxes.km].join()") == '1,5,3,3')
     # vendredi : il a joué au foot à 5, pas couru
-    tap(pg, '.dlist .drow >> nth=0')
+    tap(pg, '.strip .sd >> nth=4')
     check('fiche d’hier : compté fait automatiquement, Pas fait / Autre chose', 'Vendredi 4 décembre' in pg.inner_text('#sheet') and 'automatiquement' in pg.inner_text('#sheet') and pg.locator('#sheet [data-act="d-miss"]').count() == 1)
     tap(pg, '#sheet [data-act="d-change"]')
-    check('corriger : toutes les séances + autre sport', pg.locator('#sheet .opt').count() == 7 and 'Foot à 5' in pg.inner_text('#sheet'))
+    check('corriger : toutes les séances + autre sport', pg.locator('#sheet .opt').count() == 8 and 'Foot à 5' in pg.inner_text('#sheet') and 'Basket' in pg.inner_text('#sheet'))
     tap(pg, '#sheet [data-alt="foot"]')
     check('foot vendredi : compte comme HIIT, la sortie longue passe à aujourd’hui', week(pg) == 'done:S3 done:S1 done:S4 done:S2 done:S4 catch:S5 rest:' and 'Sortie longue' in pg.inner_text('.hero') and 'déplacée' in pg.inner_text('.hero').lower(), week(pg))
-    check('foot affiché dans la semaine', '⚽' in pg.inner_text('.strip .sd >> nth=4') and 'Foot' in pg.inner_text('.dlist .drow >> nth=0'))
+    check('foot affiché dans la semaine', '⚽' in pg.inner_text('.strip .sd >> nth=4'))
     # mercredi : il n'y est pas allé
     tap(pg, '.strip .sd >> nth=2'); tap(pg, '#sheet [data-act="d-miss"]')
     check('mercredi « pas fait » : seul mercredi change', week(pg) == 'done:S3 done:S1 miss:S4 done:S2 done:S4 catch:S5 rest:', week(pg))
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     check('finalement j’y vais : retour au plan', week(pg) == 'done:S3 done:S1 done:S4 plan:S2 plan:S5 bonus:B rest:', week(pg))
     tap(pg, '.hero [data-act="d-change"]')
     sh = pg.inner_text('#sheet')
-    check('changer : Sortie longue (Tirage passe à vendredi), 6e séance, repos, refaire, autre sport', pg.locator('#sheet .opt').count() == 8 and 'Tirage passe à vendredi' in sh and 'Refaire une séance' in sh and 'Repos aujourd’hui' in sh, sh)
+    check('changer : Sortie longue (Tirage passe à vendredi), 6e séance, repos, refaire, autre sport', pg.locator('#sheet .opt').count() == 9 and 'Tirage passe à vendredi' in sh and 'Refaire une séance' in sh and 'Repos aujourd’hui' in sh, sh)
     tap(pg, '#sheet [data-act="d-pick"][data-sid="S5"]')
     check('échange : sortie longue aujourd’hui, tirage demain', week(pg) == 'done:S3 done:S1 done:S4 plan:S5 catch:S2 bonus:B rest:' and 'Tirage passe à vendredi' in toast(pg) and 'Sortie longue' in pg.inner_text('.hero'), week(pg) + toast(pg))
     tap(pg, '.hero [data-act="d-change"]'); tap(pg, '#sheet [data-act="d-reset"]')
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     check('retoucher la case : + / − pour corriger', pg.evaluate("__SP.S.active.sets.chin.join()") == '2')
     tap(pg, '#player .blk.sup >> nth=0 >> [data-act="x-fill"]')
     check('« tout fait comme prévu » remplit les deux exercices', pg.evaluate("__SP.S.active.sets.chin.join() + '|' + __SP.S.active.sets.dips.join()") == '2,1,1,1,1,1,1|2,2,2,2,2,2,2')
-    check('exercices non suivis : simple coche + règle de progression', pg.locator('#player .ex[data-x="aus"] .chk').count() == 1 and '12 partout' in pg.inner_text('#player .ex[data-x="aus"]'))
+    check('exercices sans ⭐ (v7) : une touche et un objectif du jour', pg.locator('#player .ex[data-x="aus"] .chk[data-tri]').count() == 1 and '🎯' in pg.inner_text('#player .ex[data-x="aus"]'))
     tap(pg, '#player .ex[data-x="aus"] [data-act="trk"]')
     check('☆ : je note aussi cet exercice', pg.locator('#player [data-b="S2:b2"] .rrow').count() == 1 and 'aus' in pg.evaluate("__SP.S.prefs.track6.join()"))
     tap(pg, '#player .ex[data-x="aus"] [data-act="trk"]')
@@ -130,8 +130,8 @@ with sync_playwright() as p:
     g = pg.evaluate("__SP.plan(['S2'], '2026-12-17').blocks[4].ex[0].goal")
     check('tirage vertical : 45 kg, +1 rep', g == '45 kg × 9 · 8 · 8 · 8 (+1)', g)
     tap(pg, '[data-act="tab"][data-tab="weight"]')
-    pr = pg.inner_text('.perf')
-    check('onglet Progrès : mes perfs listées, aucune consigne sur les portions', 'Traction' in pr and 'Dips' in pr and 'Tirage vertical' in pr and 'portions' not in pg.inner_text('#tab-weight'), pr)
+    pr = pg.inner_text('#tab-weight')
+    check('onglet Progrès : mes perfs listées, aucune consigne sur les portions', 'Traction' in pr and 'Dips' in pr and 'Tirage vertical' in pr and 'portions' not in pr and pg.locator('#tab-weight .pcard').count() >= 8, pr)
     tap(pg, '[data-act="tab"][data-tab="food"]')
     check('onglet Assiette : toujours là', 'Ton assiette' in pg.inner_text('#tab-food') and pg.locator('#tab-food .meal').count() == 3)
     tap(pg, '[data-act="tab"][data-tab="home"]')
@@ -159,17 +159,17 @@ with sync_playwright() as p:
     tap(pg, '[data-act="mo-nav"][data-d="-1"]')
     check('mois précédent : novembre, lundi 30 fait', 'Novembre 2026' in pg.inner_text('.navw') and pg.locator('.cal .md.k-done').count() == 1)
     tap(pg, '[data-act="view"][data-v="jour"]')
-    tap(pg, '[data-act="maxes"]'); tap(pg, '#sheet [data-act="mx+"][data-k="pu"]'); tap(pg, '#sheet [data-act="mx-save"]')
+    tap(pg, '[data-act="tab"][data-tab="weight"]'); tap(pg, '[data-act="maxes"]'); tap(pg, '#sheet [data-act="mx+"][data-k="pu"]'); tap(pg, '#sheet [data-act="mx-save"]'); tap(pg, '[data-act="tab"][data-tab="home"]')
     check('mes chiffres : modifiables', pg.evaluate("__SP.S.maxes.pu") == 6)
     check('aucune erreur JavaScript (4)', not pg.errs, pg.errs)
 
     # ---------- 5. Dimanche, autre sport, noter un jour passé ----------
     pg = page(seed('2026-12-13', ck={'2026-12-09': {'st': 'miss', 'sid': 'S4', 'at': 5}}))
     check('dimanche : repos, rien de planifié, HIIT rattrapé le samedi', week(pg) == 'done:S3 done:S1 miss:S4 done:S2 done:S5 done:S4 rest:' and 'Repos' in pg.inner_text('.hero') and pg.locator('.hero [data-act="open"]').count() == 0, week(pg))
-    tap(pg, '.hero [data-act="d-change"]')
-    check('dimanche : il peut quand même faire une séance', pg.locator('#sheet .opt').count() >= 3)
-    tap(pg, '#sheet [data-alt="autre"]')
-    check('natation le dimanche : comptée comme 6e séance', week(pg) == 'done:S3 done:S1 miss:S4 done:S2 done:S5 done:S4 done:B' and '⭐' not in pg.inner_text('.strip .sd >> nth=6') and '🏊' in pg.inner_text('.strip .sd >> nth=6'), week(pg))
+    tap(pg, '.hero [data-act="d-add"]')
+    check('dimanche : il peut quand même ajouter une séance ou un sport', pg.locator('#sheet .opt').count() >= 3 and 'Un sport plaisir' in pg.inner_text('#sheet') and pg.locator('#sheet [data-act="f-place"]').count() == 0)
+    tap(pg, '#sheet [data-act="f-k"][data-k="autre"]'); pg.fill('#sheet [data-in="fname"]', 'Natation'); tap(pg, '#sheet [data-act="f-plus"]')
+    check('natation le dimanche (v7) : sport plaisir en plus, le dimanche reste un repos', week(pg) == 'done:S3 done:S1 miss:S4 done:S2 done:S5 done:S4 rest:' and '+1' in pg.inner_text('.strip .sd >> nth=6') and 'Natation' in pg.inner_text('.hero .xacts'), week(pg))
     tap(pg, '.strip .sd >> nth=3'); tap(pg, '#sheet [data-act="open"]')
     check('noter les perfs d’un jour passé', 'Jeudi 10 décembre' in pg.inner_text('#player .phd'))
     tap(pg, '#player .blk.sup >> nth=0 >> [data-act="x-fill"]'); tap(pg, '#player [data-act="p-finish"]'); tap(pg, '#player [data-act="p-close"]')
@@ -196,11 +196,13 @@ with sync_playwright() as p:
     reload(pg, '2026-12-13')
     tap(pg, '.strip .sd >> nth=5'); tap(pg, '#sheet [data-act="d-miss"]')
     check('« pas fait » sur un jour de foot : c’est la 6e séance prévue qui n’a pas été faite', week(pg).split(' ')[5] == 'miss:B', week(pg))
-    tap(pg, '.hero [data-act="d-change"]'); tap(pg, '#sheet [data-act="d-pick"][data-sid="B"]')
-    check('dimanche : il choisit de faire la 6e séance', week(pg).split(' ')[6] == 'bonus:B' and pg.locator('.hero [data-act="open"]').count() == 1, week(pg))
-    tap(pg, '.hero [data-act="d-done"]'); reload(pg, '2026-12-14')
-    tap(pg, '[data-act="view"][data-v="semaine"]'); tap(pg, '[data-act="wk-nav"][data-d="-1"]'); tap(pg, '.dlist .drow >> nth=6'); tap(pg, '#sheet [data-act="d-miss"]')
-    check('« pas fait » sur un dimanche : il redevient un repos', week(pg, '2026-12-13').split(' ')[6] == 'rest:' and week(pg, '2026-12-13').startswith('done:S3 done:S1 done:S4 done:S2 done:S5 miss:B'), week(pg, '2026-12-13'))
+    tap(pg, '.hero [data-act="d-add"]'); tap(pg, '#sheet [data-act="x-add"][data-sid="B"]')
+    check('dimanche (v7) : la 6e séance s’ouvre comme séance en plus', 'Séance en plus' in pg.inner_text('#player .phd') and pg.evaluate("__SP.S.active.extra") is True)
+    tap(pg, '#player [data-act="p-finish"]'); tap(pg, '#player [data-act="p-close"]')
+    check('dimanche : 6e séance comptée, le dimanche reste un repos', week(pg).split(' ')[6] == 'rest:' and pg.evaluate("__SP.weekOf().days[6].extra.join()") == 'B' and pg.evaluate("__SP.weekOf().bonusDone") and 'en plus' in pg.inner_text('.hero .xacts'), week(pg))
+    reload(pg, '2026-12-14')
+    tap(pg, '[data-act="view"][data-v="semaine"]'); tap(pg, '[data-act="wk-nav"][data-d="-1"]'); tap(pg, '.dlist .drow >> nth=6'); tap(pg, '#sheet [data-act="x-del"]')
+    check('retirer la séance en plus du dimanche : il redevient un simple repos', week(pg, '2026-12-13').split(' ')[6] == 'rest:' and pg.evaluate("__SP.weekOf('2026-12-13').days[6].extra.length") == 0 and not pg.evaluate("__SP.weekOf('2026-12-13').bonusDone") and week(pg, '2026-12-13').startswith('done:S3 done:S1 done:S4 done:S2 done:S5 miss:B'), week(pg, '2026-12-13'))
     check('aucune erreur JavaScript (5 bis)', not pg.errs, pg.errs)
 
     # ---------- 5 ter. Compte : fusion avec le serveur, puis jours passés figés et renvoyés ----------
@@ -211,13 +213,13 @@ with sync_playwright() as p:
       localStorage.setItem('sb-abc-auth-token', JSON.stringify({ user: { id: 'u1' } }));
       window.__UP = [];
       window.supabase = { createClient: () => ({ auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) },
-        from: () => { const q = { f: {}, select() { return q; }, eq(k, v) { q.f[k] = v; return q; },
-            then(res) { res({ error: null, data: q.f.kind === 'settings' ? [{ kind: 'settings', id: 'sport', data: %s, deleted: false }] : [] }); },
+        from: () => { const q = { f: {}, select() { return q; }, eq(k, v) { q.f[k] = v; return q; }, like(k, v) { q.f[k + '~'] = v; return q; },
+            then(res) { res({ error: null, data: q.f['id~'] ? [] : (q.f.kind === 'settings' ? [{ kind: 'settings', id: 'sport', data: %s, deleted: false }] : []) }); },
             upsert: async (row) => { window.__UP.push(row); return { error: null }; } }; return q; } }) };
     """ % json.dumps(remote)
     pg = page(seed('2026-12-10') + fake); pg.wait_for_timeout(1700)
     check('compte : données du serveur fusionnées, « pas fait » du lundi respecté, mardi noté ailleurs gardé', week(pg) == 'miss:S3 done:S2 done:S4 catch:S3 plan:S5 catch:S1 rest:' and pg.evaluate("__SP.Acc.state") == 'sync', week(pg))
-    up = pg.evaluate("window.__UP.filter(r => r.kind === 'settings').map(r => Object.keys(r.data.log).sort().join())")
+    up = pg.evaluate("window.__UP.filter(r => r.kind === 'settings' && r.id === 'sport').map(r => Object.keys(r.data.log).sort().join())")
     check('compte : les jours figés sont renvoyés au serveur, sans séance devinée là où il a parlé', len(up) >= 1 and 'a-2026-12-09' in up[-1] and 'a-2026-11-30' in up[-1] and pg.evaluate("['2026-12-07', '2026-12-08'].every(d => !__SP.S.log['a-' + d] || __SP.S.log['a-' + d].del)"), up)
     check('compte : ses chiffres et ses perfs du serveur sont repris', pg.evaluate("__SP.S.maxes.pl") == 2 and pg.evaluate("__SP.S.loads.chin.reps.join()") == '2,2,1,1,1,1,1')
     check('carte de l’agenda : résumé écrit', json.loads(pg.evaluate("localStorage.getItem('sp.summary.v1')") or '{}').get('k') == 'go')
@@ -235,6 +237,7 @@ with sync_playwright() as p:
     check('résumé par salle', S[0]['m']['z1'] == 'sauts · 2 supersets' and S[0]['m']['z2'].startswith('2 exercices · 1 superset · tapis incliné'), S[0]['m'])
     r = pg.evaluate("[2, 3, 4, 8, 11, 12, 13, 24, 36, 48].map(w => __SP.longKm(w)).join()")
     check('sortie longue : 3 km → 6 (sem. 12) → 10 (24) → 15 (36) → 20 (48), semaines 4 et 8 allégées', r == '3,3.5,3,4,6,6,6.5,10,15,20', r)
+    check('v7 : 5,5 km en semaine 9 et 6 km en semaine 10 (la semaine du test)', pg.evaluate("[__SP.longKm(9), __SP.longKm(10)].join()") == '5.5,6')
     g = pg.evaluate("[__SP.plan(['S4'], '2026-12-09').blocks.find(b => b.t === 'run').goal.goal, __SP.plan(['S5'], '2026-12-11').blocks.find(b => b.t === 'run').goal.goal + ' ' + __SP.plan(['S5'], '2026-12-11').blocks.find(b => b.t === 'run').goal.how]")
     check('semaine 2 : fractionné en côte 6 × 1 min, sortie 3 km en course/marche', g[0] == '6 × (1 min de course en côte, 2 min de marche)' and g[1] == '3 km 2 min de course, 1 min de marche', g)
     d = pg.evaluate("(() => { const a = __SP.plan(['S2'], '2026-12-10'); const b = __SP.plan(['S2'], '2026-12-24'); return [a.deload, a.blocks[1].n, b.deload, b.blocks[1].n, b.blocks[4].ex[0].n, a.blocks[4].ex[0].n].join(); })()")
@@ -256,7 +259,7 @@ with sync_playwright() as p:
     check('reprise : semaine cohérente, Jambes lundi, « pas fait » de mercredi respecté, aucune séance en double', week(pg) == 'done:S3 done:S1 miss:S4 done:S4 done:S2 catch:S5 rest:', week(pg))
     check('reprise : perfs v5 conservées sous le nouvel exercice', pg.evaluate("JSON.stringify([__SP.S.loads.chin.reps, __SP.S.loads.dips.reps, __SP.S.loads.dips.kg, __SP.S.loads.pushup.reps, __SP.S.hist.chin.list.length, __SP.S.best.chin.reps])") == '[[1,1,1,1,1,1,1],[3,3,2,2],0,[5,4,4,3],1,1]')
     check('reprise : séance en cours du matin gardée (cases déjà cochées)', pg.evaluate("__SP.S.active && __SP.S.active.sets.chin.join()") == '1,1,1')
-    check('mise à jour : « ce qui a changé » montré une seule fois', 'refaite' in pg.inner_text('#sheet') and pg.locator('#sheet .tour1').count() == 4)
+    check('mise à jour : « ce qui a changé » montré une seule fois', 'Ce qui a changé' in pg.inner_text('#sheet') and pg.locator('#sheet .tour1').count() == 5)
     tap(pg, '#sheet [data-act="tour-ok"]'); reload(pg, '2026-12-05')
     check('après « C’est parti » : plus jamais montré', pg.locator('#sheet').is_hidden())
     check('reprise : l’appli s’ouvre sur Aujourd’hui, aucune erreur', pg.locator('.hero').count() == 1 and pg.locator('.strip').count() == 1 and not pg.errs, pg.errs)
@@ -300,8 +303,345 @@ with sync_playwright() as p:
     tap(pg, '[data-act="view"][data-v="jour"]')
     check('version : fichier version.json = version de l’appli', pg.evaluate("fetch('sport/version.json').then(r => r.json()).then(j => j.v === __SP.VER)"))
     html = urllib.request.urlopen(URL).read().decode('utf-8')
-    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=11') == 4 and 'pics.css' not in html)
+    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=12') == 5 and 'sport/photos.js' in html and 'pics.css' not in html)
     check('aucune erreur JavaScript (9)', not pg.errs, pg.errs)
+    # =====================================================================================================
+    # v7 (12/12/2026)
+    # =====================================================================================================
+    def png(w, h, rgb=None):
+        """Une image de test : unie (rgb) ou pleine de bruit (rgb=None), pour peser lourd une fois en JPEG."""
+        rows = [b'\x00' + (bytes(rgb) * w if rgb else os.urandom(w * 3)) for _ in range(h)]
+        ch = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+        return b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress(b''.join(rows), 1)) + ch(b'IEND', b'')
+    TMP = tempfile.mkdtemp(prefix='sp7-')
+    def imgfile(name, w, h, rgb=None):
+        p = os.path.join(TMP, name); open(p, 'wb').write(png(w, h, rgb)); return p
+    BIG = imgfile('grande.png', 2400, 3200, (90, 120, 160)); F1 = imgfile('face.png', 600, 800, (200, 150, 120)); F2 = imgfile('profil.png', 600, 800, (120, 150, 200)); F3 = imgfile('dos.png', 600, 800, (150, 200, 120)); NOISE = imgfile('bruit.png', 600, 800)
+    W0 = {'2026-11-30': {'kg': 103, 'at': 1}, '2026-12-10': {'kg': 102, 'at': 2}}
+
+    # ---------- 10. Deux séances le même jour : sport plaisir en plus ou à la place, séance du programme en plus ----------
+    pg = page(seed('2026-12-12'))
+    tap(pg, '.hero [data-act="d-done"]')
+    check('samedi : 6e séance du matin notée faite', week(pg).split(' ')[5] == 'done:B')
+    tap(pg, '.hero [data-act="d-add"]'); sh = pg.inner_text('#sheet')
+    check('« Ajouter » : foot, basket, autre ; « à la place » n’est pas proposé quand sa séance est déjà notée', all(x in sh for x in ['Un sport plaisir', 'Foot à 5', 'Basket', 'Autre', 'En plus de ma séance']) and pg.locator('#sheet [data-act="f-place"]').count() == 0, sh)
+    tap(pg, '#sheet [data-act="f-plus"]')
+    check('foot du soir en plus : la séance du matin est toujours là, « 2 séances »', week(pg).split(' ')[5] == 'done:B' and '2 séances' in pg.inner_text('.hero') and 'Foot à 5' in pg.inner_text('.hero .xacts') and '+1' in pg.inner_text('.strip .sd >> nth=5') and '2 séances' in toast(pg), pg.inner_text('.hero'))
+    wk = pg.inner_text('.wkc').replace('\u00a0', ' '); check('la semaine compte les deux', '5/5 séances' in wk and '1 sport plaisir' in wk, wk)
+    check('rien n’est effacé : 1 séance au journal + 1 sport plaisir', pg.evaluate("Object.values(__SP.S.log).filter(e => e.date === '2026-12-12' && !e.del).length") == 1 and pg.evaluate("__SP.funOf('2026-12-12').length") == 1)
+    reload(pg, '2026-12-12')
+    check('après rechargement : les deux sont toujours là', '2 séances' in pg.inner_text('.hero') and week(pg).split(' ')[5] == 'done:B')
+    tap(pg, '.hero [data-act="f-del"]')
+    check('retirer le sport plaisir : la séance ne bouge pas', week(pg).split(' ')[5] == 'done:B' and pg.locator('.hero .xacts').count() == 0)
+    # jeudi : séance du programme EN PLUS (la sortie longue de vendredi, faite le jeudi soir)
+    pg = page(seed('2026-12-10'))
+    tap(pg, '.hero [data-act="d-add"]')
+    check('ajouter une séance du programme : celles de la semaine pas encore faites, puis celles à refaire', pg.locator('#sheet [data-act="x-add"]').count() == 5 and pg.locator('#sheet [data-act="x-add"][data-sid="S2"]').count() == 0 and 'refaire une séance' in pg.inner_text('#sheet'), pg.inner_text('#sheet'))
+    tap(pg, '#sheet [data-act="x-add"][data-sid="S5"]')
+    check('aujourd’hui : la séance en plus s’ouvre', 'Séance en plus' in pg.inner_text('#player .phd') and 'Sortie longue' in pg.inner_text('#player .phd'))
+    pg.fill('#player [data-in="km"]', '3,5'); tap(pg, '#player [data-act="p-finish"]')
+    check('fin de séance : 4/5, la séance du jour reste à faire', '4/5' in pg.inner_text('#player'))
+    tap(pg, '#player [data-act="p-close"]')
+    check('séance en plus : Tirage reste prévu aujourd’hui, vendredi se libère', week(pg) == 'done:S3 done:S1 done:S4 plan:S2 rest: bonus:B rest:' and pg.evaluate("__SP.weekOf().today.extra.join()") == 'S5' and 'Longue' in pg.inner_text('.hero .xacts') and pg.locator('.hero [data-act="open"]').count() >= 1, week(pg))
+    tap(pg, '.hero [data-act="d-done"]')
+    check('les deux faites : « 2 séances », 5/5', '2 séances' in pg.inner_text('.hero') and '5/5' in pg.inner_text('.wkc') and week(pg).split(' ')[3] == 'done:S2')
+    tap(pg, '.hero [data-act="d-clear"]'); tap(pg, '.hero [data-act="d-miss"]')
+    check('« pas fait » ne retire que la séance du jour : la séance en plus reste', week(pg).split(' ')[3] == 'miss:S2' and pg.evaluate("__SP.weekOf().today.extra.join()") == 'S5' and '4/5' in pg.inner_text('.wkc'), week(pg))
+    reload(pg, '2026-12-11')
+    check('le lendemain : rien n’a bougé, la sortie longue est comptée (3,5 km)', week(pg).split(' ')[3] == 'miss:S2' and pg.evaluate("__SP.weekOf().days[3].extra.join()") == 'S5' and pg.evaluate("__SP.S.hist['S5:run'].list[0].reps[0]") == 3.5, week(pg))
+    # un jour passé : il ajoute après coup ; sport plaisir À LA PLACE
+    pg = page(seed('2026-12-10'))
+    tap(pg, '.strip .sd >> nth=1'); tap(pg, '#sheet [data-act="d-add"]'); tap(pg, '#sheet [data-act="f-k"][data-k="basket"]')
+    check('jour passé compté fait automatiquement : « en plus » et « à la place » sont proposés', pg.locator('#sheet [data-act="f-plus"]').count() == 1 and pg.locator('#sheet [data-act="f-place"]').count() == 1)
+    tap(pg, '#sheet [data-act="f-plus"]')
+    check('basket mardi en plus : mardi reste Poussée faite (comptée automatiquement)', week(pg).split(' ')[1] == 'done:S1' and pg.evaluate("__SP.weekOf().days[1].auto") and '+1' in pg.inner_text('.strip .sd >> nth=1'), week(pg))
+    reload(pg, '2026-12-10')
+    check('après rechargement : mardi toujours compté fait + basket', week(pg).split(' ')[1] == 'done:S1' and pg.evaluate("__SP.funOf('2026-12-08')[0].k") == 'basket')
+    tap(pg, '.hero [data-act="d-add"]'); tap(pg, '#sheet [data-act="f-k"][data-k="autre"]'); tap(pg, '#sheet [data-act="f-place"]')
+    check('autre sport sans nom : on le demande', 'nom du sport' in toast(pg))
+    pg.fill('#sheet [data-in="fname"]', 'Boxe'); tap(pg, '#sheet [data-act="f-place"]')
+    check('boxe à la place de la séance du jour : compte comme 6e séance, Tirage se recase', week(pg) == 'done:S3 done:S1 done:S4 done:B plan:S5 catch:S2 rest:' and 'Boxe' in pg.inner_text('.hero'), week(pg))
+    check('aucune erreur JavaScript (10)', not pg.errs, pg.errs)
+
+    # ---------- 11. Surcharge progressive : une touche par exercice, l'objectif monte ; rouvrir ne fausse rien ----------
+    pg = page(seed('2026-12-10'))
+    check('accueil : « À battre aujourd’hui » sur la carte du jour', pg.locator('.hero .beat div').count() == 3 and 'Traction' in pg.inner_text('.hero .beat'))
+    tap(pg, '.hero [data-act="open"]')
+    check('séance : « À battre aujourd’hui » en haut, aide une seule fois', pg.locator('#player .beat div').count() == 3 and pg.locator('#player .hint2.tip').count() == 1)
+    aus = '#player .ex[data-x="aus"] .chk'
+    tap(pg, aus)
+    check('✓ = fait comme prévu', pg.evaluate("__SP.S.active.ok.aus") == 1 and 'on' in pg.get_attribute(aus, 'class'))
+    tap(pg, aus)
+    check('deuxième touche = « pas tout » (½)', pg.evaluate("__SP.S.active.ok.aus") == 2 and 'half' in pg.get_attribute(aus, 'class') and '½' in pg.inner_text(aus))
+    tap(pg, aus); tap(pg, aus)
+    check('troisième touche = rien, puis ✓ de nouveau', pg.evaluate("__SP.S.active.ok.aus") == 1)
+    check('exercice avec charge : la charge se tape une fois', pg.locator('#player .ex[data-x="curl"] .kgin.one input').count() == 1)
+    pg.fill('#player .ex[data-x="curl"] [data-in="kg"]', '12')
+    tap(pg, '#player [data-b="S2:b3"] [data-act="x-fill"]')
+    check('une seule touche valide tout le superset', pg.evaluate("[__SP.S.active.ok.curl, __SP.S.active.ok.twist].join()") == '1,1' and 'Superset noté' in pg.inner_text('#player [data-b="S2:b3"]'))
+    tap(pg, '#player [data-act="p-finish"]')
+    check('première fois : pas encore de bilan de surcharge', pg.locator('#player .ovr').count() == 0)
+    tap(pg, '#player [data-act="p-close"]')
+    L = pg.evaluate("JSON.stringify([__SP.S.hist.aus.list, __SP.S.hist.curl.list, __SP.S.hist.twist.list.length, !!__SP.S.hist.chin])")
+    check('tout ce qui est coché est noté (objectif du jour), le reste non', L == '[[{"d":"2026-12-10","kg":0,"reps":[6,6,6,6]}],[{"d":"2026-12-10","kg":12,"reps":[10,10,10]}],1,false]', L)
+    g = pg.evaluate("(() => { const b = __SP.plan(['S2'], '2026-12-17').blocks; return [b[2].ex[0].goal, b[3].ex[0].goal, b[2].ex[0].last].join(' | '); })()")
+    check('la séance suivante demande plus : +1 rep', g == '7 · 6 · 6 · 6 (+1) | 12 kg × 11 · 10 · 10 (+1) | 4 × 6', g)
+    tap(pg, '.hero [data-act="open"]')
+    check('rouvrir la séance du jour : ce qu’il a noté est remis', pg.evaluate("[__SP.S.active.ok.aus, __SP.S.active.ok.curl, __SP.S.active.kg.curl].join()") == '1,1,12' and 'on' in pg.get_attribute(aus, 'class'))
+    tap(pg, '#player [data-act="p-finish"]'); tap(pg, '#player [data-act="p-close"]')
+    g2 = pg.evaluate("(() => { const b = __SP.plan(['S2'], '2026-12-17').blocks; return [b[2].ex[0].goal, b[3].ex[0].goal, __SP.S.hist.aus.list.length].join(' | '); })()")
+    check('corriger le même jour ne fait jamais monter l’objectif deux fois', g2 == '7 · 6 · 6 · 6 (+1) | 12 kg × 11 · 10 · 10 (+1) | 1', g2)
+    reload(pg, '2026-12-17'); tap(pg, '.hero [data-act="open"]')
+    tap(pg, aus); tap(pg, aus)   # pas tout
+    tap(pg, '#player .ex[data-x="curl"] .chk')
+    tap(pg, '#player [data-act="p-finish"]')
+    check('fin de séance : bilan « Surcharge »', 'surcharge' in pg.inner_text('#player .ovr').lower() and '1 exercice en hausse' in pg.inner_text('#player .ovr') and '1 tenu' in pg.inner_text('#player .ovr'), pg.inner_text('#player'))
+    tap(pg, '#player [data-act="p-close"]')
+    g3 = pg.evaluate("(() => { const b = __SP.plan(['S2'], '2026-12-31').blocks; return [b[2].ex[0].goal, b[3].ex[0].goal, JSON.stringify(__SP.S.hist.aus.list[1])].join(' | '); })()")
+    check('« pas tout » : même objectif la fois suivante ; la charge ne baisse jamais', g3 == '4 × 6 · toutes les séries cette fois | 12 kg × 11 · 11 · 10 (+1) | {"d":"2026-12-17","kg":0,"reps":[6,6,6,6],"f":0}', g3)
+    st = pg.evaluate("(() => { const S = __SP.S; S.hist.aus = { list: ['2026-12-03', '2026-12-10', '2026-12-17'].map(d => ({ d, kg: 0, reps: [8, 8, 8, 8] })), at: 9 }; const e = __SP.plan(['S2'], '2026-12-31').blocks[2].ex[0]; return [e.n, e.goal, e.stuck].join(' | '); })()")
+    check('3 séances sans progrès : une série de plus, et c’est dit', st.startswith('5 | ') and '+ 1 série de 8' in st and 'sans progrès' in st, st)
+    check('aucune erreur JavaScript (11)', not pg.errs, pg.errs)
+
+    # ---------- 12. Point d'étape : pesée + 3 photos, chaque pesée s'ouvre, comparaison, repères ; rien ne sort du téléphone ----------
+    pg = page(seed('2026-12-20', weights=W0)); reqs = []
+    pg.on('request', lambda r: reqs.append((r.url, r.post_data or '')))
+    check('accueil : la carte « Point d’étape » apparaît 10 jours après la dernière pesée', pg.locator('#tab-home .stepc').count() == 1 and '10 déc.' in pg.inner_text('.stepc').replace(' ', ' '), home(pg))
+    tap(pg, '.stepc')
+    check('point d’étape : poids au clavier, 3 photos guidées, note', pg.get_attribute('#sheet [data-in="step-kg"]', 'inputmode') == 'decimal' and pg.locator('#sheet .pht').count() == 3 and pg.locator('#sheet [data-in="step-note"]').count() == 1 and [pg.inner_text('#sheet .pht >> nth=%d' % i).strip() for i in range(3)] == ['📷\nFace', '📷\nProfil', '📷\nDos'])
+    pg.fill('#sheet [data-in="step-kg"]', '100,4')
+    pg.set_input_files('#sheet input[data-k="face"]', BIG); pg.wait_for_timeout(900)
+    pg.set_input_files('#sheet input[data-k="profil"]', F2); pg.wait_for_timeout(400)
+    pg.set_input_files('#sheet input[data-k="dos"]', F3); pg.wait_for_timeout(400)
+    check('les 3 photos s’affichent dans leurs cases, le poids tapé est gardé', pg.locator('#sheet .pht.has').count() == 3 and pg.input_value('#sheet [data-in="step-kg"]') == '100,4' and pg.evaluate("[...document.querySelectorAll('#sheet .pht img')].every(i => i.src.indexOf('data:image/jpeg') === 0)"))
+    pg.fill('#sheet [data-in="step-note"]', 'Ceinture un cran plus serré')
+    tap(pg, '#sheet [data-act="step-save"]')
+    check('enregistré : pesée du jour + photos, la carte de l’accueil disparaît', pg.evaluate("__SP.S.weights['2026-12-20'].kg") == 100.4 and pg.evaluate("Object.keys(__SP.S.steps['2026-12-20'].ph).sort().join()") == 'dos,face,profil' and pg.locator('#tab-home .stepc').count() == 0 and 'enregistré' in toast(pg))
+    dim = pg.evaluate("__SP.PH.get(__SP.S.steps['2026-12-20'].ph.face).then(d => new Promise(res => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight, d.slice(0, 15), d.length]); i.src = d; }))")
+    check('photo réduite sur le téléphone : 1080 px au plus, en JPEG (l’original 2400 × 3200 n’est pas gardé)', dim[0] == 810 and dim[1] == 1080 and dim[2] == 'data:image/jpeg', dim)
+    tap(pg, '[data-act="tab"][data-tab="weight"]'); pg.wait_for_timeout(300)
+    t = pg.inner_text('#tab-weight').replace(' ', ' ')
+    check('Progrès : mes photos, mes perfs, ma feuille de route', [h for h in pg.eval_on_selector_all('#tab-weight .pblk > h2', 'e => e.map(x => x.textContent)')] == ['📸 Mes photos', '💪 Mes perfs', '🧭 Ma feuille de route'])
+    check('Progrès : plus de tour de taille, de « plan », de « kg perdus » ni d’objectif en kilos', not any(w in t.lower() for w in ['tour de taille', 'kg perdus', 'plan aujourd', 'du plan', 'poids moyen']) and '86' not in t and pg.locator('#tab-weight [data-act="save-wa"], #tab-weight .kpis, #tab-weight .verdict, #tab-weight .waist').count() == 0, t[:300])
+    check('frise : 3 points d’étape, le plus récent en haut, avec sa vignette et son poids', pg.locator('.steps .stp1').count() == 3 and '20 décembre' in pg.inner_text('.steps .stp1 >> nth=0') and '100,4' in pg.inner_text('.steps .stp1 >> nth=0') and '3 photos' in pg.inner_text('.steps .stp1 >> nth=0') and pg.evaluate("document.querySelector('.steps .stp1 img').src.indexOf('data:image/jpeg')") == 0, pg.inner_text('.steps'))
+    tw = pg.evaluate("(() => { const i = document.querySelector('.steps .stp1 img'); return [i.naturalWidth, i.naturalHeight, i.dataset.t || '']; })()")
+    check('les listes n’affichent que des vignettes (360 px), jamais les grandes photos', tw == [270, 360, '1'], tw)
+    check('prochain point d’étape annoncé : dans 10 jours', 'Prochain point d’étape : Mercredi 30 décembre' in t, t[:400])
+    check('courbe : ses pesées seulement, chaque point se touche', pg.locator('.chart .hit').count() == 3 and pg.locator('.chart .pl').count() == 0)
+    tap(pg, '.steps .stp1 >> nth=1'); sh = pg.inner_text('#sheet').replace(' ', ' ')
+    check('toucher la pesée du 10 décembre : son poids, pas de photo, modifier / comparer / supprimer', 'Jeudi 10 décembre' in sh and '102,0' in sh and 'Pas de photo' in sh and pg.locator('#sheet [data-act="step-edit"], #sheet [data-act="cmp"], #sheet [data-act="step-del"]').count() == 3, sh)
+    tap(pg, '#sheet [data-act="step-edit"]')
+    check('modifier le 10 décembre : son poids est déjà là', pg.input_value('#sheet [data-in="step-kg"]') == '102,0' and pg.input_value('#sheet [data-in="step-d"]') == '2026-12-10')
+    pg.fill('#sheet [data-in="step-kg"]', '101,8'); pg.set_input_files('#sheet input[data-k="face"]', F1); pg.wait_for_timeout(400); tap(pg, '#sheet [data-act="step-save"]')
+    check('pesée corrigée et photo oubliée ajoutée après coup', pg.evaluate("__SP.S.weights['2026-12-10'].kg") == 101.8 and pg.evaluate("Object.keys(__SP.S.steps['2026-12-10'].ph).join()") == 'face' and '1 photo' in pg.inner_text('.steps .stp1 >> nth=1'))
+    pg.locator('.chart .hit').nth(2).click(force=True); pg.wait_for_timeout(150)
+    sh = pg.inner_text('#sheet').replace(' ', ' ')
+    check('toucher un point de la courbe ouvre ce jour-là : 3 photos en grand, poids, note, bilan de la période', 'Dimanche 20 décembre' in sh and '100,4' in sh and 'Ceinture' in sh and pg.locator('#sheet .phv').count() == 3 and 'Depuis le point d’étape du 10 déc.' in sh and 'séance' in sh, sh)
+    tap(pg, '#sheet .phv >> nth=0')
+    check('une photo s’agrandit en plein écran, et se referme d’une touche', pg.locator('#zoom').is_visible() and pg.evaluate("document.querySelector('#zoom img').src.indexOf('data:image/jpeg')") == 0)
+    tap(pg, '#zoom')
+    check('plein écran refermé', pg.locator('#zoom').is_hidden())
+    tap(pg, '#sheet [data-act="cmp"]'); pg.wait_for_timeout(250)
+    check('comparer : deux dates côte à côte, la même pose, et un curseur avant / après', pg.locator('#sheet .cmp2 figure').count() == 2 and pg.input_value('#sheet [data-in="cmp-a"]') == '2026-12-10' and pg.input_value('#sheet [data-in="cmp-b"]') == '2026-12-20' and pg.evaluate("[...document.querySelectorAll('#sheet .cmp2 img, #sheet .cmpx img')].every(i => i.src.indexOf('data:image/jpeg') === 0)") and '101,8 kg' in pg.inner_text('#sheet .cmp2').replace(' ', ' '), pg.inner_text('#sheet'))
+    pg.evaluate("(() => { const r = document.querySelector('#sheet [data-in=\"cmp-x\"]'); r.value = 80; r.dispatchEvent(new Event('input', { bubbles: true })); })()")
+    check('le curseur déplace la séparation', pg.evaluate("document.querySelector('#sheet .cmpx').style.getPropertyValue('--x')") == '80%')
+    tap(pg, '#sheet [data-act="cmp-pose"][data-k="profil"]')
+    check('changer de pose : profil', 'on' in pg.get_attribute('#sheet [data-act="cmp-pose"][data-k="profil"]', 'class'))
+    tap(pg, '#sheet [data-act="close"]')
+    tap(pg, '.refs .reft >> nth=2')
+    check('repère « Objectif » : il choisit lui-même son image', 'ligne d’arrivée' in pg.inner_text('#sheet') and pg.locator('#sheet input[data-file="ref"]').count() == 1)
+    pg.set_input_files('#sheet input[data-file="ref"]', F3); pg.wait_for_timeout(500)
+    pg.fill('#sheet [data-in="ref-cap"]', 'Mon objectif')
+    tap(pg, '#sheet [data-act="cmp-ref"]'); pg.wait_for_timeout(250)
+    check('« Comparer avec aujourd’hui » : dernier point d’étape ↔ objectif', pg.input_value('#sheet [data-in="cmp-a"]') == '2026-12-20' and pg.input_value('#sheet [data-in="cmp-b"]') == 'ref:objectif' and pg.locator('#sheet .cmp2 figure').count() == 2)
+    tap(pg, '#sheet [data-act="close"]')
+    check('repère épinglé en haut de Progrès, avec sa légende', pg.locator('.refs .reft:not(.empty)').count() == 1 and 'Mon objectif' in pg.inner_text('.refs .reft >> nth=2'))
+    tap(pg, '[data-act="blur"]')
+    check('réglage « flouter les vignettes »', pg.locator('#tab-weight .pblk.blur').count() == 1 and pg.evaluate("__SP.S.prefs.blur") is True)
+    tap(pg, '[data-act="blur"]')
+    n0 = pg.evaluate("__SP.PH.keys().then(k => k.length)")
+    reload(pg, '2026-12-20'); tap(pg, '[data-act="tab"][data-tab="weight"]'); pg.wait_for_timeout(400)
+    check('après avoir fermé et rouvert l’appli : photos et pesées toujours là (5 photos)', n0 == 5 and pg.evaluate("__SP.PH.keys().then(k => k.length)") == 5 and pg.locator('.steps .stp1').count() == 3 and pg.evaluate("[...document.querySelectorAll('.steps img, .refs img')].every(i => i.src.indexOf('data:image/jpeg') === 0)"))
+    tap(pg, '[data-act="step-new"]'); pg.set_input_files('#sheet input[data-k="face"]', F1); pg.wait_for_timeout(400); tap(pg, '#sheet [data-act="close"]')
+    check('point d’étape abandonné : sa photo ne reste nulle part', pg.evaluate("__SP.PH.keys().then(k => k.length)") == 5 and pg.evaluate("Object.keys(__SP.S.steps['2026-12-20'].ph).length") == 3)
+    pg.once('dialog', lambda d: d.accept())
+    tap(pg, '.steps .stp1 >> nth=1'); tap(pg, '#sheet [data-act="step-del"]')
+    check('supprimer un point d’étape : la pesée et sa photo disparaissent', pg.locator('.steps .stp1').count() == 2 and pg.evaluate("__SP.S.weights['2026-12-10']") is None and pg.evaluate("__SP.PH.keys().then(k => k.length)") == 4, pg.inner_text('.steps'))
+    outside = [u for u, b in reqs if not u.startswith(BASE) and 'cdn.jsdelivr.net' not in u and not u.startswith('data:')]
+    check('confidentialité : aucune photo ne quitte le téléphone (aucune requête hors de l’appli, aucune image envoyée)', not outside and not any('data:image' in b or len(b) > 2000 for u, b in reqs), outside[:3])
+    check('aucune photo dans le stockage classique ni dans une adresse', pg.evaluate("localStorage.getItem('sp.state.v1').indexOf('data:image')") == -1 and 'data:' not in pg.url)
+    check('aucune erreur JavaScript (12)', not pg.errs, pg.errs)
+
+    # ---------- 13. Compte : photos sauvegardées en morceaux dans SES lignes privées, retrouvées sur un autre appareil ----------
+    FAKE = """
+      localStorage.setItem('stayclean-agenda-v1', JSON.stringify({ settings: { sync: { url: 'https://abc.supabase.co', anonKey: 'k'.repeat(40) } }, cpt: { profil: { prenom: 'Mohamed' } } }));
+      localStorage.setItem('sb-abc-auth-token', JSON.stringify({ user: { id: 'u1' } }));
+      window.__ROWS = __ROWS__; window.__UP = []; window.__Q = []; let __n = 0;
+      window.supabase = { createClient: () => ({ auth: { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) },
+        from: () => { const q = { f: {}, lk: null, select() { return q; }, eq(k, v) { q.f[k] = v; return q; }, like(k, v) { q.lk = v; return q; },
+            then(res) { let rows = Object.values(window.__ROWS).filter((r) => (!q.f.kind || r.kind === q.f.kind) && (!q.f.id || r.id === q.f.id));
+              if (q.lk) { const pre = q.lk.slice(0, -1); rows = rows.filter((r) => r.id.indexOf(pre) === 0); }
+              window.__Q.push((q.f.kind || '') + '/' + (q.f.id || q.lk || '*')); res({ error: null, data: rows.map((r) => JSON.parse(JSON.stringify(r))) }); },
+            upsert: async (row) => { if (JSON.stringify(row.data).length >= 100000) return { error: { message: 'check constraint' } };
+              window.__UP.push(JSON.parse(JSON.stringify(row))); window.__ROWS[row.kind + '/' + row.id] = Object.assign(JSON.parse(JSON.stringify(row)), { updated_at: 't' + (++__n) }); return { error: null }; } }; return q; } }) };
+    """
+    pg = page(seed('2026-12-20', weights=W0) + FAKE.replace('__ROWS__', '{}')); pg.wait_for_timeout(1800)
+    check('compte relié : synchronisé', pg.evaluate("__SP.Acc.state") == 'sync' and pg.evaluate("__SP.Acc.xReady") is True)
+    tap(pg, '.stepc'); pg.fill('#sheet [data-in="step-kg"]', '100,4'); pg.set_input_files('#sheet input[data-k="face"]', NOISE); pg.wait_for_timeout(700); tap(pg, '#sheet [data-act="step-save"]'); pg.wait_for_timeout(2600)
+    rows = json.loads(pg.evaluate("JSON.stringify(Object.values(window.__ROWS).map(r => ({ kind: r.kind, id: r.id, n: JSON.stringify(r.data).length, del: !!r.deleted })))"))
+    ph = [r for r in rows if r['id'].startswith('spph-')]; phid = pg.evaluate("__SP.S.steps['2026-12-20'].ph.face")
+    check('photo sauvegardée en %d morceaux de moins de 100 Ko' % len(ph), len(ph) >= 2 and all(r['n'] < 100000 and r['kind'] == 'settings' for r in ph) and all(r['id'].startswith('spph-' + phid + '-') for r in ph), ph)
+    check('les morceaux recollés redonnent exactement la photo', pg.evaluate("__SP.PH.get('%s').then(d => Object.values(window.__ROWS).filter(r => r.id.indexOf('spph-') === 0).sort((a, b) => a.data.k - b.data.k).map(r => r.data.d).join('') === d)" % phid))
+    check('plus rien en attente, et c’est dit dans Progrès', pg.evaluate("Object.keys(__SP.S.phUp).length") == 0)
+    tap(pg, '[data-act="tab"][data-tab="weight"]')
+    check('Progrès : « sauvegardées dans ton compte »', 'sauvegardées dans ton compte' in pg.inner_text('#tab-weight'))
+    ids = sorted(r['id'] for r in rows if r['kind'] == 'settings' and not r['id'].startswith('spph-'))
+    check('lignes du compte : « sport », « sport-x » (points d’étape), aucune ligne trop grosse', ids == ['sport', 'sport-x'] and all(r['n'] < 100000 for r in rows) and any(r['kind'] == 'weights' and r['id'] == 'w-2026-12-20' for r in rows), ids)
+    sx = pg.evaluate("JSON.stringify(window.__ROWS['settings/sport-x'].data.steps['2026-12-20'].ph)")
+    check('« sport-x » ne contient que le nom de la photo, jamais l’image', phid in sx and pg.evaluate("JSON.stringify(window.__ROWS['settings/sport-x'].data).indexOf('data:image')") == -1 and pg.evaluate("JSON.stringify(window.__ROWS['settings/sport'].data).indexOf('data:image')") == -1)
+    tap(pg, '[data-act="tab"][data-tab="home"]'); tap(pg, '.hero [data-act="d-add"]'); tap(pg, '#sheet [data-act="f-plus"]'); pg.wait_for_timeout(1800)
+    check('sport plaisir : rangé dans « sport-x », le journal du programme n’y touche pas', pg.evaluate("Object.values(window.__ROWS['settings/sport-x'].data.fun).length") == 1 and pg.evaluate("JSON.stringify(window.__ROWS['settings/sport'].data).indexOf('foot')") == -1)
+    dump = pg.evaluate("JSON.stringify(window.__ROWS)")
+    # autre appareil, vide : il retrouve tout, et n'écrase rien avant d'avoir lu
+    pg2 = page("window.__SP_TODAY='2026-12-20'; if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); }" + FAKE.replace('__ROWS__', dump), keep=True); pg2.wait_for_timeout(2000)
+    check('autre appareil : point d’étape, pesée et sport plaisir retrouvés', pg2.evaluate("__SP.S.steps['2026-12-20'] && __SP.S.steps['2026-12-20'].ph.face") == phid and pg2.evaluate("__SP.S.weights['2026-12-20'].kg") == 100.4 and pg2.evaluate("__SP.funOf('2026-12-20').length") == 1)
+    up2 = json.loads(pg2.evaluate("JSON.stringify(window.__UP.filter(r => r.id === 'sport-x').map(r => Object.keys(r.data.steps || {}).length))"))
+    check('autre appareil : il n’a jamais écrasé « sport-x » avec du vide', all(n >= 1 for n in up2), up2)
+    if pg2.locator('#sheet [data-act="tour-ok"]').count(): tap(pg2, '#sheet [data-act="tour-ok"]')
+    tap(pg2, '[data-act="tab"][data-tab="weight"]'); pg2.wait_for_timeout(900)
+    check('autre appareil : la photo est récupérée depuis le compte et s’affiche', pg2.evaluate("(document.querySelector('.steps .stp1 img') || {}).src || ''").startswith('data:image/jpeg') and pg2.evaluate("__SP.PH.keys().then(k => k.length)") == 1)
+    check('aucune erreur JavaScript (13, autre appareil)', not pg2.errs, pg2.errs)
+    pg2.context.close()
+    pg.once('dialog', lambda d: d.accept())
+    tap(pg, '[data-act="tab"][data-tab="weight"]'); tap(pg, '.steps .stp1 >> nth=0'); tap(pg, '#sheet [data-act="step-del"]'); pg.wait_for_timeout(2200)
+    check('supprimer une photo la supprime partout : téléphone et compte', pg.evaluate("__SP.PH.keys().then(k => k.length)") == 0 and pg.evaluate("Object.values(window.__ROWS).filter(r => r.id.indexOf('spph-') === 0).every(r => r.deleted && !r.data.d)") and pg.evaluate("Object.keys(__SP.S.phDel).length") == 0 and pg.evaluate("!!window.__ROWS['weights/w-2026-12-20'].deleted"))
+    # historique complet : la ligne « sport » garde 12 séances par exercice, tout le reste part dans « sport-h-… »
+    pg.evaluate("(() => { const S = __SP.S; const list = []; for (let i = 0; i < 30; i++) { const d = new Date(Date.UTC(2026, 5, 1 + i * 7)).toISOString().slice(0, 10); list.push({ d, kg: 0, reps: [5, 5, 5, 5] }); } S.hist.aus = { list, at: Date.now() }; S.dirtyDoc = true; return __SP.push(); })()"); pg.wait_for_timeout(700)
+    hh = json.loads(pg.evaluate("JSON.stringify([window.__ROWS['settings/sport'].data.hist.aus.list.length, Object.keys(window.__ROWS).filter(k => k.indexOf('settings/sport-h-') === 0).sort(), __SP.S.hist.aus.list.length])"))
+    check('historique complet gardé : 12 dans « sport », tout dans « sport-h-2026a/b », 30 sur le téléphone', hh == [12, ['settings/sport-h-2026a', 'settings/sport-h-2026b'], 30], hh)
+    mh = json.loads(pg.evaluate("JSON.stringify(__SP.mergeHist({ aus: { list: [{ d: '2026-12-01', kg: 0, reps: [5] }, { d: '2026-12-08', kg: 0, reps: [6] }], at: 5 } }, { aus: { list: [{ d: '2026-12-08', kg: 0, reps: [7] }, { d: '2026-12-15', kg: 0, reps: [8] }], at: 9 } }).aus.list.map(x => x.d.slice(8) + ':' + x.reps[0]))"))
+    check('fusion de deux appareils : aucune séance perdue, la plus récente gagne sur un même jour', mh == ['01:5', '08:7', '15:8'], mh)
+    check('aucune erreur JavaScript (13)', not pg.errs, pg.errs)
+
+    # ---------- 14. Coach : il dit comment il se sent, la séance s'adapte ou se recase ----------
+    pg = page(seed('2026-12-10'))
+    tap(pg, '.hero [data-act="coach"]'); sh = pg.inner_text('#sheet')
+    check('coach : 6 situations, sans rien écrire ; pas de clé IA = un simple mot d’explication', all(x in sh for x in ['Pas en forme', 'Courbatures', 'J’ai mal quelque part', 'Peu de temps', 'Pas de salle', 'J’ai un sport ce soir']) and pg.locator('#sheet [data-in="coach-q"]').count() == 0 and 'Réglages' in sh, sh)
+    tap(pg, '#sheet [data-act="c-view"][data-v="forme"]'); tap(pg, '#sheet [data-act="c-mod"][data-k="light"]')
+    L = pg.evaluate("(() => { const p = __SP.plan(['S2'], '2026-12-10'); return [p.mod, p.blocks[1].n, p.blocks[4].ex[0].n, p.blocks.length].join(); })()")
+    check('pas en forme → séance allégée : une série en moins partout, charges gardées', L == 'light,6,3,7' and 'allégée' in pg.inner_text('.hero') and 'Charges gardées' in toast(pg), L)
+    tap(pg, '.hero [data-act="open"]')
+    check('la séance le rappelle en haut', 'Séance allégée (coach)' in pg.inner_text('#player'))
+    tap(pg, '#player [data-act="p-quit"]')
+    tap(pg, '.hero [data-act="coach"]')
+    check('le coach rappelle le réglage du jour et permet de revenir', 'activée pour aujourd’hui' in pg.inner_text('#sheet'))
+    tap(pg, '#sheet .ban [data-act="c-mod"]')
+    check('retour à la séance complète', pg.evaluate("__SP.plan(['S2'], '2026-12-10').blocks[1].n") == 7 and 'complète' in toast(pg))
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet [data-act="c-view"][data-v="temps"]'); tap(pg, '#sheet [data-act="c-mod"][data-k="short"]')
+    K = pg.evaluate("__SP.plan(['S2'], '2026-12-10').blocks.map(b => b.t + (b.sup ? ':' + b.L : '') + (b.t === 'force' && !b.sup ? ':' + b.ex.map(e => e.id).join('+') : '')).join(' ')")
+    check('peu de temps → séance courte : échauffement, 2 supersets, un exercice lourd, étirements', K == 'warm force:A force:B force:latpull stretch' and '45 min' in pg.inner_text('.hero').replace('\u00a0', ' '), K)
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet .ban [data-act="c-mod"]')
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet [data-act="c-view"][data-v="courb"]'); tap(pg, '#sheet [data-act="c-view"][data-v="courb-j"]')
+    check('courbatures aux jambes un jour de Tirage : il peut y aller', 'ne tape pas' in pg.inner_text('#sheet') and pg.locator('#sheet [data-act="c-swap"]').count() == 0)
+    tap(pg, '#sheet [data-act="c-view"][data-v=""]'); tap(pg, '#sheet [data-act="c-view"][data-v="courb"]'); tap(pg, '#sheet [data-act="c-view"][data-v="courb-h"]')
+    check('courbatures en haut un jour de Tirage : une séance jambes ou course à la place', pg.locator('#sheet [data-act="c-swap"][data-sid="S5"]').count() == 1 and 'Tirage passe à vendredi' in pg.inner_text('#sheet'), pg.inner_text('#sheet'))
+    tap(pg, '#sheet [data-act="c-swap"]')
+    check('échange appliqué d’une touche : la semaine se réorganise', week(pg) == 'done:S3 done:S1 done:S4 plan:S5 catch:S2 bonus:B rest:', week(pg))
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet [data-act="c-view"][data-v="mal"]')
+    check('j’ai mal : arrêt et médecin, jamais de diagnostic', '112' in pg.inner_text('#sheet') and 'médecin' in pg.inner_text('#sheet') and pg.locator('#sheet [data-act="c-later"]').count() == 1)
+    tap(pg, '#sheet [data-act="c-later"]')
+    check('reporter : la séance du jour se recase toute seule', week(pg).split(' ')[3].startswith('miss:') and 'Noté' in toast(pg), week(pg))
+    pg = page(seed('2026-12-10'))
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet [data-act="c-view"][data-v="salle"]'); tap(pg, '#sheet [data-act="c-out"]')
+    K = pg.evaluate("__SP.plan(__SP.weekOf().today.sids, '2026-12-10').blocks.map(b => b.t).join(' ')")
+    check('pas de salle → la sortie longue dehors aujourd’hui, sans la partie salle', week(pg).split(' ')[3] == 'plan:S5' and K == 'warm run stretch' and 'dehors' in pg.inner_text('.hero'), K)
+    pg = page(seed('2026-12-07'))
+    tap(pg, '.hero [data-act="coach"]'); tap(pg, '#sheet [data-act="c-view"][data-v="sport"]')
+    check('un sport ce soir un jour de Jambes : une séance du haut à la place', pg.locator('#sheet [data-act="c-swap"][data-sid="S1"]').count() == 1)
+    check('aucune erreur JavaScript (14)', not pg.errs, pg.errs)
+    # IA en texte libre : la clé de l'agenda, sur ce téléphone ; le coach ne reçoit que l'entraînement
+    AI = "localStorage.setItem('stayclean-agenda-v1', JSON.stringify({ settings: { provider: 'gemini', geminiKey: 'AIza' + 'x'.repeat(35) } }));"
+    pg = page(seed('2026-12-10', weights=W0) + AI); calls = []
+    def fake_ai(route):
+        calls.append({'url': route.request.url, 'h': route.request.headers, 'body': route.request.post_data or ''})
+        txt = ['{"message":"Tu as mal dormi : on garde tes charges et on enlève une série.","action":"alleger","sid":""}', '{"message":"Mange 1500 calories et tu perdras du poids.","action":"courte","sid":""}', 'pas du JSON'][min(len(calls) - 1, 2)]
+        route.fulfill(status=200, content_type='application/json', body=json.dumps({'candidates': [{'content': {'parts': [{'text': txt}]}}]}))
+    ctx.route('**/generativelanguage.googleapis.com/**', fake_ai)
+    tap(pg, '.hero [data-act="coach"]')
+    check('clé IA présente : champ libre', pg.locator('#sheet [data-in="coach-q"]').count() == 1 and pg.locator('#sheet [data-act="c-ask"]').count() == 1)
+    pg.fill('#sheet [data-in="coach-q"]', 'j’ai mal dormi et je me sens à plat'); tap(pg, '#sheet [data-act="c-ask"]'); pg.wait_for_timeout(500)
+    check('le coach IA répond en une phrase, avec une action à appliquer', 'mal dormi' in pg.inner_text('#sheet .aians') and 'Appliquer : séance allégée' in pg.inner_text('#sheet .aians').replace(' ', ' '), pg.inner_text('#sheet'))
+    b = calls[0]['body']; prompt = json.loads(b)['contents'][0]['parts'][0]['text']
+    check('ce qui part vers l’IA : sa phrase et son entraînement ; jamais son poids, ses photos, ni la clé dans l’adresse', 'mal dormi' in prompt and 'Mohamed' not in prompt and 'Tirage' in prompt and '102' not in prompt and '103' not in prompt and ' kg' not in prompt and 'data:image' not in b and 'key=' not in calls[0]['url'] and calls[0]['h'].get('x-goog-api-key', '').startswith('AIza') and 'JAMAIS de chiffre sur la nourriture' in b, calls[0]['url'])
+    check('rien n’est appliqué sans sa touche', pg.evaluate("__SP.plan(['S2'], '2026-12-10').mod") == '')
+    tap(pg, '#sheet [data-act="c-apply"]')
+    check('« Appliquer » : séance allégée', pg.evaluate("__SP.plan(['S2'], '2026-12-10').mod") == 'light' and pg.locator('#sheet').is_hidden())
+    tap(pg, '.hero [data-act="coach"]'); pg.fill('#sheet [data-in="coach-q"]', 'et pour maigrir plus vite ?'); tap(pg, '#sheet [data-act="c-ask"]'); pg.wait_for_timeout(500)
+    a = pg.inner_text('#sheet .aians')
+    check('une réponse de l’IA qui parle de calories ou de poids n’est jamais affichée', 'calorie' not in a.lower() and '1500' not in a and 'entraînement' in a, a)
+    pg.fill('#sheet [data-in="coach-q"]', 'encore une question'); tap(pg, '#sheet [data-act="c-ask"]'); pg.wait_for_timeout(500)
+    check('réponse illisible de l’IA : message clair, rien ne casse', 'pas compris' in pg.inner_text('#sheet .aians') and pg.locator('#sheet [data-act="c-apply"]').count() == 0)
+    r = pg.evaluate("JSON.stringify([__SP.aiParse('{\"message\":\"ok\",\"action\":\"changer\",\"sid\":\"ZZ\"}'), __SP.aiParse('{\"message\":\"ok\",\"action\":\"supprimer_tout\"}'), __SP.aiParse('<script>')])")
+    check('réponses de l’IA filtrées : action inconnue ou séance inconnue → rien', r == '[{"message":"ok","action":"aucune","sid":""},{"message":"ok","action":"aucune","sid":""},null]', r)
+    check('aucune erreur JavaScript (14, IA)', not pg.errs, pg.errs)
+
+    # ---------- 15. Feuille de route : test avancé à la semaine 10, ramadan, blocs d'un mois, bilans, perfs ----------
+    v7 = {'prefs': {'v4': True, 'v41': True, 'tour6': True, 'tour7': True, 'blk': 'off'}}
+    pg = page(seed('2026-12-12', **v7))
+    check('mise à jour v7 : le test du niveau 1 passe en semaine 10', pg.evaluate("__SP.lvl().test") == 10 and pg.evaluate("__SP.S.prefs.v7") is True)
+    rd = pg.evaluate("__SP.roadmap().map(r => r.n + ':' + r.tw).join(' ')")
+    check('feuille de route : tests début février, fin mai, mi-août, début novembre 2027', rd == '1:2027-02-01 2:2027-05-24 3:2027-08-16 4:2027-11-08', rd)
+    tap(pg, '[data-act="tab"][data-tab="weight"]'); t = pg.inner_text('#tab-weight').replace(' ', ' ')
+    check('Progrès : blocs d’un mois, niveau en barres, dates des tests, plan de course', all(x in t for x in ['Base', 'Volume', 'Intensité et test', 'Ce mois-ci · Base', 'Semaine 2 sur 10', 'test : sem. du 1 févr.', 'Tractions', '1 / 5', 'selon ton plan de course : semaine du 1 févr. 2027', 'vers le 24 mai 2027', 'Mes bilans']) and pg.locator('.blks div.on').count() == 1 and pg.locator('.lvb').count() == 4, t[-900:])
+    tap(pg, '[data-act="bilan"][data-n="30"]')
+    check('bilan du mois : séances, exercices en hausse, l’axe de la suite', 'Bilan du mois' in pg.inner_text('#sheet') and 'séance' in pg.inner_text('#sheet .bil') and 'L’axe de la suite' in pg.inner_text('#sheet'), pg.inner_text('#sheet'))
+    tap(pg, '#sheet [data-act="close"]'); tap(pg, '[data-act="bilan"][data-n="180"]')
+    check('bilan des 6 mois', 'Bilan des 6 mois' in pg.inner_text('#sheet'))
+    tap(pg, '#sheet [data-act="close"]')
+    hist = {'chin': {'list': [{'d': '2026-12-03', 'kg': 0, 'reps': [1, 1, 1, 1, 1, 1, 1]}, {'d': '2026-12-05', 'kg': 0, 'reps': [2, 1, 1, 1, 1, 1]}, {'d': '2026-12-10', 'kg': 0, 'reps': [2, 2, 1, 1, 1, 1, 1]}, {'d': '2026-12-12', 'kg': 0, 'reps': [3, 2, 2, 1, 1, 1]}], 'at': 5},
+            'bench': {'list': [{'d': '2026-12-01', 'kg': 40, 'reps': [8, 8, 7, 6]}, {'d': '2026-12-08', 'kg': 40, 'reps': [8, 8, 8, 7]}], 'at': 5}}
+    pg = page(seed('2026-12-14', hist=hist, best={'chin': {'reps': 3, 'at': 5}, 'bench': {'kg': 40, 'at': 5}}, maxes={'pl': 3, 'pu': 5, 'dips': 3, 'km': 3, 'at': 9}))
+    tap(pg, '[data-act="tab"][data-tab="weight"]')
+    c = pg.inner_text('.pcards >> nth=0').replace(' ', ' ')
+    check('mes perfs : une carte par exercice clé, sa dernière séance, sa courbe, sa tendance', pg.locator('.pcards >> nth=0 >> .pcard').count() == 6 and '3 · 2 · 2 · 1 · 1 · 1 · 12 déc.' in c and '40 kg × 8 · 8 · 8 · 7' in c and pg.locator('.pcards >> nth=0 >> .spark').count() == 2 and c.count('en progrès') == 2, c)
+    check('« à ce rythme » : une date pour les tractions, calculée sur ses vraies séances', 'à ce rythme : vers le' in pg.inner_text('.lvb >> nth=0').replace('\u00a0', ' '), pg.inner_text('.lvb >> nth=0'))
+    tap(pg, '.pcard[data-x="chin"]'); sh = pg.inner_text('#sheet').replace(' ', ' ')
+    check('toucher une carte : tout l’historique, le record, le prochain objectif', 'Toutes mes séances' in sh and pg.locator('#sheet .qhist div').count() == 4 and '🏆 3' in sh and 'Prochain objectif' in sh and pg.locator('#sheet .spark.big').count() == 1, sh)
+    pj = json.loads(pg.evaluate("JSON.stringify([__SP.projDate([{d:'2026-12-01',v:1},{d:'2026-12-08',v:2},{d:'2026-12-15',v:3}], 5), __SP.projDate([{d:'2026-12-01',v:3},{d:'2026-12-08',v:3},{d:'2026-12-15',v:3}], 5), __SP.projDate([{d:'2026-12-01',v:1}], 5)])"))
+    check('projection : +1 par semaine → 2 semaines pour gagner 2 ; plat → pas de date ; trop peu de séances → on le dit', pj[0] == {'st': 'ok', 'date': '2026-12-29'} and pj[1]['st'] == 'flat' and pj[2] == {'st': 'few', 'n': 2}, pj)
+    check('aucune erreur JavaScript (15)', not pg.errs, pg.errs)
+    pg = page(seed('2027-02-04', **v7)); tap(pg, '.hero [data-act="open"]')
+    check('semaine 10 (1er au 7 février 2027) : le test de niveau est dans la séance', 'Test de niveau' in pg.inner_text('#player') and pg.evaluate("__SP.plan(['S5'], '2027-02-05').blocks.find(b => b.t === 'run').goal.goal").replace(' ', ' ') == '6 km')
+    pg = page(seed('2027-02-11', **v7))
+    R = pg.evaluate("(() => { const p = __SP.plan(['S2'], '2027-02-11'); return [p.ram, p.light, p.blocks[1].n, p.blocks[4].ex[0].n, __SP.lvl().test].join(); })()")
+    check('ramadan (après le test) : charges gardées, une série en moins, sans être une semaine allégée', R == 'true,false,6,3,13', R)
+    tap(pg, '.hero [data-act="open"]')
+    check('la séance le dit', 'Ramadan' in pg.inner_text('#player'))
+    blk = {'prefs': {'v4': True, 'v41': True, 'tour6': True, 'tour7': True, 'v7': True}}
+    pg = page(seed('2026-12-29', **blk))
+    check('nouveau bloc (semaine 5) : « Ce qui change ce mois-ci », une seule fois', 'Ce qui change ce mois-ci' in pg.inner_text('#sheet') and 'Volume' in pg.inner_text('#sheet'), pg.inner_text('#sheet'))
+    tap(pg, '#sheet .btn.pri'); reload(pg, '2026-12-30')
+    check('le lendemain : plus montré', pg.locator('#sheet').is_hidden())
+    check('aucune erreur JavaScript (15 bis)', not pg.errs, pg.errs)
+
+    # ---------- 16. Mise en page de la v7 à 320, 390 et 430 px ----------
+    full = dict(weights=W0, hist=hist, best={'chin': {'reps': 3, 'at': 5}}, steps={'2026-12-10': {'date': '2026-12-10', 'note': 'Une note assez longue pour voir si elle déborde de sa ligne', 'ph': {}, 'at': 3}},
+                fun={'f1': {'id': 'f1', 'date': '2026-12-12', 'k': 'autre', 'name': 'Entraînement de boxe anglaise', 'at': 3}}, log=dict(entry('B', '2026-12-12', manual=True)))
+    for w in (320, 390, 430):
+        pg = page(seed('2026-12-12', **full), w=w); bad = []
+        def wide(name):
+            x = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.querySelector('#sheet').scrollWidth, document.querySelector('#player').scrollWidth)")
+            if x > w: bad.append('%s %d' % (name, x))
+        wide('accueil'); tap(pg, '.hero [data-act="d-add"]'); wide('ajouter'); tap(pg, '#sheet [data-act="f-k"][data-k="autre"]'); wide('ajouter autre'); tap(pg, '#sheet [data-act="close"]')
+        tap(pg, '[data-act="tab"][data-tab="weight"]'); wide('progrès'); tap(pg, '[data-act="step-new"]'); wide('point d’étape'); tap(pg, '#sheet [data-act="close"]')
+        tap(pg, '.steps .stp1 >> nth=0'); wide('pesée ouverte'); tap(pg, '#sheet [data-act="close"]'); tap(pg, '.pcard[data-x="chin"]'); wide('perf'); tap(pg, '#sheet [data-act="close"]')
+        tap(pg, '[data-act="bilan"][data-n="30"]'); wide('bilan'); tap(pg, '#sheet [data-act="close"]'); tap(pg, '.refs .reft >> nth=0'); wide('repère'); tap(pg, '#sheet [data-act="close"]')
+        small = pg.evaluate("[...document.querySelectorAll('#tab-weight button, #tab-weight label.btn')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && (r.height < 38 || r.width < 38); }).map(b => b.className + ':' + Math.round(b.getBoundingClientRect().width) + 'x' + Math.round(b.getBoundingClientRect().height)).slice(0, 5)")
+        check('%d px : Progrès, boutons assez grands pour le pouce' % w, not small, small)
+        reload(pg, '2026-12-14'); wide('lundi'); tap(pg, '.hero [data-act="coach"]'); wide('coach'); tap(pg, '#sheet [data-act="c-view"][data-v="forme"]'); wide('coach forme'); tap(pg, '#sheet [data-act="close"]')
+        tap(pg, '.hero [data-act="open"]'); wide('séance'); tap(pg, '#player [data-act="p-finish"]'); wide('fin de séance'); tap(pg, '#player [data-act="p-close"]')
+        check('%d px : rien ne dépasse en largeur (accueil, ajouter, Progrès, point d’étape, perf, bilan, repère, coach, séance)' % w, not bad, bad)
+        check('%d px : aucune erreur JavaScript' % w, not pg.errs, pg.errs)
     br.close()
 
 print('\n%d OK, %d échec(s)' % (ok, len(fails)))

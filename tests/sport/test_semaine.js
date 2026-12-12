@@ -172,4 +172,31 @@ t('simulation : 300 × 6 semaines d’actions au hasard, historique stable', () 
   }
   assert.ok(changes > 500);
 });
+/* ----- v7 : deux séances le même jour ----- */
+const X = (date, ...sids) => ({ date, sids, extra: true });
+t('v7 · séance en plus aujourd’hui : elle compte, la séance du jour reste prévue, son jour d’origine se libère', () => {
+  const P = W.plan({ date: '2026-12-08', entries: [X('2026-12-08', 'S2')], start: START });
+  assert.strictEqual(kinds(P), 'done:S3 plan:S1 plan:S4 rest: plan:S5 bonus:B rest:');
+  assert.deepStrictEqual(P.today.extra, ['S2']); assert.strictEqual(P.today.kind, 'plan'); assert.strictEqual(P.count, 2);
+  assert.deepStrictEqual(P.layout[1], ['S1', 'S2']);
+});
+t('v7 · le lendemain : la séance du jour est comptée faite, la séance en plus est toujours là', () => {
+  const P = W.plan({ date: '2026-12-09', entries: [X('2026-12-08', 'S2')], start: START });
+  assert.strictEqual(kinds(P), 'done:S3 done:S1 plan:S4 rest: plan:S5 bonus:B rest:');
+  assert.ok(P.days[1].auto); assert.deepStrictEqual(P.days[1].extra, ['S2']); assert.strictEqual(P.count, 3);
+  const F = W.fill({ date: '2026-12-09', entries: [X('2026-12-08', 'S2')], ck: {}, start: '2026-12-07' });
+  assert.deepStrictEqual(F.map((e) => e.date.slice(8) + ':' + e.sids.join()), ['07:S3', '08:S1']);
+});
+t('v7 · « pas fait » ne retire que la séance du jour ; la même séance notée deux fois ne compte qu’une fois', () => {
+  const P = W.plan({ date: '2026-12-09', entries: [X('2026-12-08', 'S2')], ck: { '2026-12-08': { st: 'miss', sid: 'S1' } }, start: START });
+  assert.strictEqual(kinds(P), 'done:S3 miss:S1 plan:S4 catch:S1 plan:S5 bonus:B rest:'); assert.deepStrictEqual(P.days[1].extra, ['S2']);
+  const Q = W.plan({ date: '2026-12-09', entries: [{ date: '2026-12-08', sids: ['S1'] }, X('2026-12-08', 'S1')], start: START });
+  assert.deepStrictEqual(Q.days[1].extra, []); assert.strictEqual(Q.count, 2);
+});
+t('v7 · un dimanche avec une séance en plus reste un repos, et les 5 séances + la 6e le même jour qu’une autre', () => {
+  const P = W.plan({ date: '2026-12-14', week: '2026-12-07', entries: [X('2026-12-13', 'S4')], start: START });
+  assert.strictEqual(P.days[6].kind, 'rest'); assert.deepStrictEqual(P.days[6].extra, ['S4']); assert.strictEqual(P.count, 5);
+  const Q = W.plan({ date: '2026-12-12', entries: [{ date: '2026-12-12', sids: ['B'] }, X('2026-12-12', 'S5')], start: START });
+  assert.strictEqual(Q.today.kind, 'done'); assert.ok(Q.bonusDone); assert.deepStrictEqual(Q.today.extra, ['S5']);
+});
 console.log('\n' + n + ' tests OK');
