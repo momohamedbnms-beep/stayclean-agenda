@@ -1,6 +1,6 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
-> **Version actuelle : v8 (14/12/2026) : nouveau programme, voir la dernière section « v8 ».** Avant : v7.1 (12/12/2026, soir). La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
+> **Version actuelle : v8.1 (14/12/2026) : voir les deux dernières sections « v8 » et « v8.1 ».** Avant : v7.1 (12/12/2026, soir). La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
 
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
@@ -294,3 +294,11 @@ Demande de Mohamed : pas assez de haut du corps (pecs, épaules, triceps une seu
 - **Coach** : jambes = S3, S4, samedi ; haut = S1, S2, S5. « Pas de salle » propose la course du samedi dehors.
 - Écran « Ton nouveau programme » une fois (`prefs.tour8`). Trois dessins originaux (cou ×2, tibias) dans `sport/img`.
 - Toujours aucun chiffre sur le corps ni la nourriture. Version 15, cache v72. Tests : 35 (moteur) + 313 (navigateur).
+
+## v8.1 : détails le samedi seulement, séances du haut collées, séance en PDF (14/12/2026)
+
+- **Détails une seule fois par semaine, le samedi** (à sa demande : « je veux une fois le samedi ; les autres, tu fais ce qu'il y a à faire »). Cou, trapèzes, avant-bras, tibias, relevés sur le côté et bûcheron ne sont plus dans S1 à S5 ; le samedi (B) les a tous (cou, avant-bras et poigne, tibias + V, puis trapèzes + bûcheron en salle 2 avant la course). En semaine, à la place : dead bug (Bas A), planche (Haut B), relevés de genoux et planche latérale (Bas B), leg curl (Bas B).
+- **Récupération** : les jambes ont 48 h entre Bas A (mardi) et Bas B (jeudi), le haut 48 h entre lundi, mercredi et vendredi. Si un échange ou un rattrapage colle deux séances du haut, avertissement et une série en moins sur le haut (`dampFor` → `'upper'`) ; deux séances de jambes collées → une série en moins sur les jambes (`'legs'`). Les charges ne baissent jamais.
+- **La séance en PDF, pour un ami** : bouton « 📄 La séance en PDF (pour un ami) » sur la carte du jour, sur chaque jour (fiche du jour) et dans l'aperçu. `sport/pdf.js` fait le PDF dans le téléphone avec jsPDF (`sport/vendor/jspdf.umd.min.js`, MIT, chargé seulement au premier PDF) : mode d'emploi, semaine type, les deux salles, chaque exercice avec son dessin, séries × reps, repos, consigne. Jamais ses charges, ses perfs, son poids ni ses photos. Envoi par le partage du téléphone (WhatsApp…) ou téléchargement.
+- Version 16, cache v73. Tests : 35 (moteur) + 318 (navigateur).
+

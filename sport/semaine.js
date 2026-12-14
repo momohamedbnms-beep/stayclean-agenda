@@ -34,6 +34,7 @@
   const isMand = (id) => MAND.includes(id);
   const isLeg = (x) => x === 'S3' || x === 'S4';   // v8 : Bas A et Bas B
   const isRun = (x) => x === 'B';                    // v8 : la course du samedi
+  const isUp = (x) => x === 'S1' || x === 'S2' || x === 'S5';   // v8 : Haut A, B, C
   const order = (id, T) => { const i = (T || TPL).indexOf(id); return i < 0 ? 9 : i; };
   const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const OPEN = ['plan', 'catch', 'bonus'];
@@ -49,6 +50,7 @@
     }
     if (sids.some(isLeg) && near.some(isLeg)) w.push('Deux séances de jambes collées : la deuxième est allégée d’une série.');
     if ((sids.some(isLeg) && near.some(isRun)) || (sids.some(isRun) && near.some(isLeg))) w.push('Jambes et course collées : la séance jambes est allégée d’une série.');
+    if (sids.some(isUp) && near.some(isUp)) w.push('Deux séances du haut collées : la deuxième est allégée d’une série sur le haut.');
     return w;
   }
 
@@ -154,5 +156,5 @@
     return { monday: mon, count: MAND.filter((x) => done.has(x)).length, missed: MAND.filter((x) => !done.has(x)), bonus: BONUS.some((b) => done.has(b)) };
   }
 
-  return { TPL, TPL7, tplOf, V8, isLeg, MAND, BONUS, plan, fill, options, guards, summary, monday, add, diff, dow, DAYS, isMand };
+  return { TPL, TPL7, tplOf, V8, isLeg, isUp, MAND, BONUS, plan, fill, options, guards, summary, monday, add, diff, dow, DAYS, isMand };
 });

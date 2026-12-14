@@ -95,7 +95,7 @@ t('semaine passée : affichée telle qu’elle a été vécue', () => {
 t('semaine à venir : la semaine type, un choix sur un jour futur est respecté', () => {
   const P = W.plan({ date: '2026-12-10', week: '2026-12-14', entries: [], ck: { '2026-12-15': { st: 'swap', sid: 'S5' } }, start: START });
   assert.strictEqual(kinds(P), 'plan:S1 plan:S5 plan:S2 plan:S4 catch:S3 bonus:B rest:');   // v8 : la semaine du 14/12 suit le modèle 3 haut / 2 bas
-  assert.ok(!P.days[1].warn.length && P.days[4].warn.join().includes('jambes collées'));   // Bas A recasé le vendredi, collé au Bas B du jeudi
+  assert.ok(P.days[1].warn.join().includes('haut collées') && P.days[4].warn.join().includes('jambes collées'));   // Haut C mardi collé au Haut A du lundi ; Bas A recasé le vendredi, collé au Bas B du jeudi
 });
 t('séance notée un dimanche : elle compte', () => {
   const P = W.plan({ date: '2026-12-14', week: '2026-12-07', entries: E(['2026-12-13', 'S4']), ck: { '2026-12-09': { st: 'miss', sid: 'S4' } }, start: START });
