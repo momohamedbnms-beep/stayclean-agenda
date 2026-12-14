@@ -1,6 +1,6 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
-> **Version actuelle : v7.1 (12/12/2026, soir).** La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
+> **Version actuelle : v8 (14/12/2026) : nouveau programme, voir la dernière section « v8 ».** Avant : v7.1 (12/12/2026, soir). La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
 
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
@@ -274,3 +274,23 @@ Retour de Mohamed quelques heures après la v7 : « Départ, Étape 1, Objectif 
 ### Tests
 
 `python3 tests/sport/test_sport.py` : 308 vérifications. Scénario 12 : la ligne (vide, première photo, changer la date, date lue dans la photo, deuxième photo, avant / après, profil et dos, remplacement confirmé, objectif, photo du mois en janvier, suppression, confidentialité). 12 bis : reprise des anciennes cases (dont l'ancien réglage « flouter », le ménage des photos orphelines et `capDate`). 12 ter : la vue Poids. 13 : en plus, l'ancienne case « Départ » lue depuis le compte. 16 : mise en page des trois vues et de leurs fiches à 320, 390 et 430 px.
+
+## v8 : nouveau programme, 3 haut + 2 bas (14/12/2026)
+
+Demande de Mohamed : pas assez de haut du corps (pecs, épaules, triceps une seule fois par semaine), 3 séances du haut et 2 de jambes du lundi au vendredi, le cardio DANS les séances, **du tapis incliné chaque jour**, une course adaptée à son poids (environ 100 kg : protéger chevilles et genoux), charge progressive obligatoire, environ 80 % poids du corps pour le haut, et les « détails » qui changent l'allure (cou, avant-bras, tibias, obliques). Le samedi, il fait ce qu'il veut (foot ou autre).
+
+| Jour | Séance (id) | Contenu |
+|---|---|---|
+| Lundi | S1 Haut A | dips + tractions (rappel), pompes + oiseau, triceps + curl + élévations ; développé couché ; cou (flexion) + haussements ; HIIT en côte ; tapis incliné |
+| Mardi | S3 Bas A | sauts (peu), fentes bulgares + relevés de genoux, tibias + planche ; presse + leg extension ; leg curl + mollets ; tapis incliné |
+| Mercredi | S2 Haut B | tractions + dips, australiennes + planche latérale, curl marteau + avant-bras ; tirage vertical + rowing ; marche du fermier + extension des poignets ; HIIT ; tapis |
+| Jeudi | S4 Bas B | montées sur caisse + relevés de genoux sur le côté, tibias + relevé de bassin ; roumain + hip thrust ; bûcheron + mollets assis ; tapis incliné |
+| Vendredi | S5 Haut C | pompes + australiennes, élévations + triceps ; développé épaules + incliné ; curl barre + poulie ; cou (extension) + haussements ; HIIT ; tapis |
+| Samedi | B (au choix) | cou, avant-bras et poigne, tibias + « V », puis sortie longue en marche / course (ou tapis), mollets, tapis |
+
+- **HIIT sans courir** : 4 × (1 min marche rapide pente 12-15 % / 1 min pente 3 %) sur le tapis, les jours du haut seulement. **Tapis incliné** à la fin de chaque séance (12 min les jours du haut, 20 les jours de jambes, +5 min toutes les 4 semaines). Plus aucune course en semaine ; la sortie longue (plan 3 → 6 km en semaine 10, marche / course) est le samedi, sous la clé `B:run` (l'historique `S5:run` est repris au démarrage, `prefs.v8`).
+- **Semaine** : `semaine.js` a deux modèles. `TPL` (v8 : S1 S3 S2 S4 S5 B R) à partir du lundi 14/12/2026, `TPL7` avant : les semaines passées se relisent comme avant. Garde-fous v8 : deux séances de jambes collées, jambes collées à la course du samedi.
+- **Sport « à la place »** : foot et basket comptent comme la séance du samedi (avant le 14/12 : la séance HIIT).
+- **Coach** : jambes = S3, S4, samedi ; haut = S1, S2, S5. « Pas de salle » propose la course du samedi dehors.
+- Écran « Ton nouveau programme » une fois (`prefs.tour8`). Trois dessins originaux (cou ×2, tibias) dans `sport/img`.
+- Toujours aucun chiffre sur le corps ni la nourriture. Version 15, cache v72. Tests : 35 (moteur) + 313 (navigateur).

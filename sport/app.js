@@ -264,18 +264,21 @@ function P() { return S.profile; }
 
 
 /* ===== Le programme v6 : semaine, jours passés, niveaux (moteur de la semaine : sport/semaine.js) ===== */
-const VER = 14;
+const VER = 15;
 function weekNo(date) { const p = P(); if (!p) return 1; return Math.max(1, Math.floor(diffDays(WK.monday(p.startDate), date || todayISO()) / 7) + 1); }
 function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d >= D.ramadan[0] && d <= D.ramadan[1]; }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
 function sname(id) { const s = sess(id); return s ? s.emoji + ' ' + s.short : id; }
 /* Autre sport fait à la place : [emoji, nom, séance qu'il remplace, explication] */
-const ALT = { foot: ['⚽', 'Foot à 5', 'S4', 'Compte comme ta séance Vitesse & HIIT'], basket: ['🏀', 'Basket', 'S4', 'Compte comme ta séance Vitesse & HIIT'], autre: ['🏅', 'Autre sport', 'B', 'Compte comme ta 6e séance'] };
+const ALT = { foot: ['⚽', 'Foot à 5', 'B', 'Compte comme ta séance du samedi'], basket: ['🏀', 'Basket', 'B', 'Compte comme ta séance du samedi'], autre: ['🏅', 'Autre sport', 'B', 'Compte comme ta 6e séance'] };
 /* v7 · Sport plaisir fait EN PLUS de la séance : rangé à part (S.fun), il ne touche jamais au programme. */
 const FUN = { foot: ['⚽', 'Foot à 5'], basket: ['🏀', 'Basket'], autre: ['🏅', 'Autre sport'] };
 function funList() { return Object.values(S.fun).filter((f) => f && !f.del && f.date); }
 function funOf(d) { return funList().filter((f) => f.date === d).sort((a, b) => (a.at || 0) - (b.at || 0)); }
 function funName(f) { const x = FUN[f.k] || FUN.autre; return x[0] + ' ' + (f.name || x[1]); }
+/* La séance qu'un sport fait « à la place » remplace : le samedi depuis la v8 ; avant le 14/12/2026, la séance HIIT (S4). */
+function altSid(k, d) { const x = ALT[k] || ALT.autre; return k !== 'autre' && d < WK.V8 ? 'S4' : x[2]; }
+function altTxt(k, d) { return k !== 'autre' && d < WK.V8 ? 'Compte comme ta séance Vitesse & HIIT' : (ALT[k] || ALT.autre)[3]; }
 function altName(e) { const x = ALT[e.alt] || ALT.autre; return x[0] + ' ' + (e.name || x[1]); }
 function altOf(d) { return doneLog().find((e) => e.date === d && e.alt && !e.extra) || null; }
 function extrasOf(d) { return doneLog().filter((e) => e.date === d && e.extra); }
@@ -406,7 +409,7 @@ function longKm(w) {
   const L = Math.floor((w - 1) / 12); const a = [6, 10, 15][L - 1]; const b = [10, 15, 20][L - 1]; const k = (w - 1) % 12 + 1;
   if (k === 12) return b; const km = a + (b - a) * k / 11.5; return half(k % 4 === 0 ? km * 0.8 : km);
 }
-function longest30(date) { const from = addDays(date, -30); return doneLog().filter((e) => e.date >= from && e.date < date && (e.sids || [e.sid]).includes('S5') && +e.km > 0).reduce((m, e) => Math.max(m, +e.km), 0); }
+function longest30(date) { const from = addDays(date, -30); return doneLog().filter((e) => e.date >= from && e.date < date && +e.km > 0).reduce((m, e) => Math.max(m, +e.km), 0); }
 function runGoal(R, sid, date) {
   const w = weekNo(date); const L = S.loads[sid + ':run'];
   if (R.t === 'inter') {
@@ -425,10 +428,13 @@ function tapisDose(bl, date, damp) {
   let min = Math.min(bl.hi, bl.lo + 5 * Math.floor((weekNo(date) - 1) / 4)); if (isLight(date) || damp) min = Math.max(8, min - 5);
   return { min: String(min), speed: bl.speed, c: bl.c || '' };
 }
-/* Jambes la veille ou le lendemain d'une séance de course : une série en moins sur les jambes, tapis plus court. */
+/* Jambes collées à une autre séance de jambes ou à la course du samedi : une série en moins sur les jambes, tapis plus court.
+   (Semaines d'avant le 14/12/2026 : jambes = S3, course = S4 et S5.) */
 function dampFor(ids, date) {
-  if (!ids.includes('S3')) return false; const W = weekOf(date); const i = WK.diff(W.monday, date); const run = (x) => x === 'S4' || x === 'S5';
-  return [].concat(i > 0 ? W.layout[i - 1] : [], i < 6 ? W.layout[i + 1] : []).some(run);
+  const W = weekOf(date); const old = WK.tplOf(W.monday) === WK.TPL7;
+  const leg = old ? (x) => x === 'S3' : WK.isLeg; const run = old ? (x) => x === 'S4' || x === 'S5' : (x) => x === 'B';
+  if (!ids.some(leg)) return false; const i = WK.diff(W.monday, date);
+  return [].concat(i > 0 ? W.layout[i - 1] : [], i < 6 ? W.layout[i + 1] : []).some((x) => run(x) || (leg(x) && !ids.includes(x)));
 }
 /* La séance d'un jour, avec les objectifs calculés. */
 /* Séance courte (coach) : échauffement, les deux premiers supersets de la salle 1 (ou le circuit), un exercice lourd, la course, étirements. */
@@ -454,7 +460,7 @@ function plan(sids, date) {
     blocks.push(b);
   });
   if (mod === 'short') blocks = shortBlocks(blocks); else if (mod === 'out') blocks = blocks.filter((b) => b.t === 'warm' || b.t === 'run' || b.t === 'stretch');
-  const tests = test ? ({ S1: ['pu', 'dips'], S2: ['pl'], S3: ['broad'], S5: ['km'] }[id] || []) : [];
+  const tests = test ? ({ S1: ['pu', 'dips'], S2: ['pl'], S3: ['broad'], B: ['km'] }[id] || []) : [];
   return { ids: [id], s, blocks, test, light, deload: isDeload(d), tests, damp, w: weekNo(d), date: d, mod, ram: isRamadan(d) && !light };
 }
 /* Résumé d'une séance, par salle : « sauts · 2 supersets » / « 2 exercices · 1 superset · tapis incliné 10 min » */
@@ -464,7 +470,7 @@ function menuOf(pl) {
   pl.blocks.forEach((b) => {
     const k = b.z === 2 ? 2 : 1;
     if (b.t === 'force') push(k, b.sup ? 'sup' : 'ex', b.sup ? 1 : b.ex.length);
-    else if (b.t === 'note') push(k, '', 0, b.plyo ? 'sauts' : b.title.split(',')[0].toLowerCase());
+    else if (b.t === 'note') { const t0 = b.title.split(',')[0]; push(k, '', 0, b.plyo ? 'sauts' : (t0.indexOf('HIIT') === 0 ? t0 : t0.toLowerCase())); }
     else if (b.t === 'circuit') push(k, '', 0, 'circuit ' + b.n + ' tours');
     else if (b.t === 'run') push(k, '', 0, b.goal.short);
     else if (b.t === 'tapis') push(k, '', 0, 'tapis incliné ' + b.dose.min + ' min');
@@ -614,7 +620,7 @@ function heroCard(d, D) {
   }
   if (D.kind === 'done') {
     const real = !D.alt && D.sids.length && D.sids[0] !== 'R';
-    return `<div class="hero">${head(d === t ? 'Aujourd’hui' : 'Ce jour-là', D.alt && ALT[D.alt] ? esc(ALT[D.alt][3]) : (D.auto ? 'Compté fait automatiquement. Tu n’y es pas allé ? Touche « Pas fait ».' : ''))}
+    return `<div class="hero">${head(d === t ? 'Aujourd’hui' : 'Ce jour-là', D.alt && ALT[D.alt] ? esc(altTxt(D.alt, D.date)) : (D.auto ? 'Compté fait automatiquement. Tu n’y es pas allé ? Touche « Pas fait ».' : ''))}
       ${real ? btn('big', 'open', '📝 Noter ou corriger mes perfs', ` data-sids="${D.sids.join(',')}" data-d="${d}"`) : ''}${dayBtns(d, D)}${more}</div>`;
   }
   if (D.kind === 'miss') {
@@ -695,7 +701,7 @@ function changeSheet(d) {
   const row = (o) => { const s = sess(o.sid); const L = pending ? cons(o) : [];
     return `<button class="opt" data-act="d-pick" data-d="${d}" data-sid="${o.sid}"${o.again ? ' data-again="1"' : ''}>${o.sid === 'R' ? '<span class="emo sm">😴</span>' : wg(s.pic, 'sm')}<span><b>${o.sid === 'R' ? (d === t ? 'Repos aujourd’hui' : 'Repos ce jour-là') : esc(s.emoji + ' ' + s.name)}</b>${L.map((x) => `<small>${esc(x)}</small>`).join('')}</span></button>`; };
   const rows = opts.filter((o) => !o.again).map(row).join(''); const more = opts.filter((o) => o.again).map(row).join('');
-  const alt = d <= t ? `<h3 class="sub">${d === t ? 'Tu fais un autre sport aujourd’hui ?' : 'Tu as fait un autre sport ?'}</h3>` + Object.keys(ALT).map((k) => `<button class="opt" data-act="d-pick" data-d="${d}" data-sid="${ALT[k][2]}" data-alt="${k}"><span class="emo sm">${ALT[k][0]}</span><span><b>${esc(ALT[k][1])} à la place</b><small>${esc(ALT[k][3])}</small></span></button>`).join('') + `<p class="hint">En plus de ta séance ? Ferme, puis touche « ➕ Ajouter ».</p>` : '';
+  const alt = d <= t ? `<h3 class="sub">${d === t ? 'Tu fais un autre sport aujourd’hui ?' : 'Tu as fait un autre sport ?'}</h3>` + Object.keys(ALT).map((k) => `<button class="opt" data-act="d-pick" data-d="${d}" data-sid="${altSid(k, d)}" data-alt="${k}"><span class="emo sm">${ALT[k][0]}</span><span><b>${esc(ALT[k][1])} à la place</b><small>${esc(ALT[k][3])}</small></span></button>`).join('') + `<p class="hint">En plus de ta séance ? Ferme, puis touche « ➕ Ajouter ».</p>` : '';
   const back = D.swapped && pending ? btn('wide', 'd-reset', '↺ Revenir à la séance prévue', ` data-d="${d}"`) : '';
   const intro = pending ? (d === t ? 'Quelle séance aujourd’hui ? Celle que tu déplaces se recase toute seule dans la semaine.' : 'Quelle séance ce jour-là ?') : 'Qu’as-tu fait ce jour-là ?';
   sheet((pending ? 'Changer · ' : 'Corriger · ') + longDate(d), `<p class="hint">${intro}</p>${rows}${more ? `<h3 class="sub">Refaire une séance déjà faite (en plus)</h3>${more}` : ''}${alt}${back}`);
@@ -738,7 +744,7 @@ function addSheet() {
     <div class="seg3">${Object.keys(FUN).map((k) => `<button class="${A.k === k ? 'on' : ''}" data-act="f-k" data-k="${k}">${FUN[k][0]} ${FUN[k][1].replace('Autre sport', 'Autre')}</button>`).join('')}</div>
     ${A.k === 'autre' ? `<label class="fld">Quel sport ?<input data-in="fname" maxlength="30" value="${esc(A.name)}" placeholder="Boxe, natation, vélo…"></label>` : ''}
     ${btn('pri big', 'f-plus', '➕ En plus de ma séance')}
-    ${place ? btn('big', 'f-place', '🔁 À la place de ma séance') + `<p class="hint">À la place : ${A.k === 'autre' ? 'il compte comme ta 6e séance' : 'il compte comme ta séance Vitesse & HIIT'}, et la séance du jour se recase dans la semaine.</p>` : ''}
+    ${place ? btn('big', 'f-place', '🔁 À la place de ma séance') + `<p class="hint">À la place : ${A.k === 'autre' ? 'il compte comme ta 6e séance' : (d < WK.V8 ? 'il compte comme ta séance Vitesse & HIIT' : 'il compte comme ta séance du samedi')}, et la séance du jour se recase dans la semaine.</p>` : ''}
     ${left.length || again.length ? `<h3 class="sub">Une séance du programme, en plus</h3><p class="hint">${d === t ? 'Elle s’ouvre : tu notes tes perfs, puis « Séance faite ».' : 'Elle est comptée faite ce jour-là, en plus de l’autre.'}</p>` : ''}${left.map(opt).join('')}
     ${again.length ? `<h3 class="sub">${left.length ? 'Ou refaire' : 'Refaire'} une séance déjà faite cette semaine</h3>${again.map(opt).join('')}` : ''}`);
 }
@@ -748,7 +754,7 @@ function twoMsg(d) { const n = nActs(d, dayOf(d).D); return n > 1 ? ' ' + n + ' 
 /* ===== v7 · Coach : il dit comment il se sent, l'appli adapte la séance du jour ou la reprogramme. =====
    Réponses immédiates (sans réseau), et une IA en texte libre si une clé est déjà réglée dans l'agenda.
    Entraînement uniquement : jamais de diagnostic, jamais de chiffres sur la nourriture ou le corps, jamais de morale. */
-const LEGS = ['S3', 'S4', 'S5']; const UPPER = ['S1', 'S2', 'B'];
+const LEGS = ['S3', 'S4', 'B']; const UPPER = ['S1', 'S2', 'S5'];   // v8 : 3 haut, 2 bas ; le samedi court
 const MODS = { light: ['🪶', 'Séance allégée', 'Charges gardées, une série en moins partout.'], short: ['⏱', 'Séance courte · 45 min', 'L’essentiel : les supersets et un exercice lourd.'], out: ['🌳', 'Dehors, sans salle', 'Échauffement, la course, étirements.'] };
 function modOf(d) { const m = S.mod[d]; return m && m.k && MODS[m.k] ? m.k : ''; }
 function setMod(k) { S.mod[todayISO()] = { k, at: Date.now() }; }
@@ -782,7 +788,7 @@ function coachSheet() {
   } else if (coach.view === 'mal') body = `<div class="pain"><b>On ne force jamais sur une douleur.</b><p>Douleur vive à une articulation, douleur à la poitrine, vertiges ou essoufflement anormal : tu arrêtes et tu consultes un médecin. Douleur à la poitrine ou malaise qui ne passe pas : appelle le 112.</p></div>
       <p class="hint">Si c’est une simple gêne à un endroit précis, fais une séance qui ne le sollicite pas.</p>${swap(swapTo(LEGS.includes(sid) ? UPPER : LEGS), 'Une séance qui laisse cette zone au repos.')}${later}`;
   else if (coach.view === 'salle') {
-    const cur = LEGS.includes(sid) && sid !== 'S3'; const o = cur ? null : (WK.options(wo({ day: t })).find((x) => !x.again && (x.sid === 'S5' || x.sid === 'S4')) || null);
+    const cur = sid === 'B'; const o = cur ? null : (WK.options(wo({ day: t })).find((x) => !x.again && x.sid === 'B') || null);
     body = `<p class="hint">Sans salle, la meilleure séance est une course dehors.</p>${cur ? act('c-mod', '🌳', esc(s.short) + ' dehors, sans la salle', 'Échauffement, la course, étirements.', ' data-k="out"') : (o ? act('c-out', '🌳', esc(sess(o.sid).short) + ' dehors aujourd’hui', esc('La partie salle saute.' + (o.moves.length ? ' ' + o.moves.map((m) => sess(m.sid).short + (m.to ? ' passe à ' + dayLong(m.to) : ' reste à caser')).join(', ') + '.' : '')), ` data-sid="${o.sid}"`) : '')}${later}`;
   } else if (coach.view === 'sport') {
     const hit = LEGS.includes(sid); const o = hit ? swapTo(UPPER) : null;
@@ -859,12 +865,12 @@ function coachApply(R) {
 /* Montré une seule fois après la mise à jour : ce qui a changé. */
 function tourSheet() {
   const li = (ic, t, d) => `<div class="tour1"><span>${ic}</span><div><b>${t}</b><small>${d}</small></div></div>`;
-  sheet('Ce qui a changé', `<p class="hint">Cinq nouveautés, et l’appli est plus simple qu’avant.</p>
-    ${li('📸', 'Une photo par mois', 'Dans Progrès, une seule ligne de photos datées : ton départ, une photo chaque mois, et ton objectif au bout. Tes photos restent privées.')}
-    ${li('⚖️', 'Une pesée tous les 10 jours', 'Un bouton, 10 secondes. Tu touches une pesée pour la revoir ou la corriger. Aucun objectif en kilos, pas de tour de taille.')}
-    ${li('➕', 'Deux séances le même jour', 'Une séance le matin, un foot ou un basket le soir : touche « Ajouter ». Rien ne s’efface, la semaine compte les deux.')}
-    ${li('🎯', 'À battre aujourd’hui', 'Chaque exercice a son objectif. ✓ = fait comme prévu, et l’objectif monte la fois suivante. On ne baisse jamais la charge.')}
-    ${li('🧑‍🏫', 'Coach', 'Pas en forme, peu de temps, mal quelque part ? Touche « Coach » : la séance s’adapte ou se recase toute seule.')}
+  sheet('Ton nouveau programme', `<p class="hint">À partir de cette semaine : plus de haut du corps, du tapis incliné chaque jour, et les détails qui changent l’allure.</p>
+    ${li('💪', '3 séances du haut, 2 de jambes', 'Lundi Haut A (poussée), mardi Bas A, mercredi Haut B (tirage), jeudi Bas B, vendredi Haut C (épaules et bras). Chaque muscle du haut travaille 3 fois par semaine, tes bras aussi.')}
+    ${li('🚶', 'Tapis incliné à chaque séance', 'À la fin, en marche, pente 8 à 12 %. Les jours du haut, 8 min de HIIT en côte avant, sans courir : tes chevilles et tes genoux sont épargnés.')}
+    ${li('🧩', 'Les détails', 'Cou, trapèzes, avant-bras, tibias, obliques : un peu chaque semaine, et le samedi en entier si tu veux.')}
+    ${li('⭐', 'Samedi au choix', 'Les détails puis la course en marche / course, ou ton foot : touche « ➕ Ajouter ».')}
+    ${li('🎯', 'Charge progressive partout', '✓ = fait comme prévu : l’objectif monte la fois suivante. La charge ne baisse jamais.')}
     ${btn('pri big', 'tour-ok', 'C’est parti')}`);
 }
 function painSheet() {
@@ -1133,7 +1139,7 @@ function weighView() {
 
 /* ----- Mes perfs : une carte par exercice clé (force) et par course, avec sa courbe, son record, sa tendance ----- */
 const KEYX = ['chin', 'dips', 'pushup', 'bench', 'latpull', 'press'];
-const RUNX = { 'S5:run': ['Sortie longue', 'km'], 'S4:run': ['Fractionné en côte', 'répétitions'] };
+const RUNX = { 'B:run': ['Sortie longue', 'km'] };   // v8 : la sortie longue du samedi (son historique d'avant est repris)
 let EXM = null;
 function exMap() { if (!EXM) { EXM = {}; D.sessions.forEach((s) => s.blocks.forEach((b) => (b.ex || []).forEach((e) => { if (!e.ref && !EXM[e.id]) EXM[e.id] = e; }))); } return EXM; }
 function sum(a) { return a.reduce((s, v) => s + v, 0); }
@@ -1173,7 +1179,7 @@ function perfSheet(id) {
 function perfAllSheet() { sheet('Tous mes exercices', `<div class="pcards">${otherPerfs().map(pcard).join('')}</div>`); }
 
 /* ----- Ma feuille de route : niveau, blocs d'un mois, dates des tests, « à ce rythme », bilans ----- */
-const LV = [['pl', 'Tractions', 'chin'], ['pu', 'Pompes', 'pushup'], ['dips', 'Dips', 'dips'], ['km', 'Sortie longue (km)', 'S5:run']];
+const LV = [['pl', 'Tractions', 'chin'], ['pu', 'Pompes', 'pushup'], ['dips', 'Dips', 'dips'], ['km', 'Sortie longue (km)', 'B:run']];
 function lvPts(k, hid) {   // ce qu'il a fait de mieux, jour par jour : ses séries et ses tests
   const by = {}; if (k !== 'pu') histOf(hid).forEach((x) => { by[x.d] = Math.max(by[x.d] || 0, Math.max.apply(null, x.reps)); });   // pompes : seul un maximum d'affilée compte
   ((S.maxes && S.maxes.hist) || []).forEach((m) => { if (m[k] != null) by[m.d] = Math.max(by[m.d] || 0, m[k]); });
@@ -1202,7 +1208,7 @@ function roadmap() {
   for (let i = 0; i < 4 && n <= D.levels.length; i++) { const tw = WK.add(start, (test - 1) * 7); out.push({ n, tw, row: lvlRow(n) }); start = WK.add(tw, 7); test = 12 + (isRamadan(start) ? 4 : 0); n++; }
   return out;
 }
-function blocksOf(L) { return [['Base', 1, 4, 'Technique propre, une rep de plus à chaque séance, course en course et marche.'], ['Volume', 5, 8, 'Un tour de plus aux circuits, tapis incliné plus long, sorties plus longues.'], ['Intensité et test', 9, L.test, 'Efforts plus longs en côte, sortie longue en continu, puis le test de niveau.']].filter((b) => b[1] <= L.test); }
+function blocksOf(L) { return [['Base', 1, 4, 'Technique propre, une rep de plus à chaque séance, course en course et marche.'], ['Volume', 5, 8, 'Tapis incliné plus long, une rep de plus partout, sortie du samedi plus longue.'], ['Intensité et test', 9, L.test, 'Charges plus lourdes, tapis plus pentu, puis le test de niveau.']].filter((b) => b[1] <= L.test); }
 function roadBlock() {
   const L = lvl(); const w = Math.min(lvlWeek(), L.test); const R = roadmap(); const row = lvlRow(L.n); const m = S.maxes || {}; const blk = blocksOf(L); const cur = blk.findIndex((b) => w >= b[1] && w <= b[2]);
   const val = (k, v) => (k === 'km' ? kgTxt(v) : v);
@@ -1446,7 +1452,7 @@ function drawPlayer() {
   const A = S.active; const pl = Player.pl; const s = pl.s; const t = todayISO();
   let h = `<header class="phd"><button class="ib" data-act="p-quit" aria-label="Fermer">${IC.x}</button><div><small>${esc(A.extra ? 'Séance en plus' : (A.date === t ? 'Séance du jour' : longDate(A.date)))} · semaine ${pl.w} · niveau ${lvl().n}</small><h1>${esc(s.emoji + ' ' + s.name)}</h1></div><button class="ib painb" data-act="pain" aria-label="Douleur">⚠️</button></header>`;
   if (pl.deload) h += '<p class="ban">🌙 Semaine allégée : une série en moins partout. C’est voulu, c’est là que le corps progresse.</p>';
-  if (pl.damp) h += '<p class="ban">🧯 Jambes collées à une séance de course : une série en moins sur les jambes, tapis plus court.</p>';
+  if (pl.damp) h += '<p class="ban">🧯 Jambes collées à une autre séance de jambes ou à la course : une série en moins sur les jambes, tapis plus court.</p>';
   if (pl.ram) h += '<p class="ban">🌙 Ramadan : tes charges ne bougent pas, une série en moins. Fais ta séance à l’heure qui te va.</p>';
   if (pl.mod && MODS[pl.mod]) h += `<p class="ban">${MODS[pl.mod][0]} ${MODS[pl.mod][1]} (coach). ${MODS[pl.mod][2]}</p>`;
   h += beatHtml(pl);
@@ -1522,8 +1528,8 @@ document.addEventListener('click', (ev) => {
   const a = b.dataset.act; const A = S.active; const t = todayISO();
   switch (a) {
     case 'tab': tab = b.dataset.tab; closeSheet(); render(); scrollTo(0, 0); break;
-    case 'close': if (!S.prefs.tour7) { S.prefs.tour7 = true; saveLocal(); } dropDraft(); addDraft = null; wDraft = null; coach.view = ''; coach.ai = null; closeSheet(); if (Acc.on) pushSoon(); if (!Player.on) render(); break;
-    case 'tour-ok': S.prefs.tour7 = true; saveLocal(); closeSheet(); render(); break;
+    case 'close': if (!S.prefs.tour8) { S.prefs.tour7 = S.prefs.tour8 = true; saveLocal(); } dropDraft(); addDraft = null; wDraft = null; coach.view = ''; coach.ai = null; closeSheet(); if (Acc.on) pushSoon(); if (!Player.on) render(); break;
+    case 'tour-ok': S.prefs.tour7 = S.prefs.tour8 = true; saveLocal(); closeSheet(); render(); break;
     case 'profile': profileSheet(); break;
     case 'share': share(); break;
     case 'go-agenda': location.href = 'index.html'; break;
@@ -1555,7 +1561,7 @@ document.addEventListener('click', (ev) => {
     case 'f-plus': { const F = addDraft; if (!F) break; if (F.k === 'autre' && !F.name.trim()) { toast('Écris le nom du sport.'); break; } const id = 'f-' + F.d + '-' + uid();
       S.fun[id] = { id, date: F.d, k: F.k, name: F.k === 'autre' ? F.name.trim().slice(0, 30) : '', at: Date.now() }; addDraft = null; closeSheet(); changed(false); toast('✅ ' + funName(S.fun[id]) + ' ajouté.' + twoMsg(F.d)); break; }
     case 'f-place': { const F = addDraft; if (!F) break; if (F.k === 'autre' && !F.name.trim()) { toast('Écris le nom du sport.'); break; }
-      wipeDay(F.d); const id = logDay(F.d, ALT[F.k][2], F.k); if (F.k === 'autre') S.log[id].name = F.name.trim().slice(0, 30); S.ck[F.d] = { st: '', at: Date.now() }; if (A && A.date === F.d && !A.extra) S.active = null;
+      wipeDay(F.d); const id = logDay(F.d, altSid(F.k, F.d), F.k); if (F.k === 'autre') S.log[id].name = F.name.trim().slice(0, 30); S.ck[F.d] = { st: '', at: Date.now() }; if (A && A.date === F.d && !A.extra) S.active = null;
       addDraft = null; closeSheet(); changed(true); toast('✅ ' + altName(S.log[id]) + ' à la place de ta séance : elle se recase dans la semaine.'); break; }
     case 'f-del': { const f = S.fun[b.dataset.id]; if (f) { f.del = true; f.at = Date.now(); } closeSheet(); changed(false); toast('Retiré'); break; }
     case 'x-add': { const d = b.dataset.d; const sid = b.dataset.sid; addDraft = null; if (d === t) { closeSheet(); startPlayer([sid], d, true); break; }
@@ -1730,6 +1736,13 @@ if (!S.prefs.v7) {
   if (!histOf('S5:run').length) { const by = {}; doneLog().forEach((e) => { if ((e.sids || [e.sid]).includes('S5') && +e.km > 0) by[e.date] = { d: e.date, kg: 0, reps: [+e.km] }; }); if (Object.keys(by).length) S.hist['S5:run'] = { list: Object.keys(by).sort().map((d) => by[d]), at: 1 }; }
   S.prefs.v7 = true; if (ch) S.dirtyDoc = true; saveLocal();
 }
+/* v8 (14/12/2026) : la sortie longue passe au samedi (B). Son historique et sa dernière sortie suivent. */
+if (!S.prefs.v8) {
+  const a = (S.hist['S5:run'] || {}).list || [];
+  if (a.length) { S.hist = mergeHist(S.hist, { 'B:run': { list: a, at: Date.now() } }); S.dirtyDoc = true; }
+  if (S.loads['S5:run'] && !S.loads['B:run']) { S.loads['B:run'] = S.loads['S5:run']; S.dirtyDoc = true; }
+  S.prefs.v8 = true; saveLocal();
+}
 /* v7.1 (12/12/2026) : l'image qu'il avait rangée dans la case « Départ » devient sa première photo datée (rien n'est perdu). */
 if (migrateRefs()) saveLocal();
 /* Au passage à un nouveau bloc d'un mois (Volume, Intensité) : une seule fois, ce qui change. */
@@ -1745,7 +1758,7 @@ const waitSync = !AMI && !!agendaConf() && navigator.onLine !== false;
 if (!waitSync && settle()) saveLocal();
 checkLevel();
 render(); summary();
-if (!S.profile) profileSheet(); else if (!S.prefs.tour7) tourSheet(); else blockNote();
+if (!S.profile) profileSheet(); else if (!S.prefs.tour8) tourSheet(); else blockNote();
 /* Ménage : une photo qui n'est plus rattachée à rien (saisie abandonnée) ne reste pas dans le téléphone. */
 setTimeout(() => { if (stepDraft || !PH) return; const used = phUsed(); PH.keys().then((ks) => { let ch = false; ks.forEach((id) => { if (!used[id]) { PH.del(id); if (S.phUp[id]) { delete S.phUp[id]; ch = true; } } }); if (ch) saveLocal(); }); }, 9000);
 connect().then(() => { if (settle()) { saveLocal(); if (Acc.on) pushSoon(); } summary(); if (!Player.on) render(); });

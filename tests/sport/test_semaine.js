@@ -94,8 +94,8 @@ t('semaine passée : affichée telle qu’elle a été vécue', () => {
 });
 t('semaine à venir : la semaine type, un choix sur un jour futur est respecté', () => {
   const P = W.plan({ date: '2026-12-10', week: '2026-12-14', entries: [], ck: { '2026-12-15': { st: 'swap', sid: 'S5' } }, start: START });
-  assert.strictEqual(kinds(P), 'plan:S3 plan:S5 plan:S4 plan:S2 catch:S1 bonus:B rest:');
-  assert.ok(P.days[1].warn.length && P.days[2].warn.length);
+  assert.strictEqual(kinds(P), 'plan:S1 plan:S5 plan:S2 plan:S4 catch:S3 bonus:B rest:');   // v8 : la semaine du 14/12 suit le modèle 3 haut / 2 bas
+  assert.ok(!P.days[1].warn.length && P.days[4].warn.join().includes('jambes collées'));   // Bas A recasé le vendredi, collé au Bas B du jeudi
 });
 t('séance notée un dimanche : elle compte', () => {
   const P = W.plan({ date: '2026-12-14', week: '2026-12-07', entries: E(['2026-12-13', 'S4']), ck: { '2026-12-09': { st: 'miss', sid: 'S4' } }, start: START });
@@ -131,10 +131,36 @@ t('ce qu’il a dit passe avant une séance devinée (deux appareils) : séance 
   assert.deepStrictEqual(F.map((e) => e.date.slice(8) + ':' + e.sids.join()), ['07:S3', '09:S4']);
   assert.strictEqual(kinds(W.plan({ date: '2026-12-10', entries: [], ck: {}, start: '2026-12-07', skip: { '2026-12-08': 1 } })), 'done:S3 rest: done:S4 plan:S2 plan:S5 catch:S1 rest:');
 });
-t('garde-fous : jambes collées à une course, deux courses d’affilée', () => {
-  assert.ok(W.guards([[], ['S4'], [], [], [], [], []], 0, ['S3']).length === 1);
-  assert.ok(W.guards([[], ['S4'], [], [], [], [], []], 2, ['S5'])[0].includes('deux jours de suite'));
-  assert.deepStrictEqual(W.guards([['S3'], [], [], [], [], [], []], 2, ['S1']), []);
+t('garde-fous des semaines d’avant le 14/12 : jambes collées à une course, deux courses d’affilée', () => {
+  assert.ok(W.guards([[], ['S4'], [], [], [], [], []], 0, ['S3'], W.TPL7).length === 1);
+  assert.ok(W.guards([[], ['S4'], [], [], [], [], []], 2, ['S5'], W.TPL7)[0].includes('deux jours de suite'));
+  assert.deepStrictEqual(W.guards([['S3'], [], [], [], [], [], []], 2, ['S1'], W.TPL7), []);
+});
+/* ---------- v8 (14/12/2026) : 3 séances du haut, 2 de jambes, samedi au choix ---------- */
+t('v8 : la semaine du 14 décembre suit le modèle 3 haut / 2 bas, sans avertissement', () => {
+  const P = W.plan({ date: '2026-12-14', entries: [], ck: {}, start: START });
+  assert.strictEqual(kinds(P), 'plan:S1 plan:S3 plan:S2 plan:S4 plan:S5 bonus:B rest:');
+  assert.ok(P.days.every((D) => !D.warn.length)); assert.deepStrictEqual(W.tplOf('2026-12-14'), W.TPL); assert.deepStrictEqual(W.tplOf('2026-12-07'), W.TPL7);
+});
+t('v8 : la semaine d’avant reste lue avec son ancien modèle (rien ne bouge dans l’historique)', () => {
+  const ents = E(['2026-12-07', 'S3'], ['2026-12-08', 'S1'], ['2026-12-09', 'S4'], ['2026-12-10', 'S2'], ['2026-12-11', 'S5']);
+  const P = W.plan({ date: '2026-12-14', week: '2026-12-07', entries: ents, ck: {}, start: START });
+  assert.strictEqual(kinds(P), 'done:S3 done:S1 done:S4 done:S2 done:S5 done:B rest:');
+  const F = W.fill({ date: '2026-12-14', entries: [], ck: {}, start: '2026-12-07' });
+  assert.deepStrictEqual(F.map((e) => e.date.slice(8) + ':' + e.sids.join()), ['07:S3', '08:S1', '09:S4', '10:S2', '11:S5', '12:B']);
+});
+t('v8 : jeudi rien de signalé : lun Haut A, mar Bas A, mer Haut B comptés faits', () => {
+  const F = W.fill({ date: '2026-12-17', entries: [], ck: {}, start: '2026-12-14' });
+  assert.deepStrictEqual(F.map((e) => e.date.slice(8) + ':' + e.sids.join()), ['14:S1', '15:S3', '16:S2']);
+});
+t('v8 : lundi raté → le Haut A revient samedi, et le haut reste 3 fois dans la semaine', () => {
+  const P = W.plan({ date: '2026-12-15', entries: [], ck: { '2026-12-14': { st: 'miss', sid: 'S1' } }, start: START });
+  assert.strictEqual(kinds(P), 'miss:S1 plan:S3 plan:S2 plan:S4 plan:S5 catch:S1 rest:'); assert.ok(P.days[5].late);
+});
+t('v8 : garde-fous : deux séances de jambes collées, jambes collées à la course du samedi', () => {
+  assert.ok(W.guards([[], [], [], ['S4'], [], [], []], 4, ['S3'])[0].includes('jambes collées'));
+  assert.ok(W.guards([[], [], [], [], [], ['B'], []], 4, ['S4'])[0].includes('course'));
+  assert.deepStrictEqual(W.guards([['S1'], ['S3'], ['S2'], ['S4'], [], [], []], 4, ['S5']), []);
 });
 t('bilan d’une semaine', () => {
   const S = W.summary(E(['2026-12-07', 'S3'], ['2026-12-08', 'S1'], ['2026-12-12', 'B']), '2026-12-07');

@@ -1,5 +1,7 @@
-/* Mon Programme v7 — le moteur de la semaine (logique pure, testée par tests/sport/test_semaine.js).
-   Semaine type : lun S3 Jambes · mar S1 Poussée · mer S4 Vitesse & HIIT · jeu S2 Tirage · ven S5 Sortie longue · sam B (6e séance) · dim repos.
+/* Mon Programme v8 — le moteur de la semaine (logique pure, testée par tests/sport/test_semaine.js).
+   Semaine type v8 (à partir du lundi 14/12/2026, 3 haut + 2 bas) : lun S1 Haut A · mar S3 Bas A · mer S2 Haut B · jeu S4 Bas B · ven S5 Haut C ·
+   sam B (samedi au choix) · dim repos. Avant le 14/12/2026 : lun S3 Jambes · mar S1 Poussée · mer S4 HIIT · jeu S2 Tirage · ven S5 Sortie longue
+   (les semaines passées se relisent avec leur ancien modèle).
    Les règles, telles que Mohamed les a demandées :
    - 5 séances obligatoires (S1–S5), du lundi au samedi. Le dimanche est un repos : rien n'y est jamais planifié.
    - Un jour passé qu'il n'a pas signalé est COMPTÉ FAIT, avec la séance que l'appli affichait ce jour-là. Ce choix est figé
@@ -8,7 +10,7 @@
    - « Changer » (ck[date] = {st:'swap', sid}) : la séance choisie se fait ce jour-là ; celle qui était prévue prend le premier jour libre
      (donc le jour d'origine de la séance choisie : un simple échange).
    - Le samedi : la 6e séance, facultative, sauf s'il reste une séance obligatoire à caser.
-   - Garde-fous (avertissements, jamais bloquants) : jambes collées à une séance de course ; deux séances de course deux jours de suite.
+   - Garde-fous (avertissements, jamais bloquants) : deux séances de jambes collées ; jambes collées à la course du samedi.
    - v7 : il peut faire DEUX séances le même jour. Une séance notée « en plus » (entrée avec extra: true) compte dans la semaine
      (elle libère son jour d'origine) mais ne touche jamais à la séance du jour : celle-ci reste prévue, puis comptée faite. */
 (function (root, factory) {
@@ -23,20 +25,30 @@
   const diff = (a, b) => Math.round((parse(b) - parse(a)) / MS);
   const dow = (s) => new Date(parse(s)).getUTCDay();
   const monday = (s) => add(s, -((dow(s) + 6) % 7));
-  const TPL = ['S3', 'S1', 'S4', 'S2', 'S5', 'B', 'R'];
+  const TPL7 = ['S3', 'S1', 'S4', 'S2', 'S5', 'B', 'R'];
+  const TPL = ['S1', 'S3', 'S2', 'S4', 'S5', 'B', 'R'];   // v8
+  const V8 = '2026-12-14';
+  const tplOf = (m) => (m >= V8 ? TPL : TPL7);
   const MAND = ['S1', 'S2', 'S3', 'S4', 'S5'];
   const BONUS = ['B'];
   const isMand = (id) => MAND.includes(id);
-  const isRun = (x) => x === 'S4' || x === 'S5';
-  const order = (id) => { const i = TPL.indexOf(id); return i < 0 ? 9 : i; };
+  const isLeg = (x) => x === 'S3' || x === 'S4';   // v8 : Bas A et Bas B
+  const isRun = (x) => x === 'B';                    // v8 : la course du samedi
+  const order = (id, T) => { const i = (T || TPL).indexOf(id); return i < 0 ? 9 : i; };
   const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const OPEN = ['plan', 'catch', 'bonus'];
 
   /* Avertissements si on met `sids` le jour i (layout = séances par jour, 0 = lundi … 6 = dimanche). */
-  function guards(layout, i, sids) {
-    const w = []; const near = (layout[i - 1] || []).concat(layout[i + 1] || []);
-    if ((sids.includes('S3') && near.some(isRun)) || (sids.some(isRun) && near.includes('S3'))) w.push('Jambes et course collées : la séance jambes est allégée d’une série.');
-    if (sids.some(isRun) && near.some(isRun)) w.push('Deux séances de course deux jours de suite : reste tranquille sur la deuxième.');
+  function guards(layout, i, sids, T) {
+    const near = [].concat(i > 0 ? layout[i - 1] : [], i < 6 ? layout[i + 1] : []); const w = [];
+    if (T === TPL7) {   // semaines d'avant le 14/12/2026 : S3 = jambes, S4 et S5 = course
+      const run7 = (x) => x === 'S4' || x === 'S5';
+      if ((sids.includes('S3') && near.some(run7)) || (sids.some(run7) && near.includes('S3'))) w.push('Jambes et course collées : la séance jambes est allégée d’une série.');
+      if (sids.some(run7) && near.some(run7)) w.push('Deux séances de course deux jours de suite : reste tranquille sur la deuxième.');
+      return w;
+    }
+    if (sids.some(isLeg) && near.some(isLeg)) w.push('Deux séances de jambes collées : la deuxième est allégée d’une série.');
+    if ((sids.some(isLeg) && near.some(isRun)) || (sids.some(isRun) && near.some(isLeg))) w.push('Jambes et course collées : la séance jambes est allégée d’une série.');
     return w;
   }
 
@@ -60,10 +72,10 @@
      kind : done (fait) · miss (pas fait) · plan (prévu) · catch (séance recasée ; late = rattrapage d'un « pas fait ») · bonus (6e séance)
             · rest (repos) · none (avant le début du programme). */
   function plan(o) {
-    const t = o.date; const m = o.week || monday(t); const ti = diff(m, t); const ck = o.ck || {}; const start = o.start || null;
+    const t = o.date; const m = o.week || monday(t); const T = tplOf(m); const ti = diff(m, t); const ck = o.ck || {}; const start = o.start || null;
     let ents = o.entries || [];
     if (!o.raw && start) ents = ents.concat(fill({ date: t, entries: ents, ck, start, skip: o.skip, from: m, to: add(m, 7) }));
-    const days = []; for (let i = 0; i < 7; i++) days.push({ date: add(m, i), i, tpl: TPL[i], sids: [], kind: '', warn: [], swapped: false, auto: false, alt: '', late: false, again: false, extra: [] });
+    const days = []; for (let i = 0; i < 7; i++) days.push({ date: add(m, i), i, tpl: T[i], sids: [], kind: '', warn: [], swapped: false, auto: false, alt: '', late: false, again: false, extra: [] });
     const done = new Set(); const missed = new Set(); const excused = new Set(); const layout = days.map(() => []); const pend = [];
     for (const D of days) {   // 1) ce qui est noté : fait, pas fait
       let mine = ents.filter((e) => e.date === D.date); const c = ck[D.date];
@@ -94,7 +106,7 @@
       else free.push(D.i);
     }
     const todo = []; let fl = free.slice();   // 4) les séances sans jour (déplacées ou pas faites) → premier jour libre
-    left.filter((id) => !assigned.has(id)).sort((a, b) => order(a) - order(b)).forEach((sid) => {
+    left.filter((id) => !assigned.has(id)).sort((a, b) => order(a, T) - order(b, T)).forEach((sid) => {
       if (!fl.length) { todo.push({ sid, i: null }); return; }
       const D = days[fl[0]]; D.kind = 'catch'; D.sids = [sid]; D.late = missed.has(sid); layout[D.i] = [sid]; todo.push({ sid, i: D.i }); fl = fl.slice(1);
     });
@@ -104,7 +116,7 @@
       if (!bonusDone && !bonusPlaced && D.tpl === 'B') { D.kind = 'bonus'; D.sids = ['B']; bonusPlaced = true; } else D.kind = 'rest';
     }
     for (const D of days) { if (D.kind === 'done') D.extra = D.extra.filter((x) => !D.sids.includes(x)); D.extra.forEach((x) => { if (isMand(x) && !layout[D.i].includes(x)) layout[D.i].push(x); }); }
-    for (const D of pend) if (D.kind === 'plan' || D.kind === 'catch' || D.again) D.warn = guards(layout, D.i, D.sids);
+    for (const D of pend) if (D.kind === 'plan' || D.kind === 'catch' || D.again) D.warn = guards(layout, D.i, D.sids, T);
     return { monday: m, days, today: ti >= 0 && ti < 7 ? days[ti] : null, ti, done: Array.from(done), count: MAND.filter((id) => done.has(id)).length, need: 5 - Array.from(excused).filter((id) => !done.has(id)).length, bonusDone, todo, left, layout };
   }
 
@@ -114,7 +126,7 @@
   function options(o) {
     const day = o.day || o.date; const m = monday(day); const base = plan(Object.assign({}, o, { week: m })); const di = diff(m, day); const T = base.days[di];
     const pending = day >= o.date && T.kind !== 'done'; const out = [];
-    const week = TPL.filter(isMand);   // dans l'ordre de la semaine : jambes, poussée, HIIT, tirage, longue
+    const week = tplOf(m).filter(isMand);   // dans l'ordre de la semaine
     const cand = pending ? week.filter((id) => !base.done.includes(id)).concat(base.bonusDone ? ['R'] : ['B', 'R']) : week.concat(['B']);
     const where = (P, id) => P.days.find((D) => D.sids.includes(id) && OPEN.includes(D.kind) && !D.again);
     for (const sid of cand) {
@@ -142,5 +154,5 @@
     return { monday: mon, count: MAND.filter((x) => done.has(x)).length, missed: MAND.filter((x) => !done.has(x)), bonus: BONUS.some((b) => done.has(b)) };
   }
 
-  return { TPL, MAND, BONUS, plan, fill, options, guards, summary, monday, add, diff, dow, DAYS, isMand };
+  return { TPL, TPL7, tplOf, V8, isLeg, MAND, BONUS, plan, fill, options, guards, summary, monday, add, diff, dow, DAYS, isMand };
 });

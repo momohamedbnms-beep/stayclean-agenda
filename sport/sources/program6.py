@@ -1,4 +1,7 @@
-# Mon Programme v6 (05/12/2026) — programme athlétique hybride, niveau 1, refait de A à Z à la demande de Mohamed.
+# Mon Programme v6 (05/12/2026), revu en v8 (14/12/2026) — programme athlétique hybride, niveau 1.
+# v8, à sa demande : 3 séances du haut + 2 de jambes du lundi au vendredi, tapis incliné à la fin de CHAQUE séance, HIIT en marche
+# inclinée (pas de course : il pèse environ 100 kg, on protège chevilles et genoux), samedi au choix avec les « détails »
+# (cou, trapèzes, avant-bras, tibias, obliques) et la course en marche / course. Haut ≈ 80 % poids du corps ; jambes surtout aux machines.
 # Profil : 24 ans, 1,84 m, départ 103 kg, objectif athlétique ; bras et jambes fins → priorité bras, épaules, dos.
 # Niveau de départ : 7 à 8 tractions une par une, 2 à 4 dips, 5 à 7 pompes, 3 km de course.
 #
@@ -107,133 +110,203 @@ def ohp(sets=3):
     return ex("ohp", "Développé épaules, haltères assis", "seated-dumbbell-press", sets, 8, 12, kg=True, step=2, kgl="kg / main", rest="90 s",
               eff="garde 2 reps en réserve", c="Dos calé contre le dossier, ventre serré, pousse droit au-dessus de la tête sans cambrer.")
 
+# ---- v8 (14/12/2026) : les « détails » qui changent l'allure (cou, trapèzes, avant-bras, tibias, obliques) ----
+def shrug(rounds=3):
+    return ex("shrug", "Haussements d’épaules, haltères lourds", "dumbbell-shrug", rounds, 12, 15, kg=True, step=2, kgl="kg / main", eff="la dernière rep doit être dure",
+              c="Bras tendus, monte les épaules vers les oreilles, pause 1 s en haut, redescends lentement. Les trapèzes donnent un cou plus épais.")
+
+def neckf(rounds=3):
+    return ex("neckf", "Cou : flexion, allongé sur le dos", "neck-flexion", rounds, 15, 20, kg=True, step=1.25, kgl="kg",
+              eff="léger, lent, jamais d’à-coup",
+              c="Allongé sur un banc, la tête dépasse. Un petit disque sur le front, tenu à deux mains sur une serviette. Rentre le menton vers la poitrine, redescends lentement. Commence sans poids.")
+
+def necke(rounds=3):
+    return ex("necke", "Cou : extension, allongé sur le ventre", "neck-extension", rounds, 15, 20, kg=True, step=1.25, kgl="kg",
+              eff="léger, lent, jamais d’à-coup",
+              c="Sur le ventre sur un banc, la tête dépasse. Un petit disque derrière la tête, tenu à deux mains. Relève la tête jusqu’à regarder devant toi, redescends lentement. Commence sans poids.")
+
+def tib(rounds=3):
+    return ex("tib", "Tibias contre le mur", "tibialis-raise", rounds, 15, 25, harder="sur une seule jambe",
+              c="Dos et fesses contre le mur, talons à 30 cm du mur. Monte les pointes de pieds le plus haut possible, pause 1 s. Ça donne du volume devant le tibia et protège tes tibias quand tu cours.")
+
+def wcurl(rounds=3):
+    return ex("wcurl", "Avant-bras : curl des poignets", "wrist-curl", rounds, 15, 20, kg=True, step=1, kgl="kg / main", eff="brûlure à la fin, c’est normal",
+              c="Avant-bras posés sur le banc, paumes vers le haut, poignets dans le vide. Laisse rouler l’haltère dans les doigts, puis remonte en pliant les poignets.")
+
+def wext(rounds=3):
+    return ex("wext", "Avant-bras : extension des poignets", "wrist-extension", rounds, 15, 20, kg=True, step=1, kgl="kg / main", eff="léger et lent",
+              c="Même position, paumes vers le bas. Relève le dos de la main. C’est le dessus de l’avant-bras, celui qu’on voit manches relevées.")
+
+def hammer(rounds=3):
+    return ex("hammer", "Curl marteau", "hammer-curl", rounds, 8, 12, kg=True, step=1, kgl="kg / main", eff="la dernière rep doit être dure",
+              c="Pouces vers le haut, coudes collés au corps. Il épaissit le bras et l’avant-bras en même temps.")
+
+def farmer(rounds=3):
+    return ex("farmer", "Marche du fermier, haltères lourds", "farmer-carry", rounds, 30, 45, kg=True, step=2, kgl="kg / main", per="s",
+              c="Un haltère lourd dans chaque main, épaules basses, ventre serré, petits pas. Avant-bras, poigne, trapèzes et gainage d’un coup.")
+
+def hlr(rounds=3):
+    return ex("hlr", "Relevés de genoux sur le côté, suspendu", "hanging-knee-raise", rounds, 6, 10, per="/ côté", harder="jambes tendues",
+              c="Suspendu à la barre, monte les genoux vers une épaule, puis vers l’autre. Sans te balancer. C’est le travail des obliques et du bas du ventre (le « V »).")
+
+def chop(rounds=3):
+    return ex("chop", "Bûcheron à la poulie", "cable-woodchop", rounds, 10, 12, kg=True, step=2.5, per="/ côté", eff="tourne avec le buste, pas avec les bras",
+              c="Poulie en haut, tire en diagonale vers la hanche opposée, bras presque tendus. Ce sont les obliques qui tournent.")
+
+def oiseau(rounds=4):
+    return ex("oiseau", "Oiseau, buste penché", "bent-over-rear-delt-raise", rounds, 12, 15, kg=True, step=1, kgl="kg / main", eff="léger et lent",
+              c="Buste penché, dos plat, écarte les bras sur les côtés. L’arrière d’épaule donne l’épaule ronde vue de côté.")
+
+def sidepl(rounds=4):
+    return ex("sidepl", "Planche latérale", "side-plank", rounds, 20, 40, per="s / côté", c="Sur un avant-bras, hanches hautes, corps aligné. Ce sont tes obliques qui tiennent.")
+
+def plank(rounds=3):
+    return ex("plank", "Planche sur les avant-bras", "plank", rounds, 30, 45, per="s", c="Fessiers et ventre serrés, corps droit de la tête aux talons.")
+
 RAMEUR = it("Rameur, tranquille", "rowing", "3 min")
 EPAULES = it("Cercles d’épaules et de poignets", "arm-circles", "1 min")
 SUSP = it("Suspension à la barre", "dead-hang", "2 × 15 s", "Bras tendus, épaules loin des oreilles.")
 POMPES_HAUT = it("Pompes mains surélevées", "incline-push-up", "2 × 6")
 AUS_FACILE = it("Tractions australiennes faciles", "inverted-row", "1 × 6")
 
+def hiit():   # v8 : le HIIT se fait en marchant sur le tapis en côte : le cœur travaille, les chevilles et les genoux sont épargnés
+    return note("HIIT en côte, sans courir", "8 min · tu marches vite en côte, tu ne cours pas", [
+        it("Côte forte, marche rapide", "treadmill-incline-walk", "4 × 1 min", "Pente 12 à 15 %, 5 à 5,5 km/h, sans tenir les barres. Tu dois souffler fort."),
+        it("Récupération, pente douce", "walking", "4 × 1 min", "Pente 3 %, 4 km/h. Tu reprends ton souffle et tu repars.")])
+
+TAPIS_C = "Pente 8 à 12 %, sans tenir les barres. Pour progresser : la durée d’abord, puis la pente, jamais les deux la même semaine. Pas de course en pente."
+
 SESSIONS = [
-    {"id": "S3", "emoji": "🦵", "name": "Jambes & abdos", "short": "Jambes", "cls": "sC", "kind": "muscu", "pic": "leg-press", "dur": "~75 min",
+    # ---------- lundi : Haut A, poussée lourde ----------
+    {"id": "S1", "emoji": "🔥", "name": "Haut A · poussée : pecs, épaules, triceps", "short": "Haut A", "cls": "sB", "kind": "muscu", "pic": "dip", "dur": "~75 min",
+     "blocks": zone(1,
+         warm([RAMEUR, EPAULES, POMPES_HAUT, SUSP]),
+         sup("A", "force", 6, "90 s après les deux", [dips(6), chin_rappel(6)]),
+         sup("B", "volume + arrière d’épaule", 4, "75 s", [pushup(4), oiseau(4)]),
+         sup("C", "bras + épaules larges", 3, "60 s après les trois", [ohtri(), curl(), latr()]),
+     ) + zone(2,
+         force("Force : développé couché", [
+             ex("bench", "Développé couché à la barre", "bench-press", 4, 6, 10, kg=True, step=2.5, rest="2 min", eff="garde 2 reps en réserve",
+                c="Omoplates serrées, pieds au sol, la barre descend au milieu de la poitrine. Demande à quelqu’un de te parer dès que c’est lourd.")]),
+         sup("D", "cou & trapèzes", 2, "45 s", [neckf(2), shrug(2)]),
+         hiit(),
+         tapis(12, 20, "4,5–5,5", TAPIS_C),
+         stretch([it("Pectoraux contre un montant", "doorway-chest-stretch", "2 × 30 s / côté"), it("Épaule, bras croisé", "cross-body-shoulder-stretch", "2 × 30 s / côté")]),
+     )},
+
+    # ---------- mardi : Bas A, quadriceps ----------
+    {"id": "S3", "emoji": "🦵", "name": "Bas A · quadriceps, tibias & abdos", "short": "Bas A", "cls": "sC", "kind": "muscu", "pic": "leg-press", "dur": "~75 min",
      "blocks": zone(1,
          warm([RAMEUR, it("Squats sans poids", "bodyweight-squat", "2 × 10"), it("Ponts fessiers", "glute-bridge", "2 × 10"),
                it("Balancements de jambes", "leg-swings-stretch", "10 / côté")]),
-         note("Sauts, à frais", "explosif · 1 min de repos entre les séries · réception douce", [
-             it("Saut sur caisse", "jump-squat", "3 × 4", "Saute sur la caisse, redescends en marchant : zéro choc pour les genoux."),
-             it("Saut en longueur sans élan", "jump-squat", "3 × 3", "Pieds joints, tu tiens la réception 2 secondes. C’est un de tes tests de niveau."),
-             it("Petits rebonds sur place", "jump-rope", "2 × 10", "Jambes presque tendues, contacts très courts : ça prépare tes tendons à la course.")], plyo=True),
+         note("Sauts, à frais (peu, mais bien)", "explosif · 1 min de repos · réception douce, jamais de rebonds", [
+             it("Saut sur caisse", "jump-squat", "3 × 3", "Saute sur une caisse basse, redescends en marchant : zéro choc pour les genoux."),
+             it("Saut en longueur sans élan", "jump-squat", "2 × 3", "Pieds joints, tu tiens la réception 2 secondes. C’est un de tes tests de niveau. Une douleur au genou : tu sautes cette partie.")], plyo=True),
          sup("A", "jambes + abdos", 3, "90 s après les deux", [
              ex("bulg", "Fentes bulgares", "bulgarian-split-squat", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, eff="garde 2 reps en réserve",
-                c="Pied arrière posé sur le banc, buste droit, descends lentement. Sans poids au début ; à 12 partout, prends des haltères."),
+                c="Pied arrière posé sur le banc, buste droit, descends lentement. À 12 partout, l’haltère monte."),
              knee()]),
-         sup("B", "gainage", 3, "45 s", [
-             ex("plank", "Planche sur les avant-bras", "plank", 3, 30, 45, per="s", c="Fessiers et ventre serrés, corps droit de la tête aux talons."),
-             ex("deadbug", "Dead bug", "dead-bug", 3, 8, 10, per="/ côté", c="Sur le dos, bas du dos collé au sol. Bras et jambe opposés s’allongent lentement.")]),
+         sup("B", "tibias + gainage", 3, "45 s", [tib(3), plank(3)]),
      ) + zone(2,
-         force("Force jambes", [
-             ex("press", "Presse à cuisses", "leg-press", 4, 8, 10, kg=True, step=10, rest="2 min", eff="garde 2 reps en réserve", leg=True,
+         force("Force quadriceps", [
+             ex("press", "Presse à cuisses", "leg-press", 4, 8, 12, kg=True, step=10, rest="2 min", eff="garde 2 reps en réserve", leg=True,
                 c="Pieds largeur d’épaules, descends jusqu’à avoir les genoux à 90°, pousse sans verrouiller les genoux en haut."),
-             ex("rdl", "Soulevé de terre roumain, haltères", "dumbbell-romanian-deadlift", 3, 8, 10, kg=True, step=2, kgl="kg / main", rest="90 s", eff="garde 2 reps en réserve", leg=True,
-                c="Recule les fesses, dos plat, les haltères glissent le long des jambes. Tu dois sentir l’arrière des cuisses s’étirer.")],
-               "lourd et propre : des jambes fortes rendent la course plus facile"),
+             ex("lext", "Leg extension", "leg-extension", 3, 10, 15, kg=True, step=5, leg=True, eff="la dernière rep doit être dure",
+                c="Tends les jambes à fond, pause 1 s en haut, redescends en 2 secondes. C’est le volume du devant de la cuisse.")],
+               "les machines : là où tes jambes prennent le plus vite"),
          sup("C", "arrière de cuisse + mollets", 3, "75 s", [
              ex("lcurl", "Leg curl assis", "seated-leg-curl", 3, 10, 12, kg=True, step=5, leg=True, eff="la dernière rep doit être dure", c="Amplitude complète, retour lent sur 2 secondes."),
              calf()]),
-         tapis(10, 15, "4,0–4,3", "Court après les jambes : on ménage tes mollets."),
+         tapis(20, 25, "4,5–5,0", TAPIS_C),
          stretch([it("Fléchisseurs de hanche", "kneeling-hip-flexor-stretch", "2 × 30 s / côté"), it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"),
                   it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté")]),
      )},
 
-    {"id": "S1", "emoji": "🔥", "name": "Poussée : pecs, épaules, triceps", "short": "Poussée", "cls": "sB", "kind": "muscu", "pic": "dip", "dur": "~75 min",
-     "blocks": zone(1,
-         warm([RAMEUR, EPAULES, POMPES_HAUT, SUSP]),
-         sup("A", "force", 6, "90 s après les deux", [dips(6), chin_rappel(6)]),
-         sup("B", "volume", 4, "75 s", [
-             pushup(4),
-             ex("oiseau", "Oiseau, buste penché", "bent-over-rear-delt-raise", 4, 12, 15, kg=True, step=1, kgl="kg / main", eff="léger et lent",
-                c="Buste penché, dos plat, écarte les bras sur les côtés. L’arrière d’épaule garde tes épaules en bonne santé.")]),
-         sup("C", "épaules + triceps", 3, "60 s", [latr(), ohtri()]),
-     ) + zone(2,
-         force("Force : barre et haltères lourds", [
-             ex("bench", "Développé couché à la barre", "bench-press", 4, 6, 10, kg=True, step=2.5, rest="2 min", eff="garde 2 reps en réserve",
-                c="Omoplates serrées, pieds au sol, la barre descend au milieu de la poitrine. Demande à quelqu’un de te parer dès que c’est lourd."),
-             ohp()]),
-         tapis(15, 25, "4,3–4,8"),
-         stretch([it("Pectoraux contre un montant", "doorway-chest-stretch", "2 × 30 s / côté"), it("Épaule, bras croisé", "cross-body-shoulder-stretch", "2 × 30 s / côté"),
-                  it("Triceps, bras derrière la tête", "overhead-tricep-extension", "30 s / côté")]),
-     )},
-
-    {"id": "S4", "emoji": "⚡", "name": "Vitesse & HIIT", "short": "HIIT", "cls": "sH", "kind": "course", "pic": "running", "dur": "~75 min",
-     "blocks": zone(1,
-         warm([it("Rameur, de plus en plus vite", "rowing", "3 min"), it("Montées de genoux", "high-knees", "2 × 20 s"), it("Squats sans poids", "bodyweight-squat", "10"),
-               POMPES_HAUT]),
-         note("Agilité, à frais", "à fond · repos complet 1 min entre les passages", [
-             it("Navette 5-10-5", "lateral-shuffle", "4 passages", "Appuis bas, pousse fort à chaque changement de direction. Pas la place ? Pas chassés, 4 × 10 m.")]),
-         {"t": "circuit", "title": "Circuit athlète", "tours": 3, "min": "18–20", "rest": "1 min 30 à la fin de chaque tour", "st": [
-             it("Tractions australiennes", "inverted-row", "8"), it("Pompes mains surélevées", "incline-push-up", "8"), it("Montées sur caisse", "step-up", "8 / jambe"),
-             it("Rameur, vite", "rowing", "200 m"), it("Mountain climbers", "mountain-climber", "20")]},
-         sup("A", "bras & épaules", 3, "60 s après les trois", [curl(), ohtri(), latr()]),
-     ) + zone(2,
-         {"t": "run", "run": {"t": "inter", "c": "Sur le tapis, pente 4 à 6 %. Pendant l’effort tu ne peux plus parler ; tu récupères en marchant. La côte donne le même travail du cœur avec moins de chocs pour tes genoux et tes tibias."}},
-         tapis(8, 12, "4,0–4,3", "Retour au calme."),
-         stretch([it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté"), it("Fléchisseurs de hanche", "kneeling-hip-flexor-stretch", "2 × 30 s / côté"),
-                  it("Pectoraux contre un montant", "doorway-chest-stretch", "2 × 30 s")]),
-     )},
-
-    {"id": "S2", "emoji": "💪", "name": "Tirage : dos & biceps", "short": "Tirage", "cls": "sA", "kind": "muscu", "pic": "chin-up", "dur": "~75 min",
+    # ---------- mercredi : Haut B, tirage lourd ----------
+    {"id": "S2", "emoji": "💪", "name": "Haut B · tirage : dos, biceps, avant-bras", "short": "Haut B", "cls": "sA", "kind": "muscu", "pic": "chin-up", "dur": "~75 min",
      "blocks": zone(1,
          warm([RAMEUR, EPAULES, SUSP, it("Tirages d’omoplates", "scapular-pull-up", "2 × 6", "Bras tendus, tu montes seulement en serrant les omoplates."), AUS_FACILE]),
          sup("A", "force", 7, "90 s à 2 min après les deux", [chin(7), dips(7)]),
-         sup("B", "dos + obliques", 4, "75 s", [
-             aus(4),
-             ex("sidepl", "Planche latérale", "side-plank", 4, 20, 40, per="s / côté", c="Sur un avant-bras, hanches hautes, corps aligné. Ce sont tes obliques qui tiennent.")]),
-         sup("C", "biceps + obliques", 3, "60 s", [
-             curl(),
-             ex("twist", "Rotations russes", "russian-twist", 3, 16, 20, harder="avec un disque de 5 kg",
-                c="Assis, buste incliné en arrière, pieds au sol. Ce sont les épaules qui tournent, pas seulement les bras.")]),
+         sup("B", "dos + obliques", 4, "75 s", [aus(4), sidepl(4)]),
+         sup("C", "bras & avant-bras", 3, "60 s après les deux", [hammer(), wcurl()]),
      ) + zone(2,
          force("Force dos", [
              ex("latpull", "Tirage vertical, prise serrée paumes vers toi", "close-grip-lat-pulldown", 4, 8, 10, kg=True, step=5, rest="2 min", eff="garde 2 reps en réserve",
-                c="C’est ta traction à charge réglable : poitrine sortie, tire la barre en haut du torse, coudes vers les hanches."),
+                c="C’est ta traction à charge réglable : poitrine sortie, tire la barre en haut du torse, coudes vers les hanches. Le dos large fait le « V »."),
              ex("dbrow", "Rowing haltère lourd, un bras", "one-arm-dumbbell-row", 3, 8, 10, kg=True, step=2, per="/ côté", rest="75 s", eff="garde 2 reps en réserve",
                 c="Une main et un genou sur le banc, dos plat, tire l’haltère vers la hanche.")],
                "les machines donnent le volume que les tractions ne donnent pas encore"),
-         tapis(15, 25, "4,3–4,8"),
-         stretch([it("Grand dorsal", "childs-pose", "2 × 30 s"), it("Biceps et avant-bras", "doorway-chest-stretch", "2 × 30 s / côté"), it("Haut du dos, en rotation", "torso-twist-stretch", "2 × 30 s")]),
+         sup("D", "poigne", 2, "60 s", [farmer(2), wext(2)]),
+         hiit(),
+         tapis(12, 20, "4,5–5,5", TAPIS_C),
+         stretch([it("Grand dorsal", "childs-pose", "2 × 30 s"), it("Haut du dos, en rotation", "torso-twist-stretch", "2 × 30 s")]),
      )},
 
-    {"id": "S5", "emoji": "🏃", "name": "Sortie longue", "short": "Longue", "cls": "sE", "kind": "course", "pic": "running", "dur": "~60–80 min", "z2": "Course, puis salle machines",
+    # ---------- jeudi : Bas B, arrière de cuisse, fessiers, obliques ----------
+    {"id": "S4", "emoji": "🍑", "name": "Bas B · arrière de cuisse, fessiers & obliques", "short": "Bas B", "cls": "sH", "kind": "muscu", "pic": "hip-thrust", "dur": "~75 min",
      "blocks": zone(1,
-         warm([it("Rameur ou marche rapide", "rowing", "3 min"), it("Balancements de jambes", "leg-swings-stretch", "10 / côté"), it("Ponts fessiers", "glute-bridge", "10")],
-              "4 min · souple"),
-         sup("A", "rappel haut du corps", 4, "1 min", [chin_rappel(4), pushup_rappel(4)]),
-         note("Gainage du coureur", "2 tours · enchaîne sans pause", [
-             it("Dead bug", "dead-bug", "8 / côté"), it("Planche latérale", "side-plank", "20–30 s / côté"), it("Pont fessier sur une jambe", "single-leg-glute-bridge", "8 / côté")]),
+         warm([RAMEUR, it("Ponts fessiers", "glute-bridge", "2 × 10"), it("Squats sans poids", "bodyweight-squat", "10"), it("Balancements de jambes", "leg-swings-stretch", "10 / côté")]),
+         sup("A", "jambes + V", 3, "90 s après les deux", [
+             ex("stepup", "Montées sur caisse, haltères", "step-up", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, eff="garde 2 reps en réserve",
+                c="Pose tout le pied sur la caisse, pousse avec la jambe du haut, redescends en contrôlant. Sans sauter."),
+             hlr(3)]),
+         sup("B", "tibias + bas du ventre", 3, "45 s", [
+             tib(3),
+             ex("revcr", "Relevé de bassin au sol", "reverse-crunch", 3, 10, 15, harder="sur un banc incliné",
+                c="Sur le dos, genoux pliés. Décolle le bassin du sol en ramenant les genoux vers la poitrine, sans élan.")]),
      ) + zone(2,
-         {"t": "run", "run": {"t": "long", "c": "Sur le tapis (pente 1 %) ou dehors. Tu dois pouvoir parler en phrases complètes ; sinon tu ralentis ou tu marches. Douleur vive à un tibia, un genou ou au tendon d’Achille : tu arrêtes de courir et tu finis en marchant."}},
-         force("Mollets blindés", [calf(), ex("soleus", "Mollets assis", "seated-calf-raise", 2, 15, 20, kg=True, step=5, leg=True, c="Genoux pliés, lent, pause en bas.")],
-               "5 min : la meilleure assurance contre les blessures de course"),
-         tapis(8, 10, "4,0", "Retour au calme, très tranquille."),
-         stretch([it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"), it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté"),
-                  it("Fléchisseurs de hanche", "kneeling-hip-flexor-stretch", "2 × 30 s / côté"), it("Fessiers et hanches", "worlds-greatest-stretch", "2 × 30 s / côté")]),
+         force("Force arrière de cuisse & fessiers", [
+             ex("rdl", "Soulevé de terre roumain, haltères", "dumbbell-romanian-deadlift", 4, 8, 10, kg=True, step=2, kgl="kg / main", rest="2 min", eff="garde 2 reps en réserve", leg=True,
+                c="Recule les fesses, dos plat, les haltères glissent le long des jambes. Tu dois sentir l’arrière des cuisses s’étirer."),
+             ex("hipthr", "Hip thrust à la barre (ou à la machine)", "hip-thrust", 3, 8, 12, kg=True, step=5, rest="90 s", eff="garde 2 reps en réserve", leg=True,
+                c="Haut du dos sur le banc, barre sur les hanches avec une mousse. Pousse avec les talons, serre les fessiers 1 s en haut.")]),
+         sup("C", "obliques + mollets", 3, "60 s après les deux", [
+             chop(3),
+             ex("soleus", "Mollets assis", "seated-calf-raise", 3, 15, 20, kg=True, step=5, leg=True, c="Genoux pliés, lent, pause en bas.")]),
+         tapis(20, 25, "4,5–5,0", TAPIS_C),
+         stretch([it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"), it("Fessiers et hanches", "worlds-greatest-stretch", "2 × 30 s / côté"),
+                  it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté")]),
      )},
 
-    {"id": "B", "emoji": "⭐", "name": "6e séance · haut du corps & abdos", "short": "6e séance", "cls": "sK", "kind": "bonus", "pic": "pull-up", "dur": "~75 min",
+    # ---------- vendredi : Haut C, épaules, bras, haut des pecs ----------
+    {"id": "S5", "emoji": "🎯", "name": "Haut C · épaules, bras & haut des pecs", "short": "Haut C", "cls": "sE", "kind": "muscu", "pic": "lateral-raise", "dur": "~75 min",
      "blocks": zone(1,
-         warm([RAMEUR, EPAULES, SUSP, AUS_FACILE]),
-         sup("A", "force", 6, "90 s après les deux", [chin(6), dips_rappel(6)]),
-         sup("B", "volume + épaules larges", 4, "75 s après les trois", [pushup(4), aus(4), latr(4)]),   # v7 : épaules plus larges (élévations latérales 3 fois par semaine)
-         sup("C", "abdos & obliques", 3, "45 s après les trois", [
-             knee(),
-             ex("bicy", "Crunch vélo", "bicycle-crunch", 3, 16, 20, c="Coude vers le genou opposé, lentement, le bas du dos reste au sol."),
-             ex("hollow", "Gainage creux", "hollow-body-hold", 3, 20, 30, per="s", c="Sur le dos, bras et jambes décollés, bas du dos écrasé au sol. Trop dur : plie les genoux.")]),
+         warm([RAMEUR, EPAULES, POMPES_HAUT, SUSP]),
+         sup("A", "volume haut du corps", 4, "75 s après les deux", [pushup(4), aus(4)]),
+         sup("B", "épaules larges + triceps", 4, "60 s après les deux", [latr(4), ohtri(4)]),
      ) + zone(2,
-         force("Épaules", [ohp()]),
-         sup("D", "bras lourds", 3, "60 s", [
+         force("Épaules & haut des pecs", [
+             ohp(3),
+             ex("incdb", "Développé incliné, haltères", "incline-dumbbell-press", 3, 8, 12, kg=True, step=2, kgl="kg / main", rest="90 s", eff="garde 2 reps en réserve",
+                c="Banc incliné à 30°, omoplates serrées, descends les haltères au niveau du haut de la poitrine. C’est le haut des pecs, sous la clavicule.")]),
+         sup("C", "bras lourds", 3, "60 s", [
              ex("ezcurl", "Curl à la barre (ou haltères lourds)", "ez-bar-curl", 3, 8, 12, kg=True, step=2.5, eff="la dernière rep doit être dure", c="Coudes fixes, buste immobile, descente lente."),
              ex("pushdown", "Triceps à la poulie", "tricep-pushdown", 3, 10, 14, kg=True, step=2.5, eff="la dernière rep doit être dure", c="Coudes collés au corps, tends les bras à fond, remonte lentement.")]),
-         tapis(20, 30, "4,5–5,0", "Ton moteur de la semaine : une allure où tu peux encore parler."),
-         stretch([it("Grand dorsal", "childs-pose", "2 × 30 s"), it("Pectoraux contre un montant", "doorway-chest-stretch", "2 × 30 s / côté"), it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté")]),
+         sup("D", "cou & trapèzes", 2, "45 s", [necke(2), shrug(2)]),
+         hiit(),
+         tapis(12, 20, "4,5–5,5", TAPIS_C),
+         stretch([it("Pectoraux contre un montant", "doorway-chest-stretch", "2 × 30 s / côté"), it("Triceps, bras derrière la tête", "overhead-tricep-extension", "30 s / côté")]),
+     )},
+
+    # ---------- samedi : au choix. Les « détails » qui changent l'allure, puis la course en marche / course (ou son foot) ----------
+    {"id": "B", "emoji": "⭐", "name": "Samedi au choix · détails & course", "short": "Samedi", "cls": "sK", "kind": "bonus", "pic": "farmer-carry", "dur": "~60–75 min",
+     "z2": "Course ou tapis, puis salle machines",
+     "blocks": zone(1,
+         warm([it("Rameur ou marche rapide", "rowing", "3 min"), EPAULES, it("Balancements de jambes", "leg-swings-stretch", "10 / côté")], "4 min · souple"),
+         note("Ton samedi, comme tu veux", "facultatif · un foot ou un basket compte aussi (« ➕ Ajouter »)", [
+             it("Les détails d’abord (25 min)", "farmer-carry", "", "Cou, avant-bras, tibias, le « V » : les petits muscles qu’on oublie et qui changent l’allure."),
+             it("Puis la course en marche / course", "running", "", "Ou le tapis incliné, si tes chevilles ou tes genoux tirent.")]),
+         sup("A", "cou", 3, "45 s", [neckf(3), necke(3)]),
+         sup("B", "avant-bras & poigne", 3, "45 s après les trois", [wcurl(3), wext(3),
+             ex("hang", "Suspension la plus longue", "dead-hang", 3, 20, 45, per="s", harder="à une main, en alternant",
+                c="Bras tendus, épaules loin des oreilles. Ta poigne tient tes tractions.")]),
+         sup("C", "tibias + V", 3, "45 s", [tib(3), hlr(3)]),
+     ) + zone(2,
+         {"t": "run", "run": {"t": "long", "c": "En marche / course, sur le plat (tapis pente 1 % ou dehors), avec de bonnes chaussures. Tu dois pouvoir parler en phrases complètes. Jamais plus de 10 % de plus que la semaine d’avant. Douleur à un tibia, un genou, une cheville ou au tendon d’Achille : tu arrêtes de courir et tu finis au tapis incliné."}},
+         force("Mollets blindés", [calf(2)], "5 min : la meilleure assurance contre les blessures de course"),
+         tapis(10, 15, "4,5", "Retour au calme en marche inclinée. " + TAPIS_C),
+         stretch([it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"), it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté"),
+                  it("Fléchisseurs de hanche", "kneeling-hip-flexor-stretch", "2 × 30 s / côté")]),
      )},
 
     {"id": "R", "emoji": "😴", "name": "Repos", "short": "Repos", "cls": "sN", "kind": "recup", "pic": "walking", "dur": "",
