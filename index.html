@@ -62,6 +62,10 @@ body.probas{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .o-site{background:#E2F3FB;color:#0E6A9A}.o-mail{background:#E6EEFB;color:#1F4FA3}.o-wa{background:#E3F6EA;color:#136C3A}.o-app{background:#EFEAFB;color:#5B3BA8}
 .jrow2{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bordure);padding:10px 2px;font-size:13px}
 .jrow2[hidden]{display:none}
+.jlrow{border-top:1px solid var(--bordure);padding:8px 2px;font-size:13px;line-height:1.4}
+.jlrow .j1{display:block;font-size:11.5px;color:var(--gris)}
+.jlrow small{color:var(--gris)}
+.jlrow.alerte{background:#FEF2F2}
 .jrow2 .j1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--gris)}
 .jrow2 .j1 .jp{font-weight:800;color:var(--nuit);white-space:nowrap}
 .jrow2 .jn{display:block;margin-top:2px;font-size:14px;font-weight:800;color:var(--nuit)}
@@ -786,10 +790,10 @@ function load() {
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var d = JSON.parse(raw);
-      return { bookings: d.bookings || [], todos: d.todos || [], factures: d.factures || [], docs: d.docs || [], cpt: d.cpt || { dep: [], ven: [], set: null }, dem: d.dem || [], conges: d.conges || [], corbeille: d.corbeille || [], settings: mergeSettings(d.settings), updatedAt: d.updatedAt || 0 };
+      return { bookings: d.bookings || [], todos: d.todos || [], factures: d.factures || [], docs: d.docs || [], cpt: d.cpt || { dep: [], ven: [], set: null }, dem: d.dem || [], conges: d.conges || [], corbeille: d.corbeille || [], journal: d.journal || [], settings: mergeSettings(d.settings), updatedAt: d.updatedAt || 0 };
     }
   } catch (e) {}
-  return { bookings: [], todos: [], factures: [], docs: [], cpt: { dep: [], ven: [], set: null }, dem: [], conges: [], corbeille: [], settings: mergeSettings(null), updatedAt: 0 };
+  return { bookings: [], todos: [], factures: [], docs: [], cpt: { dep: [], ven: [], set: null }, dem: [], conges: [], corbeille: [], journal: [], settings: mergeSettings(null), updatedAt: 0 };
 }
 var DB = load();
 function saveLocal() {
@@ -802,7 +806,63 @@ function saveLocal() {
     return false;
   }
 }
+/* ================== 14/12/2026 : JOURNAL — chaque geste sur un RDV est tracé ==================
+   À chaque sauvegarde on compare les RDV avant / après : création, déplacement, montant, annulation,
+   corbeille, restauration… Et à chaque synchronisation, ce qui change ou DISPARAÎT à cause d'un autre
+   appareil est noté aussi, avec une copie du RDV pour pouvoir le remettre en un geste. */
+function appareilNom() {
+  var u = navigator.userAgent || "";
+  return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android" : /Macintosh|Mac OS/.test(u) ? "Mac" : /Windows/.test(u) ? "PC" : "Appareil";
+}
+function bkResume(b) {
+  return JSON.stringify([b.client, b.date, b.heure, b.statut, b.total, b.telephone, b.adresse, b.facture, b.paiementPrevu, b.durationMin, (b.prestations || []).map(function (p) { return p.nom; }).join("+")]);
+}
+function bkPhoto(list) { var m = {}; (list || []).forEach(function (b) { if (b && b.id != null) m[b.id] = { r: bkResume(b), b: JSON.parse(JSON.stringify(b)) }; }); return m; }
+var bkAvant = bkPhoto(DB.bookings);
+function journalAjoute(e) {
+  DB.journal = DB.journal || [];
+  e.id = e.id || ("jl_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  e.t = e.t || new Date().toISOString();
+  e.app = e.app || appareilNom();
+  if (DB.journal.some(function (x) { return x.id === e.id; })) return;
+  DB.journal.unshift(e);
+  if (DB.journal.length > 400) DB.journal.length = 400;
+}
+function journalDiff(source) {
+  var apres = bkPhoto(DB.bookings), sync = source === "sync";
+  var enCorbeille = {}; (DB.corbeille || []).forEach(function (x) { enCorbeille[x.id] = true; });
+  Object.keys(bkAvant).forEach(function (id) {
+    var a = bkAvant[id].b, n = apres[id];
+    if (!n) {
+      var corb = !!enCorbeille[id];
+      journalAjoute({ id: sync ? "jl_disp_" + id + "_" + String(a.date) + String(a.heure).replace(":", "") : null, type: corb ? "corbeille" : "disparu", src: source, bkId: id, client: a.client, date: a.date, heure: a.heure, total: a.total,
+        quoi: corb ? "🗑 Mis à la corbeille" + (sync ? " (sur un autre appareil)" : "") : (sync ? "⚠️ A disparu lors d'une synchronisation avec un autre appareil" : "⚠️ Retiré du planning"), copie: a });
+      return;
+    }
+    if (n.r === bkAvant[id].r) return;
+    var b = n.b, l = [];
+    if (a.statut !== b.statut) l.push(b.statut === "annule" ? "❌ Annulé" : b.statut === "termine" ? "✓ Terminé" + (b.autoTermine ? " (automatique)" : "") : a.statut === "annule" ? "↩️ Restauré" : "↩️ Rouvert");
+    if (a.date !== b.date || a.heure !== b.heure) l.push("📅 Déplacé : " + humanDate(a.date) + " " + (a.heure || "") + " → " + humanDate(b.date) + " " + (b.heure || ""));
+    if ((a.total || 0) !== (b.total || 0)) l.push("💶 Montant " + euro(a.total || 0) + " → " + euro(b.total || 0));
+    if (a.client !== b.client || a.telephone !== b.telephone || a.adresse !== b.adresse) l.push("✏️ Coordonnées modifiées");
+    if (!!a.facture !== !!b.facture || a.paiementPrevu !== b.paiementPrevu) l.push("💳 Paiement : " + bkModePaie(b));
+    if (a.durationMin !== b.durationMin) l.push("⏱ Durée " + (a.durationMin || "?") + " → " + (b.durationMin || "?") + " min");
+    if (!l.length) l.push("✏️ Modifié");
+    if (sync && !(a.statut !== b.statut || a.date !== b.date || a.heure !== b.heure)) return; /* depuis la synchro : seulement l'important */
+    journalAjoute({ type: b.statut === "annule" && a.statut !== "annule" ? "annule" : "modif", src: source, bkId: id, client: b.client, date: b.date, heure: b.heure, total: b.total,
+      quoi: l.join(" · ") + (sync ? " (sur un autre appareil)" : ""), copie: b.statut === "annule" ? a : undefined });
+  });
+  if (!sync) Object.keys(apres).forEach(function (id) {
+    if (bkAvant[id]) return;
+    var b = apres[id].b;
+    journalAjoute({ type: "cree", src: source, bkId: id, client: b.client, date: b.date, heure: b.heure, total: b.total,
+      quoi: (DB.journal || []).some(function (x) { return x.bkId === id && x.type === "corbeille"; }) ? "↩️ Restauré depuis la corbeille" : (b.repassage ? "🔁 Repassage créé" : b.source === "site" ? "➕ Réservation du site confirmée" : "➕ RDV créé") });
+  });
+  bkAvant = apres;
+}
+
 function save() {
+  try { journalDiff("ici"); } catch (e) {}
   /* jamais en arrière, même si l'horloge de l'appareil recule */
   DB.updatedAt = Math.max(Date.now(), (DB.updatedAt || 0) + 1);
   saveLocal();
@@ -2601,6 +2661,7 @@ function renderDemandes() {
   }
   h += '<button class="linkline" data-act="dem-refresh">🔄 Vérifier s’il y a de nouvelles demandes</button>';
 
+  h += orphelinesHtml();
   if (!nouv.length) h += '<p class="libre" style="text-align:center;margin-top:22px;font-size:13px">Aucune demande en attente 👌</p>';
   nouv.forEach(function (d) {
     h += '<button class="demrow neuf" data-act="dem-open" data-id="' + esc(String(d.id)) + '">' +
@@ -2612,6 +2673,7 @@ function renderDemandes() {
   });
 
   h += journalHtml();
+  h += actionsHtml();
   h += '<div class="disclaim">Un créneau réservé sur le site est <b>bloqué immédiatement</b> pour que personne d’autre ne le prenne, mais le client sait qu’il attend ta confirmation. Si tu refuses, le créneau se rouvre automatiquement sur ton site.</div>';
   return h;
 }
@@ -4323,13 +4385,13 @@ function sanitizedSettings() {
   return s;
 }
 function syncPayload() {
-  return { bookings: DB.bookings, todos: DB.todos || [], factures: DB.factures || [], docs: DB.docs || [], cpt: DB.cpt || { dep: [], ven: [], set: null }, dem: DB.dem || [], conges: DB.conges || [], corbeille: DB.corbeille || [], settings: sanitizedSettings(), updatedAt: DB.updatedAt };
+  return { bookings: DB.bookings, todos: DB.todos || [], factures: DB.factures || [], docs: DB.docs || [], cpt: DB.cpt || { dep: [], ven: [], set: null }, dem: DB.dem || [], conges: DB.conges || [], corbeille: DB.corbeille || [], journal: DB.journal || [], settings: sanitizedSettings(), updatedAt: DB.updatedAt };
 }
 
 /* ---- fusion à trois voies, élément par élément ---- */
 function hashStr(str) { var h = 5381, i = str.length; while (i) h = (h * 33) ^ str.charCodeAt(--i); return (h >>> 0).toString(36) + ":" + str.length; }
 function cleElt(x) { return (x && x.id != null) ? "id:" + x.id : "h:" + hashStr(JSON.stringify(x)); }
-var LISTES_SYNC = ["bookings", "todos", "factures", "docs", "dem", "conges", "corbeille"];
+var LISTES_SYNC = ["bookings", "todos", "factures", "docs", "dem", "conges", "corbeille", "journal"];
 function listesDe(st) {
   var out = {}, c = st.cpt || {};
   LISTES_SYNC.forEach(function (k) { out[k] = Array.isArray(st[k]) ? st[k] : []; });
@@ -4404,8 +4466,9 @@ function mergeStates(local, remote, base) {
 function applyRemote(remote, merge) {
   var localSync = DB.settings.sync, apiKey = DB.settings.apiKey, geminiKey = DB.settings.geminiKey;
   var src = merge ? mergeStates(DB, remote, lireBase()) : remote;
-  DB = { bookings: src.bookings || [], todos: src.todos || [], factures: src.factures || [], docs: src.docs || [], cpt: src.cpt || { dep: [], ven: [], set: null }, dem: src.dem || [], conges: src.conges || [], corbeille: src.corbeille || [], settings: mergeSettings(src.settings), updatedAt: src.updatedAt || Date.now() };
+  DB = { bookings: src.bookings || [], todos: src.todos || [], factures: src.factures || [], docs: src.docs || [], cpt: src.cpt || { dep: [], ven: [], set: null }, dem: src.dem || [], conges: src.conges || [], corbeille: src.corbeille || [], journal: src.journal || [], settings: mergeSettings(src.settings), updatedAt: src.updatedAt || Date.now() };
   DB.settings.sync = localSync; DB.settings.apiKey = apiKey; DB.settings.geminiKey = geminiKey;
+  try { journalDiff("sync"); } catch (e) {}
   saveLocal();
   if (window.SCB && SCB.relier) SCB.relier(); /* un éditeur ouvert pointe vers les nouvelles données */
 }
@@ -4548,8 +4611,50 @@ function initSync() {
 /* À chaque ouverture de l'app : on récupère les demandes du site,
    puis on republie les disponibilités à jour. Silencieux en cas d'échec :
    c'est un bonus, ça ne doit jamais bloquer l'app. */
+/* 14/12/2026 : une réservation du site CONFIRMÉE mais absente du planning (perdue entre deux appareils) est
+   détectée à chaque ouverture et peut être remise en un geste. */
+function verifierOrphelines() {
+  var c = getSb(); if (!c || !session) return Promise.resolve();
+  return c.from("sc_demandes").select("*").eq("statut", "confirmee").gte("jour", addDaysStr(todayStr(), -1)).then(function (res) {
+    if (res.error) return;
+    var vus = {};
+    (DB.bookings || []).concat(DB.corbeille || []).forEach(function (b) { if (b && b.demId != null) vus[String(b.demId)] = true; });
+    ui.demOrph = (res.data || []).filter(function (d) { return !vus[String(d.id)]; });
+    renderMain();
+  }).catch(function () {});
+}
+function orphelinesHtml() {
+  var L = ui.demOrph || [];
+  if (!L.length) return "";
+  var h = '<section class="card sec" style="border:2px solid #DC2626;background:#FEF2F2"><p class="k" style="color:#B42318">⚠️ ' + L.length + " réservation" + (L.length > 1 ? "s" : "") + " confirmée" + (L.length > 1 ? "s" : "") + " absente" + (L.length > 1 ? "s" : "") + " du planning</p>" +
+    '<p class="note" style="margin:0 0 8px">Tu les as confirmées, mais elles ne sont plus dans ton planning (perdues entre deux appareils). Remets-les en un geste :</p>';
+  L.forEach(function (d) {
+    h += '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #FECACA"><div style="flex:1;min-width:0"><b>' + esc(d.nom || "Client") + "</b><br><small>📅 " + humanDate(d.jour) + " à " + esc(String(d.heure || "").slice(0, 5)) + " · 📞 " + esc(d.tel || "—") + " · " + euro(d.total || 0) + "</small></div>" +
+      '<button class="vbtn" style="background:#DC2626;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800" data-act="dem-remettre" data-id="' + esc(String(d.id)) + '">Remettre</button></div>';
+  });
+  return h + "</section>";
+}
+/* historique des actions (onglet Demandes) et d'un RDV (sa fiche) */
+function journalLigne(e) {
+  var d = new Date(e.t), quand = isNaN(d) ? "" : humanDate(fmtDate(d)) + " · " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  var remettre = e.copie && (e.type === "disparu" || e.type === "corbeille") && !findBk(e.bkId);
+  return '<div class="jlrow' + (e.type === "disparu" ? " alerte" : "") + '"><span class="j1"><span>' + esc(quand) + " · " + esc(e.app || "") + (e.src === "sync" ? " (synchro)" : "") + "</span></span>" +
+    "<b>" + esc(e.client || "Client") + "</b> <small>RDV " + esc(humanDate(e.date)) + (e.heure ? " " + esc(e.heure) : "") + "</small><br>" + esc(e.quoi || "") +
+    (remettre ? '<br><button class="linkline" style="margin:4px 0 0;text-align:left" data-act="jl-remettre" data-id="' + esc(e.id) + '">↩️ Remettre ce RDV dans le planning</button>' : "") + "</div>";
+}
+function actionsHtml() {
+  var J = DB.journal || [];
+  var h = '<section class="card tsec" style="margin-top:18px"><p class="k">🕘 Historique des actions <span class="cnt">' + J.length + "</span></p>" +
+    '<p class="note" style="margin:0 0 6px">Tout ce qui arrive à un RDV : création, déplacement, montant, annulation, corbeille, et ce qui change depuis un autre appareil.</p>';
+  if (!J.length) return h + '<p class="note">Rien pour l’instant : l’historique commence aujourd’hui.</p></section>';
+  J.slice(0, ui.jlN || 40).forEach(function (e) { h += journalLigne(e); });
+  if (J.length > (ui.jlN || 40)) h += '<button class="linkline" data-act="jl-plus">Voir plus ↓</button>';
+  return h + "</section>";
+}
+
 function siteTour() {
   if (!siteCfg().actif) return Promise.resolve();
+  verifierOrphelines();
   return siteRecevoir().then(function (n) {
     if (n) toast("ok", ["📥 " + n + " nouvelle(s) demande(s) depuis ton site."], { tab: "demandes", label: "les demandes", duree: 6000 });
     return sitePublier();
@@ -4817,6 +4922,7 @@ function renderPlanning() {
     h += '<button class="demgo' + (nDemP ? " on" : "") + '" data-act="tab" data-tab="demandes">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>' +
       "<span>Demandes</span><b>" + (nDemP ? nDemP + " à traiter" : "aucune en attente") + "</b><i>›</i></button>";
+    h += orphelinesHtml();
     h += veilleHtml();
     if (window.SCB && SCB.stripHtml) h += SCB.stripHtml();
     /* blocages : pastilles discrètes — la gestion complète est dans « Bloquer » */
@@ -5713,6 +5819,8 @@ function renderModals() {
     if (bk.statut !== "termine") h += '<button class="b-done" data-act="mark-done" data-id="' + bk.id + '">✓ Marquer terminé</button>';
     else h += '<button class="b-open" data-act="mark-open" data-id="' + bk.id + '">Rouvrir</button>';
     h += '<button class="b-cancel" data-act="cancel" data-id="' + bk.id + '">Annuler le RDV</button></div>';
+    var jlBk = (DB.journal || []).filter(function (e) { return e.bkId === bk.id; });
+    if (jlBk.length) h += '<div class="mini-analyse" style="margin:0 0 12px"><p class="t">🕘 Historique de ce RDV</p>' + jlBk.slice(0, 12).map(journalLigne).join("") + "</div>";
     if (!bk.repassage) h += '<button class="btn-main" style="margin:0 0 10px;padding:12px;background:#F08A00;box-shadow:none" data-act="bk-repassage" data-id="' + bk.id + '">🔁 Programmer un repassage</button>';
     h += '<button class="linkline" style="color:var(--rouge)" data-act="bk-erase" data-id="' + bk.id + '">🗑 Supprimer (récupérable 30 jours)</button>';
     h += "</div></div>";
@@ -6335,7 +6443,7 @@ document.addEventListener("click", function (e) {
       renderMain();
       break;
     }
-    case "dem-refresh": {
+    case "dem-refresh": verifierOrphelines(); {
       toast("ok", ["Vérification en cours…"]);
       siteRecevoir().then(function (n) {
         renderAll();
@@ -6347,6 +6455,32 @@ document.addEventListener("click", function (e) {
     }
     case "dem-open": ui.demId = el.getAttribute("data-id"); ui.demForm = null; renderModals(); break;
     case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
+    case "jl-plus": ui.jlN = (ui.jlN || 40) + 100; renderMain(); break;
+    case "jl-remettre": {
+      var eJ = (DB.journal || []).filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
+      if (!eJ || !eJ.copie) break;
+      if (findBk(eJ.copie.id)) { toast("ok", ["Ce RDV est déjà dans le planning."]); break; }
+      var bJ = JSON.parse(JSON.stringify(eJ.copie)); delete bJ.supprimeLe;
+      DB.corbeille = (DB.corbeille || []).filter(function (x) { return x.id !== bJ.id; });
+      DB.bookings.push(bJ);
+      bkAvant[bJ.id] = { r: bkResume(bJ), b: JSON.parse(JSON.stringify(bJ)) };
+      journalAjoute({ type: "remis", src: "ici", bkId: bJ.id, client: bJ.client, date: bJ.date, heure: bJ.heure, total: bJ.total, quoi: "↩️ Remis dans le planning depuis l'historique" });
+      save(); siteSync(); renderAll();
+      toast("ok", ["↩️ " + (bJ.client || "RDV") + " est de retour dans le planning (" + humanDate(bJ.date) + " à " + bJ.heure + ")."]);
+      break;
+    }
+    case "dem-remettre": {
+      var dR = (ui.demOrph || []).filter(function (x) { return String(x.id) === el.getAttribute("data-id"); })[0];
+      if (!dR) break;
+      if ((DB.bookings || []).some(function (b) { return String(b.demId) === String(dR.id); })) { toast("ok", ["Déjà dans le planning."]); break; }
+      DB.dem = DB.dem || [];
+      if (!findDem(dR.id)) DB.dem.push(Object.assign({}, dR, { heure: String(dR.heure || "").slice(0, 5) }));
+      var bD = demConfirmer(findDem(dR.id), Number(dR.total) || 0, "Remis dans le planning (réservation retrouvée)");
+      ui.demOrph = (ui.demOrph || []).filter(function (x) { return x !== dR; });
+      renderAll();
+      toast("ok", ["↩️ " + (dR.nom || "Client") + " est de retour dans le planning : " + humanDate(dR.jour) + " à " + String(dR.heure || "").slice(0, 5) + "."]);
+      break;
+    }
     case "dem-close": ui.demId = null; ui.demForm = null; renderAll(); break;
     case "dem-est": if (ui.demForm) { ui.demForm.total = Number(el.getAttribute("data-v")) || ui.demForm.total; renderModals(); } break;
     case "dem-creneau-reset": { var dR = ui.demId ? findDem(ui.demId) : null; if (dR && ui.demForm) { ui.demForm.jour = dR.jour; ui.demForm.heure = String(dR.heure || "").slice(0, 5); renderModals(); } break; }
@@ -7584,7 +7718,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-14a";
+var APP_BUILD = "2026-12-14b";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
