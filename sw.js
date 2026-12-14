@@ -1,4 +1,5 @@
-var V = "stayclean-agenda-cache-v72";
+var V = "stayclean-agenda-cache-v73";
+/* v73 (14/12/2026) : Mon Programme v8.1 — les « détails » (cou, trapèzes, avant-bras, tibias, V) seulement le samedi, à sa demande. */
 /* v72 (14/12/2026) : Mon Programme v8 — 3 séances du haut + 2 de jambes, tapis incliné à chaque séance, HIIT en marche inclinée, samedi « détails » (cou, avant-bras, tibias, obliques) et course en marche / course. */
 /* v71 (12/12/2026) : Mon Programme v7.1 — Progrès refait : une ligne de photos datées (départ → une photo par mois → objectif), pesées à part, trois vues ; l'image de l'ancienne case « Départ » devient une photo datée. */
 /* v70 (12/12/2026) : Mon Programme v7 — un appareil resté sur l'ancienne version ne peut plus faire disparaître la séance du jour à cause d'une séance « en plus ». */

@@ -544,3 +544,4 @@ button.lvl{display:block;width:100%;text-align:left;margin-top:0}
 .stp1.w{min-height:58px;padding:8px 14px}
 .stp1.w small{font-size:12.5px}
 @media (max-width:359px){.tl{padding-left:24px}.tl::before{left:8px}.tl1 .dot{left:-21px}.tl1.mini .dot{left:-19px}.tl1.goal .dot{left:-27px}.tl1 b{font-size:15px}.tl1 .ph,.tl1 .noph{width:50px;height:64px}.seg3.pv button{font-size:13.5px}.pht.big,.phts.two{width:70%}}
+.btn.pdfb{margin-top:10px;font-size:15px}

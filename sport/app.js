@@ -264,7 +264,7 @@ function P() { return S.profile; }
 
 
 /* ===== Le programme v6 : semaine, jours passés, niveaux (moteur de la semaine : sport/semaine.js) ===== */
-const VER = 15;
+const VER = 16;
 function weekNo(date) { const p = P(); if (!p) return 1; return Math.max(1, Math.floor(diffDays(WK.monday(p.startDate), date || todayISO()) / 7) + 1); }
 function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d >= D.ramadan[0] && d <= D.ramadan[1]; }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
@@ -433,8 +433,10 @@ function tapisDose(bl, date, damp) {
 function dampFor(ids, date) {
   const W = weekOf(date); const old = WK.tplOf(W.monday) === WK.TPL7;
   const leg = old ? (x) => x === 'S3' : WK.isLeg; const run = old ? (x) => x === 'S4' || x === 'S5' : (x) => x === 'B';
-  if (!ids.some(leg)) return false; const i = WK.diff(W.monday, date);
-  return [].concat(i > 0 ? W.layout[i - 1] : [], i < 6 ? W.layout[i + 1] : []).some((x) => run(x) || (leg(x) && !ids.includes(x)));
+  const i = WK.diff(W.monday, date); const near = [].concat(i > 0 ? W.layout[i - 1] : [], i < 6 ? W.layout[i + 1] : []).filter((x) => !ids.includes(x));
+  if (ids.some(leg)) return near.some((x) => run(x) || leg(x)) ? 'legs' : false;
+  if (!old && ids.some(WK.isUp)) return near.some(WK.isUp) ? 'upper' : false;   // v8.1 : deux séances du haut collées (rattrapage, échange)
+  return false;
 }
 /* La séance d'un jour, avec les objectifs calculés. */
 /* Séance courte (coach) : échauffement, les deux premiers supersets de la salle 1 (ou le circuit), un exercice lourd, la course, étirements. */
@@ -453,7 +455,7 @@ function plan(sids, date) {
   const test = isTestWeek(d); const light = isLight(d); const damp = dampFor(ids, d); const mod = modOf(d); const lite = mod === 'light'; let blocks = [];
   s.blocks.forEach((b0) => {
     const b = Object.assign({}, b0, { sid: id });
-    if (b.t === 'force') { b.ex = b0.ex.map((e, i) => Object.assign({}, e, goalOf(e, d, (damp && !!e.leg) || lite), { tag: b0.sup ? b0.L + (i + 1) : '' })); if (b.sup) b.n = Math.max.apply(null, b.ex.map((e) => e.n)); }
+    if (b.t === 'force') { b.ex = b0.ex.map((e, i) => Object.assign({}, e, goalOf(e, d, (damp === 'legs' && !!e.leg) || (damp === 'upper' && !e.leg) || lite), { tag: b0.sup ? b0.L + (i + 1) : '' })); if (b.sup) b.n = Math.max.apply(null, b.ex.map((e) => e.n)); }
     if (b.t === 'run') b.goal = runGoal(b.run, id, d);
     if (b.t === 'circuit') b.n = Math.max(2, b.tours + (weekNo(d) >= 5 ? 1 : 0) - (light ? 1 : 0) - (lite ? 1 : 0));
     if (b.t === 'tapis') b.dose = tapisDose(b0, d, damp || lite);
@@ -611,17 +613,17 @@ function heroCard(d, D) {
   const n = nActs(d, D); const two = n > 1 ? `<span class="chip two">${n} séances</span>` : ''; const more = actsHtml(d, D);
   const head = (small, sub) => `<div class="hero-h">${dayPic(D, 'lg')}<div><small>${small}</small><b>${esc(dayTitle(D))}</b>${chip(D, d === t)}${two}${sub ? `<span>${sub}</span>` : ''}</div></div>`;
   if (open) {
-    const pl = plan(D.sids, d); const lab = D.kind === 'bonus' ? (D.again ? 'Séance en plus' : '6e séance · facultative') : (D.kind === 'catch' ? (D.late ? 'Rattrapage' : 'Séance déplacée ici') : (d === t ? 'Séance du jour' : 'Séance prévue'));
+    const pl = plan(D.sids, d); const lab = D.kind === 'bonus' ? (D.again ? 'Séance en plus' : 'Samedi · au choix') : (D.kind === 'catch' ? (D.late ? 'Rattrapage' : 'Séance déplacée ici') : (d === t ? 'Séance du jour' : 'Séance prévue'));
     const dur = pl.mod === 'short' ? 'environ 45 min · séance courte' : (pl.mod === 'out' ? 'dehors, sans la salle' : pl.s.dur.replace('~', 'environ ') + (pl.mod === 'light' ? ' · allégée' : ''));
     return `<div class="hero">${head(lab, esc(dur))}${warnHtml(D.warn)}
       ${d === t ? btn('pri big', 'open', A ? '▶ Reprendre la séance' : '👀 Voir la séance', ` data-sids="${D.sids.join(',')}" data-d="${d}"`) : btn('big', 'preview', '👀 Voir le contenu de la séance', ` data-sid="${D.sids[0]}" data-d="${d}"`)}
       ${d === t ? beatHtml(pl) : ''}${menuHtml(pl)}${dayBtns(d, D)}
-      ${d === t ? btn('coachb', 'coach', '🧑‍🏫 Coach : adapter ma séance') : ''}${d === t && !pl.mod && LEGS.includes(D.sids[0]) && nActs(addDays(d, -1), dayOf(addDays(d, -1)).D) > 1 ? '<p class="hint2">Hier, deux séances : si tes jambes sont lourdes, touche Coach puis « Séance allégée » (charges gardées, une série en moins).</p>' : ''}${more}</div>`;
+      ${d === t ? btn('coachb', 'coach', '🧑‍🏫 Coach : adapter ma séance') : ''}${d === t && !pl.mod && LEGS.includes(D.sids[0]) && nActs(addDays(d, -1), dayOf(addDays(d, -1)).D) > 1 ? '<p class="hint2">Hier, deux séances : si tes jambes sont lourdes, touche Coach puis « Séance allégée » (charges gardées, une série en moins).</p>' : ''}${more}${pdfBtn(D.sids[0], d)}</div>`;
   }
   if (D.kind === 'done') {
     const real = !D.alt && D.sids.length && D.sids[0] !== 'R';
     return `<div class="hero">${head(d === t ? 'Aujourd’hui' : 'Ce jour-là', D.alt && ALT[D.alt] ? esc(altTxt(D.alt, D.date)) : (D.auto ? 'Compté fait automatiquement. Tu n’y es pas allé ? Touche « Pas fait ».' : ''))}
-      ${real ? btn('big', 'open', '📝 Noter ou corriger mes perfs', ` data-sids="${D.sids.join(',')}" data-d="${d}"`) : ''}${dayBtns(d, D)}${more}</div>`;
+      ${real ? btn('big', 'open', '📝 Noter ou corriger mes perfs', ` data-sids="${D.sids.join(',')}" data-d="${d}"`) : ''}${dayBtns(d, D)}${more}${real ? pdfBtn(D.sids[0], d) : ''}</div>`;
   }
   if (D.kind === 'miss') {
     const sid = D.sids[0]; const W = weekOf(d); const to = sid ? W.days.find((x) => x.kind === 'catch' && x.sids[0] === sid) : null;
@@ -708,7 +710,28 @@ function changeSheet(d) {
 }
 function previewSheet(sid, d) {
   const date = d || todayISO(); const pl = plan([sid], date); const s = pl.s;
-  sheet(s.emoji + ' ' + s.name, `<p class="hint">${esc(s.dur.replace('~', 'Environ '))}${date > todayISO() ? ' · prévue ' + esc(dayLong(date)) : ''}</p><div class="ro">${sessionHtml(pl, null, true)}</div>`);
+  sheet(s.emoji + ' ' + s.name, `<p class="hint">${esc(s.dur.replace('~', 'Environ '))}${date > todayISO() ? ' · prévue ' + esc(dayLong(date)) : ''}</p><div class="ro">${sessionHtml(pl, null, true)}</div>${pdfBtn(sid, date)}`);
+}
+/* ===== v8.1 · La séance en PDF, pour un ami : la séance type (séries, reps, repos, consignes, dessins), sans ses charges ni ses perfs. ===== */
+function pdfBtn(sid, d) { return sid && sess(sid) && sid !== 'R' ? btn('wide pdfb', 'pdf', '📄 La séance en PDF (pour un ami)', ` data-sid="${sid}" data-d="${d}"`) : ''; }
+let pdfOut = null;   // { blob, name, sid, d }
+function pdfSheet(sid, d) {
+  const s = sess(sid); pdfOut = null;
+  sheet('📄 ' + s.short + ' en PDF', `<p class="hint">${esc(s.name)} · ${esc(longDate(d))}.<br>La séance type : séries, répétitions, repos, consignes et dessins. Ton ami comprend tout seul. Jamais tes charges, tes perfs ni ton poids.</p><div id="pdfz"><p class="hint">⏳ Préparation du PDF…</p></div>`);
+  const W = weekOf(d); const DN0 = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const week = WK.tplOf(W.monday).slice(0, 6).map((id, i) => DN0[i] + ' : ' + sess(id).name + (id === 'B' ? ' (facultatif)' : '')).concat(['Dimanche : repos']);
+  window.SPPdf.session(s, { dayLabel: longDate(d), fileDay: (+d.slice(8)) + ' ' + MOISF[+d.slice(5, 7) - 1], week, ver: VER }).then((r) => {
+    pdfOut = Object.assign({ sid, d }, r); const z = $('#pdfz'); if (!z) return;
+    const can = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([r.blob], r.name, { type: 'application/pdf' })] })); } catch (e) { return false; } })();
+    z.innerHTML = `<p class="hint">✅ Prêt : ${esc(r.name)} (${Math.max(1, Math.round(r.blob.size / 1024))} Ko)</p>${can ? btn('pri big', 'pdf-share', '📤 Envoyer (WhatsApp, Messages…)') : ''}${btn(can ? 'big' : 'pri big', 'pdf-dl', '⬇️ Télécharger le PDF')}`;
+  }).catch(() => { const z = $('#pdfz'); if (z) z.innerHTML = '<p class="hint">Le PDF n’a pas pu être préparé. La première fois, il faut internet. Réessaie dans un instant.</p>'; });
+}
+function pdfShare() {
+  if (!pdfOut) return; const f = new File([pdfOut.blob], pdfOut.name, { type: 'application/pdf' });
+  navigator.share({ files: [f], title: pdfOut.name }).catch(() => {});
+}
+function pdfDl() {
+  if (!pdfOut) return; const u = URL.createObjectURL(pdfOut.blob); const a = document.createElement('a'); a.href = u; a.download = pdfOut.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
 }
 let maxDraft = null;
 function maxSheet() {
@@ -868,8 +891,8 @@ function tourSheet() {
   sheet('Ton nouveau programme', `<p class="hint">À partir de cette semaine : plus de haut du corps, du tapis incliné chaque jour, et les détails qui changent l’allure.</p>
     ${li('💪', '3 séances du haut, 2 de jambes', 'Lundi Haut A (poussée), mardi Bas A, mercredi Haut B (tirage), jeudi Bas B, vendredi Haut C (épaules et bras). Chaque muscle du haut travaille 3 fois par semaine, tes bras aussi.')}
     ${li('🚶', 'Tapis incliné à chaque séance', 'À la fin, en marche, pente 8 à 12 %. Les jours du haut, 8 min de HIIT en côte avant, sans courir : tes chevilles et tes genoux sont épargnés.')}
-    ${li('🧩', 'Les détails', 'Cou, trapèzes, avant-bras, tibias, obliques : un peu chaque semaine, et le samedi en entier si tu veux.')}
-    ${li('⭐', 'Samedi au choix', 'Les détails puis la course en marche / course, ou ton foot : touche « ➕ Ajouter ».')}
+    ${li('🧩', 'Les détails, le samedi', 'Cou, trapèzes, avant-bras, tibias, obliques : une fois par semaine, le samedi. Du lundi au vendredi, tu fais ta séance, c’est tout.')}
+    ${li('⭐', 'Samedi au choix', 'Les détails puis la course en marche / course, ou ton foot : touche « ➕ Ajouter ». C’est toi qui décides.')}
     ${li('🎯', 'Charge progressive partout', '✓ = fait comme prévu : l’objectif monte la fois suivante. La charge ne baisse jamais.')}
     ${btn('pri big', 'tour-ok', 'C’est parti')}`);
 }
@@ -1452,7 +1475,7 @@ function drawPlayer() {
   const A = S.active; const pl = Player.pl; const s = pl.s; const t = todayISO();
   let h = `<header class="phd"><button class="ib" data-act="p-quit" aria-label="Fermer">${IC.x}</button><div><small>${esc(A.extra ? 'Séance en plus' : (A.date === t ? 'Séance du jour' : longDate(A.date)))} · semaine ${pl.w} · niveau ${lvl().n}</small><h1>${esc(s.emoji + ' ' + s.name)}</h1></div><button class="ib painb" data-act="pain" aria-label="Douleur">⚠️</button></header>`;
   if (pl.deload) h += '<p class="ban">🌙 Semaine allégée : une série en moins partout. C’est voulu, c’est là que le corps progresse.</p>';
-  if (pl.damp) h += '<p class="ban">🧯 Jambes collées à une autre séance de jambes ou à la course : une série en moins sur les jambes, tapis plus court.</p>';
+  if (pl.damp) h += pl.damp === 'upper' ? '<p class="ban">🧯 Deux séances du haut collées : une série en moins sur le haut, tes charges ne bougent pas.</p>' : '<p class="ban">🧯 Jambes collées à une autre séance de jambes ou à la course : une série en moins sur les jambes, tapis plus court.</p>';
   if (pl.ram) h += '<p class="ban">🌙 Ramadan : tes charges ne bougent pas, une série en moins. Fais ta séance à l’heure qui te va.</p>';
   if (pl.mod && MODS[pl.mod]) h += `<p class="ban">${MODS[pl.mod][0]} ${MODS[pl.mod][1]} (coach). ${MODS[pl.mod][2]}</p>`;
   h += beatHtml(pl);
@@ -1610,6 +1633,9 @@ document.addEventListener('click', (ev) => {
     /* séance */
     case 'open': closeSheet(); startPlayer(b.dataset.sids.split(','), b.dataset.d || t, b.dataset.x === '1'); break;
     case 'preview': previewSheet(b.dataset.sid, b.dataset.d); break;
+    case 'pdf': pdfSheet(b.dataset.sid, b.dataset.d || todayISO()); break;
+    case 'pdf-share': pdfShare(); break;
+    case 'pdf-dl': pdfDl(); break;
     case 'pain': painSheet(); break;
     case 'x-ok': { const k = b.dataset.k; if (b.dataset.tri) { const v = A.ok[k]; A.ok[k] = v === 2 ? 0 : (v ? 2 : 1); S.prefs.hintTri = true; saveLocal(); redraw(k); break; }
       A.ok[k] = !A.ok[k]; b.classList.toggle('on', !!A.ok[k]); const c = b.closest('.ex, .blk'); if (c && b.classList.contains('chk')) c.classList.toggle('on', !!A.ok[k]); saveLocal(); break; }
