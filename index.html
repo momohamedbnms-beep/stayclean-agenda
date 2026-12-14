@@ -60,6 +60,14 @@ body.probas{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .lienmini{background:none;border:0;padding:0;color:#1479B8;font-weight:700;font-size:13px;text-decoration:underline}
 .otag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .o-site{background:#E2F3FB;color:#0E6A9A}.o-mail{background:#E6EEFB;color:#1F4FA3}.o-wa{background:#E3F6EA;color:#136C3A}.o-app{background:#EFEAFB;color:#5B3BA8}
+.jrow2{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bordure);padding:10px 2px;font-size:13px}
+.jrow2[hidden]{display:none}
+.jrow2 .j1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--gris)}
+.jrow2 .j1 .jp{font-weight:800;color:var(--nuit);white-space:nowrap}
+.jrow2 .jn{display:block;margin-top:2px;font-size:14px;font-weight:800;color:var(--nuit)}
+.jrow2 .jx{display:block;margin-top:2px;font-size:12.5px;color:#4F6372}
+.jrow2 .jm{display:block;margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--fond);font-size:12.5px;color:#334155;line-height:1.35}
+.jrow2.rp{background:#FFF8EE}
 .jrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bordure);padding:9px 2px;font-size:13px}
 .jrow .jd{color:var(--gris);font-size:12px}.jrow .jn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.jrow .jp{text-align:right;font-weight:800}.jrow .jp small{display:block;font-weight:600;color:var(--gris);font-size:11px}
 nav.deux .r1,nav.deux .r2{display:flex;gap:6px}
@@ -2519,30 +2527,62 @@ function origineBk(b) {
 function origineTag(o) { var x = ORIGINES[o] || ORIGINES.app; return '<span class="otag ' + x[1] + '">' + x[0] + "</span>"; }
 /* Journal : toutes les réservations (site, mail, app) des 60 derniers jours et à venir */
 function journalHtml() {
-  var lim = addDaysStr(todayStr(), -60), L = [], vusDem = {};
+  /* 14/12/2026 : toutes les réservations, LA PLUS RÉCEMMENT REÇUE EN HAUT (et non plus par date de RDV),
+     avec le téléphone et le message du client, + une recherche. Rien n'est caché (plus de limite de 60 jours). */
+  var L = [], vusDem = {};
+  function recu(d) { return d && d.cree_le ? String(d.cree_le) : ""; }
   DB.bookings.forEach(function (b) {
-    if (!b.date || b.date < lim) return;
+    if (!b || !b.date || b.deleted) return;
+    var dm = b.demId != null ? findDem(b.demId) : null;
     if (b.demId != null) vusDem[String(b.demId)] = true;
-    L.push({ date: b.date, heure: b.heure || "", nom: b.client || "Client", prix: b.total || 0, o: origineBk(b), st: b.statut === "annule" ? "Annulé" : b.statut === "termine" ? "Fait" : "Prévu", id: b.id });
+    L.push({ k: recu(dm) || String(b.creeLe || b.date), date: b.date, heure: b.heure || "", nom: b.client || "Client", tel: b.telephone || (dm && dm.tel) || "",
+      adr: b.adresse || "", msg: (dm && dm.message) || b.remarques || "", prix: b.total || 0, o: origineBk(b), rp: !!b.repassage,
+      st: b.statut === "annule" ? "Annulé" : b.statut === "termine" ? "Fait" : "Prévu", id: b.id });
   });
   (DB.dem || []).forEach(function (d) {
-    if (d.statut === "nouvelle" || vusDem[String(d.id)] || !d.jour || d.jour < lim) return;
-    L.push({ date: d.jour, heure: d.heure || "", nom: d.nom || "Client", prix: d.totalFinal != null ? d.totalFinal : (d.total || 0), o: origineDem(d), st: d.statut === "confirmee" ? "Confirmé" : d.statut === "refusee" ? "Refusé" : d.statut === "annulee" ? "Annulé" : d.statut });
+    if (d.statut === "nouvelle" || vusDem[String(d.id)] || !d.jour) return;
+    L.push({ k: recu(d) || String(d.jour), date: d.jour, heure: d.heure || "", nom: d.nom || "Client", tel: d.tel || "", adr: d.adresse || "", msg: d.message || "",
+      prix: d.totalFinal != null ? d.totalFinal : (d.total || 0), o: origineDem(d), demId: d.id,
+      st: d.statut === "confirmee" ? "Confirmé" : d.statut === "refusee" ? "Refusé" : d.statut === "annulee" || d.statut === "annulee_app" ? "Annulé" : d.statut });
   });
   if (!L.length) return "";
-  L.sort(function (a, b) { return (b.date + b.heure).localeCompare(a.date + a.heure); });
+  L.sort(function (a, b) { return b.k.localeCompare(a.k) || (b.date + b.heure).localeCompare(a.date + a.heure); });
   var n = { site: 0, mail: 0, app: 0, whatsapp: 0, ia: 0 };
   L.forEach(function (x) { n[x.o] = (n[x.o] || 0) + 1; });
+  var lim = ui.journalN || 60;
+  function quand(k) {
+    if (!k) return "";
+    if (k.length <= 10) return "Ajoutée le " + humanDate(k.slice(0, 10));
+    var d = new Date(k); if (isNaN(d)) return "";
+    return "Reçue le " + humanDate(fmtDate(d)) + " · " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
   var h = '<section class="card tsec" style="margin-top:18px"><p class="k">Toutes les réservations <span class="cnt">' + L.length + "</span></p>" +
-    '<p class="note" style="margin:0 0 8px">60 derniers jours et à venir · ' + ["site", "mail", "app", "whatsapp"].filter(function (k) { return n[k]; }).map(function (k) { return n[k] + " " + ORIGINES[k][0]; }).join(" · ") + "</p>";
-  L.slice(0, 80).forEach(function (x) {
-    h += (x.id ? '<button class="jrow" data-act="detail" data-id="' + esc(x.id) + '">' : '<div class="jrow">') +
-      '<span class="jd tnum">' + esc(humanDate(x.date)) + (x.heure ? " · " + esc(x.heure) : "") + "</span>" +
-      '<span class="jn">' + esc(x.nom) + " " + origineTag(x.o) + "</span>" +
-      '<span class="jp tnum">' + euro(x.prix || 0) + '<small>' + esc(x.st) + "</small></span>" + (x.id ? "</button>" : "</div>");
+    '<p class="note" style="margin:0 0 8px">La dernière reçue en haut · ' + ["site", "mail", "app", "whatsapp"].filter(function (k) { return n[k]; }).map(function (k) { return n[k] + " " + ORIGINES[k][0]; }).join(" · ") + "</p>" +
+    '<input id="jr-q" type="search" placeholder="🔎 Chercher un nom, un numéro, une adresse…" autocomplete="off" style="margin:0 0 6px">';
+  L.forEach(function (x, idx) {
+    var cle = (x.nom + " " + x.tel + " " + String(x.tel).replace(/\D/g, "") + " " + x.adr + " " + x.msg).toLowerCase();
+    var tg = x.id ? "button" : "div", attr = x.id ? 'data-act="detail" data-id="' + esc(x.id) + '"' : 'data-dem="' + esc(String(x.demId)) + '"';
+    h += '<' + tg + ' class="jrow2' + (x.rp ? " rp" : "") + '" ' + attr + ' data-s="' + esc(cle) + '"' + (idx >= lim ? ' hidden data-plus="1"' : "") + ">" +
+      '<span class="j1"><span class="jq">' + esc(quand(x.k)) + '</span><span class="jp tnum">' + euro(x.prix || 0) + " · " + esc(x.st) + "</span></span>" +
+      '<span class="jn">' + esc(x.nom) + " " + origineTag(x.o) + (x.rp ? ' <span class="tag rpt">🔁 Repassage</span>' : "") + "</span>" +
+      '<span class="jx">📅 RDV ' + esc(humanDate(x.date)) + (x.heure ? " à " + esc(x.heure) : "") + (x.tel ? " · 📞 " + esc(x.tel) : "") + "</span>" +
+      (x.adr ? '<span class="jx">📍 ' + esc(x.adr) + "</span>" : "") +
+      (x.msg ? '<span class="jm">💬 ' + esc(String(x.msg).replace(/\s+/g, " ").slice(0, 180)) + (String(x.msg).length > 180 ? "…" : "") + "</span>" : "") +
+      "</" + tg + ">";
   });
+  if (L.length > lim) h += '<button class="linkline" data-act="jr-plus">Voir les ' + (L.length - lim) + " plus anciennes ↓</button>";
   return h + "</section>";
 }
+/* recherche dans « Toutes les réservations » : filtre sur place, sans redessiner l'écran */
+document.addEventListener("input", function (e) {
+  if (!e.target || e.target.id !== "jr-q") return;
+  var q = String(e.target.value || "").trim().toLowerCase(), qd = q.replace(/\D/g, "");
+  [].forEach.call(document.querySelectorAll(".jrow2"), function (r) {
+    var s = r.getAttribute("data-s") || "";
+    var ok = !q || s.indexOf(q) !== -1 || (qd.length >= 4 && s.indexOf(qd) !== -1);
+    r.hidden = q ? !ok : r.getAttribute("data-plus") === "1";
+  });
+});
 
 function renderDemandes() {
   var nouv = demNouvelles();
@@ -6306,6 +6346,7 @@ document.addEventListener("click", function (e) {
       break;
     }
     case "dem-open": ui.demId = el.getAttribute("data-id"); ui.demForm = null; renderModals(); break;
+    case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
     case "dem-close": ui.demId = null; ui.demForm = null; renderAll(); break;
     case "dem-est": if (ui.demForm) { ui.demForm.total = Number(el.getAttribute("data-v")) || ui.demForm.total; renderModals(); } break;
     case "dem-creneau-reset": { var dR = ui.demId ? findDem(ui.demId) : null; if (dR && ui.demForm) { ui.demForm.jour = dR.jour; ui.demForm.heure = String(dR.heure || "").slice(0, 5); renderModals(); } break; }
@@ -7543,7 +7584,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-12a";
+var APP_BUILD = "2026-12-14a";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
