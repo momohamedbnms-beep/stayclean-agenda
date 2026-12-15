@@ -244,7 +244,7 @@ with sync_playwright() as p:
     tp = pg.evaluate("[['S1','14'],['S3','15'],['S2','16'],['S4','17'],['S5','18'],['B','19']].map(([id, d]) => __SP.plan([id], '2026-12-' + d).blocks.find(b => b.t === 'tapis').dose.min).join()")
     check('v8 : tapis incliné à la fin de chaque séance (12 min les jours du haut, 20 les jours de jambes, 10 le samedi)', tp == '12,20,12,20,12,10', tp)
     check('développé couché avec charge à noter', pg.evaluate("__SP.plan(['S1'], '2026-12-08').blocks.find(b => b.z === 2).ex[0].id") == 'bench')
-    check('résumé par salle', S[0]['m']['z1'] == 'sauts · 2 supersets' and S[0]['m']['z2'].startswith('2 exercices · 1 superset · tapis incliné'), S[0]['m'])
+    check('résumé par salle (v8.2 : jambes d’abord, abdos à la fin, puis le tapis)', S[0]['m']['z1'] == 'sauts · 1 exercice' and S[0]['m']['z2'].startswith('2 exercices · 2 supersets · tapis incliné'), S[0]['m'])
     r = pg.evaluate("[2, 3, 4, 8, 11, 12, 13, 24, 36, 48].map(w => __SP.longKm(w)).join()")
     check('sortie longue : 3 km → 6 (sem. 12) → 10 (24) → 15 (36) → 20 (48), semaines 4 et 8 allégées', r == '3,3.5,3,4,6,6,6.5,10,15,20', r)
     check('v7 : 5,5 km en semaine 9 et 6 km en semaine 10 (la semaine du test)', pg.evaluate("[__SP.longKm(9), __SP.longKm(10)].join()") == '5.5,6')
@@ -313,7 +313,7 @@ with sync_playwright() as p:
     tap(pg, '[data-act="view"][data-v="jour"]')
     check('version : fichier version.json = version de l’appli', pg.evaluate("fetch('sport/version.json').then(r => r.json()).then(j => j.v === __SP.VER)"))
     html = urllib.request.urlopen(URL).read().decode('utf-8')
-    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=16') == 6 and 'sport/photos.js' in html and 'pics.css' not in html)
+    check('page : thème clair, plus de police inutile, fichiers versionnés', 'content="light"' in html and 'anton' not in html and html.count('?v=17') == 6 and 'sport/photos.js' in html and 'pics.css' not in html)
     check('aucune erreur JavaScript (9)', not pg.errs, pg.errs)
     # =====================================================================================================
     # v7 (12/12/2026)
@@ -395,11 +395,11 @@ with sync_playwright() as p:
     check('exercice avec charge : la charge se tape une fois', pg.locator('#player .ex[data-x="hammer"] .kgin.one input').count() == 1)
     pg.fill('#player .ex[data-x="hammer"] [data-in="kg"]', '12')
     tap(pg, '#player [data-b="S2:b3"] [data-act="x-fill"]')
-    check('une seule touche valide tout le superset', pg.evaluate("[__SP.S.active.ok.hammer, __SP.S.active.ok.plank].join()") == '1,1' and 'Superset noté' in pg.inner_text('#player [data-b="S2:b3"]'))
+    check('une seule touche valide tout le superset', pg.evaluate("[__SP.S.active.ok.hammer, __SP.S.active.ok.ohtri].join()") == '1,1' and 'Superset noté' in pg.inner_text('#player [data-b="S2:b3"]'))
     tap(pg, '#player [data-act="p-finish"]')
     check('première fois : pas encore de bilan de surcharge', pg.locator('#player .ovr').count() == 0)
     tap(pg, '#player [data-act="p-close"]')
-    L = pg.evaluate("JSON.stringify([__SP.S.hist.aus.list, __SP.S.hist.hammer.list, __SP.S.hist.plank.list.length, !!__SP.S.hist.chin])")
+    L = pg.evaluate("JSON.stringify([__SP.S.hist.aus.list, __SP.S.hist.hammer.list, __SP.S.hist.ohtri.list.length, !!__SP.S.hist.chin])")
     check('tout ce qui est coché est noté (objectif du jour), le reste non', L == '[[{"d":"2026-12-10","kg":0,"reps":[6,6,6,6]}],[{"d":"2026-12-10","kg":12,"reps":[8,8,8]}],1,false]', L)
     g = pg.evaluate("(() => { const b = __SP.plan(['S2'], '2026-12-16').blocks; return [b[2].ex[0].goal, b[3].ex[0].goal, b[2].ex[0].last].join(' | '); })()")
     check('la séance suivante demande plus : +1 rep', g == '7 · 6 · 6 · 6 (+1) | 12 kg × 9 · 8 · 8 (+1) | 4 × 6', g)
@@ -748,8 +748,36 @@ with sync_playwright() as p:
     pg.fill('#sheet [data-in="coach-q"]', 'encore une question'); tap(pg, '#sheet [data-act="c-ask"]'); pg.wait_for_timeout(500)
     check('réponse illisible de l’IA : message clair, rien ne casse', 'pas compris' in pg.inner_text('#sheet .aians') and pg.locator('#sheet [data-act="c-apply"]').count() == 0)
     r = pg.evaluate("JSON.stringify([__SP.aiParse('{\"message\":\"ok\",\"action\":\"changer\",\"sid\":\"ZZ\"}'), __SP.aiParse('{\"message\":\"ok\",\"action\":\"supprimer_tout\"}'), __SP.aiParse('<script>')])")
-    check('réponses de l’IA filtrées : action inconnue ou séance inconnue → rien', r == '[{"message":"ok","action":"aucune","sid":""},{"message":"ok","action":"aucune","sid":""},null]', r)
+    check('réponses de l’IA filtrées : action inconnue ou séance inconnue → rien', r == '[{"message":"ok","action":"aucune","sid":"","blocks":null},{"message":"ok","action":"aucune","sid":"","blocks":null},null]', r)
     check('aucune erreur JavaScript (14, IA)', not pg.errs, pg.errs)
+    # v8.2 : le coach peut régler une séance à sa façon, pour toutes les fois suivantes
+    pg = page(seed('2026-12-15') + AI); calls = []
+    MOD = {"message": "C’est fait : les fentes d’abord, puis la leg extension, la presse, et les abdos à la fin.", "action": "modifier", "sid": "S3", "blocs": [
+        {"titre": "Leg extension", "salle": 2, "exos": [{"id": "lext", "series": 3}]}, {"titre": "Presse", "salle": 2, "exos": [{"id": "press", "series": 4}]},
+        {"titre": "Arrière de cuisse + mollets", "salle": 2, "exos": [{"id": "lcurl", "series": 3}, {"id": "calf", "series": 3}]},
+        {"titre": "Abdos", "salle": 2, "exos": [{"id": "plank", "series": 3}, {"id": "deadbug", "series": 3}, {"id": "zz_inconnu", "series": 9}]},
+        {"titre": "Fentes", "salle": 1, "exos": [{"id": "bulg", "series": 12}]}]}
+    def fake_mod(route):
+        calls.append(route.request.post_data or '')
+        route.fulfill(status=200, content_type='application/json', body=json.dumps({'candidates': [{'content': {'parts': [{'text': json.dumps(MOD, ensure_ascii=False)}]}}]}))
+    ctx.route('**/generativelanguage.googleapis.com/**', fake_mod)
+    tap(pg, '.hero [data-act="coach"]'); pg.fill('#sheet [data-in="coach-q"]', 'dans Bas A je veux la leg extension avant la presse'); tap(pg, '#sheet [data-act="c-ask"]'); pg.wait_for_timeout(600)
+    pr = json.loads(calls[0])['contents'][0]['parts'][0]['text']
+    check('coach : il sait qu’il peut régler une séance (structure, catalogue, salles), sans limite « trop profond »', '"modifier"' in pr and 'CATALOGUE' in pr and 'S3 Bas A = S1:bulg' in pr and 'ne refuses jamais' in pr, pr[-600:])
+    sh = pg.inner_text('#sheet .aians')
+    check('coach : il montre la séance réglée avant d’appliquer (salle 1 puis salle 2, code inconnu ignoré)', pg.locator('#sheet .custp li').count() == 7 and 'salle poids du corps' in pg.inner_text('#sheet .custp li >> nth=0').lower() and 'Fentes bulgares 8 séries' in sh and 'Appliquer : régler Bas A' in sh and 'zz' not in sh, pg.inner_html('#sheet .aians'))
+    tap(pg, '#sheet [data-act="c-apply"]')
+    o = pg.evaluate("__SP.plan(['S3'], '2026-12-15').blocks.filter(b => b.t === 'force').map(b => b.z + ':' + b.ex.map(e => e.id).join('+')).join(' ')")
+    check('appliqué : Bas A suit son ordre, salle 1 puis salle 2, les abdos à la fin', o == '1:bulg 2:lext 2:press 2:lcurl+calf 2:plank+deadbug', o)
+    k = pg.evaluate("__SP.plan(['S3'], '2026-12-15').blocks.map(b => b.t).join(' ')")
+    check('l’échauffement, les sauts, le tapis et les étirements restent à leur place', k == 'warm note force force force force force tapis stretch', k)
+    check('…pour toutes les fois suivantes, et sauvegardé avec son compte', pg.evaluate("__SP.plan(['S3'], '2026-12-22').blocks.filter(b => b.t === 'force')[1].ex[0].id") == 'lext' and pg.evaluate("!!__SP.xDocs()['sport-x'].cust.S3.blocks"))
+    tap(pg, '.hero [data-act="open"]')
+    check('dans la séance : « Séance réglée à ta façon », avec retour possible', 'réglée à ta façon' in pg.inner_text('#player') and pg.locator('#player [data-act="cust-reset"]').count() == 1)
+    pg.once('dialog', lambda d: d.accept()); tap(pg, '#player [data-act="cust-reset"]')
+    o = pg.evaluate("__SP.plan(['S3'], '2026-12-15').blocks.filter(b => b.t === 'force').map(b => b.ex.map(e => e.id).join('+')).join(' ')")
+    check('↺ retour à la séance du programme', o == 'bulg press+lext lcurl+calf plank+deadbug', o)
+    check('aucune erreur JavaScript (14, réglage)', not pg.errs, pg.errs)
 
     # ---------- 15. Feuille de route : test avancé à la semaine 10, ramadan, blocs d'un mois, bilans, perfs ----------
     v7 = {'prefs': {'v4': True, 'v41': True, 'tour6': True, 'tour7': True, 'tour8': True, 'blk': 'off'}}

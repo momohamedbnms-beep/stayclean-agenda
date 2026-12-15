@@ -1,7 +1,8 @@
 # Mon Programme v6 (05/12/2026), revu en v8 (14/12/2026) — programme athlétique hybride, niveau 1.
 # v8, à sa demande : 3 séances du haut + 2 de jambes du lundi au vendredi, tapis incliné à la fin de CHAQUE séance, HIIT en marche
 # inclinée (pas de course : il pèse environ 100 kg, on protège chevilles et genoux), samedi au choix avec les « détails »
-# (cou, trapèzes, avant-bras, tibias, obliques — UNE fois par semaine, le samedi seulement, à sa demande) et la course en marche / course. Haut ≈ 80 % poids du corps ; jambes surtout aux machines.
+# (cou, trapèzes, avant-bras, tibias, obliques — UNE fois par semaine, le samedi seulement, à sa demande) et la course.
+# v8.2 (15/12/2026) : jamais d'abdos au milieu d'une séance : le muscle du jour d'abord, puis les abdos, puis le tapis. en marche / course. Haut ≈ 80 % poids du corps ; jambes surtout aux machines.
 # Profil : 24 ans, 1,84 m, départ 103 kg, objectif athlétique ; bras et jambes fins → priorité bras, épaules, dos.
 # Niveau de départ : 7 à 8 tractions une par une, 2 à 4 dips, 5 à 7 pompes, 3 km de course.
 #
@@ -201,11 +202,9 @@ SESSIONS = [
          note("Sauts, à frais (peu, mais bien)", "explosif · 1 min de repos · réception douce, jamais de rebonds", [
              it("Saut sur caisse", "jump-squat", "3 × 3", "Saute sur une caisse basse, redescends en marchant : zéro choc pour les genoux."),
              it("Saut en longueur sans élan", "jump-squat", "2 × 3", "Pieds joints, tu tiens la réception 2 secondes. C’est un de tes tests de niveau. Une douleur au genou : tu sautes cette partie.")], plyo=True),
-         sup("A", "jambes + abdos", 3, "90 s après les deux", [
-             ex("bulg", "Fentes bulgares", "bulgarian-split-squat", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, eff="garde 2 reps en réserve",
-                c="Pied arrière posé sur le banc, buste droit, descends lentement. À 12 partout, l’haltère monte."),
-             knee()]),
-         sup("B", "gainage", 3, "45 s", [plank(3), ex("deadbug", "Dead bug", "dead-bug", 3, 8, 10, per="/ côté", c="Sur le dos, bas du dos collé au sol. Bras et jambe opposés s’allongent lentement.")]),
+         force("Jambes : fentes bulgares", [
+             ex("bulg", "Fentes bulgares", "bulgarian-split-squat", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, rest="90 s", eff="garde 2 reps en réserve",
+                c="Pied arrière posé sur le banc, buste droit, descends lentement. À 12 partout, l’haltère monte.")]),
      ) + zone(2,
          force("Force quadriceps", [
              ex("press", "Presse à cuisses", "leg-press", 4, 8, 12, kg=True, step=10, rest="2 min", eff="garde 2 reps en réserve", leg=True,
@@ -213,9 +212,10 @@ SESSIONS = [
              ex("lext", "Leg extension", "leg-extension", 3, 10, 15, kg=True, step=5, leg=True, eff="la dernière rep doit être dure",
                 c="Tends les jambes à fond, pause 1 s en haut, redescends en 2 secondes. C’est le volume du devant de la cuisse.")],
                "les machines : là où tes jambes prennent le plus vite"),
-         sup("C", "arrière de cuisse + mollets", 3, "75 s", [
+         sup("A", "arrière de cuisse + mollets", 3, "75 s", [
              ex("lcurl", "Leg curl assis", "seated-leg-curl", 3, 10, 12, kg=True, step=5, leg=True, eff="la dernière rep doit être dure", c="Amplitude complète, retour lent sur 2 secondes."),
              calf()]),
+         sup("B", "abdos, une fois les jambes finies", 3, "45 s", [plank(3), ex("deadbug", "Dead bug", "dead-bug", 3, 8, 10, per="/ côté", c="Sur le dos, bas du dos collé au sol. Bras et jambe opposés s’allongent lentement.")]),
          tapis(20, 25, "4,5–5,0", TAPIS_C),
          stretch([it("Fléchisseurs de hanche", "kneeling-hip-flexor-stretch", "2 × 30 s / côté"), it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"),
                   it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté")]),
@@ -226,8 +226,8 @@ SESSIONS = [
      "blocks": zone(1,
          warm([RAMEUR, EPAULES, SUSP, it("Tirages d’omoplates", "scapular-pull-up", "2 × 6", "Bras tendus, tu montes seulement en serrant les omoplates."), AUS_FACILE]),
          sup("A", "force", 7, "90 s à 2 min après les deux", [chin(7), dips(7)]),
-         sup("B", "dos + obliques", 4, "75 s", [aus(4), sidepl(4)]),
-         sup("C", "biceps + gainage", 3, "60 s après les deux", [hammer(), plank(3)]),
+         sup("B", "dos + arrière d’épaule", 4, "75 s", [aus(4), oiseau(4)]),
+         sup("C", "bras", 3, "60 s après les deux", [hammer(), ohtri()]),
      ) + zone(2,
          force("Force dos", [
              ex("latpull", "Tirage vertical, prise serrée paumes vers toi", "close-grip-lat-pulldown", 4, 8, 10, kg=True, step=5, rest="2 min", eff="garde 2 reps en réserve",
@@ -244,23 +244,22 @@ SESSIONS = [
     {"id": "S4", "emoji": "🍑", "name": "Bas B · arrière de cuisse, fessiers & abdos", "short": "Bas B", "cls": "sH", "kind": "muscu", "pic": "hip-thrust", "dur": "~75 min",
      "blocks": zone(1,
          warm([RAMEUR, it("Ponts fessiers", "glute-bridge", "2 × 10"), it("Squats sans poids", "bodyweight-squat", "10"), it("Balancements de jambes", "leg-swings-stretch", "10 / côté")]),
-         sup("A", "jambes + abdos", 3, "90 s après les deux", [
-             ex("stepup", "Montées sur caisse, haltères", "step-up", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, eff="garde 2 reps en réserve",
-                c="Pose tout le pied sur la caisse, pousse avec la jambe du haut, redescends en contrôlant. Sans sauter."),
-             knee()]),
-         sup("B", "obliques + bas du ventre", 3, "45 s", [
-             sidepl(3),
-             ex("revcr", "Relevé de bassin au sol", "reverse-crunch", 3, 10, 15, harder="sur un banc incliné",
-                c="Sur le dos, genoux pliés. Décolle le bassin du sol en ramenant les genoux vers la poitrine, sans élan.")]),
+         force("Jambes : montées sur caisse", [
+             ex("stepup", "Montées sur caisse, haltères", "step-up", 3, 8, 12, kg=True, step=2, kgl="kg / main", per="/ jambe", leg=True, rest="90 s", eff="garde 2 reps en réserve",
+                c="Pose tout le pied sur la caisse, pousse avec la jambe du haut, redescends en contrôlant. Sans sauter.")]),
      ) + zone(2,
          force("Force arrière de cuisse & fessiers", [
              ex("rdl", "Soulevé de terre roumain, haltères", "dumbbell-romanian-deadlift", 4, 8, 10, kg=True, step=2, kgl="kg / main", rest="2 min", eff="garde 2 reps en réserve", leg=True,
                 c="Recule les fesses, dos plat, les haltères glissent le long des jambes. Tu dois sentir l’arrière des cuisses s’étirer."),
              ex("hipthr", "Hip thrust à la barre (ou à la machine)", "hip-thrust", 3, 8, 12, kg=True, step=5, rest="90 s", eff="garde 2 reps en réserve", leg=True,
                 c="Haut du dos sur le banc, barre sur les hanches avec une mousse. Pousse avec les talons, serre les fessiers 1 s en haut.")]),
-         sup("C", "arrière de cuisse + mollets", 3, "60 s après les deux", [
+         sup("A", "arrière de cuisse + mollets", 3, "60 s après les deux", [
              ex("lcurl", "Leg curl assis", "seated-leg-curl", 3, 10, 12, kg=True, step=5, leg=True, eff="la dernière rep doit être dure", c="Amplitude complète, retour lent sur 2 secondes."),
              ex("soleus", "Mollets assis", "seated-calf-raise", 3, 15, 20, kg=True, step=5, leg=True, c="Genoux pliés, lent, pause en bas.")]),
+         sup("B", "abdos, une fois les jambes finies", 3, "45 s", [
+             ex("revcr", "Relevé de bassin au sol", "reverse-crunch", 3, 10, 15, harder="sur un banc incliné",
+                c="Sur le dos, genoux pliés. Décolle le bassin du sol en ramenant les genoux vers la poitrine, sans élan."),
+             sidepl(3)]),
          tapis(20, 25, "4,5–5,0", TAPIS_C),
          stretch([it("Arrière des cuisses", "hamstring-stretch", "2 × 30 s / côté"), it("Fessiers et hanches", "worlds-greatest-stretch", "2 × 30 s / côté"),
                   it("Mollets au mur", "wall-calf-stretch", "2 × 30 s / côté")]),

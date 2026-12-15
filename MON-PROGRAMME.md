@@ -1,6 +1,6 @@
 # Mon Programme (« Le Camp ») dans StayClean Agenda
 
-> **Version actuelle : v8.1 (14/12/2026) : voir les deux dernières sections « v8 » et « v8.1 ».** Avant : v7.1 (12/12/2026, soir). La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
+> **Version actuelle : v8.2 (15/12/2026) : voir les trois dernières sections « v8 », « v8.1 » et « v8.2 ».** Avant : v7.1 (12/12/2026, soir). La v7 est décrite dans l'avant-dernière section ; l'écran Progrès a été refait le soir même, voir la dernière section, « v7.1 : Progrès refait » ; la base (semaine, programme en deux salles) est celle de la v6, décrite juste avant. Les autres sections racontent les versions précédentes.
 
 Quatrième carte de l'accueil : **MON PROGRAMME**, à la place de MES CALORIES (23/11/2026, demande de Mohamed). Six séances d'athlète en rotation, la nutrition et le poids. On appuie sur **Je m'entraîne aujourd'hui**, l'appli donne la séance du jour.
 
@@ -301,4 +301,10 @@ Demande de Mohamed : pas assez de haut du corps (pecs, épaules, triceps une seu
 - **Récupération** : les jambes ont 48 h entre Bas A (mardi) et Bas B (jeudi), le haut 48 h entre lundi, mercredi et vendredi. Si un échange ou un rattrapage colle deux séances du haut, avertissement et une série en moins sur le haut (`dampFor` → `'upper'`) ; deux séances de jambes collées → une série en moins sur les jambes (`'legs'`). Les charges ne baissent jamais.
 - **La séance en PDF, pour un ami** : bouton « 📄 La séance en PDF (pour un ami) » sur la carte du jour, sur chaque jour (fiche du jour) et dans l'aperçu. `sport/pdf.js` fait le PDF dans le téléphone avec jsPDF (`sport/vendor/jspdf.umd.min.js`, MIT, chargé seulement au premier PDF) : mode d'emploi, semaine type, les deux salles, chaque exercice avec son dessin, séries × reps, repos, consigne. Jamais ses charges, ses perfs, son poids ni ses photos. Envoi par le partage du téléphone (WhatsApp…) ou téléchargement.
 - Version 16, cache v73. Tests : 35 (moteur) + 318 (navigateur).
+
+## v8.2 : abdos à la fin, et le coach peut régler une séance (15/12/2026)
+
+- **Jamais d'abdos au milieu d'une séance** (« je fais la séance, puis les abdos, puis le tapis ») : Bas A = fentes bulgares (salle 1), presse + leg extension, leg curl + mollets, **puis abdos** (planche + dead bug), puis tapis. Bas B = montées sur caisse (salle 1), roumain + hip thrust, leg curl + mollets assis, **puis abdos** (relevé de bassin + planche latérale), puis tapis. Haut B n'a plus d'abdos : australiennes + oiseau, curl marteau + triceps. Les relevés de genoux suspendus (barre, salle 1) restent le samedi.
+- **Le coach IA peut régler une séance à sa façon, pour toutes les fois suivantes** (il disait « ça dépasse ce que je peux ajuster »). Action `modifier` : l'IA renvoie la liste complète des blocs d'exercices (codes du catalogue, salle, séries 2 à 8, 1 à 3 exercices par bloc) ; l'appli la vérifie (codes inconnus ignorés, salle 1 avant salle 2, 14 exercices au plus), la montre avant « Appliquer », puis la garde dans `S.cust[sid]` (synchronisé dans `sport-x`). L'échauffement, les sauts, le HIIT, le tapis, la course et les étirements restent ceux du programme. Bandeau « ✏️ Séance réglée à ta façon » + « ↺ Revenir à la séance d'origine » dans la séance ; action `original` côté IA. Le PDF suit la séance réglée. La surcharge progressive et l'historique des exercices ne changent pas.
+- Version 17, cache v74. Tests : 35 (moteur) + 326 (navigateur).
 
