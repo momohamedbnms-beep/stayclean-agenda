@@ -828,8 +828,32 @@ function journalAjoute(e) {
   DB.journal.unshift(e);
   if (DB.journal.length > 400) DB.journal.length = 400;
 }
+/* 15/12/2026 : un RDV marqué « terminé » automatiquement mais qui est (de nouveau) dans le futur
+   — typiquement parce qu'il a été déplacé — redevient « confirmé ». */
+function bkNormaliser() {
+  var td = todayStr(), n = 0;
+  (DB.bookings || []).forEach(function (b) {
+    if (b && b.autoTermine && b.statut === "termine" && b.date && b.date > td) { b.statut = "confirme"; delete b.autoTermine; n++; }
+  });
+  return n;
+}
 function journalDiff(source) {
   var apres = bkPhoto(DB.bookings), sync = source === "sync";
+  /* 15/12/2026 : chaque RDV modifié PAR TOI reçoit l'heure exacte de la modification (maj).
+     En cas de conflit entre deux appareils, c'est la modification la plus récente faite par une
+     personne qui gagne — jamais une mise à jour automatique (« terminé auto ») d'un vieil appareil. */
+  if (!sync) {
+    var parId = {}; (DB.bookings || []).forEach(function (x) { if (x && x.id != null) parId[x.id] = x; });
+    Object.keys(apres).forEach(function (id) {
+      var av = bkAvant[id], nb = apres[id].b, vrai = parId[id];
+      if (!vrai) return;
+      if (!av) { if (!vrai.maj) vrai.maj = Date.now(); return; }
+      if (av.r === apres[id].r) return;
+      var autoSeul = nb.autoTermine && nb.statut === "termine" && av.b.statut !== "termine" &&
+        bkResume(Object.assign({}, nb, { statut: av.b.statut })) === av.r;
+      if (!autoSeul) vrai.maj = Date.now();
+    });
+  }
   var enCorbeille = {}; (DB.corbeille || []).forEach(function (x) { enCorbeille[x.id] = true; });
   Object.keys(bkAvant).forEach(function (id) {
     var a = bkAvant[id].b, n = apres[id];
@@ -862,6 +886,7 @@ function journalDiff(source) {
 }
 
 function save() {
+  try { bkNormaliser(); } catch (e) {}
   try { journalDiff("ici"); } catch (e) {}
   /* jamais en arrière, même si l'horloge de l'appareil recule */
   DB.updatedAt = Math.max(Date.now(), (DB.updatedAt || 0) + 1);
@@ -4348,7 +4373,7 @@ function setCloud(state) {
 function schedulePush() {
   if (!session) return;
   if (pushTimer) clearTimeout(pushTimer);
-  pushTimer = setTimeout(pushCloud, 1500);
+  pushTimer = setTimeout(pushCloud, 400);
 }
 /* ------------------------------------------------------------------
    SYNCHRONISATION CLOUD (v2, 26/09/2026)
@@ -4418,7 +4443,10 @@ function fusionListe(loc, rem, base, locPlusRecent) {
     if (l && r) {
       if (hl === hr || hr === b) out.push(l);          /* identiques, ou seul le local a changé */
       else if (hl === b) out.push(r);                  /* seul le distant a changé */
-      else out.push(locPlusRecent ? l : r);            /* modifié des deux côtés : le plus récent */
+      else {                                           /* modifié des deux côtés */
+        var ml = (l && l.maj) || 0, mr = (r && r.maj) || 0;
+        out.push(ml !== mr ? (ml > mr ? l : r) : (locPlusRecent ? l : r)); /* 15/12 : la modif humaine la plus récente gagne */
+      }
     } else if (l) {
       if (b !== undefined && hl === b) return;          /* supprimé ailleurs, inchangé ici → supprimé */
       out.push(l);
@@ -4583,6 +4611,7 @@ function pullCloudComplet() {
 var syncDemarre = false;
 function syncPret(ok) {
   window.scSyncPret = ok !== false;
+  if (window.scSyncPret) { try { if (bkNormaliser()) { save(); renderAll(); } } catch (e) {} }
   if (window.scSyncPret && window.SCB && SCB.autoTerminer) { try { if (SCB.autoTerminer()) renderAll(); } catch (e) {} }
 }
 function onSession(s) {
@@ -4999,7 +5028,8 @@ function renderPlanningJour(st) {
     h += "</button>";
     /* v3.4 : annuler / modifier sans ouvrir la fiche */
     if (b.statut !== "termine") {
-      h += '<div class="rdvacts"><button class="rc" data-act="day-cancel" data-id="' + b.id + '">✖ Annuler ce RDV</button>' +
+      h += '<div class="rdvacts"><button class="rc" data-act="day-cancel" data-id="' + b.id + '">✖ Annuler</button>' +
+        '<button class="rm" data-act="mv-open" data-id="' + b.id + '" style="color:#047857;border-color:#A7F3D0;background:#ECFDF5">📅 Déplacer</button>' +
         '<button class="rm" data-act="detail" data-id="' + b.id + '">✏️ Modifier</button></div>';
     }
   });
@@ -5773,6 +5803,26 @@ function renderModals() {
       "</div></div>";
   }
 
+  var mvB = ui.moveId ? findBk(ui.moveId) : null;
+  if (mvB) {
+    var mvD = ui.moveDate || mvB.date, mvH = ui.moveHeure || mvB.heure || "10:00";
+    var autres = (DB.bookings || []).filter(function (x) { return x.date === mvD && x.id !== mvB.id && x.statut !== "annule"; })
+      .sort(function (a, b) { return toMin(a.heure) - toMin(b.heure); });
+    var hOpts = "";
+    for (var mm = 7 * 60; mm <= 20 * 60; mm += 30) { var hh = fromMin(mm); hOpts += '<option value="' + hh + '"' + (hh === mvH ? " selected" : "") + ">" + hh + "</option>"; }
+    if (hOpts.indexOf('value="' + mvH + '"') === -1) hOpts = '<option value="' + esc(mvH) + '" selected>' + esc(mvH) + "</option>" + hOpts;
+    h += '<div class="overlay" id="ov-move"><div class="sheet">' +
+      '<div class="sheet-head"><h2>📅 Déplacer · ' + esc(mvB.client || "RDV") + '</h2><button class="x" data-act="mv-close">×</button></div>' +
+      '<p class="hint">Actuellement : <b>' + esc(humanDate(mvB.date)) + " à " + esc(mvB.heure || "") + "</b> · " + euro(mvB.total || 0) + "</p>" +
+      '<div class="two"><div class="fld"><label>Nouveau jour</label><input type="date" id="mv-date" value="' + esc(mvD) + '"></div>' +
+      '<div class="fld small"><label>Heure</label><select id="mv-heure">' + hOpts + "</select></div></div>" +
+      (autres.length ? '<p class="note" style="margin:-4px 0 10px">Déjà ce jour-là : ' + autres.map(function (x) { return "<b>" + esc(x.heure) + "</b> " + esc(x.client || "") + (x.repassage ? " (repassage)" : ""); }).join(" · ") + "</p>"
+        : '<p class="note" style="margin:-4px 0 10px">🟢 Aucun autre RDV ce jour-là.</p>') +
+      '<button class="btn-main" style="background:#059669" data-act="mv-ok" data-id="' + mvB.id + '">✅ Déplacer et enregistrer</button>' +
+      '<p class="note" style="text-align:center;margin-top:8px">Enregistré tout de suite sur tous tes appareils · noté dans l’historique.</p>' +
+      "</div></div>";
+  }
+
   var bk = ui.detailId ? findBk(ui.detailId) : null;
   if (bk) {
     h += '<div class="overlay" id="ov-detail"><div class="sheet">' +
@@ -5819,6 +5869,7 @@ function renderModals() {
     if (bk.statut !== "termine") h += '<button class="b-done" data-act="mark-done" data-id="' + bk.id + '">✓ Marquer terminé</button>';
     else h += '<button class="b-open" data-act="mark-open" data-id="' + bk.id + '">Rouvrir</button>';
     h += '<button class="b-cancel" data-act="cancel" data-id="' + bk.id + '">Annuler le RDV</button></div>';
+    if (bk.statut !== "annule") h += '<button class="btn-main" style="margin:0 0 10px;padding:12px;background:#059669;box-shadow:none" data-act="mv-open" data-id="' + bk.id + '">📅 Déplacer à un autre jour</button>';
     var jlBk = (DB.journal || []).filter(function (e) { return e.bkId === bk.id; });
     if (jlBk.length) h += '<div class="mini-analyse" style="margin:0 0 12px"><p class="t">🕘 Historique de ce RDV</p>' + jlBk.slice(0, 12).map(journalLigne).join("") + "</div>";
     if (!bk.repassage) h += '<button class="btn-main" style="margin:0 0 10px;padding:12px;background:#F08A00;box-shadow:none" data-act="bk-repassage" data-id="' + bk.id + '">🔁 Programmer un repassage</button>';
@@ -6456,6 +6507,32 @@ document.addEventListener("click", function (e) {
     case "dem-open": ui.demId = el.getAttribute("data-id"); ui.demForm = null; renderModals(); break;
     case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
     case "jl-plus": ui.jlN = (ui.jlN || 40) + 100; renderMain(); break;
+    case "mv-open": ui.moveId = el.getAttribute("data-id"); ui.moveDate = null; ui.moveHeure = null; ui.detailId = null; renderModals(); break;
+    case "mv-close": ui.moveId = null; renderModals(); break;
+    case "mv-ok": {
+      /* 15/12/2026 : déplacer en un geste, et S'ASSURER que c'est enregistré dans le cloud */
+      var bM = findBk(el.getAttribute("data-id")); if (!bM) break;
+      var nD = (document.getElementById("mv-date") || {}).value || bM.date, nH = (document.getElementById("mv-heure") || {}).value || bM.heure;
+      if (!nD) break;
+      var avantM = humanDate(bM.date) + " " + (bM.heure || "");
+      bM.date = nD; bM.heure = nH;
+      delete bM.noAuto;
+      if (bM.statut === "termine" && nD >= todayStr()) { bM.statut = "confirme"; delete bM.autoTermine; }
+      if (bM.statut === "annule") bM.statut = "confirme";
+      refreshIncomplet(bM);
+      ui.moveId = null;
+      save(); siteSync(); renderAll();
+      var cM = getSb();
+      if (cM && session && bM.demId != null) cM.from("sc_demandes").update({ jour: nD, heure: nH }).eq("id", bM.demId).then(function () {}, function () {});
+      toast("ok", ["📅 " + (bM.client || "RDV") + " : " + avantM + " → " + humanDate(nD) + " " + nH, "⏳ Enregistrement…"]);
+      try { clearTimeout(pushTimer); } catch (e) {}
+      (session ? pushCloud() : Promise.resolve()).then(function () {
+        if (!session) toast("ok", ["📅 Déplacé (cet appareil n’est pas connecté au cloud)."]);
+        else if (syncDirty()) toast("err", ["⚠️ Déplacé ici, mais pas encore envoyé (réseau ?).", "Garde l’app ouverte quelques secondes ou touche 🔄 Actualiser."]);
+        else toast("ok", ["✅ " + (bM.client || "RDV") + " déplacé au " + humanDate(nD) + " à " + nH, "☁️ Enregistré sur tous tes appareils."]);
+      });
+      break;
+    }
     case "jl-remettre": {
       var eJ = (DB.journal || []).filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
       if (!eJ || !eJ.copie) break;
@@ -7590,6 +7667,19 @@ document.addEventListener("paste", function (e) {
 
 document.addEventListener("visibilitychange", function () {
   if (document.visibilityState === "visible" && session) pullCloud();
+  /* 15/12/2026 : l'app part en arrière-plan (écran verrouillé, autre app) → on envoie TOUT DE SUITE
+     ce qui n'est pas encore parti, au lieu d'attendre (sinon une modif pouvait rester sur le téléphone). */
+  if (document.visibilityState === "hidden" && session && syncDirty()) { try { clearTimeout(pushTimer); } catch (e) {} pushCloud(); }
+});
+window.addEventListener("pagehide", function () { if (session && syncDirty()) pushCloud(); });
+/* feuille « Déplacer » : en changeant de jour, on voit tout de suite qui est déjà prévu ce jour-là */
+document.addEventListener("change", function (e) {
+  if (!e.target || !ui.moveId) return;
+  if (e.target.id === "mv-date" || e.target.id === "mv-heure") {
+    ui.moveDate = (document.getElementById("mv-date") || {}).value || ui.moveDate;
+    ui.moveHeure = (document.getElementById("mv-heure") || {}).value || ui.moveHeure;
+    if (e.target.id === "mv-date") renderModals();
+  }
 });
 /* retour du réseau : on renvoie ce qui a été fait hors ligne */
 window.addEventListener("online", function () { if (session) pullCloud(); });
@@ -7718,7 +7808,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-14b";
+var APP_BUILD = "2026-12-15a";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
@@ -7765,7 +7855,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("mess
 window.addEventListener("pageshow", function (e) { if (e.persisted && ui.space === "portal") renderAll(); });
 </script>
 <script src="finance.js?v=20260926"></script>
-<script src="business.js?v=20261110b"></script>
+<script src="business.js?v=20261215a"></script>
 <script src="admin.js?v=20261110d"></script>
 <script src="messagerie.js?v=20261105"></script>
 <script src="origine-google-ads.js?v=20260926"></script>
