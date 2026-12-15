@@ -992,7 +992,14 @@
   });
 
   setTimeout(function () { try { if (autoTerminer()) renderAll(); } catch (e) {} }, 1500);
-  setInterval(function () { try { if (autoTerminer()) renderAll(); } catch (e) {} }, 300000);
+  /* 15/12/2026 : on relit TOUJOURS le cloud avant de marquer des RDV « terminés » : un appareil resté
+     ouvert avec une vieille copie (ex. RDV pas encore déplacé) ne doit plus rien écraser. */
+  setInterval(function () {
+    try {
+      var p = (typeof pullCloud === "function" && typeof session !== "undefined" && session) ? pullCloud() : Promise.resolve(true);
+      p.then(function (ok) { try { if (ok !== false && autoTerminer()) renderAll(); } catch (e) {} });
+    } catch (e) {}
+  }, 300000);
 
   window.SCB = {
     renderClients: renderClients, renderAPayer: renderAPayer, bkPanel: bkPanel, bkTags: bkTags,
