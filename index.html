@@ -589,6 +589,13 @@ body.mv .chatfab{box-shadow:0 10px 26px rgba(124,58,237,.4)}
 .veille .vbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .veille .vbtn.vcopie{background:#EEF4F9;color:#0F3B57}
 .veille .vbtn.mail{background:#0A7DB8;color:#fff}
+.vebtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1.5px solid #BFE3F7;background:#fff;color:var(--encre);font-size:14px;font-weight:700;text-align:left}
+.vebtn{white-space:nowrap}
+.vebtn.now{border-color:#FCD9A8;background:#FFFBF2}
+.vebtn.now b{background:#FEF3C7;color:#B45309}
+.vebtn b{margin-left:auto;min-width:24px;height:24px;border-radius:999px;background:#E0F2FE;color:#0A7DB8;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+.vebtn i{font-style:normal;font-size:18px;color:#5B7387}
+.veille .vh .vex{background:none;border:0;color:#0A7DB8;font-size:13px;font-weight:700;padding:0}
 .veille .vok{font-size:13px;color:#047857;font-weight:700;padding:4px 0 8px}
 .demgo span{flex:1}
 .demgo b{font-size:13px;font-weight:700;color:#5B7387}
@@ -5013,7 +5020,10 @@ function veilleHtml() {
      Chaque client garde son bouton WhatsApp (vrai lien, toujours cliquable) + Copier. */
   var L = veilleListe(); if (!L.length) return "";
   var hNow = new Date().getHours();
-  var h = '<section class="veille"><div class="vh"><b>📲 Confirmations pour demain</b><span>' + L.length + " client" + (L.length > 1 ? "s" : "") + "</span></div>" +
+  /* 15/12/2026 : petit bouton discret ; la liste s'ouvre seulement quand on le touche */
+  if (!ui.veOpen) return '<button class="vebtn' + (hNow >= 15 ? " now" : "") + '" data-act="ve-toggle">📲 Confirmations pour demain' +
+    "<b>" + (hNow >= 15 ? "⏰ " : "") + L.length + "</b><i>›</i></button>";
+  var h = '<section class="veille"><div class="vh"><b>📲 Confirmations pour demain</b><button class="vex" data-act="ve-toggle">Fermer ✕</button></div>' +
     '<p style="margin:0 0 6px;font-size:12.5px;color:' + (hNow >= 15 ? "#B45309" : "#5B7387") + '">' + (hNow >= 15 ? "⏰ C’est le moment : envoie-les, ils auront le temps de prévoir le paiement." : "À envoyer aujourd’hui, idéalement vers 15 h.") + "</p>";
   L.forEach(function (b) {
     var tel = telWa(b.telephone), ml = tel ? "" : veilleMail(b), m = msgVeille(b);
@@ -6702,6 +6712,7 @@ document.addEventListener("click", function (e) {
     case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
     case "jl-plus": ui.jlN = (ui.jlN || 40) + 100; renderMain(); break;
     case "an-toggle": ui.anOpen = !ui.anOpen; renderMain(); break;
+    case "ve-toggle": ui.veOpen = !ui.veOpen; renderMain(); break;
     case "an-retirer": {
       var bA = findBk(el.getAttribute("data-id")); if (!bA) break;
       if (!confirm("Retirer l’annulation de " + (bA.client || "ce client") + " (" + humanDate(bA.date) + ") de la liste ?\n\nElle part dans la corbeille (récupérable 30 jours).")) break;
@@ -8029,7 +8040,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-15e";
+var APP_BUILD = "2026-12-15f";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
