@@ -62,6 +62,26 @@ body.probas{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .o-site{background:#E2F3FB;color:#0E6A9A}.o-mail{background:#E6EEFB;color:#1F4FA3}.o-wa{background:#E3F6EA;color:#136C3A}.o-app{background:#EFEAFB;color:#5B3BA8}
 .jrow2{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bordure);padding:10px 2px;font-size:13px}
 .jrow2[hidden]{display:none}
+.jour1{margin:0 0 12px;padding:14px 14px 8px;border-radius:16px;background:#fff;border:1.5px solid #A7F3D0}
+.jour1 .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.jour1 .vh b{font-size:15px;font-weight:800}
+.jour1 .vh span{font-size:12.5px;font-weight:700;color:#047857;white-space:nowrap}
+.j1row{padding:10px 0;border-top:1px solid var(--bordure)}
+.j1row.rp{background:#FFF8EE}
+.j1row.fini .j1t b{color:var(--gris);text-decoration:line-through}
+.j1t{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit}
+.j1t b{display:block;font-size:14.5px;font-weight:800;color:var(--nuit)}
+.j1t small{display:block;font-size:12.5px;color:#4F6372;margin-top:2px}
+.j1a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.j1a a,.j1a button{flex:1 1 auto;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:1px solid var(--bordure);background:#fff;font-size:13px;font-weight:800;color:var(--nuit);text-decoration:none}
+.j1a button[data-act="mark-done"]{background:#059669;border-color:#059669;color:#fff}
+.j1a.fin button.on{background:#ECFDF5;border-color:#059669;color:#047857}
+.j1a .ok{font-size:13px;font-weight:800;color:#047857}
+.relrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bordure)}
+.relrow div{flex:1;min-width:0}
+.relrow b{display:block;font-size:14px}
+.relrow small{display:block;font-size:12px;color:var(--gris)}
+.relrow .vbtn{flex:none;min-height:38px;padding:8px 14px;border-radius:999px;background:#25D366;color:#06361C;font-size:13px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
 .jlrow{border-top:1px solid var(--bordure);padding:8px 2px;font-size:13px;line-height:1.4}
 .jlrow .j1{display:block;font-size:11.5px;color:var(--gris)}
 .jlrow small{color:var(--gris)}
@@ -2711,6 +2731,7 @@ function renderDemandes() {
       '<span class="dl">👉 À valider — vérifie la faisabilité et les frais de déplacement</span></button>';
   });
 
+  h += relancesHtml();
   h += journalHtml();
   h += actionsHtml();
   h += '<div class="disclaim">Un créneau réservé sur le site est <b>bloqué immédiatement</b> pour que personne d’autre ne le prenne, mais le client sait qu’il attend ta confirmation. Si tu refuses, le créneau se rouvre automatiquement sur ton site.</div>';
@@ -4991,6 +5012,71 @@ function veilleHtml() {
   return h + "</section>";
 }
 
+/* 15/12/2026 : sur le terrain, en un coup d'œil — les clients d'aujourd'hui dans l'ordre, avec
+   Appeler · Itinéraire · « J'arrive » (WhatsApp) · Terminé, puis Cash/Carte et avis Google une fois fini. */
+function telWaBk(b) { return String((b && b.telephone) || "").replace(/[^0-9+]/g, "").replace(/^\+/, "").replace(/^00/, "").replace(/^0/, "32"); }
+function prenomBk(b) { var p = String((b && b.client) || "").trim().split(/\s+/)[0] || ""; return /^[A-Za-zÀ-ÖØ-öø-ÿ'’-]{2,}$/.test(p) && !/^(client|cliente|À)$/i.test(p) ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : ""; }
+function journeeHtml() {
+  var td = todayStr();
+  var L = DB.bookings.filter(function (b) { return b.date === td && b.statut !== "annule"; }).sort(function (a, b) { return toMin(a.heure) - toMin(b.heure); });
+  if (!L.length) return "";
+  var faits = L.filter(function (b) { return b.statut === "termine"; }).length;
+  var h = '<section class="jour1"><div class="vh"><b>🚐 Ta journée</b><span>' + faits + "/" + L.length + " fait" + (faits > 1 ? "s" : "") + " · " + euro(L.reduce(function (s, b) { return s + (b.total || 0); }, 0)) + "</span></div>";
+  L.forEach(function (b) {
+    var fini = b.statut === "termine", tel = telWaBk(b), fin = fromMin(Math.min(toMin(b.heure) + (b.durationMin || 120), 1439));
+    h += '<div class="j1row' + (fini ? " fini" : "") + (b.repassage ? " rp" : "") + '">' +
+      '<button class="j1t" data-act="detail" data-id="' + esc(b.id) + '"><b>' + esc(b.heure || "") + "–" + fin + " · " + esc(b.client || "Client") + "</b>" +
+      "<small>" + (b.repassage ? "🔁 Repassage · " : "") + esc((b.prestations || []).map(function (p) { return p.nom; }).join(" + ") || "Intervention") + " · " + euro(b.total || 0) + (b.adresse ? " · 📍 " + esc(b.adresse) : "") + "</small></button>";
+    if (!fini) {
+      h += '<div class="j1a">' +
+        (b.telephone ? '<a href="tel:' + esc(String(b.telephone).replace(/\s/g, "")) + '">📞 Appeler</a>' : "") +
+        (b.adresse ? '<a href="https://waze.com/ul?q=' + encodeURIComponent(b.adresse) + '&navigate=yes" target="_blank" rel="noopener">🧭 Itinéraire</a>' : "") +
+        (tel ? '<a href="https://wa.me/' + tel + "?text=" + encodeURIComponent("Bonjour" + (prenomBk(b) ? " " + prenomBk(b) : "") + " 👋 C'est StayClean, je suis en route : j'arrive chez vous dans environ 15 minutes. À tout de suite !") + '" target="_blank" rel="noopener">💬 J’arrive</a>' : "") +
+        '<button data-act="mark-done" data-id="' + esc(b.id) + '">✓ Terminé</button></div>';
+    } else {
+      var paye = b.pay && b.pay.statut === "paye";
+      h += '<div class="j1a fin">' +
+        (b.repassage ? '<span class="ok">✓ Repassage fait</span>' :
+          '<button class="' + (bkModePaie(b) === "cash" ? "on" : "") + '" data-act="bk-paie" data-id="' + esc(b.id) + '" data-v="cash">💶 Cash</button>' +
+          '<button class="' + (bkModePaie(b) === "carte" ? "on" : "") + '" data-act="bk-paie" data-id="' + esc(b.id) + '" data-v="carte">💳 Carte</button>') +
+        (DB.settings.reviewLink && b.telephone && !b.repassage ? '<button data-act="ask-review" data-id="' + esc(b.id) + '">⭐ Avis Google' + (b.avisDemande ? " (déjà demandé)" : "") + "</button>" : "") +
+        "</div>";
+    }
+    h += "</div>";
+  });
+  return h + "</section>";
+}
+
+/* 15/12/2026 : anciens clients à relancer (dernier nettoyage il y a 9 à 14 mois, rien depuis) */
+function clientsARelancer() {
+  var td = todayStr(), deb = addDaysStr(td, -14 * 30), fin = addDaysStr(td, -9 * 30), parCle = {};
+  (DB.bookings || []).forEach(function (b) {
+    if (!b || b.statut === "annule" || !b.date || b.repassage) return;
+    var k = String(b.telephone || "").replace(/\D/g, "").slice(-8) || String(b.client || "").trim().toLowerCase();
+    if (!k || k === "à compléter") return;
+    if (!parCle[k] || b.date > parCle[k].date) parCle[k] = b;
+  });
+  return Object.keys(parCle).map(function (k) { return parCle[k]; })
+    .filter(function (b) { return b.statut === "termine" && b.date >= deb && b.date <= fin && b.telephone && (b.total || 0) > 0; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+function relancesHtml() {
+  var L = clientsARelancer();
+  if (!L.length) return "";
+  var h = '<section class="card tsec" style="margin-top:18px"><p class="k">🔔 Anciens clients à relancer <span class="cnt">' + L.length + "</span></p>" +
+    '<p class="note" style="margin:0 0 6px">Nettoyés il y a 9 à 14 mois, sans RDV depuis. Un petit message, et ils reviennent souvent.</p>';
+  L.slice(0, ui.relN || 12).forEach(function (b) {
+    var p = prenomBk(b), quoi = ((b.prestations || [])[0] || {}).nom || "votre canapé";
+    var msg = "Bonjour" + (p ? " " + p : "") + " 👋 C'est StayClean ! Il y a environ un an, on a nettoyé chez vous (" + quoi.replace(/\s*—.*$/, "").toLowerCase() + "). " +
+      "Un petit rafraîchissement pour garder tout propre et sain ? Vous pouvez choisir votre créneau directement ici 📅 https://stayclean.be/reservation/ " +
+      "Belle journée !\nStayClean";
+    h += '<div class="relrow"><div><b>' + esc(b.client || "Client") + "</b><small>Dernier nettoyage : " + esc(humanDate(b.date)) + " · " + euro(b.total || 0) + (b.relanceLe ? " · relancé le " + esc(humanDate(b.relanceLe)) : "") + "</small></div>" +
+      '<a class="vbtn" href="https://wa.me/' + telWaBk(b) + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-act="rel-note" data-id="' + esc(b.id) + '">WhatsApp</a></div>';
+  });
+  if (L.length > (ui.relN || 12)) h += '<button class="linkline" data-act="rel-plus">Voir les ' + (L.length - (ui.relN || 12)) + " autres ↓</button>";
+  return h + "</section>";
+}
+
 function renderPlanning() {
   var st = computeStats();
   var isPro = ui.space === "pro";
@@ -5005,6 +5091,7 @@ function renderPlanning() {
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>' +
       "<span>Demandes</span><b>" + (nDemP ? nDemP + " à traiter" : "aucune en attente") + "</b><i>›</i></button>";
     h += orphelinesHtml();
+    h += journeeHtml();
     h += veilleHtml();
     if (window.SCB && SCB.stripHtml) h += SCB.stripHtml();
     /* blocages : pastilles discrètes — la gestion complète est dans « Bloquer » */
@@ -5900,7 +5987,7 @@ function renderModals() {
       (bk.repassage ? '<p class="rem" style="background:#FFF4E5;color:#9A4A00">🔁 Repassage (gratuit)' + (bk.repassageDe && findBk(bk.repassageDe) ? " — suite au nettoyage du " + humanDate(findBk(bk.repassageDe).date) : "") + "</p>"
         : '<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:var(--gris)">Paiement</p><div class="paieseg">' +
           [["cash", "💶 Cash"], ["carte", "💳 Carte"], ["facture", "🧾 Facture"]].map(function (o) { return '<button class="' + (bkModePaie(bk) === o[0] ? "on" : "") + '" data-act="bk-paie" data-id="' + bk.id + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>") +
-      (bk.remarques ? '<p class="rem">' + esc(bk.remarques) + "</p>" : "");
+      (bk.remarques && String(bk.remarques).replace(/\[Google Ads[^\]]*\]/g, "").replace(/gclid=\S+/g, "").trim() ? '<p class="rem">' + esc(String(bk.remarques).replace(/\[Google Ads[^\]]*\]/g, "📣 venu de Google Ads").replace(/gclid=\S+/g, "").trim()) + "</p>" : "");
     var acts = "";
     if (bk.telephone) acts += '<a href="tel:' + esc(bk.telephone.replace(/\s/g, "")) + '">Appeler</a>';
     if (bk.adresse) acts += '<a href="https://waze.com/ul?q=' + encodeURIComponent(bk.adresse) + '&navigate=yes" target="_blank" rel="noreferrer">Itinéraire</a>';
@@ -6573,6 +6660,8 @@ document.addEventListener("click", function (e) {
     case "dem-open": ui.demId = el.getAttribute("data-id"); ui.demForm = null; renderModals(); break;
     case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
     case "jl-plus": ui.jlN = (ui.jlN || 40) + 100; renderMain(); break;
+    case "rel-plus": ui.relN = (ui.relN || 12) + 30; renderMain(); break;
+    case "rel-note": { var bRl = findBk(el.getAttribute("data-id")); if (bRl) { bRl.relanceLe = todayStr(); save(); setTimeout(renderMain, 600); } break; }
     case "mv-open": ui.moveId = el.getAttribute("data-id"); ui.moveDate = null; ui.moveHeure = null; ui.detailId = null; renderModals(); break;
     case "mv-close": ui.moveId = null; renderModals(); break;
     case "mv-ok": {
@@ -7062,7 +7151,7 @@ document.addEventListener("click", function (e) {
     }
     case "close-detail": ui.detailId = null; ui.dImgs = []; renderAll(); break;
     case "d-complete": handleCompleteDetail(); break;
-    case "mark-done": { var b1 = findBk(el.getAttribute("data-id")); if (b1) { b1.statut = "termine"; if (window.SCB && SCB.onTermine) SCB.onTermine(b1); save(); siteSync(); renderAll(); } break; }
+    case "mark-done": { var b1 = findBk(el.getAttribute("data-id")); if (b1) { b1.statut = "termine"; delete b1.autoTermine; if (window.SCB && SCB.onTermine) SCB.onTermine(b1); save(); siteSync(); renderAll(); if (!b1.repassage) toast("ok", [(b1.client || "RDV") + " terminé · " + euro(b1.total || 0), "Choisis 💶 Cash ou 💳 Carte, puis ⭐ l’avis Google."]); } break; }
     case "mark-open": { var b2 = findBk(el.getAttribute("data-id")); if (b2) { b2.statut = "confirme"; b2.noAuto = true; delete b2.autoTermine; save(); renderAll(); } break; }
     case "cancel": cancelBooking(el.getAttribute("data-id")); break;
     case "restore": restoreBooking(el.getAttribute("data-id")); break;
@@ -7875,7 +7964,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-15b";
+var APP_BUILD = "2026-12-15c";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
