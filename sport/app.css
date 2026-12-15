@@ -545,3 +545,8 @@ button.lvl{display:block;width:100%;text-align:left;margin-top:0}
 .stp1.w small{font-size:12.5px}
 @media (max-width:359px){.tl{padding-left:24px}.tl::before{left:8px}.tl1 .dot{left:-21px}.tl1.mini .dot{left:-19px}.tl1.goal .dot{left:-27px}.tl1 b{font-size:15px}.tl1 .ph,.tl1 .noph{width:50px;height:64px}.seg3.pv button{font-size:13.5px}.pht.big,.phts.two{width:70%}}
 .btn.pdfb{margin-top:10px;font-size:15px}
+.ban.cust{background:#EEF4FB;color:#23405A}
+.ban.cust .lnk{display:inline;margin-left:4px}
+.custp{margin:8px 0 12px;padding-left:18px;font-size:14px;line-height:1.4}
+.custp li{margin:3px 0}
+.custp li.z{list-style:none;margin:10px 0 2px -18px;font-weight:800;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#5E7284}

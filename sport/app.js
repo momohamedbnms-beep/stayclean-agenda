@@ -45,7 +45,7 @@ const params = new URLSearchParams(location.search);
 const AMI = params.has('ami');
 const AMI_NAME = (params.get('ami') || '').replace(/[^\p{L}\p{M} '-]/gu, '').slice(0, 30);
 const KEY = 'sp.state.v1';
-function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: {}, sore: {}, refused: { d: '', ids: [] }, tired: '', skip: {}, maxes: {}, day: {}, waist: {}, ck: {}, level: null, hist: {}, fun: {}, steps: {}, refs: {}, mod: {}, phUp: {}, phDel: {}, rowAt: {}, rowHash: {} }; }
+function emptyState() { return { v: 2, uid: null, profile: null, profileAt: 0, log: {}, loads: {}, best: {}, weights: {}, dirtyW: {}, dirtyDoc: false, active: null, prefs: {}, sore: {}, refused: { d: '', ids: [] }, tired: '', skip: {}, maxes: {}, day: {}, waist: {}, ck: {}, level: null, hist: {}, fun: {}, steps: {}, refs: {}, mod: {}, cust: {}, phUp: {}, phDel: {}, rowAt: {}, rowHash: {} }; }
 let S = emptyState();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(emptyState(), JSON.parse(raw)); } catch (e) { /* rien */ }
 if (!S.prefs) S.prefs = {};
@@ -135,14 +135,14 @@ function trimDoc(doc) { const h = {}; Object.keys(doc.hist || {}).forEach((k) =>
    « sport-x » : photos datées (steps), images objectif (refs), sports plaisir, réglages du coach · « sport-h-2026b » : tout l'historique des perfs, par semestre. */
 const semOf = (d) => d.slice(0, 4) + (+d.slice(5, 7) <= 6 ? 'a' : 'b');
 function xDocs() {
-  const o = { 'sport-x': { v: 1, steps: S.steps, refs: S.refs, fun: S.fun, mod: S.mod } };
+  const o = { 'sport-x': { v: 1, steps: S.steps, refs: S.refs, fun: S.fun, mod: S.mod, cust: S.cust || {} } };
   Object.keys(S.hist || {}).forEach((k) => histOf(k).forEach((x) => { const id = 'sport-h-' + semOf(x.d); const doc = o[id] || (o[id] = { v: 1, ex: {} }); (doc.ex[k] || (doc.ex[k] = { list: [], at: S.hist[k].at || 0 })).list.push(x); }));
   return o;
 }
 function xMerge(id, data) {
   if (!data || typeof data !== 'object') return;
   if (id === 'sport-x') {
-    S.steps = mergeMap(S.steps, data.steps); S.fun = mergeMap(S.fun, data.fun); S.mod = mergeMap(S.mod, data.mod);
+    S.steps = mergeMap(S.steps, data.steps); S.fun = mergeMap(S.fun, data.fun); S.mod = mergeMap(S.mod, data.mod); S.cust = mergeMap(S.cust || {}, data.cust);
     if (data.refs && (data.refs.at || 0) > ((S.refs || {}).at || 0)) S.refs = data.refs;
     migrateRefs();   // une image restée dans l'ancienne case « Départ » (autre appareil) devient une photo datée
   } else if (id.indexOf('sport-h-') === 0 && data.ex) S.hist = mergeHist(S.hist, data.ex);
@@ -264,7 +264,7 @@ function P() { return S.profile; }
 
 
 /* ===== Le programme v6 : semaine, jours passés, niveaux (moteur de la semaine : sport/semaine.js) ===== */
-const VER = 16;
+const VER = 17;
 function weekNo(date) { const p = P(); if (!p) return 1; return Math.max(1, Math.floor(diffDays(WK.monday(p.startDate), date || todayISO()) / 7) + 1); }
 function isRamadan(date) { const d = date || todayISO(); return !!D.ramadan && d >= D.ramadan[0] && d <= D.ramadan[1]; }
 function sess(id) { return D.sessions.find((s) => s.id === id); }
@@ -450,10 +450,38 @@ function shortBlocks(blocks) {
     return ++heavy <= 1 ? Object.assign({}, b, { ex: b.ex.slice(0, 1) }) : null;
   }).filter(Boolean);
 }
+/* ===== v8.2 · Une séance réglée à sa façon par le coach (ordre des exercices, exercices, séries), gardée pour toutes les fois suivantes.
+   S.cust[sid] = { blocks: [{ title, z, ex: [{ id, sets }], rest }], at } ; blocks: null = séance d'origine. L'échauffement, le HIIT, les sauts,
+   le tapis, la course et les étirements restent ceux du programme ; seuls les blocs d'exercices sont remplacés, toujours salle 1 puis salle 2. */
+let exCat = null;
+function catalog() {   // tous les exercices du programme, avec la salle où ils se font
+  if (exCat) return exCat; exCat = {};
+  D.sessions.forEach((s) => s.blocks.forEach((b) => { if (b.t === 'force') b.ex.forEach((e) => { if (!exCat[e.id] && !e.ref) exCat[e.id] = Object.assign({}, e, { z: b.z }); }); }));
+  return exCat;
+}
+function custOf(id) {
+  const c = (S.cust || {})[id]; if (!c || !Array.isArray(c.blocks) || !c.blocks.length) return null; const C = catalog(); const s = sess(id); let L = 0;
+  const mk = (cb, i) => {
+    const ex = cb.ex.filter((x) => C[x.id]).map((x) => Object.assign({}, C[x.id], { sets: Math.max(2, Math.min(8, +x.sets || C[x.id].sets)) })); if (!ex.length) return null;
+    const b = { t: 'force', title: cb.title || ex.map((e) => e.name).join(' + '), sub: '', ex, z: cb.z === 2 ? 2 : 1, id: id + ':c' + i, cust: true };
+    if (ex.length > 1) Object.assign(b, { sup: true, L: String.fromCharCode(65 + L++), rounds: Math.max.apply(null, ex.map((e) => e.sets)), rest: cb.rest || '60 s après les deux' });
+    else ex[0].rest = cb.rest || ex[0].rest;
+    return b;
+  };
+  const cb = c.blocks.map(mk).filter(Boolean); const z1 = cb.filter((b) => b.z === 1); const z2 = cb.filter((b) => b.z === 2);
+  const out = []; let put1 = false; let put2 = false; const rest = s.blocks.filter((b) => b.t !== 'force');
+  rest.forEach((b) => {
+    if (!put1 && (b.z === 2 || !(b.t === 'warm' || b.t === 'note'))) { out.push.apply(out, z1); put1 = true; }
+    if (!put2 && b.z === 2 && (b.t === 'note' || b.t === 'tapis' || b.t === 'run' || b.t === 'stretch')) { out.push.apply(out, z2); put2 = true; }
+    out.push(b);
+  });
+  if (!put1) out.push.apply(out, z1); if (!put2) out.push.apply(out, z2);
+  return out;
+}
 function plan(sids, date) {
   const ids = Array.isArray(sids) ? sids : String(sids).split(','); const d = date || todayISO(); const id = ids[0]; const s = sess(id);
   const test = isTestWeek(d); const light = isLight(d); const damp = dampFor(ids, d); const mod = modOf(d); const lite = mod === 'light'; let blocks = [];
-  s.blocks.forEach((b0) => {
+  (custOf(id) || s.blocks).forEach((b0) => {
     const b = Object.assign({}, b0, { sid: id });
     if (b.t === 'force') { b.ex = b0.ex.map((e, i) => Object.assign({}, e, goalOf(e, d, (damp === 'legs' && !!e.leg) || (damp === 'upper' && !e.leg) || lite), { tag: b0.sup ? b0.L + (i + 1) : '' })); if (b.sup) b.n = Math.max.apply(null, b.ex.map((e) => e.n)); }
     if (b.t === 'run') b.goal = runGoal(b.run, id, d);
@@ -720,7 +748,7 @@ function pdfSheet(sid, d) {
   sheet('📄 ' + s.short + ' en PDF', `<p class="hint">${esc(s.name)} · ${esc(longDate(d))}.<br>La séance type : séries, répétitions, repos, consignes et dessins. Ton ami comprend tout seul. Jamais tes charges, tes perfs ni ton poids.</p><div id="pdfz"><p class="hint">⏳ Préparation du PDF…</p></div>`);
   const W = weekOf(d); const DN0 = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
   const week = WK.tplOf(W.monday).slice(0, 6).map((id, i) => DN0[i] + ' : ' + sess(id).name + (id === 'B' ? ' (facultatif)' : '')).concat(['Dimanche : repos']);
-  window.SPPdf.session(s, { dayLabel: longDate(d), fileDay: (+d.slice(8)) + ' ' + MOISF[+d.slice(5, 7) - 1], week, ver: VER }).then((r) => {
+  window.SPPdf.session(Object.assign({}, s, { blocks: custOf(sid) || s.blocks }), { dayLabel: longDate(d), fileDay: (+d.slice(8)) + ' ' + MOISF[+d.slice(5, 7) - 1], week, ver: VER }).then((r) => {
     pdfOut = Object.assign({ sid, d }, r); const z = $('#pdfz'); if (!z) return;
     const can = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([r.blob], r.name, { type: 'application/pdf' })] })); } catch (e) { return false; } })();
     z.innerHTML = `<p class="hint">✅ Prêt : ${esc(r.name)} (${Math.max(1, Math.round(r.blob.size / 1024))} Ko)</p>${can ? btn('pri big', 'pdf-share', '📤 Envoyer (WhatsApp, Messages…)') : ''}${btn(can ? 'big' : 'pri big', 'pdf-dl', '⬇️ Télécharger le PDF')}`;
@@ -825,7 +853,7 @@ function coachSheet() {
   const ai = `<h3 class="sub">Ou écris-le avec tes mots</h3>
     ${key ? `<label class="fld"><textarea data-in="coach-q" rows="3" maxlength="300" placeholder="Ex. : j’ai mal dormi et j’ai une heure devant moi">${esc(coach.q)}</textarea></label>
       ${btn('big', 'c-ask', coach.busy ? '… le coach réfléchit' : '💬 Demander au coach')}
-      ${R ? `<div class="aians"><p>${esc(R.message)}</p>${R.action && R.action !== 'aucune' ? btn('pri big', 'c-apply', 'Appliquer : ' + esc(aiLabel(R))) : ''}</div>` : ''}
+      ${R ? `<div class="aians"><p>${esc(R.message)}</p>${R.blocks ? custPreview(R.blocks) : ''}${R.action && R.action !== 'aucune' ? btn('pri big', 'c-apply', 'Appliquer : ' + esc(aiLabel(R))) : ''}</div>` : ''}
       <p class="hint">Le coach IA ne voit que ton entraînement (séance du jour, semaine, dernières perfs). Jamais tes photos ni ton poids.</p>`
     : '<p class="hint">Pour un coach IA en texte libre, règle ta clé une fois dans l’agenda : Réglages → Analyse (IA). Les réponses ci-dessus marchent sans.</p>'}`;
   sheet('🧑‍🏫 Coach', (coach.view ? `<button class="lnk back" data-act="c-view" data-v="">‹ Retour</button>` : '') + body + (coach.view ? '' : ai));
@@ -839,8 +867,13 @@ function aiConf() {
   } catch (e) { /* rien */ }
   return null;
 }
-const AI_ACTS = { aucune: 'rien à changer', alleger: 'séance allégée', courte: 'séance courte de 45 min', reporter: 'reporter la séance', changer: 'changer de séance', arret: 'pas de séance aujourd’hui' };
-function aiLabel(R) { return R.action === 'changer' && R.sid && sess(R.sid) ? 'faire ' + sess(R.sid).short + ' aujourd’hui' : (AI_ACTS[R.action] || ''); }
+function custPreview(blocks) {   // ce que deviendra la séance, avant qu'il appuie sur « Appliquer »
+  const C = catalog(); let z = 0;
+  return '<ol class="custp">' + blocks.map((b) => { const h = b.z !== z ? `<li class="z">${b.z === 1 ? 'Salle poids du corps' : 'Salle machines'}</li>` : ''; z = b.z;
+    return h + `<li><b>${esc(b.title || (b.ex.length > 1 ? 'Superset' : 'Exercice'))}</b> · ${b.ex.map((x) => esc(C[x.id].name) + ' ' + (x.sets || C[x.id].sets) + ' séries').join(' + ')}</li>`; }).join('') + '</ol>';
+}
+const AI_ACTS = { modifier: 'régler la séance comme ça', original: 'revenir à la séance d’origine', aucune: 'rien à changer', alleger: 'séance allégée', courte: 'séance courte de 45 min', reporter: 'reporter la séance', changer: 'changer de séance', arret: 'pas de séance aujourd’hui' };
+function aiLabel(R) { if ((R.action === 'modifier' || R.action === 'original') && R.sid) return (R.action === 'modifier' ? 'régler ' : 'remettre d’origine ') + sess(R.sid).short + ' (toutes les fois suivantes)'; return R.action === 'changer' && R.sid && sess(R.sid) ? 'faire ' + sess(R.sid).short + ' aujourd’hui' : (AI_ACTS[R.action] || ''); }
 function aiPrompt(q) {
   const t = todayISO(); const W = weekOf(t); const T = W.today; const open = ['plan', 'catch', 'bonus'].includes(T.kind); const sid = open ? T.sids[0] : '';
   const opts = open ? WK.options(wo({ day: t })).filter((o) => !o.again && o.sid !== 'R').map((o) => o.sid + ' = ' + sess(o.sid).name) : [];
@@ -850,7 +883,13 @@ function aiPrompt(q) {
     + 'Tu ne donnes JAMAIS de chiffre sur la nourriture, les calories, le poids ou le corps, et tu ne commentes pas son alimentation. On ne baisse jamais les charges : on enlève une série ou on raccourcit.\n'
     + 'CONTEXTE : séance prévue aujourd’hui : ' + (sid ? sess(sid).name : 'aucune') + '. Séances faites cette semaine : ' + W.count + '/5. Séances encore possibles aujourd’hui à la place : ' + (opts.join(' ; ') || 'aucune') + '. Dernières perfs : ' + (perfs.join(' ; ') || 'aucune encore') + '.\n'
     + 'Tu choisis UNE action parmi : "aucune" (la séance reste telle quelle), "alleger" (une série en moins partout, charges gardées), "courte" (45 minutes : les supersets et un exercice lourd), "reporter" (la séance se recase dans la semaine), "changer" (une autre séance de la liste : donne son code dans "sid"), "arret" (pas de séance, repos).\n'
-    + 'Réponds UNIQUEMENT avec ce JSON : {"message":"…","action":"…","sid":""}\n'
+    + 'Tu peux aussi RÉGLER UNE SÉANCE À SA FAÇON, de façon durable (ordre des exercices, regrouper ou séparer, changer un exercice, nombre de séries) : action "modifier", "sid" = la séance, et "blocs" = la nouvelle liste COMPLÈTE de ses blocs d’exercices, dans l’ordre. '
+    + 'Chaque bloc : {"titre":"…","salle":1 ou 2,"exos":[{"id":"…","series":3}],"repos":"60 s"} ; 1 exercice = exercice seul, 2 ou 3 = superset enchaîné. Tous les blocs salle 1 viennent avant les blocs salle 2 (une seule fois dans chaque salle). '
+    + 'Utilise SEULEMENT les codes du catalogue. Garde les exercices clés de la séance (tractions, dips, pompes, développé couché, tirage vertical, presse) sauf s’il demande de les retirer. Garde la surcharge progressive : ne baisse jamais les charges. '
+    + 'L’échauffement, les sauts, le HIIT, le tapis, la course et les étirements restent à leur place automatiquement. Pour revenir à la séance du programme : action "original" et "sid". Tu ne refuses jamais un réglage de séance qu’il demande, sauf s’il est dangereux.\n'
+    + 'SÉANCES ACTUELLES (blocs dans l’ordre, salle : codes) : ' + D.sessions.filter((x) => x.id !== 'R').map((x) => x.id + ' ' + x.short + ' = ' + plan([x.id], t).blocks.filter((b) => b.t === 'force').map((b) => 'S' + b.z + ':' + b.ex.map((e) => e.id + '×' + e.sets).join('+')).join(' | ')).join(' ; ') + '.\n'
+    + 'CATALOGUE (code = exercice, salle) : ' + Object.values(catalog()).map((e) => e.id + '=' + e.name + ' (' + e.z + ')').join(' ; ') + '.\n'
+    + 'Réponds UNIQUEMENT avec ce JSON : {"message":"…","action":"…","sid":"","blocs":[]}\n'
     + 'SON MESSAGE : « ' + q.replace(/[«»]/g, '"').slice(0, 300) + ' »';
 }
 function aiParse(txt) {   // on ne garde que ce qu'on attend ; tout le reste est ignoré
@@ -858,7 +897,17 @@ function aiParse(txt) {   // on ne garde que ce qu'on attend ; tout le reste est
   if (!o || typeof o.message !== 'string') return null;
   let msg = o.message.replace(/\s+/g, ' ').trim().slice(0, 400); const action = AI_ACTS[o.action] ? o.action : 'aucune'; const sid = typeof o.sid === 'string' && sess(o.sid) && o.sid !== 'R' ? o.sid : '';
   if (/calori|kcal|régime|jeûn|manger moins|kilos? (à|a) perdre|perdre du poids|perte de poids/i.test(msg)) msg = 'Je m’occupe de ton entraînement. Voilà ce que je te propose pour aujourd’hui.';   // jamais de conseil sur la nourriture ou le poids
-  return { message: msg, action: action === 'changer' && !sid ? 'aucune' : action, sid };
+  let blocks = null;
+  if (action === 'modifier' && sid && Array.isArray(o.blocs)) {   // on ne garde que des blocs valides : codes connus, 1 à 3 exercices, 2 à 8 séries, salle 1 avant salle 2
+    const C = catalog();
+    blocks = o.blocs.slice(0, 10).map((b) => ({ title: String((b && b.titre) || '').replace(/[<>]/g, '').slice(0, 50), z: +(b && b.salle) === 2 ? 2 : 1, rest: String((b && b.repos) || '').replace(/[<>]/g, '').slice(0, 30),
+      ex: (Array.isArray(b && b.exos) ? b.exos : []).slice(0, 3).map((x) => ({ id: String((x && x.id) || x || ''), sets: Math.max(2, Math.min(8, Math.round(+(x && x.series)) || 0)) || 0 })).filter((x) => C[x.id]) }))
+      .filter((b) => b.ex.length);
+    blocks.sort((a, b) => a.z - b.z);
+    if (!blocks.length || blocks.reduce((n, b) => n + b.ex.length, 0) > 14) blocks = null;
+  }
+  const act = (action === 'changer' || action === 'original') && !sid ? 'aucune' : (action === 'modifier' && !blocks ? 'aucune' : action);
+  return { message: msg, action: act, sid, blocks };
 }
 function aiCall(prompt) {
   const c = aiConf(); if (!c) return Promise.reject(new Error('clé'));
@@ -878,6 +927,11 @@ function coachAsk() {
 }
 function coachApply(R) {
   const t = todayISO(); let msg = '';
+  if ((R.action === 'modifier' && R.blocks) || R.action === 'original') {   // réglage durable d'une séance : possible n'importe quel jour
+    S.cust = S.cust || {}; S.cust[R.sid] = { blocks: R.action === 'modifier' ? R.blocks : null, at: Date.now() };
+    msg = R.action === 'modifier' ? '✏️ ' + sess(R.sid).short + ' réglée à ta façon, pour toutes les fois suivantes.' : '↺ ' + sess(R.sid).short + ' : retour à la séance du programme.';
+    coach.ai = null; coach.q = ''; coach.view = ''; closeSheet(); changed(true); toast(msg); return;
+  }
   if (!['plan', 'catch', 'bonus'].includes(dayOf(t).D.kind)) { coach.ai = null; closeSheet(); return; }   // rien à adapter : la séance du jour est déjà faite, ou c'est un repos
   if (R.action === 'alleger') { setMod('light'); msg = '🪶 Séance allégée : charges gardées, une série en moins.'; }
   else if (R.action === 'courte') { setMod('short'); msg = '⏱ Séance courte : 45 minutes, l’essentiel.'; }
@@ -1462,8 +1516,9 @@ function blockHtml(b, A, pl, ro) {
   }
   return '';
 }
+function custBan(pl) { const id = pl.ids[0]; return custOf(id) ? `<p class="ban cust">✏️ Séance réglée à ta façon par le coach. ${btn('lnk', 'cust-reset', '↺ Revenir à la séance d’origine', ` data-sid="${id}"`)}</p>` : ''; }
 function sessionHtml(pl, A, ro) {
-  let h = ''; let z = 0; const s = pl.s;
+  let h = custBan(pl); let z = 0; const s = pl.s;
   if (pl.test && !ro && pl.tests.length) h += blk('🧪', 'Test de niveau', 'Volume réduit cette semaine. Après l’échauffement, donne ton maximum et note-le :', pl.tests.map((k) => `<label class="kgin">${esc(CRIT[k][0])} (${esc(CRIT[k][1])})<input data-in="test" data-x="${k}" inputmode="decimal" value="${esc(A.test[k] != null ? A.test[k] : '')}"></label>`).join(''), 'test');
   pl.blocks.forEach((b) => {
     if (b.z && b.z !== z) { z = b.z; h += `<div class="zone z${z}"><span>${z}</span><div><b>${z === 1 ? 'Salle poids du corps' : esc(s.z2 || 'Salle machines')}</b><small>${z === 1 ? 'Tu fais tout ce bloc ici, puis tu changes de salle une seule fois.' : 'Tu finis ici : plus aucun aller-retour.'}</small></div></div>`; }
@@ -1599,6 +1654,7 @@ document.addEventListener('click', (ev) => {
     case 'c-out': { const sid = b.dataset.sid; S.ck[t] = { st: 'swap', sid, at: Date.now() }; setMod('out'); coach.view = ''; closeSheet(); changed(true); toast('🌳 Aujourd’hui : ' + sess(sid).short + ', dehors.'); break; }
     case 'c-ask': coachAsk(); break;
     case 'c-apply': if (coach.ai) coachApply(coach.ai); break;
+    case 'cust-reset': { const id = b.dataset.sid; if (!confirm('Revenir à la séance ' + sess(id).short + ' du programme ?')) return; S.cust[id] = { blocks: null, at: Date.now() }; changed(true); toast('↺ ' + sess(id).short + ' : séance du programme.'); if (Player.on) closePlayer(); break; }
     /* assiette (inchangée) */
     case 'prot': { const d = Object.assign({ prot: 0, cre: false }, S.day[t]); d.prot = Math.max(0, d.prot + (+b.dataset.g)); S.day[t] = d; saveLocal(); renderFood(); break; }
     case 'cre': { const d = Object.assign({ prot: 0, cre: false }, S.day[t]); d.cre = !d.cre; S.day[t] = d; saveLocal(); renderFood(); break; }
