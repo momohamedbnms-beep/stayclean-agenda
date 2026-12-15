@@ -604,6 +604,20 @@ body.mv .chatfab{box-shadow:0 10px 26px rgba(124,58,237,.4)}
 .demline:first-child{border-top:none}
 .demtot{display:flex;justify-content:space-between;gap:12px;padding:10px 0 2px;border-top:2px solid var(--bordure);font-size:16px;font-weight:800}
 .dossierchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cgpre{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.cgpre button{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;border:1.5px solid var(--bordure);color:var(--nuit)}
+.cgcal{border:1px solid var(--bordure);border-radius:14px;padding:8px;background:#fff}
+.cgnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.cgnav button{width:36px;height:32px;border-radius:10px;border:1px solid var(--bordure);background:#fff;font-size:18px;font-weight:800}
+.cggrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgh{font-size:11px;font-weight:700;color:var(--gris);text-align:center;padding:2px 0}
+.cgd{position:relative;height:42px;border-radius:10px;border:1px solid var(--bordure);background:#fff;font-size:14px;font-weight:700;color:var(--nuit);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.1}
+.cgd i{font-style:normal;font-size:10px;color:var(--bleu);letter-spacing:1px}
+.cgd[disabled]{opacity:.35}
+.cgd.blk{opacity:.6;background:#F1F5F9}
+.cgd.tdy{border:2px solid var(--bleu)}
+.cgd.on{background:#DC2626;border-color:#DC2626;color:#fff}
+.cgd.on i{color:#fff}
 .dossierchips button{padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:#fff;border:1.5px solid #EBE3F8;color:#5B21B6}
 .dossierchips button.on{background:#7C3AED;color:#fff;border-color:#7C3AED}
 .docact{background:#F3E8FF;border-radius:12px;padding:10px 12px;font-size:13px;color:#5B21B6;font-weight:600;margin:10px 0}
@@ -4014,6 +4028,45 @@ function congesActifs() {
   return (DB.conges || []).filter(function (c) { return c.au >= td; })
     .sort(function (a, b) { return a.du < b.du ? -1 : 1; });
 }
+/* 15/12/2026 : bloquer des jours en les TOUCHANT dans un petit calendrier (plus de « du / au inclus »).
+   On touche chaque jour (ou un raccourci), les jours qui se suivent deviennent une seule période. */
+function cgCalHtml() {
+  var td = todayStr(), sel = ui.cgSel || (ui.cgSel = {});
+  var now = new Date(), mc = ui.cgMois || (ui.cgMois = { y: now.getFullYear(), m: now.getMonth() });
+  var first = new Date(mc.y, mc.m, 1), startIdx = (first.getDay() + 6) % 7, daysIn = new Date(mc.y, mc.m + 1, 0).getDate();
+  var h = '<div class="cgpre">' +
+    '<button data-act="cg-pre" data-v="auj">Aujourd’hui</button><button data-act="cg-pre" data-v="dem">Demain</button>' +
+    '<button data-act="cg-pre" data-v="we">Ce week-end</button><button data-act="cg-pre" data-v="sem">Semaine prochaine</button>' +
+    (Object.keys(sel).length ? '<button data-act="cg-pre" data-v="vide" style="color:var(--rouge)">Effacer</button>' : "") + "</div>" +
+    '<div class="cgcal"><div class="cgnav"><button data-act="cg-mois" data-d="-1">‹</button><b>' + MOIS_FULL[mc.m] + " " + mc.y + '</b><button data-act="cg-mois" data-d="1">›</button></div><div class="cggrid">';
+  JOURS.forEach(function (j) { h += '<span class="cgh">' + j.slice(0, 2) + "</span>"; });
+  for (var i = 0; i < startIdx; i++) h += "<span></span>";
+  for (var d = 1; d <= daysIn; d++) {
+    var ds = mc.y + "-" + pad(mc.m + 1) + "-" + pad(d);
+    var passe = ds < td, bloque = congeAt(ds), on = !!sel[ds];
+    var nRdv = DB.bookings.filter(function (b) { return b.date === ds && b.statut !== "annule"; }).length;
+    h += '<button class="cgd' + (on ? " on" : "") + (bloque ? " blk" : "") + (ds === td ? " tdy" : "") + '"' + (passe || bloque ? " disabled" : ' data-act="cg-jour" data-d="' + ds + '"') + ">" +
+      d + (bloque ? "<i>🔒</i>" : nRdv ? "<i>" + "•".repeat(Math.min(nRdv, 3)) + "</i>" : "") + "</button>";
+  }
+  h += "</div></div>";
+  var jours = Object.keys(sel).sort();
+  if (jours.length) {
+    var rdvs = DB.bookings.filter(function (b) { return sel[b.date] && b.statut !== "annule"; });
+    h += '<p class="note" style="margin:8px 0 10px"><b>' + jours.length + " jour" + (jours.length > 1 ? "s" : "") + " choisi" + (jours.length > 1 ? "s" : "") + "</b> : " +
+      cgPeriodes(jours).map(function (p) { return p[0] === p[1] ? humanDate(p[0]) : humanDate(p[0]) + " → " + humanDate(p[1]); }).join(" · ") + "</p>" +
+      (rdvs.length ? '<p class="note" style="margin:-4px 0 10px;color:#B45309">⚠️ Tu as déjà ' + rdvs.length + " RDV ces jours-là (" + rdvs.map(function (b) { return esc(b.client || "client"); }).join(", ") + ") : ils restent dans ton planning, pense à les déplacer.</p>" : "");
+  } else h += '<p class="note" style="margin:8px 0 10px">Touche un ou plusieurs jours dans le calendrier (ou un raccourci). Les points = RDV déjà prévus, 🔒 = déjà bloqué.</p>';
+  return h;
+}
+/* jours triés → périodes [du, au] de jours qui se suivent */
+function cgPeriodes(jours) {
+  var out = [];
+  jours.forEach(function (j) {
+    var last = out[out.length - 1];
+    if (last && addDaysStr(last[1], 1) === j) last[1] = j; else out.push([j, j]);
+  });
+  return out;
+}
 function congeCreer(du, au, motif, type) {
   if (!du || !au) return null;
   if (au < du) { var t = du; du = au; au = t; }
@@ -6194,10 +6247,9 @@ function renderModals() {
       '<p class="note" style="margin:0 0 10px">' + (ui.cgType === "travail"
         ? "Gros chantier, journée déjà remplie : ton site affichera <b>complet</b>, et ton planning se souviendra que tu travaillais."
         : "Congé, voyage, indisponibilité : ton site affichera <b>complet</b> lui aussi — le client ne voit aucune différence.") + "</p>" +
-      '<div class="two"><div class="fld"><label>Du</label><input type="date" id="cg-du" value="' + todayStr() + '"></div>' +
-      '<div class="fld"><label>Au (inclus)</label><input type="date" id="cg-au" value="' + todayStr() + '"></div></div>' +
-      '<div class="fld"><label>Motif (pour toi)</label><input id="cg-motif" placeholder="' + (ui.cgType === "travail" ? "Chantier Ixelles, hôtel, gros volume…" : "Voyage, congé, rendez-vous perso…") + '"></div>' +
-      '<button class="btn-main" data-act="cg-create">' + (ui.cgType === "travail" ? "Marquer ces journées complètes" : "Bloquer ces journées") + "</button>" +
+      cgCalHtml() +
+      '<div class="fld"><label>Motif (pour toi, facultatif)</label><input id="cg-motif" value="' + esc(ui.cgMotif || "") + '" placeholder="' + (ui.cgType === "travail" ? "Chantier Ixelles, hôtel, gros volume…" : "Vacances, voyage, rendez-vous perso…") + '"></div>' +
+      (function () { var n = Object.keys(ui.cgSel || {}).length; return '<button class="btn-main" data-act="cg-create"' + (n ? "" : ' disabled style="opacity:.45"') + ">" + (n ? (ui.cgType === "travail" ? "Marquer " : "🔒 Bloquer ") + n + " jour" + (n > 1 ? "s" : "") + (ui.cgType === "travail" ? " complet" + (n > 1 ? "s" : "") : "") : "Touche les jours à bloquer") + "</button>"; })() +
       '<p class="note">Le site ne proposera plus aucune de ces dates. Tes RDV déjà pris restent visibles dans ton planning.</p></section>' +
       '<section class="card sec"><p class="k">Ou un seul horaire</p>' +
       '<div class="two"><div class="fld"><label>Jour</label><input type="date" id="cgs-date" value="' + addDaysStr(todayStr(), 1) + '"></div>' +
@@ -6431,18 +6483,32 @@ document.addEventListener("click", function (e) {
       }
       break;
     }
-    case "cg-open": ui.showConge = true; if (!ui.cgType) ui.cgType = "travail"; renderModals(); break;
+    case "cg-open": ui.showConge = true; if (!ui.cgType) ui.cgType = "absence"; ui.cgSel = {}; ui.cgMotif = ""; ui.cgMois = null; renderModals(); break;
+    case "cg-jour": { ui.cgSel = ui.cgSel || {}; var dJ = el.getAttribute("data-d"); if (ui.cgSel[dJ]) delete ui.cgSel[dJ]; else ui.cgSel[dJ] = true; renderModals(); break; }
+    case "cg-mois": { var mcC = ui.cgMois; var nm = mcC.m + Number(el.getAttribute("data-d")); ui.cgMois = { y: mcC.y + Math.floor(nm / 12), m: ((nm % 12) + 12) % 12 }; renderModals(); break; }
+    case "cg-pre": {
+      var vP2 = el.getAttribute("data-v"), tdP = todayStr(), dowP = (parseDateStr(tdP).getDay() + 6) % 7, addP = [];
+      ui.cgSel = ui.cgSel || {};
+      if (vP2 === "vide") { ui.cgSel = {}; renderModals(); break; }
+      if (vP2 === "auj") addP = [tdP];
+      else if (vP2 === "dem") addP = [addDaysStr(tdP, 1)];
+      else if (vP2 === "we") { var sa = addDaysStr(tdP, (5 - dowP + 7) % 7); addP = [sa, addDaysStr(sa, 1)].filter(function (x) { return x >= tdP; }); }
+      else if (vP2 === "sem") { var lu = addDaysStr(tdP, 7 - dowP); for (var iP = 0; iP < 7; iP++) addP.push(addDaysStr(lu, iP)); }
+      addP.forEach(function (x) { if (!congeAt(x)) ui.cgSel[x] = true; });
+      if (addP[0]) { var dP0 = parseDateStr(addP[0]); ui.cgMois = { y: dP0.getFullYear(), m: dP0.getMonth() }; }
+      renderModals(); break;
+    }
     case "cg-type": ui.cgType = el.getAttribute("data-v"); renderModals(); break;
     case "cg-close": ui.showConge = false; renderModals(); break;
     case "cg-create": {
-      var duV = (document.getElementById("cg-du") || {}).value;
-      var auV = (document.getElementById("cg-au") || {}).value;
+      var joursC = Object.keys(ui.cgSel || {}).sort();
       var moV = (document.getElementById("cg-motif") || {}).value;
-      if (!duV || !auV) { toast("err", ["Choisis les deux dates."]); break; }
-      var cNew = congeCreer(duV, auV, moV, ui.cgType);
-      ui.showConge = false;
+      if (!joursC.length) { toast("err", ["Touche au moins un jour dans le calendrier."]); break; }
+      var pers = cgPeriodes(joursC), cNew = null;
+      pers.forEach(function (p) { cNew = congeCreer(p[0], p[1], moV, ui.cgType); });
+      ui.showConge = false; ui.cgSel = {}; ui.cgMotif = "";
       renderAll();
-      toast("ok", [congeIcone(cNew) + " " + esc(cNew.motif) + " : " + (cNew.du === cNew.au ? humanDate(cNew.du) : humanDate(cNew.du) + " → " + humanDate(cNew.au)),
+      toast("ok", [congeIcone(cNew) + " " + esc(cNew.motif) + " : " + pers.map(function (p) { return p[0] === p[1] ? humanDate(p[0]) : humanDate(p[0]) + " → " + humanDate(p[1]); }).join(" · "),
         "Ton site affiche ces dates comme complètes."]);
       break;
     }
@@ -7672,6 +7738,7 @@ document.addEventListener("visibilitychange", function () {
   if (document.visibilityState === "hidden" && session && syncDirty()) { try { clearTimeout(pushTimer); } catch (e) {} pushCloud(); }
 });
 window.addEventListener("pagehide", function () { if (session && syncDirty()) pushCloud(); });
+document.addEventListener("input", function (e) { if (e.target && e.target.id === "cg-motif") ui.cgMotif = e.target.value; });
 /* feuille « Déplacer » : en changeant de jour, on voit tout de suite qui est déjà prévu ce jour-là */
 document.addEventListener("change", function (e) {
   if (!e.target || !ui.moveId) return;
@@ -7808,7 +7875,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-15a";
+var APP_BUILD = "2026-12-15b";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
