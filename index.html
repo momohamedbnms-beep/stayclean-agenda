@@ -71,6 +71,11 @@ body.probas{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .anrow b{display:block;font-size:13.5px}
 .anrow small{display:block;font-size:12px;color:#6B7280}
 .anrow button{flex:none;min-height:38px;padding:8px 12px;border-radius:999px;border:0;background:#059669;color:#fff;font-size:13px;font-weight:800}
+.anrow button.anrm{background:#fff;border:1px solid #FECACA;color:#B42318;padding:8px 11px}
+.anbtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1px solid #FECACA;background:#FFF5F5;color:#B42318;font-size:14px;font-weight:700;text-align:left}
+.anbtn b{margin-left:auto;min-width:24px;height:24px;border-radius:999px;background:#FECACA;color:#B42318;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+.anbtn i{font-style:normal;font-size:18px}
+.annul .anx{background:none;border:0;color:#B42318;font-size:13px;font-weight:700}
 .jour1{margin:0 0 12px;padding:14px 14px 8px;border-radius:16px;background:#fff;border:1.5px solid #A7F3D0}
 .jour1 .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .jour1 .vh b{font-size:15px;font-weight:800}
@@ -5094,14 +5099,18 @@ function annulesRecentsHtml() {
   var L = DB.bookings.filter(function (b) { return b.statut === "annule" && ((b.date || "") >= addDaysStr(td, -1) || (b.annuleLe || "") >= lim); })
     .sort(function (a, b) { return (a.date + a.heure).localeCompare(b.date + b.heure); });
   if (!L.length) return "";
-  var h = '<section class="annul"><div class="vh"><b>❌ Annulés récemment</b><span>' + L.length + "</span></div>" +
-    '<p class="note" style="margin:0 0 4px">Si l’un d’eux n’aurait pas dû être annulé, touche « Restaurer ».</p>';
+  /* 15/12/2026 (2) : un simple bouton discret ; la liste s'ouvre seulement si on le touche */
+  if (!ui.anOpen) return '<button class="anbtn" data-act="an-toggle">❌ Annulés récemment <b>' + L.length + "</b><i>›</i></button>";
+  var h = '<section class="annul"><div class="vh"><b>❌ Annulés récemment</b><button class="anx" data-act="an-toggle">Fermer ✕</button></div>' +
+    '<p class="note" style="margin:0 0 4px">↩️ Restaurer s’il n’aurait pas dû être annulé · 🗑 Retirer si le client n’est plus intéressé (récupérable 30 jours dans Réglages → Corbeille).</p>';
   L.forEach(function (b) {
     var e = (DB.journal || []).filter(function (x) { return x.bkId === b.id && x.type === "annule"; })[0];
     var qui = e ? (function () { var d = new Date(e.t); return "annulé le " + humanDate(fmtDate(d)) + " à " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " · " + (e.app || "") + (e.src === "sync" ? " (autre appareil)" : ""); })() : (b.annuleLe ? "annulé le " + humanDate(b.annuleLe) : "annulé");
     h += '<div class="anrow"><div><b>' + esc(humanDate(b.date)) + " " + esc(b.heure || "") + " · " + esc(b.client || "Client") + "</b><small>" + euro(b.total || 0) + " · " + esc(qui) + "</small></div>" +
-      '<button data-act="restore" data-id="' + esc(b.id) + '">↩️ Restaurer</button></div>';
+      '<button data-act="restore" data-id="' + esc(b.id) + '">↩️ Restaurer</button>' +
+      '<button class="anrm" data-act="an-retirer" data-id="' + esc(b.id) + '" aria-label="Retirer">🗑</button></div>';
   });
+  if (L.length > 1) h += '<button class="linkline" style="color:var(--rouge);margin:8px 0 4px" data-act="an-tout-retirer">🗑 Tout retirer (' + L.length + ")</button>";
   return h + "</section>";
 }
 
@@ -6692,6 +6701,24 @@ document.addEventListener("click", function (e) {
     case "dem-open": ui.demId = el.getAttribute("data-id"); ui.demForm = null; renderModals(); break;
     case "jr-plus": ui.journalN = (ui.journalN || 60) + 100; renderMain(); break;
     case "jl-plus": ui.jlN = (ui.jlN || 40) + 100; renderMain(); break;
+    case "an-toggle": ui.anOpen = !ui.anOpen; renderMain(); break;
+    case "an-retirer": {
+      var bA = findBk(el.getAttribute("data-id")); if (!bA) break;
+      if (!confirm("Retirer l’annulation de " + (bA.client || "ce client") + " (" + humanDate(bA.date) + ") de la liste ?\n\nElle part dans la corbeille (récupérable 30 jours).")) break;
+      deleteBooking(bA.id);
+      toast("ok", ["🗑 " + (bA.client || "Annulation") + " retiré de la liste.", "Récupérable 30 jours dans Réglages → Corbeille."]);
+      break;
+    }
+    case "an-tout-retirer": {
+      var tdA = todayStr(), limA = addDaysStr(tdA, -7);
+      var LA = DB.bookings.filter(function (b) { return b.statut === "annule" && ((b.date || "") >= addDaysStr(tdA, -1) || (b.annuleLe || "") >= limA); });
+      if (!LA.length) break;
+      if (!confirm("Retirer les " + LA.length + " annulations de la liste ?\n\nElles partent dans la corbeille (récupérables 30 jours).")) break;
+      LA.forEach(function (b) { deleteBooking(b.id); });
+      ui.anOpen = false; renderAll();
+      toast("ok", ["🗑 " + LA.length + " annulations retirées.", "Récupérables 30 jours dans Réglages → Corbeille."]);
+      break;
+    }
     case "rel-plus": ui.relN = (ui.relN || 12) + 30; renderMain(); break;
     case "rel-note": { var bRl = findBk(el.getAttribute("data-id")); if (bRl) { bRl.relanceLe = todayStr(); save(); setTimeout(renderMain, 600); } break; }
     case "mv-open": ui.moveId = el.getAttribute("data-id"); ui.moveDate = null; ui.moveHeure = null; ui.detailId = null; renderModals(); break;
@@ -8002,7 +8029,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-15d";
+var APP_BUILD = "2026-12-15e";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
