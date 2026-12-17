@@ -1466,7 +1466,11 @@ function mergeIntoDossier(dIn, a, docId, flags) {
   d.flags = (d.flags || []).filter((f) => !['echeance', 'montant', 'iban', 'communication'].includes(f.champ) || !flags.some((g) => g.champ === f.champ)).concat(flags);
   if (d.statut === 'regle' || d.statut === 'classe') {
     d.statut = 'a_faire';
-    d.flags.push(flag('statut', 'Nouveau courrier reçu alors que le dossier était réglé — à vérifier.', { docId }));
+    const lp = lastPaidOf(d);
+    if (lp) {
+      d.flags.push(flag('statut', `Déjà payé : ${isNum(lp.montant) ? money(lp.montant) + ' ' : ''}le ${dNum(lp.date)}. Ne paie pas une 2e fois.`, { docId, code: 'deja_paye' }));
+      d.journal.push({ at: nowStamp(), icon: 'alert', text: 'Nouveau courrier reçu alors que c’était déjà payé : preuve prête à envoyer.' });
+    } else d.flags.push(flag('statut', 'Nouveau courrier reçu alors que le dossier était réglé — à vérifier.', { docId }));
   }
   if (am && isNum(am.total) && d.historiqueMontants.length > 1) {
     const prev = d.historiqueMontants[d.historiqueMontants.length - 2].total;
@@ -1543,6 +1547,19 @@ const CHIPS = {
   wait: { cls: 'wait', label: 'En attente', icon: 'hourglass' },
   done: { cls: 'done', label: 'Réglé', icon: 'check-circle' },
 };
+/* Dernier paiement prouvé (justificatif ou réception confirmée) */
+function lastPaidOf(d) {
+  return (d.paiements || []).filter((p) => ['execute', 'confirme'].includes(p.statut) && p.date).sort((a, b) => String(a.date).localeCompare(String(b.date))).pop() || null;
+}
+/* « Je paie, c'est fini » : une preuve qui couvre tout règle le dossier et coupe ses rappels.
+   Paiement partiel, échéancier pas fini ou simple déclaration sans preuve : on ne règle pas. */
+function coversAll(d) {
+  const paid = paidSum(d, ['execute', 'confirme']);
+  if (!(d.paiements || []).some((p) => ['execute', 'confirme'].includes(p.statut))) return false;
+  if (d.echeancier && d.echeancier.statut === 'accepte' && (d.echeancier.tranches || []).some((x) => !x.payee)) return false;
+  if (d.montant && isNum(d.montant.total) && d.montant.total > 0) return paid + 0.01 >= d.montant.total;
+  return true;
+}
 function paidSum(d, statuses) { return round2((d.paiements || []).filter((p) => statuses.includes(p.statut)).reduce((s, p) => s + (isNum(p.montant) ? p.montant : 0), 0)); }
 
 function pickBlocking(flags, d) {
@@ -1568,6 +1585,7 @@ function computeAction(d, v) {
   if (v.done) return A(d.statut === 'classe' ? 'Rien à faire. Document classé.' : 'Rien à faire. Dossier réglé.', 'Voir le document', 'view-doc', { kind: 'none' });
   const f = v.blockingFlag;
   if (f) {
+    if (f.champ === 'statut' && f.code === 'deja_paye') return A('Ne repaie pas : tu as déjà payé. Envoie ta preuve au service.', 'Envoyer ma preuve', 'msg', { msg: 'deja_paye' });
     if (f.champ === 'statut') return A('Un nouveau courrier est arrivé sur ce dossier réglé. Vérifie-le.', 'Voir le document', 'view-doc');
     if (f.champ === 'echeance') return A(f.code === 'no_deadline' ? 'Trouver la date limite de ce courrier.' : 'Confirmer la date limite.', 'Confirmer la date', 'fix-field', { field: 'echeance' });
     if (f.champ === 'montant') return A('Confirmer le montant demandé.', 'Vérifier le montant', 'fix-field', { field: 'montant' });
@@ -3076,12 +3094,12 @@ SHEETS.contact = ({ id }) => {
 };
 
 /* --- Messages préparés (FR / NL) --- */
-const MSG_KINDS = { solde: 'Montant à jour', reception: 'Paiement reçu ?', echeancier: 'Échéancier', contestation: 'Contestation', relance: 'Relance' };
+const MSG_KINDS = { deja_paye: 'Déjà payé', solde: 'Montant à jour', reception: 'Paiement reçu ?', echeancier: 'Échéancier', contestation: 'Contestation', relance: 'Relance' };
 function msgText(kind, lang, d, o) {
   const ref = refText(d);
   const name = myFullName() || (lang === 'nl' ? '[Je naam]' : '[Ton nom]');
   const amount = d.montant && isNum(d.montant.total) ? money(d.montant.total) : (lang === 'nl' ? '[bedrag]' : '[montant]');
-  const lastPay = (d.paiements || []).filter((p) => p.statut === 'execute').slice(-1)[0];
+  const lastPay = lastPaidOf(d) || (d.paiements || []).filter((p) => p.statut === 'execute').slice(-1)[0];
   const comm = d.paiement && d.paiement.communication ? d.paiement.communication : ref;
   const sujet = d.sujet || d.titre;
   const n = Math.max(2, Math.min(24, Number(o.n) || 3));
@@ -3089,7 +3107,9 @@ function msgText(kind, lang, d, o) {
   const mens = tot ? money(Math.ceil((tot / n) * 100) / 100) : '[montant]';
   const start = validISO(o.start) ? dNum(o.start) : dNum(addDays(todayISO(), 14));
   const reason = (o.reason || '').trim() || (lang === 'nl' ? '[reden]' : '[raison]');
+  const paidTxt = lastPay ? `${isNum(lastPay.montant) ? money(lastPay.montant) : amount}${lastPay.date ? ' le ' + dNum(lastPay.date) : ''}` : amount;
   const fr = {
+    deja_paye: [`Paiement déjà effectué — ${ref}`, `Bonjour,\n\nJ’ai reçu votre courrier concernant le dossier ${ref}.\nCe montant a déjà été payé : ${paidTxt}, avec la communication ${comm}.\nVous trouverez la preuve de paiement en pièce jointe.\nMerci de mettre mon dossier à jour, de clôturer ce rappel et de ne pas appliquer de frais supplémentaires.\n\nBien à vous,\n${name}`],
     solde: [`Montant à jour — ${ref}`, `Bonjour,\n\nJe vous écris au sujet du dossier ${ref} (${sujet}).\nPouvez-vous me confirmer le montant exact à payer aujourd’hui, avec le détail des frais éventuels ?\nMerci de me répondre par écrit.\n\nBien à vous,\n${name}`],
     reception: [`Confirmation de paiement — ${ref}`, `Bonjour,\n\nJ’ai payé ${lastPay && isNum(lastPay.montant) ? money(lastPay.montant) : amount}${lastPay && lastPay.date ? ' le ' + dNum(lastPay.date) : ''} pour le dossier ${ref}, avec la communication ${comm}.\nPouvez-vous me confirmer que vous avez bien reçu ce paiement et que le dossier est en ordre ?\n\nBien à vous,\n${name}`],
     echeancier: [`Demande de plan de paiement — ${ref}`, `Bonjour,\n\nJe vous écris au sujet du dossier ${ref} (${amount}).\nJe ne peux pas payer ce montant en une fois. Je vous propose de payer en ${n} mensualités de ${mens}, à partir du ${start}.\nPouvez-vous me confirmer votre accord par écrit ?\n\nBien à vous,\n${name}`],
@@ -3097,6 +3117,7 @@ function msgText(kind, lang, d, o) {
     relance: [`Relance : demande de plan de paiement — ${ref}`, `Bonjour,\n\nLe ${d.echeancier && d.echeancier.dateDemande ? dNum(d.echeancier.dateDemande) : '[date]'}, je vous ai demandé un plan de paiement pour le dossier ${ref}.\nJe n’ai pas encore reçu de réponse. Pouvez-vous me répondre par écrit ?\n\nBien à vous,\n${name}`],
   };
   const nl = {
+    deja_paye: [`Betaling reeds uitgevoerd — ${ref}`, `Goedendag,\n\nIk heb uw brief over dossier ${ref} ontvangen.\nDit bedrag is al betaald: ${paidTxt}, met de mededeling ${comm}.\nIn bijlage vindt u het betalingsbewijs.\nGelieve mijn dossier bij te werken, deze herinnering af te sluiten en geen bijkomende kosten aan te rekenen.\n\nMet vriendelijke groeten,\n${name}`],
     solde: [`Actueel bedrag — ${ref}`, `Goedendag,\n\nIk schrijf u over dossier ${ref} (${sujet}).\nKunt u mij het exacte bedrag bevestigen dat ik vandaag moet betalen, met de details van eventuele kosten?\nGraag een schriftelijk antwoord.\n\nMet vriendelijke groeten,\n${name}`],
     reception: [`Bevestiging van betaling — ${ref}`, `Goedendag,\n\nIk heb ${lastPay && lastPay.date ? 'op ' + dNum(lastPay.date) + ' ' : ''}${lastPay && isNum(lastPay.montant) ? money(lastPay.montant) : amount} betaald voor dossier ${ref}, met de mededeling ${comm}.\nKunt u bevestigen dat u deze betaling hebt ontvangen en dat het dossier in orde is?\n\nMet vriendelijke groeten,\n${name}`],
     echeancier: [`Aanvraag afbetalingsplan — ${ref}`, `Goedendag,\n\nIk schrijf u over dossier ${ref} (${amount}).\nIk kan dit bedrag niet in één keer betalen. Ik stel voor om te betalen in ${n} maandelijkse schijven van ${mens}, vanaf ${start}.\nKunt u uw akkoord schriftelijk bevestigen?\n\nMet vriendelijke groeten,\n${name}`],
@@ -3115,14 +3136,17 @@ SHEETS.msg = (props) => {
   const extra = kind === 'echeancier'
     ? `<div class="form-row"><div><label class="label" for="msgN">Nombre de mois</label><input class="input" id="msgN" type="number" min="2" max="24" inputmode="numeric" value="${esc(props.n || 3)}" data-msg-field="n"></div><div><label class="label" for="msgStart">À partir du</label><input class="input" id="msgStart" type="date" value="${esc(props.start || addDays(todayISO(), 14))}" data-msg-field="start"></div></div>`
     : kind === 'contestation' ? `<div><label class="label" for="msgReason">Pourquoi tu contestes</label><input class="input" id="msgReason" value="${esc(props.reason || '')}" placeholder="ex. j’ai déjà payé le 12/09" data-msg-field="reason"></div>` : '';
-  const after = { echeancier: 'J’ai envoyé la demande', reception: 'J’ai envoyé le message', solde: 'J’ai envoyé le message', contestation: 'J’ai envoyé la contestation', relance: 'J’ai envoyé la relance' }[kind];
+  const lp = kind === 'deja_paye' ? lastPaidOf(d) : null;
+  const lpProof = lp && lp.proofId ? getProof(lp.proofId) : null;
+  const after = { deja_paye: 'J’ai envoyé ma preuve', echeancier: 'J’ai envoyé la demande', reception: 'J’ai envoyé le message', solde: 'J’ai envoyé le message', contestation: 'J’ai envoyé la contestation', relance: 'J’ai envoyé la relance' }[kind];
   return {
     title: 'Préparer un message',
-    body: `<div class="filters filters--wrap" role="group" aria-label="Type de message">${Object.entries(MSG_KINDS).filter(([k]) => k !== 'relance' || (d.echeancier && d.echeancier.statut === 'demande')).map(([k, l]) => `<button type="button" class="fpill${k === kind ? ' is-on' : ''}" data-act="msg-kind" data-kind="${k}" aria-pressed="${k === kind}">${esc(l)}</button>`).join('')}</div>
+    body: `<div class="filters filters--wrap" role="group" aria-label="Type de message">${Object.entries(MSG_KINDS).filter(([k]) => (k !== 'relance' || (d.echeancier && d.echeancier.statut === 'demande')) && (k !== 'deja_paye' || !!lastPaidOf(d))).map(([k, l]) => `<button type="button" class="fpill${k === kind ? ' is-on' : ''}" data-act="msg-kind" data-kind="${k}" aria-pressed="${k === kind}">${esc(l)}</button>`).join('')}</div>
       <div class="filters" role="group" aria-label="Langue"><button type="button" class="fpill${lang === 'fr' ? ' is-on' : ''}" data-act="msg-lang" data-lang="fr">Français</button><button type="button" class="fpill${lang === 'nl' ? ' is-on' : ''}" data-act="msg-lang" data-lang="nl">Nederlands</button></div>
       ${extra}
       <div class="fields">${fieldRow(lang === 'nl' ? 'Onderwerp' : 'Objet', esc(subject), subject)}</div>
       <div><label class="label" for="msgBody">Message (tu peux le modifier)</label><textarea class="textarea" id="msgBody" rows="11">${esc(body)}</textarea></div>
+      ${kind === 'deja_paye' ? `<div class="notice notice--ok">${icon('shield')}<span><b>Ne paie pas une 2e fois.</b> Envoie ce message avec ta preuve en pièce jointe.</span></div>${lpProof && (lpProof.files || []).length ? `<button type="button" class="btn btn--soft btn--block" data-act="proof-share" data-id="${esc(lpProof.id)}">${icon('share')}Joindre ma preuve (l’enregistrer ou la partager)</button>` : ''}` : ''}
       <button type="button" class="btn btn--primary btn--block" data-act="copy-msg">${icon('copy')}Copier le message</button>
       ${mailto ? `<a class="btn btn--ghost btn--block" href="${esc(mailto)}" data-act-soft="mailto">${icon('mail')}Ouvrir dans Mail (${esc(email.valeur)})</a>` : ''}
       <p class="small ink2">${icon('lock', 'sm')} L’appli n’envoie rien toute seule. C’est toi qui envoies, depuis ton e-mail ou le site du service.</p>
@@ -3708,7 +3732,7 @@ async function commitProof() {
   const proof = { id: uid('pr_'), dossierId: st.proofTarget || st.into || null, createdAt: nowStamp(), type, montant: isNum(pr.montant) ? pr.montant : a.montants.total_demande, date: type === 'virement_programme' ? (pr.date_execution || pr.date) : (pr.date || pr.date_execution || todayISO()), dateExecution: pr.date_execution || null, beneficiaire: pr.beneficiaire || a.paiement.beneficiaire || a.emetteur, communication: pr.communication || a.paiement.communication, files: doc ? doc.files : [], fromDoc: true };
   try {
     await putDoc('proofs', proof);
-    if (proof.dossierId) await applyProofToDossier(proof);
+    if (proof.dossierId) st.autoSettled = await applyProofToDossier(proof);
     if (doc) await delDoc('documents', doc.id);
     st.proofId = proof.id; st.dossierId = proof.dossierId;
   } catch (e) { st.step = 'error'; st.errorKind = 'save'; st.error = storeErrorText(e); }
@@ -3722,7 +3746,15 @@ async function applyProofToDossier(proof) {
   if (d.echeancier && d.echeancier.statut === 'accepte' && (statut === 'execute' || statut === 'confirme')) { const tr = d.echeancier.tranches.find((x) => !x.payee); if (tr) tr.payee = proof.id; }
   if (d.vehicule && proof.vehicleCert) { d.vehicule.realise = proof.date; }
   d.journal = d.journal || [];
+  let settled = false;
+  if ((statut === 'execute' || statut === 'confirme') && d.statut !== 'regle' && coversAll(d)) {
+    d.statut = 'regle'; d.regle = { base: statut === 'confirme' ? 'reception_confirmee' : 'justificatif', date: todayISO(), auto: true, proofId: proof.id }; d.snoozeUntil = null;
+    d.flags = (d.flags || []).filter((f) => !['statut', 'montant', 'iban', 'communication', 'paiement', 'echeance'].includes(f.champ));
+    journal(d, 'check-circle', `Payé${isNum(proof.montant) ? ' ' + money(proof.montant) : ''} le ${dNum(proof.date)} : dossier réglé, preuve gardée, rappels coupés.`);
+    settled = true;
+  }
   await putDoc('dossiers', d);
+  return settled;
 }
 
 function scanQuestionHTML(st) {
@@ -3779,8 +3811,9 @@ function scanDoneHTML(st) {
   const a = st.a || {};
   if (a.type === 'preuve_paiement') {
     const p = st.proofId ? getProof(st.proofId) : null; const T = p ? PROOF_TYPES[p.type] : null;
-    return `<div class="card stack center"><span class="big-check">${icon('check')}</span><h2 style="font-size:24px">Preuve rangée</h2>
-      ${T ? `<p class="ink2">${esc(T.label)}${p && isNum(p.montant) ? ' · ' + esc(money(p.montant)) : ''}</p><div class="notice notice--${T.chip === 'done' ? 'ok' : 'info'}" style="text-align:left">${icon(T.icon)}<span>${esc(T.help)}</span></div>` : ''}
+    return `<div class="card stack center"><span class="big-check">${icon('check')}</span><h2 style="font-size:24px">${st.autoSettled ? 'Payé et réglé' : 'Preuve rangée'}</h2>
+      ${st.autoSettled ? `<div class="notice notice--ok" style="text-align:left">${icon('bell-off')}<span><b>C’est fini.</b> Preuve gardée, plus aucun rappel. Si un rappel arrive quand même, scanne-le : l’appli te dira de ne pas repayer et préparera le message avec ta preuve.</span></div>` : ''}
+      ${T && !st.autoSettled ? `<p class="ink2">${esc(T.label)}${p && isNum(p.montant) ? ' · ' + esc(money(p.montant)) : ''}</p><div class="notice notice--${T.chip === 'done' ? 'ok' : 'info'}" style="text-align:left">${icon(T.icon)}<span>${esc(T.help)}</span></div>` : ''}
       ${p ? `<button type="button" class="btn btn--primary btn--block" data-act="open-proof" data-id="${esc(p.id)}">Voir la preuve</button>` : ''}
       ${st.dossierId ? `<button type="button" class="btn btn--ghost btn--block" data-act="open-dossier" data-id="${esc(st.dossierId)}">Ouvrir le dossier</button>` : ''}
       <button type="button" class="link-btn" data-act="scan-again">${icon('camera', 'sm')}Scanner un autre papier</button></div>`;
@@ -3920,11 +3953,11 @@ async function proofSave() {
     const d = getD(st.dossierId);
     const proof = { id: uid('pr_'), dossierId: st.dossierId, createdAt: nowStamp(), type: st.type, montant: isNum(amt) ? amt : null, date, dateExecution: st.type === 'virement_programme' ? date : null, beneficiaire: (st.read && st.read.beneficiaire) || (d && d.paiement && d.paiement.beneficiaire) || (d && d.titre) || null, communication: (st.read && st.read.communication) || (d && d.paiement && d.paiement.communication) || null, files };
     await putDoc('proofs', proof);
-    await applyProofToDossier(proof);
+    const settled = await applyProofToDossier(proof);
     st.saving = false;
     closeSheet();
-    toast(st.type === 'virement_programme' ? 'Virement programmé noté. Tu auras un rappel pour vérifier qu’il est parti.' : 'Preuve enregistrée.');
-    if (st.type === 'reception_confirmee') openSheet('settle', { id: st.dossierId, base: 'reception_confirmee' });
+    if (settled) { closeAllSheets(); toast('✓ Payé et réglé. Preuve gardée, plus aucun rappel.'); }
+    else toast(st.type === 'virement_programme' ? 'Virement programmé noté. Tu auras un rappel pour vérifier qu’il est parti.' : st.type === 'paiement_declare' ? 'Noté. Ajoute la capture du virement pour clôturer le dossier.' : 'Preuve enregistrée. Il reste un montant à payer.');
   } catch (e) {
     st.saving = false; st.error = e && e.code && ['too_large', 'unsupported_type', 'quota_or_state', 'rate_limited', 'upstream_auth', 'no_assets'].includes(e.code) ? uploadErrorText(e) : storeErrorText(e); refreshSheet();
   }
@@ -4211,9 +4244,14 @@ const ACT = {
     const d = getD(el.dataset.id); if (!d) return;
     const k = el.dataset.kind;
     if (k === 'echeancier') { d.echeancier = { statut: 'demande', dateDemande: todayISO() }; journal(d, 'handshake', 'Échéancier demandé. En attente de réponse : la date limite reste valable.'); }
+    else if (k === 'deja_paye') {
+      journal(d, 'send', 'Preuve de paiement envoyée au service. Dossier remis en réglé.');
+      d.flags = (d.flags || []).filter((f) => f.code !== 'deja_paye');
+      d.statut = 'regle'; d.regle = Object.assign({}, d.regle || {}, { date: todayISO(), apresRappel: true }); d.snoozeUntil = null;
+    }
     else journal(d, 'send', { solde: 'Montant à jour demandé au service.', reception: 'Confirmation de paiement demandée.', contestation: 'Contestation envoyée.', relance: 'Relance envoyée pour l’échéancier.' }[k] || 'Message envoyé.');
     if (k === 'relance' && d.echeancier) d.echeancier.dateRelance = todayISO();
-    if (await saveD(d)) { closeAllSheets(); toast(k === 'echeancier' ? 'Noté. Tu auras un rappel si personne ne répond.' : 'Noté dans le suivi du dossier.'); }
+    if (await saveD(d)) { closeAllSheets(); toast(k === 'echeancier' ? 'Noté. Tu auras un rappel si personne ne répond.' : k === 'deja_paye' ? 'Noté. Dossier réglé : si un autre courrier arrive, l’appli te le montrera.' : 'Noté dans le suivi du dossier.'); }
   },
   'proof-pick-d': (el) => { ProofDraft.d.dossierId = el.dataset.id; const d = getD(el.dataset.id); if (d && d.montant) ProofDraft.d.amount = d.montant.total; refreshSheet(); },
   'proof-type': (el) => { ProofDraft.d.type = el.dataset.type; ProofDraft.d.error = null; refreshSheet(); },
