@@ -1,0 +1,89 @@
+{
+ "id": "M03-L10",
+ "titre": "Stratégie 5 : le high ticket, produits chers et lourds",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°5 (High Ticket)",
+ "duree": "21 min",
+ "date": "2026-12-18",
+ "idee": "Vendre cher rapporte beaucoup avec peu de ventes, mais coûte plus d'argent et de temps au départ : à réserver à qui a du **budget** et de la **patience**.",
+ "bref": [
+  ["💸", "Produit à 300 € : attends-toi à dépenser **500 € ou plus** avant la première vente."],
+  ["🐢", "Peu de ventes au début, donc peu de données pour Google : c'est **plus lent**."],
+  ["🚚", "Produit lourd : le port depuis la Chine peut coûter **3 fois le produit**."],
+  ["🇪🇺", "Cherche les entrepôts d'**Europe** sur AliExpress : Allemagne, Pologne, Espagne."],
+  ["✉️", "Demande au fournisseur s'il accepte le **dropshipping** ; méfie-toi des marques."]
+ ],
+ "blocs": [
+  {"k": "chiffres", "items": [
+   {"v": "500 €", "l": "à dépenser avant la 1re vente", "n": "Pour un produit vendu 300 €, selon le formateur."},
+   {"v": "≈ 200 €", "l": "de bénéfice par vente", "n": "À terme, une vente par jour suffit."},
+   {"v": "×3", "l": "marge de l'exemple", "n": "Imprimante 3D : vendue 500 à 600 €, trouvée en Europe."},
+   {"v": "150–400 €", "l": "la fourchette demandée à l'IA", "n": "Prix de vente des produits cherchés dans l'exemple."}
+  ]},
+  {"k": "pluscons", "titre": "Avantages et inconvénients",
+   "plus": ["Une vente par jour peut rapporter environ 200 € de bénéfice", "Peu de ventes à gérer : plus simple à automatiser"],
+   "moins": ["Plus d'argent à dépenser avant d'être rentable", "Peu de ventes au début, donc peu de données pour Google", "Recherche et retours clients plus compliqués", "Produits lourds : port très cher depuis la Chine"]},
+  {"k": "etapes", "items": [
+   {"t": "Demander à l'IA des idées dans une fourchette de prix", "d": "Exemple : produits vendus 150 à 400 € ; puis encore 10, encore 10."},
+   {"t": "Sourcing d'abord", "d": "Prix du marché sur Google, prix d'achat sur AliExpress."},
+   {"t": "Filtrer par entrepôt : France, Allemagne, Pologne, Espagne", "d": "Livraison en 3 jours environ, sans le port d'un envoi lourd depuis la Chine."},
+   {"t": "Écrire au fournisseur", "d": "Accepte-t-il d'expédier directement aux clients ?"},
+   {"t": "Remplir le tableau", "d": "Recherches, CPC, collections, concurrents, tendance."},
+   {"t": "Trendtrack : prix de vente minimum 120 $", "d": "Environ 100 € ; 5 000 visiteurs par mois ; filtre Google."}
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Le port caché dans le prix", "d": "Depuis la Chine, l'envoi d'un produit lourd est souvent inclus dans le prix affiché."},
+   {"t": "Vendre une marque connue sans le savoir", "d": "Certaines marques refusent le dropshipping : vérifier avant."},
+   {"t": "Se lancer sans trésorerie", "d": "Le formateur préfère un débutant qui a du budget et de la patience."},
+   {"t": "S'attendre à des ventes tous les jours", "d": "Au début : environ une vente tous les 10 jours."}
+  ]},
+  {"k": "lm", "items": [
+   "ORBE (99 €) et COROLLE (119 €) sont à la frontière : au-dessus des « prix classiques » (15 à 80 €), en dessous des exemples high ticket (300 à 600 €).",
+   "Tes appliques sont légères : le problème du port depuis la Chine te concerne moins que le délai de livraison."
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Pourquoi le high ticket est-il plus lent au départ ?", "r": "Google apprend avec les ventes. Avec une vente tous les 10 jours, les données arrivent lentement."},
+   {"q": "Que vérifier sur AliExpress pour un produit lourd ?", "r": "Le pays d'expédition : un entrepôt en Europe évite un port depuis la Chine qui peut coûter plusieurs fois le prix du produit."},
+   {"q": "Que demander au fournisseur avant de vendre ?", "r": "S'il accepte le dropshipping, c'est-à-dire d'envoyer directement aux clients, surtout si c'est une marque."},
+   {"q": "Une niche high ticket n'a qu'une seule collection : on abandonne ?", "r": "Non. Si tous les autres critères sont bons et que des concurrents y gagnent de l'argent, une seule collection suffit."}
+  ]},
+  {"k": "verifier", "items": [
+   "Budget avant les premières ventes : après « 500 € », la transcription donne un second montant illisible.",
+   "Le filtre de prix de Trendtrack est en dollars (120 $ ≈ 100 €).",
+   "8 courts passages sans paroles dans la transcription."
+  ]}
+ ],
+ "regles": [
+  {"id": "M03-L10-R01", "t": "High ticket : pas le plus facile pour débuter", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Le high ticket (produits chers, souvent volumineux) n'est pas le plus facile : la recherche, les retours et les problèmes clients sont plus lourds. Le formateur le conseille à qui a du budget et de la patience, même débutant.", "ts": "00:00 · 01:05"},
+  {"id": "M03-L10-R02", "t": "High ticket : budget avant les premières ventes", "type": "regle", "force": "repere", "m": ["finance", "niche"],
+   "r": "Pour un produit vendu 300 €, s'attendre à dépenser environ 500 € avant la première vente, et davantage avant 2 ou 3 ventes, sans être rentable au début.",
+   "flou": "Le second montant est illisible dans la transcription.", "ts": "00:15"},
+  {"id": "M03-L10-R03", "t": "High ticket : peu de données au début", "type": "regle", "force": "repere", "m": ["niche", "finance"],
+   "r": "Au début, environ une vente tous les 10 jours : Google reçoit peu de données, l'apprentissage est lent. À terme, une vente par jour peut rapporter environ 200 € de bénéfice.",
+   "flou": "Ordres de grandeur donnés à l'oral.", "ts": "00:30 · 00:55"},
+  {"id": "M03-L10-R04", "t": "IA : demander une fourchette de prix", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Pour le high ticket, préciser à l'IA la fourchette de prix voulue (exemple : produits vendus 150 à 400 €) et la période ; relancer par séries de 10.", "ts": "01:43 · 03:27"},
+  {"id": "M03-L10-R05", "t": "Produit lourd : le port depuis la Chine", "type": "piege", "force": "conseil", "m": ["produits", "niche", "finance"],
+   "r": "Produit cher veut souvent dire produit lourd : l'envoi depuis la Chine peut coûter jusqu'à 3 fois le prix du produit (exemple : abri de jardin acheté 250 €, 800 € de port). Le port est parfois caché dans le prix affiché.", "ts": "04:38 · 06:57 · 18:29"},
+  {"id": "M03-L10-R06", "t": "Produit lourd : chercher un entrepôt en Europe", "type": "methode", "force": "conseil", "m": ["produits", "niche"], "cle": "entrepot-europe", "echo": 1,
+   "r": "Pour un produit lourd, chercher sur AliExpress une expédition depuis la France, sinon l'Allemagne, la Pologne ou l'Espagne : livraison en 3 jours environ.", "ts": "04:54 · 08:00"},
+  {"id": "M03-L10-R07", "t": "Vérifier que le fournisseur accepte le dropshipping", "type": "methode", "force": "conseil", "m": ["produits"],
+   "r": "Avant de vendre, écrire au fournisseur pour vérifier qu'il accepte d'expédier directement aux clients. Attention aux marques connues : certaines refusent.", "ts": "07:30"},
+  {"id": "M03-L10-R08", "t": "Explorer le fournisseur", "type": "methode", "force": "conseil", "m": ["produits"],
+   "r": "Ouvrir la boutique du fournisseur : ses autres produits, ses notes, son ancienneté. Un produit qui a très peu d'avis se juge sur le vendeur.", "ts": "08:09 · 16:51"},
+  {"id": "M03-L10-R09", "t": "High ticket : une seule collection peut suffire", "type": "regle", "force": "conseil", "m": ["niche"], "cle": "une-collection", "echo": 1,
+   "r": "Certaines niches n'ont pas plusieurs collections (imprimante 3D, robot aspirateur) : une seule grande collection, avec des produits qui diffèrent par leurs caractéristiques, reste viable si tous les autres critères sont bons et que des concurrents y gagnent de l'argent.", "ts": "11:15 · 12:26"},
+  {"id": "M03-L10-R10", "t": "Trendtrack pour le high ticket", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Dans Trendtrack (Ads, Google) : 5 000 visiteurs par mois minimum, pas de minimum de produits, mais un prix de vente minimum d'environ 120 $ (≈ 100 €). Regarder d'abord large, puis affiner par pays.", "ts": "14:00 · 14:32"},
+  {"id": "M03-L10-R11", "t": "Débutant : garder le filtre Google", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Pour trouver des idées, on peut regarder aussi les annonces Meta, mais c'est plus long à trier. Débutant : garder le filtre Google, qui montre des produits basiques plutôt que des produits de tendance.", "ts": "19:57 · 20:22"},
+  {"id": "M03-L10-R12", "t": "Un doute sur une idée : faire la recherche", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "En cas de doute sur une idée, faire la recherche (5 à 10 minutes) au lieu de l'écarter : c'est ainsi qu'on progresse.", "ts": "15:46"},
+  {"id": "M03-L10-R13", "t": "Ce que coûte Trendtrack pour trouver une niche", "type": "regle", "force": "repere", "m": ["niche"],
+   "r": "Un à deux mois d'abonnement suffisent en général pour trouver une niche, soit 100 à 150 € au total.",
+   "flou": "Estimation du formateur ; prix de l'outil à vérifier.", "ts": "13:43"},
+  {"id": "M03-L10-R14", "t": "Exemple : imprimante 3D", "type": "regle", "force": "repere", "m": ["niche"],
+   "r": "Exemple déroulé : vendue 500 à 600 €, trouvée entre 90 et 390 € en Allemagne et en Pologne, environ 75 000 recherches par mois, CPC 0,16 €, tendance stable toute l'année ; coefficient estimé ×3 à ×4.",
+   "flou": "Chiffres relevés en direct ; une marque connue apparaît dans les résultats, à vérifier avant de vendre.", "ts": "04:19 · 10:44 · 12:45"}
+ ]
+}

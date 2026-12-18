@@ -7,14 +7,22 @@ et tient le catalogue à jour. Aucune dépendance : Python 3.8+.
 
   python3 formation/outils/formation.py page <copie.txt>        lit la page (JSON) : leçon en cours, notes, transcription
   python3 formation/outils/formation.py vus <copie.txt>         coche « vue » les leçons terminées sur la plateforme
-  python3 formation/outils/formation.py ajouter <lecon.json>    vérifie une leçon et l'ajoute au catalogue
-  python3 formation/outils/formation.py verifier                vérifie le catalogue et toutes les leçons
+  python3 formation/outils/formation.py ajouter <lecon.json>    vérifie une leçon, l'ajoute au catalogue et met le cerveau à jour
+  python3 formation/outils/formation.py cerveau                 reconstruit formation/cerveau.json (règles, missions, versions)
+  python3 formation/outils/formation.py verifier                vérifie le catalogue, toutes les leçons et le cerveau
+
+Le cerveau : chaque leçon porte ses « regles » (ce que le formateur enseigne, une règle = un objet). L'outil les
+rassemble dans formation/cerveau.json, avec les missions de formation/missions.json, et tient l'historique des
+versions : une version nouvelle à chaque fois que les règles changent. Les prompts de l'appli sont construits à partir
+de ce fichier (formation/moteur.js), jamais écrits à la main.
 """
 import json, os, re, sys, datetime
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CATALOGUE = os.path.join(RACINE, "formation", "catalogue.json")
 LECONS = os.path.join(RACINE, "formation", "lecons")
+MISSIONS = os.path.join(RACINE, "formation", "missions.json")
+CERVEAU = os.path.join(RACINE, "formation", "cerveau.json")
 
 STATUTS = ("Terminée", "Leçon", "Quiz")
 RE_MODULE = re.compile(r"^\d+ leçons?$")
@@ -188,6 +196,253 @@ PRIVE = [
     (r"mot de passe\s*:", "mot de passe"),
 ]
 
+# ---------- Le cerveau : règles de chaque leçon ----------
+TYPES = ("seuil", "regle", "methode", "piege", "outil")
+FORCES = ("prerequis", "conseil", "repere")
+OPS = (">=", ">", "<=", "<", "entre", "=")
+RE_TS = re.compile(r"^(\d{1,2}:\d{2}(:\d{2})?( · \d{1,2}:\d{2}(:\d{2})?)*|note|commentaire)$")
+LIM_REGLE = {"t": 70, "r": 340, "p": 240, "flou": 220, "check": 110}
+CHAMPS_REGLE = {"id", "t", "type", "force", "m", "r", "p", "si", "sauf", "seuil", "flou", "ts", "c", "cle", "principal", "echo", "valide", "check", "elim", "pour"}
+CHAMPS_SEUIL = {"mes", "profil", "op", "v", "v2", "u", "sur", "ctx", "outil", "haut"}
+
+
+def conf_missions():
+    return json.load(open(MISSIONS, encoding="utf-8"))
+
+
+def verifier_regles(j, conf):
+    """Vérifie les règles d'une leçon. Renvoie la liste des erreurs."""
+    err = []
+    if "regles" not in j:
+        return ["champ manquant : regles (liste des règles de la leçon ; [] si la vidéo n'enseigne rien d'applicable)"]
+    missions = {m["id"] for m in conf["missions"]}
+    mesures, validations = conf["mesures"], {v["id"]: v for v in conf["validations"]}
+    vus = set()
+    for r in j["regles"]:
+        rid = r.get("id", "?")
+        def e(msg):
+            err.append("%s : %s" % (rid, msg))
+        if not re.match(r"^%s-R\d{2}$" % re.escape(j["id"]), str(rid)):
+            e("id attendu : %s-R01, R02…" % j["id"])
+        if rid in vus:
+            e("id en double")
+        vus.add(rid)
+        for c in ("t", "type", "force", "m", "r", "ts"):
+            if c not in r:
+                e("champ manquant : " + c)
+        inconnus = set(r) - CHAMPS_REGLE
+        if inconnus:
+            e("champs inconnus : " + ", ".join(sorted(inconnus)))
+        if r.get("type") not in TYPES:
+            e("type inconnu : %s" % r.get("type"))
+        if r.get("force") not in FORCES:
+            e("force inconnue : %s" % r.get("force"))
+        m = r.get("m") or []
+        if not m or any(x not in missions for x in m):
+            e("missions inconnues ou absentes : %s" % m)
+        for c, maxi in LIM_REGLE.items():
+            if c in r:
+                if not isinstance(r[c], str) or not r[c].strip():
+                    e(c + " vide")
+                elif len(r[c]) > maxi:
+                    e("%s trop long (%d > %d)" % (c, len(r[c]), maxi))
+        for c in ("si", "sauf"):
+            for x in r.get(c, []):
+                if not isinstance(x, str) or not x.strip() or len(x) > 200:
+                    e(c + " : phrase vide ou trop longue")
+        if not RE_TS.match(str(r.get("ts", ""))):
+            e("repère de temps invalide : %s (mm:ss, « note » ou « commentaire »)" % r.get("ts"))
+        s = r.get("seuil")
+        if r.get("type") == "seuil" and not s:
+            e("type seuil sans seuil chiffré")
+        if s:
+            if set(s) - CHAMPS_SEUIL:
+                e("seuil : champs inconnus : " + ", ".join(sorted(set(s) - CHAMPS_SEUIL)))
+            if s.get("op") not in OPS:
+                e("seuil : opérateur inconnu : %s" % s.get("op"))
+            if not isinstance(s.get("v"), (int, float)) or isinstance(s.get("v"), bool):
+                e("seuil : valeur non numérique")
+            if s.get("op") == "entre" and not (isinstance(s.get("v2"), (int, float)) and s["v2"] > s.get("v", 0)):
+                e("seuil « entre » : v2 doit être plus grand que v")
+            if not s.get("u"):
+                e("seuil : unité manquante")
+            if "mes" in s:
+                if s["mes"] not in mesures:
+                    e("seuil : mesure inconnue : %s (voir missions.json)" % s["mes"])
+                if not r.get("valide"):
+                    e("seuil mesurable sans « valide » (quelle vérification l'utilise)")
+            if "profil" in s:
+                profils = [p[0] for v in validations.values() for p in v.get("profils", [])]
+                if s["profil"] not in profils:
+                    e("seuil : profil inconnu : %s" % s["profil"])
+        if "valide" in r and r["valide"] not in validations:
+            e("vérification inconnue : %s" % r["valide"])
+        if "check" in r and not r.get("valide"):
+            e("« check » sans « valide »")
+        if "pour" in r:
+            profils = [p[0] for v in validations.values() for p in v.get("profils", [])]
+            if not r["pour"] or any(x not in profils for x in r["pour"]):
+                e("« pour » : profils inconnus : %s" % r["pour"])
+    for n in j.get("nuances", []):
+        if not re.match(r"^%s-N\d{2}$" % re.escape(j["id"]), str(n.get("id", ""))):
+            err.append("nuance : id attendu %s-N01…" % j["id"])
+        for c in ("t", "note", "ids"):
+            if not n.get(c):
+                err.append("nuance %s : champ manquant : %s" % (n.get("id"), c))
+        if len(n.get("t", "")) > 70 or len(n.get("note", "")) > 340:
+            err.append("nuance %s : texte trop long" % n.get("id"))
+    return err
+
+
+def nettoyer_titre(t):
+    return re.sub(r"\s+", " ", re.sub(r"[🆕🚀🔥🚨]", " ", t)).strip()
+
+
+def construire_cerveau(cat):
+    """Rassemble les règles de toutes les leçons, calcule la couverture des missions et tient les versions.
+    Renvoie (cerveau, erreurs, rapport)."""
+    conf, err = conf_missions(), []
+    ancien = json.load(open(CERVEAU, encoding="utf-8")) if os.path.exists(CERVEAU) else None
+    place = {l["id"]: (m, i + 1) for m in cat["modules"] for i, l in enumerate(m["l"])}
+    regles, nuances, lecons = [], [], {}
+    for fid in sorted(cat["fiches"]):
+        chemin = os.path.join(LECONS, fid + ".json")
+        if not os.path.exists(chemin):
+            continue
+        j = json.load(open(chemin, encoding="utf-8"))
+        mod, rang = place[fid]
+        lecons[fid] = {"t": j["titre"], "video": j["video"], "duree": j["duree"], "m": mod["n"], "i": rang, "date": j["date"], "nb": len(j.get("regles", []))}
+        for r in j.get("regles", []):
+            rr = dict(r)
+            rr["l"] = fid
+            regles.append(rr)
+        for n in j.get("nuances", []):
+            nn = dict(n)
+            nn["l"] = fid
+            nuances.append(nn)
+    ids = [r["id"] for r in regles]
+    if len(ids) != len(set(ids)):
+        err.append("règles en double dans le cerveau")
+    principaux = {}
+    for r in regles:
+        if r.get("principal"):
+            if r.get("cle") in principaux:
+                err.append("deux règles « principal » pour la clé %s : %s et %s" % (r.get("cle"), principaux[r["cle"]], r["id"]))
+            principaux[r.get("cle")] = r["id"]
+    for n in nuances:
+        for x in n.get("ids", []):
+            if x not in ids:
+                err.append("nuance %s : règle inconnue %s" % (n["id"], x))
+
+    # Versions : une nouvelle version dès que des règles sont ajoutées, modifiées ou retirées.
+    def empreinte(r):
+        return json.dumps({k: v for k, v in r.items() if k not in ("v", "maj", "l")}, ensure_ascii=False, sort_keys=True)
+    versions = list(ancien["versions"]) if ancien else []
+    avant = {r["id"]: r for r in ancien["regles"]} if ancien else {}
+    plus = [r["id"] for r in regles if r["id"] not in avant]
+    modif = [r["id"] for r in regles if r["id"] in avant and empreinte(r) != empreinte(avant[r["id"]])]
+    moins = [{"id": k, "t": v["t"]} for k, v in avant.items() if k not in ids]
+    v_cour = versions[-1]["v"] if versions else 0
+    nouvelle = None
+    if plus or modif or moins:
+        v_cour += 1
+        touchees = sorted({x[:7] for x in plus + modif} | {x["id"][:7] for x in moins})
+        nouvelle = {"v": v_cour, "date": datetime.date.today().isoformat(), "lecons": touchees, "plus": plus, "modif": modif, "moins": moins, "total": len(regles)}
+        versions.append(nouvelle)
+    for r in regles:
+        r["v"] = avant[r["id"]]["v"] if r["id"] in avant else v_cour
+        if r["id"] in modif:
+            r["maj"] = v_cour
+        elif r["id"] in avant and "maj" in avant[r["id"]]:
+            r["maj"] = avant[r["id"]]["maj"]
+    for n in nuances:
+        n["v"] = max([r["v"] for r in regles if r["id"] in n.get("ids", [])] or [v_cour])
+
+    # Missions : couverture (leçons étudiées dans leurs modules) et état.
+    missions = []
+    for m in conf["missions"]:
+        total = faites = 0
+        reste = []
+        for n, a, b in m.get("mods", []):
+            mod = next((x for x in cat["modules"] if x["n"] == n), None)
+            if not mod:
+                err.append("mission %s : module %s inconnu" % (m["id"], n))
+                continue
+            for i, l in enumerate(mod["l"], 1):
+                if a <= i <= b and not l.get("quiz"):
+                    total += 1
+                    if l["id"] in cat["fiches"]:
+                        faites += 1
+                    else:
+                        reste.append(nettoyer_titre(l["t"]))
+        nb = sum(1 for r in regles if m["id"] in r["m"])
+        if m.get("base"):
+            etat = "base"
+        elif m.get("hors"):
+            etat = "hors"
+        elif m.get("transversal"):
+            etat = "pret" if nb >= 5 else "avenir"
+        elif faites:
+            etat = "pret"
+        elif nb >= 5:
+            etat = "partiel"
+        else:
+            etat = "avenir"
+        if etat in ("pret", "partiel"):
+            for c in ("role", "objectif", "livrables", "donnees", "outils"):
+                if not m.get(c):
+                    err.append("mission %s : elle a des règles mais pas de « %s » dans missions.json" % (m["id"], c))
+        mm = dict(m)
+        mm.update({"couv": {"faites": faites, "total": total}, "reste": reste, "nb": nb, "etat": etat})
+        maj = [r["v"] for r in regles if m["id"] in r["m"]] + [r.get("maj", 0) for r in regles if m["id"] in r["m"]]
+        mm["maj"] = max(maj) if maj else 0
+        missions.append(mm)
+
+    cerveau = {
+        "v": v_cour,
+        "date": versions[-1]["date"] if versions else datetime.date.today().isoformat(),
+        "build": cat.get("build", ""),
+        "formation": {"t": cat["formation"]["t"], "by": cat["formation"]["by"], "total": cat["formation"]["total"]},
+        "modules": [{"n": m["n"], "court": m["court"], "nb": sum(1 for l in m["l"] if not l.get("quiz"))} for m in cat["modules"]],
+        "lecons": lecons,
+        "missions": missions,
+        "mesures": conf["mesures"],
+        "saisies": conf["saisies"],
+        "validations": conf["validations"],
+        "regles": regles,
+        "nuances": nuances,
+        "versions": versions,
+    }
+    texte = json.dumps(cerveau, ensure_ascii=False)
+    for motif, quoi in PRIVE:
+        if re.search(motif, texte):
+            err.append("donnée privée possible dans le cerveau (%s) : le dépôt est public" % quoi)
+    rapport = "Cerveau v%d · %d règles · %d leçons" % (v_cour, len(regles), len(lecons))
+    if nouvelle:
+        rapport += " · nouvelle version : +%d règle(s), %d modifiée(s), %d retirée(s)" % (len(plus), len(modif), len(moins))
+    else:
+        rapport += " · règles inchangées (pas de nouvelle version)"
+    return cerveau, err, rapport
+
+
+def ecrire_cerveau(cat):
+    cerveau, err, rapport = construire_cerveau(cat)
+    if err:
+        print("CERVEAU REFUSÉ")
+        for e in err:
+            print(" -", e)
+        sys.exit(1)
+    with open(CERVEAU, "w", encoding="utf-8") as f:
+        json.dump(cerveau, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(rapport)
+    prets = [m["court"] + (" (partiel)" if m["etat"] == "partiel" else "") for m in cerveau["missions"] if m["etat"] in ("pret", "partiel")]
+    print("Prompts par mission disponibles :", ", ".join(prets) or "aucun")
+
+
+def cmd_cerveau():
+    ecrire_cerveau(charger())
+
 
 def verifier_lecon(j, ids):
     err = []
@@ -240,6 +495,7 @@ def verifier_lecon(j, ids):
                         err.append("tableau : case trop longue : " + t)
         if k == "copier" and not b.get("texte"):
             err.append("copier sans texte")
+    err += verifier_regles(j, conf_missions())
     texte = json.dumps(j, ensure_ascii=False)
     for motif, quoi in PRIVE:
         if re.search(motif, texte):
@@ -262,11 +518,13 @@ def cmd_ajouter(chemin, force=False):
         with open(dest, "w", encoding="utf-8") as f:
             json.dump(j, f, ensure_ascii=False, indent=1)
             f.write("\n")
-    minutes = max(2, round(len(json.dumps(j, ensure_ascii=False).split()) / 180))
+    fiche = {k: v for k, v in j.items() if k not in ("regles", "nuances")}  # le temps de lecture ne compte que la fiche
+    minutes = max(2, round(len(json.dumps(fiche, ensure_ascii=False).split()) / 180))
     cat["fiches"][j["id"]] = {"titre": j["titre"], "idee": j["idee"], "min": minutes, "date": j["date"]}
     cat["fiches"] = dict(sorted(cat["fiches"].items()))
     enregistrer(cat)
     print("Ajoutée : %s · %s (%d min de lecture) · %d fiches au total" % (j["id"], j["titre"], minutes, len(cat["fiches"])))
+    ecrire_cerveau(cat)
 
 
 def cmd_verifier():
@@ -286,7 +544,21 @@ def cmd_verifier():
         if f not in fichiers:
             ok = False
             print(f, "→ dans le catalogue mais fichier absent")
-    print("OK" if ok else "À CORRIGER", "·", len(fichiers), "leçons")
+    cerveau, err, _ = construire_cerveau(cat)
+    for e in err:
+        ok = False
+        print("cerveau →", e)
+    if not os.path.exists(CERVEAU):
+        ok = False
+        print("cerveau → fichier absent (lancer « cerveau »)")
+    else:
+        publie = json.load(open(CERVEAU, encoding="utf-8"))
+        cle = lambda c: json.dumps([c["regles"], c["nuances"], c["missions"], c["lecons"], c["mesures"]], ensure_ascii=False, sort_keys=True)
+        sans_v = lambda c: dict(c, regles=[{k: v for k, v in r.items() if k not in ("v", "maj")} for r in c["regles"]], nuances=[{k: v for k, v in n.items() if k != "v"} for n in c["nuances"]], missions=[{k: v for k, v in m.items() if k != "maj"} for m in c["missions"]])
+        if cle(sans_v(publie)) != cle(sans_v(cerveau)):
+            ok = False
+            print("cerveau → pas à jour par rapport aux leçons ou aux missions (lancer « cerveau »)")
+    print("OK" if ok else "À CORRIGER", "·", len(fichiers), "leçons ·", len(cerveau["regles"]), "règles · cerveau v%d" % cerveau["v"])
     sys.exit(0 if ok else 1)
 
 
@@ -298,6 +570,8 @@ if __name__ == "__main__":
         cmd_vus(a[1])
     elif len(a) >= 2 and a[0] == "ajouter":
         cmd_ajouter(a[1], force="--forcer" in a)
+    elif a[:1] == ["cerveau"]:
+        cmd_cerveau()
     elif a[:1] == ["verifier"]:
         cmd_verifier()
     else:

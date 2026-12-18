@@ -1,0 +1,3086 @@
+{
+ "v": 8,
+ "date": "2026-12-18",
+ "build": "20261218123034",
+ "formation": {
+  "t": "Ecom Durability",
+  "by": "Yass · Google Ads e-commerce",
+  "total": 193
+ },
+ "modules": [
+  {
+   "n": 0,
+   "court": "Introduction",
+   "nb": 4
+  },
+  {
+   "n": 1,
+   "court": "Mindset",
+   "nb": 5
+  },
+  {
+   "n": 2,
+   "court": "Fiscalité",
+   "nb": 10
+  },
+  {
+   "n": 3,
+   "court": "Recherche de niche",
+   "nb": 25
+  },
+  {
+   "n": 4,
+   "court": "Éviter les bans Google",
+   "nb": 5
+  },
+  {
+   "n": 5,
+   "court": "Boutique Shopify",
+   "nb": 20
+  },
+  {
+   "n": 6,
+   "court": "Optimiser la boutique",
+   "nb": 2
+  },
+  {
+   "n": 7,
+   "court": "Une offre qui convertit",
+   "nb": 6
+  },
+  {
+   "n": 8,
+   "court": "Mise en place Google",
+   "nb": 7
+  },
+  {
+   "n": 9,
+   "court": "Stratégie Shopping",
+   "nb": 19
+  },
+  {
+   "n": 10,
+   "court": "Stratégie Search",
+   "nb": 6
+  },
+  {
+   "n": 11,
+   "court": "Scaling 10k → 50k €/mois",
+   "nb": 11
+  },
+  {
+   "n": 12,
+   "court": "SEO",
+   "nb": 6
+  },
+  {
+   "n": 13,
+   "court": "Emailing",
+   "nb": 9
+  },
+  {
+   "n": 14,
+   "court": "Meta Ads",
+   "nb": 23
+  },
+  {
+   "n": 15,
+   "court": "Taux de conversion (CRO)",
+   "nb": 7
+  },
+  {
+   "n": 16,
+   "court": "Scaling externe",
+   "nb": 3
+  },
+  {
+   "n": 17,
+   "court": "Service client (SAV)",
+   "nb": 5
+  },
+  {
+   "n": 18,
+   "court": "Téléphonie",
+   "nb": 4
+  },
+  {
+   "n": 19,
+   "court": "Bonus",
+   "nb": 3
+  }
+ ],
+ "lecons": {
+  "M03-L03": {
+   "t": "Le bon état d'esprit pour trouver sa niche",
+   "video": "Le Mindset que vous devez absolument avoir (Niche)",
+   "duree": "7 min",
+   "m": 3,
+   "i": 3,
+   "date": "2026-12-18",
+   "nb": 8
+  },
+  "M03-L04": {
+   "t": "Les outils et la règle des 60 %",
+   "video": "Introduction à la Recherche de Niche",
+   "duree": "8 min",
+   "m": 3,
+   "i": 4,
+   "date": "2026-12-18",
+   "nb": 13
+  },
+  "M03-L05": {
+   "t": "Micro-niche classique ou mono : les règles",
+   "video": "La Recherche de Niche Durability - Théorie",
+   "duree": "20 min",
+   "m": 3,
+   "i": 5,
+   "date": "2026-12-18",
+   "nb": 35
+  },
+  "M03-L08": {
+   "t": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
+   "video": "La Recherche de Niche Durability - Pratique - Stratégie n°3 (ChatGPT)",
+   "duree": "22 min",
+   "m": 3,
+   "i": 8,
+   "date": "2026-12-18",
+   "nb": 14
+  },
+  "M03-L09": {
+   "t": "Stratégie 4 : Trendtrack pour repérer ce qui tourne",
+   "video": "La Recherche de Niche Durability - Pratique - Stratégie n°4 (Trendtrack)",
+   "duree": "22 min",
+   "m": 3,
+   "i": 9,
+   "date": "2026-12-18",
+   "nb": 14
+  },
+  "M03-L10": {
+   "t": "Stratégie 5 : le high ticket, produits chers et lourds",
+   "video": "La Recherche de Niche Durability - Pratique - Stratégie n°5 (High Ticket)",
+   "duree": "21 min",
+   "m": 3,
+   "i": 10,
+   "date": "2026-12-18",
+   "nb": 14
+  },
+  "M03-L11": {
+   "t": "Stratégie 6 : une niche avec une seule collection",
+   "video": "La Recherche de Niche Durability - Pratique - Stratégie n°6 (1 Seule Collection)",
+   "duree": "4 min",
+   "m": 3,
+   "i": 11,
+   "date": "2026-12-18",
+   "nb": 5
+  },
+  "M03-L18": {
+   "t": "Tu tournes en rond ? Varie les stratégies",
+   "video": "J'ai l'impression de tourner en rond dans ma Recherche de Niche",
+   "duree": "5 min",
+   "m": 3,
+   "i": 18,
+   "date": "2026-12-18",
+   "nb": 5
+  }
+ },
+ "missions": [
+  {
+   "id": "socle",
+   "t": "La stratégie Durability",
+   "court": "Stratégie",
+   "icon": "compass",
+   "base": 1,
+   "desc": "Le principe de la méthode : des boutiques qui durent, beaucoup de produits, des données au moindre coût.",
+   "mots": [
+    "stratégie",
+    "durable",
+    "durability",
+    "principe",
+    "long terme",
+    "méthode",
+    "données",
+    "data"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 0
+   },
+   "reste": [],
+   "nb": 8,
+   "etat": "base",
+   "maj": 3
+  },
+  {
+   "id": "niche",
+   "t": "Recherche de niche",
+   "court": "Niche",
+   "icon": "target",
+   "desc": "Trouver, comparer ou valider une micro-niche avec la méthode Durability.",
+   "role": "Ici, tu es mon spécialiste de la recherche de niche pour Google Shopping.",
+   "objectif": "Aide-moi à trouver et à valider une micro-niche rentable sur Google Shopping, ou à vérifier ma niche actuelle, en appliquant la méthode de ma formation.",
+   "livrables": [
+    "Un tableau des niches étudiées : micro-niche, type (classique ou mono), recherches par mois de chaque collection, collections possibles, CPC moyen, intention de recherche, concurrents déjà en Shopping, tendance, remarques",
+    "Le tableau de conformité de chaque niche face aux critères chiffrés de la formation",
+    "Un verdict par niche, et celle que tu retiendrais avec la raison"
+   ],
+   "donnees": [
+    "Le pays et la langue visés",
+    "Mes idées de départ ou ma niche actuelle",
+    "Le volume de recherche de chaque collection et le CPC moyen (Semrush ou Google Keyword Planner)",
+    "Les boutiques déjà présentes sur Google Shopping pour ces recherches",
+    "Le prix d'achat et le prix du marché de quelques produits"
+   ],
+   "outils": [
+    "Semrush : volumes, CPC, intention de recherche",
+    "Google Keyword Planner : volumes et CPC, gratuit",
+    "Centre de transparence des annonces Google : annonces des concurrents, gratuit",
+    "Trendtrack : boutiques et produits qui tournent",
+    "Recherche Google et onglet Shopping : qui est déjà là",
+    "AliExpress : sourcing et prix d'achat"
+   ],
+   "mods": [
+    [
+     3,
+     1,
+     18
+    ]
+   ],
+   "mots": [
+    "niche",
+    "micro-niche",
+    "marché",
+    "rentable",
+    "concurrents",
+    "concurrence",
+    "collection",
+    "recherches",
+    "volume",
+    "cpc",
+    "valider",
+    "idée",
+    "mono",
+    "classique",
+    "semrush",
+    "tendance",
+    "trouver"
+   ],
+   "couv": {
+    "faites": 8,
+    "total": 18
+   },
+   "reste": [
+    "Google ads vs FB-Tiktok ads - Les bases",
+    "3 Stratégies",
+    "La Recherche de Niche Durability - Pratique - Stratégie n°1 (Classique)",
+    "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)",
+    "Comment Analyser les Concurrents? (En Live)",
+    "Lancer son shop en France ou à l'étranger? - Théorie",
+    "Lancer son shop en France ou à l'étranger? - Pratique en LIVE",
+    "Recherche de niche en LIVE",
+    "Analyser les datas d'une niche en LIVE",
+    "Masterclass Q4 - Les Datas d'une niche Q4"
+   ],
+   "nb": 92,
+   "etat": "pret",
+   "maj": 8
+  },
+  {
+   "id": "produits",
+   "t": "Produits et sourcing",
+   "court": "Produits",
+   "icon": "box",
+   "desc": "Choisir les produits à mettre en ligne et vérifier sourcing, qualité et marge.",
+   "role": "Ici, tu es mon spécialiste produits et sourcing.",
+   "objectif": "Aide-moi à choisir les produits de ma niche et à vérifier leur sourcing, leur qualité et leur marge selon la méthode de ma formation.",
+   "livrables": [
+    "Un tableau produit par produit : collection, lien du fournisseur, prix d'achat, prix du marché, prix de vente visé, marge et coefficient, remarque",
+    "Les produits à garder, à écarter, et ceux qui manquent, collection par collection",
+    "La liste de ce que tu n'as pas pu vérifier (qualité réelle, délais, stock)"
+   ],
+   "donnees": [
+    "Ma niche et mes collections",
+    "Mes produits actuels ou envisagés, avec leur prix d'achat livré",
+    "Les prix pratiqués par les concurrents",
+    "Mon fournisseur ou mon agent, et mes délais de livraison"
+   ],
+   "outils": [
+    "AliExpress : prix d'achat et qualité",
+    "Centre de transparence des annonces Google : produits que les concurrents poussent",
+    "Trendtrack : produits qui tournent",
+    "Recherche Google et onglet Shopping : prix du marché"
+   ],
+   "mods": [
+    [
+     3,
+     19,
+     25
+    ]
+   ],
+   "mots": [
+    "produit",
+    "produits",
+    "sourcing",
+    "sourcer",
+    "fournisseur",
+    "aliexpress",
+    "qualité",
+    "winner",
+    "gagnant",
+    "catalogue",
+    "ajouter",
+    "agent"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 7
+   },
+   "reste": [
+    "Durability - Sourcer des produits WINNERS",
+    "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
+    "Durability - Sourcer des produits WINNERS - Stratégie n°3 (Trendtrack)",
+    "Durability - Sourcer des produits WINNERS en LIVE",
+    "La Recherche de Produit F-Ca$h- Théorie",
+    "La Recherche de Produit F-Ca$h- Pratique",
+    "La Recherche de Produit High Ticket mono"
+   ],
+   "nb": 30,
+   "etat": "partiel",
+   "maj": 6
+  },
+  {
+   "id": "finance",
+   "t": "Marges et rentabilité",
+   "court": "Marges",
+   "icon": "percent",
+   "transversal": 1,
+   "desc": "Vérifier les marges, le coût par clic supportable et la rentabilité.",
+   "role": "Ici, tu es mon contrôleur de rentabilité.",
+   "objectif": "Vérifie que mes prix, mes marges et mon coût par clic tiennent debout selon les seuils de ma formation, et dis-moi ce qu'il faut changer.",
+   "livrables": [
+    "Un tableau par produit : prix d'achat, prix de vente, marge, coefficient, résultat face aux seuils de la formation",
+    "Le coût par clic que ma marge peut supporter, avec le calcul détaillé",
+    "Les produits ou les prix à corriger en premier"
+   ],
+   "donnees": [
+    "Le prix d'achat livré et le prix de vente de chaque produit",
+    "La TVA, les frais de paiement et de livraison",
+    "Le CPC observé ou estimé",
+    "Le budget pub et les résultats réels (boutique, comptes publicitaires), si des campagnes tournent"
+   ],
+   "outils": [
+    "Semrush : CPC estimé",
+    "Google Keyword Planner : CPC estimé, gratuit"
+   ],
+   "mots": [
+    "marge",
+    "marges",
+    "rentable",
+    "rentabilité",
+    "prix",
+    "coût",
+    "cpc",
+    "bénéfice",
+    "coefficient",
+    "budget",
+    "argent",
+    "combien"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 0
+   },
+   "reste": [],
+   "nb": 15,
+   "etat": "pret",
+   "maj": 6
+  },
+  {
+   "id": "comptes",
+   "t": "Comptes Google sans ban",
+   "court": "Comptes Google",
+   "icon": "shield",
+   "desc": "Protéger Google Ads et Merchant Center, et réagir en cas de suspension.",
+   "mods": [
+    [
+     4,
+     1,
+     5
+    ]
+   ],
+   "mots": [
+    "ban",
+    "banni",
+    "suspendu",
+    "suspension",
+    "merchant center",
+    "gmc",
+    "compte",
+    "bloqué",
+    "présentation trompeuse"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 5
+   },
+   "reste": [
+    "Warm Up · Les Bans GMC",
+    "Evitez les bans de Google Ads et du Merchant Center",
+    "Evitez les bans de Google Ads et du Merchant Center - Maj",
+    "Dé-bannir votre compte Google-GMC",
+    "Dé-bannir votre compte Google-GMC - Maj"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "boutique",
+   "t": "Boutique Shopify",
+   "court": "Boutique",
+   "icon": "bag",
+   "desc": "Construire ou auditer la boutique : thème, pages, fiches produits, applications.",
+   "mods": [
+    [
+     5,
+     1,
+     20
+    ],
+    [
+     6,
+     1,
+     2
+    ]
+   ],
+   "mots": [
+    "boutique",
+    "shopify",
+    "site",
+    "website",
+    "thème",
+    "fiche produit",
+    "page",
+    "branding",
+    "design",
+    "avatar client"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 22
+   },
+   "reste": [
+    "Le Mindset que vous devez absolument avoir (Boutique)",
+    "Présentation Shopify",
+    "Avatar Client",
+    "L'important de l'IA",
+    "Création de compte Shopify",
+    "Branding",
+    "Présentation des thèmes Shopify",
+    "Backend",
+    "Applications",
+    "IA x Shopify",
+    "Utiliser Claude Code pour créer vos sections de 0",
+    "Créer une Fiche produit avec Claude Code",
+    "Frond End avec Claude code",
+    "Créer une Boutique de 0 avec l'IA Claude (LIVE 2H)",
+    "Front End",
+    "Page produit",
+    "Booster vos images avec l’IA - SEAM UI",
+    "Création Meta titre/description & Balises",
+    "Coaching groupé - Analyse et Optimisation Shops élèves en LIVE (rediff live)",
+    "Coaching groupé - Analyse d'une boutique qui cartonne en LIVE (rediff live)",
+    "Rendre son activité licite (pour musulmans)",
+    "Créer son branding en 2min avec les IA"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "offre",
+   "t": "Offre et conversion",
+   "court": "Offre et CRO",
+   "icon": "tag",
+   "desc": "Rendre l'offre plus forte et augmenter le taux de conversion.",
+   "mods": [
+    [
+     7,
+     1,
+     6
+    ],
+    [
+     15,
+     1,
+     7
+    ]
+   ],
+   "mots": [
+    "offre",
+    "conversion",
+    "cro",
+    "confiance",
+    "upsell",
+    "panier",
+    "convertir",
+    "taux",
+    "a/b test"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 13
+   },
+   "reste": [
+    "Créer une Offre Irrésistible",
+    "Gagner la confiance du client pour vendre",
+    "Convertir sans devoir afficher -80%",
+    "Mettre en place des Upsell efficaces",
+    "L'Advertorial (High Ticket)",
+    "Vendre le même produit que tout le monde et Chiffrer",
+    "Introduction au CRO",
+    "Phase 1 : Bugs et incohérences",
+    "Phase 2 : Quick wins",
+    "Phase 3 : A/B Testing",
+    "Phase 4 : 2 Profils de boutique",
+    "Conclusion : Une vision client-centric",
+    "Optimisations avancées"
+   ],
+   "nb": 1,
+   "etat": "avenir",
+   "maj": 1
+  },
+  {
+   "id": "miseenplace",
+   "t": "Mise en place Google",
+   "court": "Mise en place",
+   "icon": "layers",
+   "desc": "Configurer Google Ads, Merchant Center, le flux produits et le suivi des conversions.",
+   "mods": [
+    [
+     8,
+     1,
+     7
+    ]
+   ],
+   "mots": [
+    "merchant center",
+    "flux",
+    "tracking",
+    "suivi",
+    "conversion",
+    "search console",
+    "analytics",
+    "configuration",
+    "configurer"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 7
+   },
+   "reste": [
+    "Configuration Compte Google ADS",
+    "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
+    "Création et Configuration du Compte Google Merchant Center et Importation produits - Pratique",
+    "Configuration Search Console",
+    "Configuration du suivi de conversion | Tracking (Manuel)",
+    "Configuration du suivi de conversion (Automatique)",
+    "Configuration Google Analytics"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "shopping",
+   "t": "Campagnes Shopping",
+   "court": "Shopping",
+   "icon": "cart",
+   "desc": "Lancer, optimiser et scaler les campagnes Shopping Durability.",
+   "mods": [
+    [
+     9,
+     1,
+     19
+    ]
+   ],
+   "mots": [
+    "shopping",
+    "campagne",
+    "google ads",
+    "optimisation",
+    "optimiser",
+    "roas",
+    "pmax",
+    "enchères",
+    "termes de recherche",
+    "lancer"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 19
+   },
+   "reste": [
+    "Le Mindset que vous devez absolument avoir (Ads)",
+    "Déploiement du Plan d'action",
+    "Lancement campagne Shopping Durability - Théorie",
+    "Lancement campagne Shopping Durability - Pratique",
+    "Optimisation 1 (après 15j)",
+    "Optimisation 2 (10j après Opti 1)",
+    "Optimisation 3 (10j après Opti 2)",
+    "Scaling 1 - Isolement des Winners",
+    "Scaling 2 - ROAS Cible",
+    "Scaling 3 - PMAX",
+    "Scaling 3- PMAX - Pratique",
+    "Scaling - DSA",
+    "Pourquoi ma niche n'a pas fonctionné?",
+    "Je ne suis pas rentable après des mois de data",
+    "Optimiser vos termes de recherches comme un pro",
+    "Passer de perte/break even à rentable",
+    "CAS: Problème de Tracking des conversions",
+    "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
+    "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)"
+   ],
+   "nb": 2,
+   "etat": "avenir",
+   "maj": 3
+  },
+  {
+   "id": "search",
+   "t": "Campagnes Search",
+   "court": "Search",
+   "icon": "search",
+   "desc": "Mots-clés, annonces et campagnes de marque sur le réseau de recherche.",
+   "mods": [
+    [
+     10,
+     1,
+     6
+    ]
+   ],
+   "mots": [
+    "search",
+    "mots-clés",
+    "annonce",
+    "annonces",
+    "marque",
+    "recherche"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 6
+   },
+   "reste": [
+    "Mise en place de la Stratégie Fox",
+    "Choisir les mots clés les plus pertinents pour votre produit",
+    "Création d'annonces percutantes",
+    "Renforcer notre notoriété grâce aux campagnes Branding",
+    "Analyse des résultats et optimisation",
+    "Scaling"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "scaling",
+   "t": "Scaling",
+   "court": "Scaling",
+   "icon": "trend",
+   "desc": "Passer de 10 000 à 50 000 € par mois, puis s'étendre à d'autres pays.",
+   "mods": [
+    [
+     11,
+     1,
+     11
+    ],
+    [
+     16,
+     1,
+     3
+    ]
+   ],
+   "mots": [
+    "scaling",
+    "scaler",
+    "augmenter",
+    "étranger",
+    "feed",
+    "passer en marque",
+    "grossir"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 14
+   },
+   "reste": [
+    "Intro",
+    "Structurer et Organiser son compte pour le SCALING",
+    "Scaler ses annonces Shopping avec l’A/B tests - Théorie",
+    "Scaler ses annonces Shopping avec l’A/B tests - Pratique",
+    "Optimisation Google Merchant Center (Avis, promos..) - Théorie",
+    "Optimisation Google Merchant Center (Avis, promos..) - Pratique",
+    "Optimisation de la campagne Search",
+    "Optimisation de la campagne Branding",
+    "Hack & Tips pour le Scaling",
+    "Outro",
+    "Masterclass: Google Feed",
+    "Scale sa boutique à l'étranger",
+    "Scaling de votre Boutique",
+    "Le Passage en Marque"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "seo",
+   "t": "SEO",
+   "court": "SEO",
+   "icon": "globe",
+   "desc": "Mots-clés, fiches produits, collections, images et liens pour des ventes gratuites.",
+   "mods": [
+    [
+     12,
+     1,
+     6
+    ]
+   ],
+   "mots": [
+    "seo",
+    "référencement",
+    "backlinks",
+    "naturel",
+    "ranker",
+    "positionnement"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 6
+   },
+   "reste": [
+    "Introduction",
+    "Les Mots clés en SEO",
+    "Optimisation des Fiches Produits",
+    "Optimisation des Collections",
+    "Optimisation des Images Produits",
+    "Les Backlinks"
+   ],
+   "nb": 1,
+   "etat": "avenir",
+   "maj": 7
+  },
+  {
+   "id": "email",
+   "t": "Emailing",
+   "court": "Emailing",
+   "icon": "mail",
+   "desc": "Flux automatiques, newsletters et segmentation.",
+   "mods": [
+    [
+     13,
+     1,
+     9
+    ]
+   ],
+   "mots": [
+    "email",
+    "emailing",
+    "klaviyo",
+    "newsletter",
+    "flow",
+    "panier abandonné",
+    "récurrence"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 9
+   },
+   "reste": [
+    "Introduction PART 1",
+    "Introduction PART 2",
+    "Les différents types de mails",
+    "Les flows emails",
+    "Campagne Newsletter",
+    "Segmentation et optimisation",
+    "Erreurs et conseils pratiques",
+    "Bilan",
+    "Déléguer à une équipe"
+   ],
+   "nb": 1,
+   "etat": "avenir",
+   "maj": 3
+  },
+  {
+   "id": "meta",
+   "t": "Meta Ads",
+   "court": "Meta Ads",
+   "icon": "megaphone",
+   "desc": "Créas, lancement, analyse et scaling sur Meta.",
+   "mods": [
+    [
+     14,
+     1,
+     23
+    ]
+   ],
+   "mots": [
+    "meta",
+    "facebook",
+    "instagram",
+    "créa",
+    "adset",
+    "retargeting"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 23
+   },
+   "reste": [
+    "Présentation du module META Ads",
+    "Les bases avant d'arriver sur META",
+    "Fonctionnement de META",
+    "Mesurer la performance",
+    "Le gestionnaire",
+    "Les campagnes",
+    "Les Adsets",
+    "CREA : Les bases",
+    "CREA : Veille sur la cible, le contenu & les angles",
+    "CREA : La structure d'une créa et quoi faire",
+    "CREA : Ecrire son script",
+    "CREA : Ecrire un bon brief et trouver des créateurs",
+    "CREA : Le copy",
+    "CREA : Suivre les bons créateurs",
+    "Stratégie de lancement",
+    "C'est quoi ton objectif ?",
+    "Analyse : Ca marche pas, quoi faire ?",
+    "Analyse : Ca marche bof, quoi faire ?",
+    "Analyse : Ca marche bien, quoi faire ?",
+    "Scaling : Comment scaler ?",
+    "Scaling : Les intérêts et les audiences",
+    "Scaling : Le Retargeting",
+    "Scaling : Le mindset"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "sav",
+   "t": "Service client",
+   "court": "Service client",
+   "icon": "headset",
+   "desc": "Process, communication, litiges, avis et téléphonie.",
+   "mods": [
+    [
+     17,
+     1,
+     5
+    ],
+    [
+     18,
+     1,
+     4
+    ]
+   ],
+   "mots": [
+    "sav",
+    "service client",
+    "litige",
+    "avis",
+    "paypal",
+    "stripe",
+    "téléphone",
+    "appel"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 9
+   },
+   "reste": [
+    "Fondamentaux du SAV en E-commerce",
+    "Optimisation des Process (SOPs)",
+    "Comment communiquer avec vos clients",
+    "Gagner vos litiges Paypal et Stripe",
+    "Récolter des avis clients positifs",
+    "Introduction",
+    "Appels des paniers abandonnés",
+    "Recevoir des appels sur son E-commerce",
+    "Les astuces gagnantes"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "cadre",
+   "t": "Cadre légal et fiscal",
+   "court": "Légal et fiscal",
+   "icon": "file",
+   "desc": "Statut d'entreprise et TVA (la formation parle du cadre français).",
+   "mods": [
+    [
+     2,
+     1,
+     10
+    ]
+   ],
+   "mots": [
+    "fiscalité",
+    "tva",
+    "société",
+    "micro-entreprise",
+    "statut",
+    "juridique",
+    "entreprise"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 10
+   },
+   "reste": [
+    "Créer son entreprise en 5 minutes",
+    "Créer son entreprise en 5 minutes - Guillaume",
+    "Préprequis juridiques",
+    "Micro entreprise",
+    "Société commerciale",
+    "Type de sociétés",
+    "SARL EURL",
+    "SAS SASU",
+    "TVA",
+    "Conclusion"
+   ],
+   "nb": 0,
+   "etat": "avenir",
+   "maj": 0
+  },
+  {
+   "id": "perso",
+   "t": "Ma façon d'apprendre",
+   "court": "Ma méthode",
+   "icon": "cap",
+   "hors": 1,
+   "desc": "Comment suivre la formation : état d'esprit, rythme, entraide. Ne part pas dans les prompts.",
+   "mods": [
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     1,
+     1,
+     5
+    ]
+   ],
+   "mots": [
+    "mindset",
+    "état d'esprit",
+    "apprendre",
+    "rythme",
+    "organisation"
+   ],
+   "couv": {
+    "faites": 0,
+    "total": 9
+   },
+   "reste": [
+    "Introduction",
+    "Déroulement de l'accompagnement",
+    "Présentation de Hakan, Mohamed & Yassir (Équipe Ecom Durability)",
+    "Présentation de Syrim & Fadel (Associés Ecom Durability)",
+    "L'état d'esprit gagnant pour réussir",
+    "Planifier votre succès",
+    "Maîtrisez l'art de la priorisation",
+    "Le secret des affirmations",
+    "Clarifiez et atteignez vos objectifs ultimes"
+   ],
+   "nb": 5,
+   "etat": "hors",
+   "maj": 8
+  }
+ ],
+ "mesures": {
+  "rech_col": {
+   "l": "Recherches par mois de ta plus petite collection",
+   "court": "Recherches par collection",
+   "u": "/mois",
+   "aide": "Le volume mensuel du mot-clé principal de chaque collection : note le plus petit."
+  },
+  "rech_total": {
+   "l": "Recherches par mois de toute la micro-niche",
+   "court": "Recherches de la micro-niche",
+   "u": "/mois",
+   "aide": "N'additionne pas des mots-clés qui se recoupent."
+  },
+  "collections": {
+   "l": "Nombre de collections",
+   "court": "Collections",
+   "u": ""
+  },
+  "produits": {
+   "l": "Nombre de produits au lancement",
+   "court": "Produits au lancement",
+   "u": ""
+  },
+  "cpc": {
+   "l": "Coût par clic moyen",
+   "court": "Coût par clic",
+   "u": "€",
+   "dec": 2,
+   "aide": "Le CPC moyen du marché ; ton CPC de départ peut être plus haut."
+  },
+  "kd": {
+   "l": "Difficulté SEO (Keyword Difficulty)",
+   "court": "Difficulté SEO",
+   "u": "%"
+  },
+  "pa": {
+   "l": "Prix d'achat moyen, livré",
+   "court": "Prix d'achat",
+   "u": "€",
+   "dec": 2
+  },
+  "pv": {
+   "l": "Prix de vente moyen",
+   "court": "Prix de vente",
+   "u": "€",
+   "dec": 2
+  },
+  "coef": {
+   "l": "Coefficient : prix de vente ÷ prix d'achat",
+   "court": "Coefficient",
+   "u": "×",
+   "dec": 2,
+   "calc": [
+    "div",
+    "pv",
+    "pa"
+   ]
+  },
+  "marge": {
+   "l": "Marge par produit",
+   "court": "Marge",
+   "u": "%",
+   "dec": 1,
+   "calc": [
+    "marge",
+    "pv",
+    "pa"
+   ]
+  },
+  "score": {
+   "l": "Score du tableau « Mes niches »",
+   "court": "Score de niche",
+   "u": "points"
+  }
+ },
+ "saisies": [
+  "rech_total",
+  "rech_col",
+  "collections",
+  "produits",
+  "cpc",
+  "kd",
+  "pa",
+  "pv",
+  "score"
+ ],
+ "validations": [
+  {
+   "id": "niche",
+   "t": "Vérifier une niche",
+   "profils": [
+    [
+     "classique",
+     "Classique"
+    ],
+    [
+     "mono",
+     "Mono"
+    ],
+    [
+     "unique",
+     "Une collection"
+    ]
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L03-R01",
+   "t": "Durée d'une recherche de niche",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Compter 30 à 45 jours pour trouver et valider une niche : c'est la durée prévue par la feuille de route. 3 à 6 semaines pour une niche « pépite ».",
+   "seuil": {
+    "op": "entre",
+    "v": 30,
+    "v2": 45,
+    "u": "jours",
+    "sur": "pour trouver la niche",
+    "ctx": "feuille de route"
+   },
+   "sauf": [
+    "Ne pas y passer 3 mois non plus : le formateur cherche un équilibre"
+   ],
+   "ts": "03:08",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R02",
+   "t": "Des produits basiques et durables",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Chercher des produits basiques, qui se vendent depuis 20 ans et se vendront encore dans 20 ans (exemples : plante artificielle, canapé), pas des produits tendance.",
+   "ts": "00:50 · 01:32",
+   "check": "Ce sont des produits basiques, qui se vendent depuis des années",
+   "valide": "niche",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R03",
+   "t": "Des concurrents installés n'éliminent pas une niche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Des concurrents présents depuis longtemps ne sont pas un motif de rejet : s'assurer que la niche a un vrai potentiel et qu'il reste un positionnement à prendre.",
+   "ts": "01:36",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R04",
+   "t": "Après la niche : le client, le produit, l'offre",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "offre"
+   ],
+   "r": "Une fois la niche choisie, travailler la compréhension du client, le produit, ses bénéfices, les objections, la confiance et les offres : c'est ce qui fait vendre.",
+   "ts": "01:44",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R05",
+   "t": "Faire valider ses niches par l'équipe",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Envoyer ses niches à l'équipe de la formation, volontairement stricte ; après les 2 premières niches trouvées, prendre l'appel prévu sur la feuille de route.",
+   "flou": "Nom exact de l'appel peu clair dans la transcription.",
+   "ts": "02:04 · 06:45",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R06",
+   "t": "Une boutique pour des années",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle"
+   ],
+   "cle": "long-terme",
+   "echo": 1,
+   "r": "Construire comme une start-up, en partant de zéro, une boutique rentable et stable pendant des années (5, 10, 20 ans), loin du produit tendance trouvé en 24 heures.",
+   "ts": "02:29",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R07",
+   "t": "Regarder et pratiquer en même temps",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Regarder les vidéos et les lives en pratiquant en parallèle, et poser ses questions à l'équipe : c'est la pratique qui donne l'expérience.",
+   "ts": "04:50",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L03-R08",
+   "t": "Tourner en rond est normal au début",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Au début on tourne en rond : on est débutant sur Google, même avec de l'expérience sur Meta. Avec la pratique, les élèves finissent par avoir trop de niches.",
+   "ts": "03:27 · 05:10",
+   "l": "M03-L03",
+   "v": 1
+  },
+  {
+   "id": "M03-L04-R01",
+   "t": "Lire les notes sous chaque vidéo",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Toujours lire le texte sous les vidéos : les mises à jour y sont ajoutées en une ligne plutôt que de refaire la vidéo.",
+   "ts": "00:14",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R02",
+   "t": "L'IA explore, elle ne choisit pas la niche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Utiliser le GPT de recherche de niche (ou Claude) pour explorer, avoir une vue globale et trouver des sous-niches ; ne pas lui demander 10 idées pour en lancer une.",
+   "ts": "00:38",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R03",
+   "t": "Le tableau « Mes niches »",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Noter chaque niche dans le tableau « Mes niches » de la feuille de route (Démarrage → Base et validation de la niche) : recherches par mois, collections, produits à sourcer, marge moyenne, concurrents, tendance, remarques. L'équipe le suit et le commente en direct.",
+   "ts": "02:29 · 04:41",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R04",
+   "t": "Score de niche du tableau",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Le tableau « Mes niches » calcule un score : vert au-dessus de 150, rouge en dessous.",
+   "seuil": {
+    "op": ">",
+    "v": 150,
+    "u": "points",
+    "sur": "score de niche",
+    "ctx": "tableau « Mes niches »",
+    "mes": "score"
+   },
+   "flou": "Le calcul du score n'est pas expliqué.",
+   "ts": "03:26",
+   "valide": "niche",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R05",
+   "t": "Vérifier le sourcing dès la prévalidation",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Dès qu'une niche est prévalidée (assez de recherches), regarder vite le sourcing, le prix de vente moyen du marché et la marge.",
+   "p": "Ce sont souvent ces points qui bloquent ; trouver des niches recherchées avec des CPC corrects et des collections n'est pas le plus compliqué.",
+   "ts": "04:01",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R06",
+   "t": "Ce que veut dire « sourcing OK »",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Le sourcing est bon quand le coût d'achat laisse une marge par rapport au prix du marché, et qu'il y a assez de produits à sourcer (pas un seul produit).",
+   "ts": "03:39",
+   "check": "Il y a assez de produits à sourcer, à un coût qui laisse de la marge",
+   "valide": "niche",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R07",
+   "t": "Marge minimum : 60 %",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "finance",
+    "produits",
+    "niche"
+   ],
+   "cle": "marge-min",
+   "r": "Marge d'au moins 60 % par produit, ce qui représente à peu près un prix de vente de 2,5 fois le prix d'achat.",
+   "seuil": {
+    "op": ">=",
+    "v": 60,
+    "u": "%",
+    "sur": "marge par produit",
+    "mes": "marge"
+   },
+   "sauf": [
+    "Des exceptions existent (non détaillées)"
+   ],
+   "flou": "Base du calcul non précisée : avec ou sans TVA, livraison comprise ou non.",
+   "ts": "07:13",
+   "valide": "niche",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R08",
+   "t": "Prix de vente : exemple un peu sous le marché",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "r": "Exemple du formateur : produit acheté 48 €, vendu environ 139 € sur le marché, prix de vente estimé 10 € en dessous.",
+   "flou": "Un exemple, pas une règle énoncée.",
+   "ts": "06:53 · 07:01",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R09",
+   "t": "L'outil Sourcing, une fois la niche validée",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Quand la niche est validée, lister chaque produit dans l'outil Sourcing de la feuille de route : lien AliExpress, prix d'achat exact, prix du marché, prix de vente estimé, remarque. La marge se calcule seule et passe en rouge sous 60 %.",
+   "ts": "06:31",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R10",
+   "t": "Une barrière à l'entrée est un atout",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un sourcing difficile ou une autre barrière à l'entrée est une bonne chose : des concurrents n'oseront pas se lancer. Le noter dans les remarques, sans rejeter la niche pour ça.",
+   "ts": "05:01",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R11",
+   "t": "Tendance et pic de demande",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche a besoin d'une certaine tendance ; lancer pendant un pic de demande est très intéressant.",
+   "flou": "« Tendance » non chiffrée.",
+   "ts": "05:23",
+   "check": "La demande est stable ou en hausse",
+   "valide": "niche",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R12",
+   "t": "Ultra-niche : 5 produits qui se vendent suffisent",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Sur une ultra-niche, 5 produits qui se vendent bien suffisent pour gagner de l'argent.",
+   "flou": "Il s'agit de produits qui se vendent, pas du nombre de produits à mettre en ligne.",
+   "ts": "06:06",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L04-R13",
+   "t": "Semrush : l'essai de 14 jours",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Les 14 jours d'essai gratuit de Semrush suffisent pour trouver sa niche ; pour s'abonner ensuite, choisir la version « Pro ».",
+   "ts": "note",
+   "l": "M03-L04",
+   "v": 2
+  },
+  {
+   "id": "M03-L05-R01",
+   "t": "Des boutiques durables, rentables et duplicables",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle"
+   ],
+   "cle": "long-terme",
+   "principal": 1,
+   "r": "La stratégie vise des boutiques durables, rentables et duplicables, faites pour tourner sur le long terme (6 mois, 1 an, 5 ans, 10 ans), pas deux semaines.",
+   "ts": "00:07 · 07:26",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R02",
+   "t": "Objectif n°1 : des données au moindre coût",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "shopping"
+   ],
+   "r": "Le mot d'ordre : récolter un maximum de données avec Google Ads au moindre coût, pour aider Google à trouver les clients et payer chaque achat moins cher. Des CPC bas donnent des coûts par achat bas.",
+   "ts": "12:42 · 17:03",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R03",
+   "t": "Beaucoup de produits : Google trie",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "produits"
+   ],
+   "r": "Proposer plusieurs collections et plusieurs produits, et laisser Google Shopping repérer les produits gagnants, au lieu de tester produit par produit comme sur Meta ou TikTok.",
+   "ts": "05:54 · 14:47",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R04",
+   "t": "Pas de rentabilité en 48 heures",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "socle",
+    "finance",
+    "shopping"
+   ],
+   "r": "La rentabilité ne vient pas en 48 heures : il faut plusieurs semaines de données et d'optimisation, donc du temps et de l'argent, avant de repérer les produits rentables à scaler.",
+   "flou": "Durée et budget non chiffrés dans cette leçon.",
+   "ts": "01:43",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R05",
+   "t": "Avantages et inconvénients de la stratégie",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "socle"
+   ],
+   "r": "Avantages : une vraie marque, des ventes toute l'année presque automatiques une fois lancée, plusieurs produits testés à la fois, des ventes gratuites grâce au SEO. Inconvénients : gestion complexe au début et test lent.",
+   "ts": "00:58",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R06",
+   "t": "Prévoir la récurrence client",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "email"
+   ],
+   "r": "Pour tenir des années, prévoir la récurrence client : produits de qualité (satisfaction), emailing et reciblage (retargeting).",
+   "ts": "17:13",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R07",
+   "t": "Deux types : micro-niche classique ou mono",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Deux types de niche durable : la micro-niche classique (plusieurs produits différents) et la micro-niche mono (un seul produit en beaucoup de variantes). Aucun n'est meilleur, les deux fonctionnent.",
+   "ts": "02:11 · 04:41",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R08",
+   "t": "Le type se décide pendant la recherche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ne pas choisir le type à l'avance : ce sont la recherche et ses chiffres qui font ressortir une micro-niche classique ou mono.",
+   "ts": "02:16 · 16:23",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R09",
+   "t": "Classique : forces et faiblesses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Classique : test plus large et plus rapide, scaling sans limite (jusqu'à devenir une niche) ; mais plusieurs fournisseurs, donc qualité plus dure à garantir, et gestion plus complexe.",
+   "ts": "02:28",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R10",
+   "t": "Mono : forces et faiblesses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Mono : un seul fournisseur, gestion et service client plus simples, référencement (SEO) plus facile ; mais test plus long (plus de variantes) et scaling plus limité, possible en élargissant (portefeuille → accessoires).",
+   "ts": "03:23",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R11",
+   "t": "Classique : recherches par collection",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : au moins 5 000 recherches par mois pour chaque collection.",
+   "p": "Il faut de la demande sur la micro-niche, mais aussi sur chaque collection.",
+   "seuil": {
+    "op": ">=",
+    "v": 5000,
+    "u": "recherches/mois",
+    "sur": "chaque collection",
+    "ctx": "micro-niche classique",
+    "outil": "Semrush",
+    "mes": "rech_col",
+    "profil": "classique"
+   },
+   "flou": "Pays non précisé ; un ou plusieurs mots-clés par collection : non précisé.",
+   "ts": "05:02",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R12",
+   "t": "Classique : recherches au total",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : au moins 20 000 à 25 000 recherches par mois pour la micro-niche entière (5 collections × 5 000).",
+   "seuil": {
+    "op": ">=",
+    "v": 20000,
+    "u": "recherches/mois",
+    "sur": "la micro-niche entière",
+    "ctx": "micro-niche classique",
+    "mes": "rech_total",
+    "profil": "classique"
+   },
+   "flou": "Total obtenu en additionnant les collections ; les mots-clés qui se recoupent ne sont pas traités.",
+   "ts": "06:12",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R13",
+   "t": "Classique : nombre de collections",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : 5 à 10 collections ; en général, pas de lancement avec moins de 5.",
+   "seuil": {
+    "op": "entre",
+    "v": 5,
+    "v2": 10,
+    "u": "collections",
+    "ctx": "micro-niche classique",
+    "mes": "collections",
+    "profil": "classique"
+   },
+   "sauf": [
+    "Selon la niche, il lui arrive de lancer avec 15 à 20 collections"
+   ],
+   "ts": "05:28",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R14",
+   "t": "Classique : nombre de produits",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Micro-niche classique : environ 5 à 10 produits par collection, soit 20 à 100 produits pour tester.",
+   "seuil": {
+    "op": "entre",
+    "v": 20,
+    "v2": 100,
+    "u": "produits",
+    "sur": "au lancement",
+    "ctx": "micro-niche classique",
+    "mes": "produits",
+    "profil": "classique"
+   },
+   "ts": "05:42 · 06:27",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R15",
+   "t": "Classique : coût par clic",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Micro-niche classique : CPC sous 0,40 €. Ses meilleures niches sont autour de 0,20 €, 0,30 € au maximum.",
+   "seuil": {
+    "op": "<",
+    "v": 0.4,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "micro-niche classique",
+    "outil": "Semrush",
+    "mes": "cpc",
+    "profil": "classique"
+   },
+   "si": [
+    "Dépend de la marge : un CPC élevé rend la marge difficile"
+   ],
+   "sauf": [
+    "Lancer à 0,40 € reste possible : le CPC baisse quand les données s'accumulent"
+   ],
+   "ts": "06:30",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R16",
+   "t": "Marge : ×2,5 minimum, viser ×3",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "finance",
+    "produits",
+    "niche"
+   ],
+   "cle": "marge-min",
+   "principal": 1,
+   "r": "Vendre au moins 2,5 fois le prix d'achat ; chercher ×3, puis ×5 à ×7 si possible. Ne pas viser ×2.",
+   "seuil": {
+    "op": ">=",
+    "v": 2.5,
+    "u": "x",
+    "sur": "prix de vente ÷ prix d'achat",
+    "mes": "coef"
+   },
+   "ts": "06:56",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R17",
+   "t": "Sourcing AliExpress : qualité et bon prix",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Sourcer sur AliExpress des produits de qualité, achetés à bon prix : être sûr de ce que l'on vend, puisque la boutique doit durer.",
+   "ts": "07:18",
+   "check": "Mes produits sont de bonne qualité et achetés à bon prix",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R18",
+   "t": "Veille concurrentielle : peut-on faire sa place ?",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Regarder qui est déjà positionné sur Google Shopping : si 3 boutiques de la même micro-niche y sont installées depuis des mois, se faire une place sera long et très cher (elles ont les données). Pas impossible, mais d'autres micro-niches seront plus intéressantes.",
+   "flou": "« 3 » est l'exemple du formateur, pas un seuil chiffré.",
+   "ts": "07:34",
+   "check": "J'ai regardé qui est déjà sur Google Shopping : je peux m'y faire une place",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R19",
+   "t": "Mono : recherches par collection",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche mono : au moins 1 000 recherches par mois pour chaque collection.",
+   "p": "Moins que la classique, car les ventes se répartissent sur beaucoup plus de variantes d'un seul produit.",
+   "seuil": {
+    "op": ">=",
+    "v": 1000,
+    "u": "recherches/mois",
+    "sur": "chaque collection",
+    "ctx": "micro-niche mono",
+    "outil": "Semrush",
+    "mes": "rech_col",
+    "profil": "mono"
+   },
+   "flou": "Pays non précisé.",
+   "ts": "08:12",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R20",
+   "t": "Mono : nombre de collections",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche mono : 5 à 15 collections, selon le produit.",
+   "seuil": {
+    "op": "entre",
+    "v": 5,
+    "v2": 15,
+    "u": "collections",
+    "ctx": "micro-niche mono",
+    "mes": "collections",
+    "profil": "mono"
+   },
+   "sauf": [
+    "5 bonnes collections au-dessus de 1 000 recherches peuvent suffire, mais le scaling sera plus limité"
+   ],
+   "flou": "Passage 08:56–09:12 absent de la transcription.",
+   "ts": "08:33 · 09:12",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R21",
+   "t": "Mono : nombre de produits",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Micro-niche mono : 40 à 250 produits, pour offrir du choix. Exemple : 5 collections × 20 produits = 100 produits, assez pour tester ; 150 à 250 et plus seulement si la micro-niche est très large.",
+   "seuil": {
+    "op": "entre",
+    "v": 40,
+    "v2": 250,
+    "u": "produits",
+    "sur": "au lancement",
+    "ctx": "micro-niche mono",
+    "mes": "produits",
+    "profil": "mono"
+   },
+   "ts": "09:22",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R22",
+   "t": "Mono : coût par clic",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Micro-niche mono : CPC sous 0,35 €.",
+   "seuil": {
+    "op": "<",
+    "v": 0.35,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "micro-niche mono",
+    "outil": "Semrush",
+    "mes": "cpc",
+    "profil": "mono"
+   },
+   "si": [
+    "Dépend de la marge"
+   ],
+   "sauf": [
+    "Avec une forte marge (exemple : vendu 350 €, acheté 50 €), un CPC de 0,60 € ou même 1 € reste rentable"
+   ],
+   "ts": "10:16",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R23",
+   "t": "Produits à prix classique : CPC encore plus bas",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Pour des produits vendus entre 15 et 80 € (hors high ticket), viser un CPC sous 0,35 €, voire sous 0,30 € : les clients et les données coûtent moins cher, la rentabilité arrive plus vite.",
+   "seuil": {
+    "op": "<",
+    "v": 0.35,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "produits vendus 15 à 80 €",
+    "mes": "cpc"
+   },
+   "ts": "10:37",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R24",
+   "t": "Le CPC seul ne suffit pas",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Ne pas juger une niche sur le CPC seul : Semrush donne un CPC moyen du marché. S'il y a beaucoup de concurrents positionnés, le CPC réel au début sera bien plus élevé. Toujours regarder aussi les concurrents présents.",
+   "ts": "14:25",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R25",
+   "t": "Tout se vend sur Google, mais à quel coût",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "S'il y a de la demande avec des recherches transactionnelles ou commerciales, on peut vendre. Mais on choisit des niches précises, peu concurrentielles et aux CPC bas pour être rentable plus vite, avec moins d'argent au départ.",
+   "ts": "11:13",
+   "check": "Les recherches sont transactionnelles ou commerciales",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R26",
+   "t": "Niche très concurrentielle : ce que ça coûte",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Ordres de grandeur donnés pour une niche très concurrentielle aux CPC élevés : environ 6 mois et 15 000 €, ou 8 mois et 37 000 €, avant le premier euro de bénéfice.",
+   "flou": "Exemples illustratifs (« peut-être »), pas des mesures.",
+   "ts": "12:12 · 13:42",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R27",
+   "t": "Éviter les marchés de géants",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Proposer des produits capables de concurrencer ceux du marché. Oublier le gaming, les casques et les écouteurs Bluetooth : pas de qualité sur AliExpress et de très gros acteurs en place.",
+   "ts": "16:35",
+   "check": "Je n'affronte pas des géants (gaming, casques, écouteurs…)",
+   "valide": "niche",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R28",
+   "t": "Idées avec l'IA, analyse avec Semrush",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Chercher les idées de niches avec ChatGPT (ou Claude), puis analyser avec Semrush : CPC, recherches par mois, et demande transactionnelle ou commerciale.",
+   "ts": "15:37",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R29",
+   "t": "Creuser une niche pour en sortir une micro-niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Partir d'une grande niche et creuser : une de ses collections peut devenir la micro-niche (vélo → sac pour vélo, avec ses collections : imperméable, etc. ; musculation → CrossFit). Une recherche Google sur les sites de la grande niche montre leurs collections.",
+   "ts": "15:57 · 18:55",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R30",
+   "t": "Semrush : partir d'Amazon et de Cdiscount",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Avec Semrush, trouver des idées de niches à partir de ce qui se vend sur Amazon et Cdiscount, puis vérifier que les collections dépassent 1 000 (mono) ou 5 000 (classique) recherches par mois.",
+   "flou": "La méthode exacte est dans les vidéos pratiques, pas encore étudiées.",
+   "ts": "17:42",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R31",
+   "t": "Annonces Google : les produits gagnants d'un concurrent",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Entrer le site d'un concurrent dans la bibliothèque d'annonces de Google pour voir ses produits qui marchent. Surtout utile en micro-niche classique : bâtir la micro-niche autour de 20 à 30 produits qui fonctionnent déjà.",
+   "flou": "Nom de l'outil déformé dans la transcription (« Google Transparente ») : sans doute le Centre de transparence des annonces Google.",
+   "ts": "18:11",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R32",
+   "t": "Mono : ce que ça peut rapporter",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Une micro-niche mono avec 5 bonnes collections peut déjà rapporter 3 000, 5 000 ou 10 000 € de bénéfice par mois, selon le formateur.",
+   "flou": "Ordre de grandeur donné à l'oral, pas une promesse.",
+   "ts": "09:14",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R33",
+   "t": "Viser 4 à 5 produits rentables",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "On ajoute assez de produits pour être sûr d'obtenir au moins 4 à 5 produits rentables.",
+   "flou": "Le formateur parle de 50 € de bénéfice par jour et de 3 000 à 4 000 € par mois : le calcul exact n'est pas clair.",
+   "ts": "15:11",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R34",
+   "t": "Fichier « recherche de produit »",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur fournit un fichier Drive « recherche de produit » : en faire une copie (Fichier → Créer une copie) pour pouvoir le remplir.",
+   "ts": "note",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-R35",
+   "t": "Ce qu'est une collection",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "c": 1,
+   "r": "Une collection est un groupe de produits qui répond à une recherche précise : « canapé d'angle », « canapé convertible », « bureau assis-debout ».",
+   "flou": "Exemples donnés par un élève en commentaire, pas par le formateur.",
+   "ts": "commentaire",
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L08-R01",
+   "t": "Relancer l'IA jusqu'à avoir des pistes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Demander 10 idées de niches à l'IA, puis 10 ou 20 autres, sans limite ; creuser chaque piste (sous-niches, gros sites sur Google). L'IA ne donne pas une niche prête à lancer.",
+   "ts": "00:42 · 20:56",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R02",
+   "t": "Noter les idées à part",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Noter les idées dans un fichier de notes, pas directement dans le tableau « Mes niches » : seules celles qui tiennent y entrent.",
+   "ts": "01:28",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R03",
+   "t": "Recherche inversée : le sourcing d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Pour chaque idée, regarder d'abord le sourcing sous deux angles : Google pour le prix de vente moyen du marché, AliExpress pour le prix d'achat. Ensuite seulement Semrush, la tendance et les concurrents.",
+   "p": "Le sourcing est la partie la plus difficile ; inutile de remplir le reste si la marge ne tient pas.",
+   "ts": "03:35 · 21:17",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R04",
+   "t": "AliExpress : regarder les entrepôts d'Europe",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "cle": "entrepot-europe",
+   "principal": 1,
+   "r": "Sur AliExpress, filtrer par pays d'expédition : la France d'abord, puis l'Allemagne, l'Espagne et la Pologne, où se trouvent beaucoup d'entrepôts. Souvent moins cher qu'en France, avec une livraison en quelques jours, à noter dans les remarques.",
+   "ts": "05:20 · 06:37",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R05",
+   "t": "Une marge un peu juste peut se négocier",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "r": "Un prix d'achat un peu trop haut au départ (exemple : ×2,2) ne bloque pas le formateur : il compte négocier ensuite avec son agent et compléter par des ventes additionnelles.",
+   "flou": "La baisse espérée (5 à 10 €) est une estimation du formateur, pas une garantie.",
+   "ts": "05:50 · 11:10",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R06",
+   "t": "Peu de recherches sur le mot exact : élargir",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si le mot exact a peu de recherches, afficher tous les mots-clés autour dans Semrush : des variantes proches peuvent former les collections (mini-serre de jardin, serre de balcon, serre potager).",
+   "ts": "07:52",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R07",
+   "t": "Tendance : regarder 1 an, puis 5 ans",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans Google Trends, regarder la dernière année pour repérer les pics et les creux, puis les 5 dernières années pour l'évolution générale. Noter dans le tableau : stable ou non, mois de pic.",
+   "ts": "09:55 · 10:47",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R08",
+   "t": "Au moins un dropshipper qui gagne de l'argent",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "valide": "niche",
+   "pour": [
+    "classique",
+    "mono"
+   ],
+   "check": "Au moins un concurrent en dropshipping gagne de l'argent sur cette niche",
+   "r": "S'assurer qu'au moins un concurrent en dropshipping gagne de l'argent sur la niche, avec les mêmes produits AliExpress et les mêmes prix. Sans aucun dropshipper, la niche n'est pas impossible, mais risquée pour un débutant.",
+   "p": "Si quelqu'un qui travaille de la même façon y gagne de l'argent, c'est possible pour toi aussi.",
+   "ts": "14:11 · 15:03",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R09",
+   "t": "Reconnaître un dropshipper",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Indices : la boutique est sur Shopify (l'extension Trendtrack le signale) et ses produits se retrouvent sur AliExpress avec la recherche par image. Shopify seul ne prouve pas le dropshipping.",
+   "ts": "12:08 · 13:50",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R10",
+   "t": "Grosse marque : vérifier ses annonces Google",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Coller l'adresse d'un concurrent, même une grosse marque, dans le Centre de transparence des annonces Google pour voir s'il fait de la publicité sur les produits visés.",
+   "ts": "14:35",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R11",
+   "t": "Trendtrack : annonces actives depuis 90 jours",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Dans Trendtrack (onglet Ads) : Google Ads, statut actif, actif depuis 90 jours au moins, type Google Shopping, format image, pays visé, niche. 60 jours peut encore être une phase de test.",
+   "seuil": {
+    "op": ">=",
+    "v": 90,
+    "u": "jours",
+    "sur": "ancienneté des annonces actives",
+    "ctx": "veille des concurrents",
+    "outil": "Trendtrack"
+   },
+   "ts": "16:29 · 17:35",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R12",
+   "t": "Trier par portée et par dépenses",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Dans la bibliothèque Google Ads d'une boutique, trier par portée et dépenses les plus fortes : on voit les produits sur lesquels elle met le plus d'argent, donc ceux qui lui rapportent.",
+   "p": "Personne ne dépense longtemps sur un produit qui ne rapporte pas.",
+   "ts": "19:42",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R13",
+   "t": "Trendtrack n'est pas obligatoire",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Trendtrack fait gagner du temps et donne une vue du marché, mais le Centre de transparence des annonces Google, gratuit, permet le même travail. Prendre la formule qui inclut les annonces (Ads).",
+   "flou": "Prix cité : 89 € par mois, 71 € avec la réduction de 20 % ; un autre montant apparaît dans une autre vidéo.",
+   "ts": "11:33 · 15:57",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L08-R14",
+   "t": "Exemple : mini-serre de jardin",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Exemple déroulé : vendue environ 80 €, achetée 25 à 35 € en Europe, CPC autour de 0,20 €, plus de 10 000 recherches par mois, 3 à 4 collections, une trentaine de produits, demande stable avec un pic de février à mai.",
+   "flou": "Chiffres relevés en direct par le formateur : à revérifier avant de s'en servir.",
+   "ts": "09:08 · 10:13",
+   "l": "M03-L08",
+   "v": 4
+  },
+  {
+   "id": "M03-L09-R01",
+   "t": "Toutes les stratégies sont des recherches inversées",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Toutes les stratégies de la formation suivent le même principe : regarder ce qui se fait déjà pour avoir des idées, puis vérifier chaque idée dans le tableau (CPC, recherches, sourcing, marge, collections). L'inverse de Meta ou TikTok.",
+   "ts": "01:49 · 02:14",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R02",
+   "t": "Trendtrack : 5 000 visiteurs par mois minimum",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Dans Trendtrack, filtrer les boutiques à 5 000 visiteurs par mois au minimum : signe qu'elles vendent. On peut monter plus haut pour voir celles qui cartonnent.",
+   "seuil": {
+    "op": ">=",
+    "v": 5000,
+    "u": "visiteurs/mois",
+    "sur": "trafic de la boutique concurrente",
+    "outil": "Trendtrack"
+   },
+   "ts": "02:37",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R03",
+   "t": "Trendtrack : 20 produits minimum",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Filtrer les boutiques qui ont au moins 20 produits : ce sont très probablement des boutiques Shopping ; le mono-produit est rare sur Google Ads.",
+   "seuil": {
+    "op": ">=",
+    "v": 20,
+    "u": "produits",
+    "sur": "catalogue de la boutique concurrente",
+    "outil": "Trendtrack"
+   },
+   "ts": "03:12 · 08:54",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R04",
+   "t": "Repère : environ 1 € de ventes par visiteur",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Repère du formateur : une boutique fait à peu près 1 € de chiffre d'affaires par visiteur une fois optimisée, plutôt 0,30 € au début.",
+   "flou": "Repère oral, sans source ni précision sur la niche.",
+   "ts": "02:52",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R05",
+   "t": "Pays : ceux que l'on vise, pas les États-Unis au début",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Filtrer sur les pays visés (France, Royaume-Uni, Espagne, Allemagne, Pologne…), ou sur un seul pays. Les États-Unis sont déconseillés au début : trop vaste. Une boutique qui vend en Espagne peut donner une idée pour la France.",
+   "ts": "03:59 · 16:35",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R06",
+   "t": "Repérer les boutiques qui vivent de Google",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Filtrer avec les applications liées à Google (suivi des conversions, flux produits) ou les pixels Google, puis lire la colonne Meta : moins de 20 à 30 annonces Meta, c'est sans doute du reciblage, la source principale est Google.",
+   "sauf": [
+    "Certains font du Google Ads sans ces applications : changer le filtre ou n'en mettre aucun"
+   ],
+   "flou": "Noms des applications déformés dans la transcription.",
+   "ts": "06:10 · 07:28",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R07",
+   "t": "Enregistrer la vue, ne changer que deux réglages",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Enregistrer la vue de recherche ; ensuite, ne faire varier que le pays des visiteurs et les applications.",
+   "ts": "08:05 · 08:39",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R08",
+   "t": "Lire la fiche d'une boutique",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Sur la fiche d'une boutique : depuis quand elle tourne, la part du trafic par pays, le nombre d'annonces Google et Meta, ses meilleures ventes, les boutiques similaires. Si elle intéresse, la suivre dans le Brand Tracker pour voir ses dépenses jour après jour.",
+   "ts": "11:07 · 14:00",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R09",
+   "t": "Le trafic affiché par Trendtrack est sous-estimé",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Le trafic affiché par Trendtrack est en dessous de la réalité : le formateur le multiplie par 1,5 à 2.",
+   "flou": "Estimation du formateur, sans source.",
+   "ts": "12:18",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R10",
+   "t": "Chez un concurrent, Shopping doit dominer",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Vérifier la répartition des annonces d'un concurrent : Shopping doit passer avant Search et Display. S'il tourne surtout en Search, le réseau de recherche marche peut-être mieux que Shopping sur cette niche.",
+   "ts": "14:23 · 20:38",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R11",
+   "t": "Onglet Ads : la recherche la plus directe",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Deuxième méthode, jugée plus efficace : onglet Ads, Google, mêmes filtres (5 000 visiteurs, 20 produits, pays), annonces actives depuis 90 jours, type Shopping, format image ; avec ou sans niche (mode, maison et jardin…). Trier par portée et dépenses.",
+   "ts": "15:52 · 17:35 · 18:31",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R12",
+   "t": "Produits lourds : plus difficile pour un débutant",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Les produits lourds ou volumineux sont plus compliqués pour un débutant : il faut le plus souvent livrer depuis la France ou l'Europe.",
+   "ts": "20:20",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R13",
+   "t": "Trendtrack : la formule à prendre",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Formule conseillée : Pro, car il faut les onglets Ads et annonceurs. L'outil n'est pas obligatoire : il accélère la recherche de niche et le sourcing.",
+   "flou": "Prix cité ici : 81 € par mois au lieu de 89 € ; 71 € dans une autre vidéo.",
+   "ts": "00:31 · 01:00",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L09-R14",
+   "t": "Écarter les produits à tout petit prix",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Ne pas chercher des produits vendus 5, 10 ou 15 € : mettre un prix minimum d'environ 30 dans le filtre des meilleures ventes ; pour une recherche high ticket, 100 et plus.",
+   "flou": "Le filtre de prix de l'outil est en dollars.",
+   "ts": "03:17 · 03:47",
+   "l": "M03-L09",
+   "v": 5
+  },
+  {
+   "id": "M03-L10-R01",
+   "t": "High ticket : pas le plus facile pour débuter",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Le high ticket (produits chers, souvent volumineux) n'est pas le plus facile : la recherche, les retours et les problèmes clients sont plus lourds. Le formateur le conseille à qui a du budget et de la patience, même débutant.",
+   "ts": "00:00 · 01:05",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R02",
+   "t": "High ticket : budget avant les premières ventes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Pour un produit vendu 300 €, s'attendre à dépenser environ 500 € avant la première vente, et davantage avant 2 ou 3 ventes, sans être rentable au début.",
+   "flou": "Le second montant est illisible dans la transcription.",
+   "ts": "00:15",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R03",
+   "t": "High ticket : peu de données au début",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Au début, environ une vente tous les 10 jours : Google reçoit peu de données, l'apprentissage est lent. À terme, une vente par jour peut rapporter environ 200 € de bénéfice.",
+   "flou": "Ordres de grandeur donnés à l'oral.",
+   "ts": "00:30 · 00:55",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R04",
+   "t": "IA : demander une fourchette de prix",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour le high ticket, préciser à l'IA la fourchette de prix voulue (exemple : produits vendus 150 à 400 €) et la période ; relancer par séries de 10.",
+   "ts": "01:43 · 03:27",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R05",
+   "t": "Produit lourd : le port depuis la Chine",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche",
+    "finance"
+   ],
+   "r": "Produit cher veut souvent dire produit lourd : l'envoi depuis la Chine peut coûter jusqu'à 3 fois le prix du produit (exemple : abri de jardin acheté 250 €, 800 € de port). Le port est parfois caché dans le prix affiché.",
+   "ts": "04:38 · 06:57 · 18:29",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R06",
+   "t": "Produit lourd : chercher un entrepôt en Europe",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "cle": "entrepot-europe",
+   "echo": 1,
+   "r": "Pour un produit lourd, chercher sur AliExpress une expédition depuis la France, sinon l'Allemagne, la Pologne ou l'Espagne : livraison en 3 jours environ.",
+   "ts": "04:54 · 08:00",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R07",
+   "t": "Vérifier que le fournisseur accepte le dropshipping",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Avant de vendre, écrire au fournisseur pour vérifier qu'il accepte d'expédier directement aux clients. Attention aux marques connues : certaines refusent.",
+   "ts": "07:30",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R08",
+   "t": "Explorer le fournisseur",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ouvrir la boutique du fournisseur : ses autres produits, ses notes, son ancienneté. Un produit qui a très peu d'avis se juge sur le vendeur.",
+   "ts": "08:09 · 16:51",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R09",
+   "t": "High ticket : une seule collection peut suffire",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "cle": "une-collection",
+   "echo": 1,
+   "r": "Certaines niches n'ont pas plusieurs collections (imprimante 3D, robot aspirateur) : une seule grande collection, avec des produits qui diffèrent par leurs caractéristiques, reste viable si tous les autres critères sont bons et que des concurrents y gagnent de l'argent.",
+   "ts": "11:15 · 12:26",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R10",
+   "t": "Trendtrack pour le high ticket",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans Trendtrack (Ads, Google) : 5 000 visiteurs par mois minimum, pas de minimum de produits, mais un prix de vente minimum d'environ 120 $ (≈ 100 €). Regarder d'abord large, puis affiner par pays.",
+   "ts": "14:00 · 14:32",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R11",
+   "t": "Débutant : garder le filtre Google",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour trouver des idées, on peut regarder aussi les annonces Meta, mais c'est plus long à trier. Débutant : garder le filtre Google, qui montre des produits basiques plutôt que des produits de tendance.",
+   "ts": "19:57 · 20:22",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R12",
+   "t": "Un doute sur une idée : faire la recherche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "En cas de doute sur une idée, faire la recherche (5 à 10 minutes) au lieu de l'écarter : c'est ainsi qu'on progresse.",
+   "ts": "15:46",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R13",
+   "t": "Ce que coûte Trendtrack pour trouver une niche",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Un à deux mois d'abonnement suffisent en général pour trouver une niche, soit 100 à 150 € au total.",
+   "flou": "Estimation du formateur ; prix de l'outil à vérifier.",
+   "ts": "13:43",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L10-R14",
+   "t": "Exemple : imprimante 3D",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Exemple déroulé : vendue 500 à 600 €, trouvée entre 90 et 390 € en Allemagne et en Pologne, environ 75 000 recherches par mois, CPC 0,16 €, tendance stable toute l'année ; coefficient estimé ×3 à ×4.",
+   "flou": "Chiffres relevés en direct ; une marque connue apparaît dans les résultats, à vérifier avant de vendre.",
+   "ts": "04:19 · 10:44 · 12:45",
+   "l": "M03-L10",
+   "v": 6
+  },
+  {
+   "id": "M03-L11-R01",
+   "t": "Une seule collection : la niche reste lançable",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "cle": "une-collection",
+   "principal": 1,
+   "r": "Une niche où tous les critères sont bons mais qui n'offre pas plusieurs collections reste lançable : un site sur la niche entière, avec beaucoup de produits dans une seule grande collection. La stratégie fonctionne aussi dans ce cas.",
+   "ts": "01:53 · 03:24",
+   "l": "M03-L11",
+   "v": 7
+  },
+  {
+   "id": "M03-L11-R02",
+   "t": "Une seule collection : un dropshipper doit déjà y gagner",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "valide": "niche",
+   "pour": [
+    "unique"
+   ],
+   "check": "Au moins un concurrent en dropshipping gagne de l'argent sur ces produits",
+   "r": "Condition quand la niche n'a qu'une collection : au moins un concurrent en dropshipping gagne de l'argent sur ces produits et sur cette niche.",
+   "ts": "04:00",
+   "l": "M03-L11",
+   "v": 7
+  },
+  {
+   "id": "M03-L11-R03",
+   "t": "Pas de collection avec 300 ou 400 recherches",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Des variantes à 300 ou 400 recherches par mois ne suffisent pas pour créer une collection.",
+   "flou": "Les seuils habituels restent 1 000 (mono) ou 5 000 (classique) recherches par collection.",
+   "ts": "01:46",
+   "l": "M03-L11",
+   "v": 7
+  },
+  {
+   "id": "M03-L11-R04",
+   "t": "Une seule collection : les limites",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "seo"
+   ],
+   "r": "Limites : on ne se place pas sur les recherches précises (couleur, type), seulement sur des recherches larges, et le SEO est moins optimisé. Google peut tout de même montrer un produit précis à qui le cherche.",
+   "ts": "03:37",
+   "l": "M03-L11",
+   "v": 7
+  },
+  {
+   "id": "M03-L11-R05",
+   "t": "Exemple : caméra de chasse",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Exemple : recherches suffisantes, difficulté SEO basse, CPC cohérent, vendue environ 200 à 300 €, trouvée dès 29 € sur AliExpress (×3 à ×4), demande stable avec un pic en fin d'année ; pas de collections possibles.",
+   "flou": "Chiffres montrés à l'écran, peu détaillés dans la transcription.",
+   "ts": "00:34 · 01:14",
+   "l": "M03-L11",
+   "v": 7
+  },
+  {
+   "id": "M03-L18-R01",
+   "t": "Tourner en rond : normal quand on débute",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Avoir l'impression de tourner en rond est normal au début : sans expérience, chaque idée demande une vraie recherche, là où le formateur en écarte dix en 30 secondes.",
+   "flou": "« 80 % des élèves » : une impression du formateur, pas une mesure.",
+   "ts": "00:00",
+   "l": "M03-L18",
+   "v": 8
+  },
+  {
+   "id": "M03-L18-R02",
+   "t": "Règle d'or : varier les stratégies de recherche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ne pas rester sur une seule stratégie : cumuler Semrush à partir d'Amazon, les sites généralistes, Trendtrack, le high ticket, AliExpress, Temu ou Alibaba, la niche à une collection, les forums et les autres pays. Garder une vision large, puis creuser.",
+   "ts": "00:49 · 01:23",
+   "l": "M03-L18",
+   "v": 8
+  },
+  {
+   "id": "M03-L18-R03",
+   "t": "Niche bloquée en France : regarder un autre pays",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si une bonne niche bloque en France (pas assez de recherches, CPC trop haut, trop de concurrents), regarder le Royaume-Uni, l'Espagne ou l'Allemagne. La langue n'est plus un obstacle avec l'IA.",
+   "ts": "02:44 · 03:18",
+   "l": "M03-L18",
+   "v": 8
+  },
+  {
+   "id": "M03-L18-R04",
+   "t": "Pays : les faciles et les moins faciles",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Espagne : comme la France. Allemagne : pareil, avec PayPal en plus. Suède : douane, TVA et moyens de paiement particuliers, à étudier avant (une vidéo y est consacrée).",
+   "flou": "Moyen de paiement suédois déformé dans la transcription (sans doute Klarna).",
+   "ts": "03:00",
+   "l": "M03-L18",
+   "v": 8
+  },
+  {
+   "id": "M03-L18-R05",
+   "t": "Chercher chaque jour, pendant 2 à 6 semaines",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Trouver sa niche est une question de temps et de pratique quotidienne : 2, 4 ou 6 semaines. C'est l'une des étapes les plus difficiles de la stratégie ; la boutique et les publicités sont plus simples ensuite.",
+   "ts": "03:35 · 04:26",
+   "l": "M03-L18",
+   "v": 8
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L05-N01",
+   "t": "Marge : 60 % ou ×2,5 ?",
+   "note": "Les deux leçons disent la même chose : vendre 2,5 fois le prix d'achat laisse 60 % de marge. ×2,5 est le plancher, ×3 l'objectif.",
+   "ids": [
+    "M03-L04-R07",
+    "M03-L05-R16"
+   ],
+   "c": 1,
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-N02",
+   "t": "5 produits ou 20 à 100 ?",
+   "note": "Pas contradictoire : on met en ligne 20 à 100 produits (40 à 250 en mono) pour que Google en fasse ressortir quelques-uns ; 5 produits qui se vendent bien suffisent ensuite à gagner de l'argent.",
+   "ids": [
+    "M03-L04-R12",
+    "M03-L05-R14",
+    "M03-L05-R21",
+    "M03-L05-R33"
+   ],
+   "c": 1,
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L05-N03",
+   "t": "CPC : 0,40 €, 0,35 € ou 0,30 € ?",
+   "note": "Trois repères qui s'emboîtent : sous 0,40 € en classique, sous 0,35 € en mono, et plutôt sous 0,30 € pour des produits vendus 15 à 80 €. Tous dépendent de la marge.",
+   "ids": [
+    "M03-L05-R15",
+    "M03-L05-R22",
+    "M03-L05-R23"
+   ],
+   "c": 1,
+   "l": "M03-L05",
+   "v": 3
+  },
+  {
+   "id": "M03-L08-N01",
+   "t": "Sourcing avant ou après les recherches ?",
+   "c": 1,
+   "note": "La leçon 4 regarde le sourcing dès qu'une niche a assez de recherches ; ici, le formateur commence par le sourcing. Dans les deux cas : le vérifier très tôt, avant de s'attacher à la niche.",
+   "ids": [
+    "M03-L04-R05",
+    "M03-L08-R03"
+   ],
+   "l": "M03-L08",
+   "v": 4
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L03"
+   ],
+   "plus": [
+    "M03-L03-R01",
+    "M03-L03-R02",
+    "M03-L03-R03",
+    "M03-L03-R04",
+    "M03-L03-R05",
+    "M03-L03-R06",
+    "M03-L03-R07",
+    "M03-L03-R08"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 8
+  },
+  {
+   "v": 2,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L04"
+   ],
+   "plus": [
+    "M03-L04-R01",
+    "M03-L04-R02",
+    "M03-L04-R03",
+    "M03-L04-R04",
+    "M03-L04-R05",
+    "M03-L04-R06",
+    "M03-L04-R07",
+    "M03-L04-R08",
+    "M03-L04-R09",
+    "M03-L04-R10",
+    "M03-L04-R11",
+    "M03-L04-R12",
+    "M03-L04-R13"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 21
+  },
+  {
+   "v": 3,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L05"
+   ],
+   "plus": [
+    "M03-L05-R01",
+    "M03-L05-R02",
+    "M03-L05-R03",
+    "M03-L05-R04",
+    "M03-L05-R05",
+    "M03-L05-R06",
+    "M03-L05-R07",
+    "M03-L05-R08",
+    "M03-L05-R09",
+    "M03-L05-R10",
+    "M03-L05-R11",
+    "M03-L05-R12",
+    "M03-L05-R13",
+    "M03-L05-R14",
+    "M03-L05-R15",
+    "M03-L05-R16",
+    "M03-L05-R17",
+    "M03-L05-R18",
+    "M03-L05-R19",
+    "M03-L05-R20",
+    "M03-L05-R21",
+    "M03-L05-R22",
+    "M03-L05-R23",
+    "M03-L05-R24",
+    "M03-L05-R25",
+    "M03-L05-R26",
+    "M03-L05-R27",
+    "M03-L05-R28",
+    "M03-L05-R29",
+    "M03-L05-R30",
+    "M03-L05-R31",
+    "M03-L05-R32",
+    "M03-L05-R33",
+    "M03-L05-R34",
+    "M03-L05-R35"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 56
+  },
+  {
+   "v": 4,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L08"
+   ],
+   "plus": [
+    "M03-L08-R01",
+    "M03-L08-R02",
+    "M03-L08-R03",
+    "M03-L08-R04",
+    "M03-L08-R05",
+    "M03-L08-R06",
+    "M03-L08-R07",
+    "M03-L08-R08",
+    "M03-L08-R09",
+    "M03-L08-R10",
+    "M03-L08-R11",
+    "M03-L08-R12",
+    "M03-L08-R13",
+    "M03-L08-R14"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 70
+  },
+  {
+   "v": 5,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L09"
+   ],
+   "plus": [
+    "M03-L09-R01",
+    "M03-L09-R02",
+    "M03-L09-R03",
+    "M03-L09-R04",
+    "M03-L09-R05",
+    "M03-L09-R06",
+    "M03-L09-R07",
+    "M03-L09-R08",
+    "M03-L09-R09",
+    "M03-L09-R10",
+    "M03-L09-R11",
+    "M03-L09-R12",
+    "M03-L09-R13",
+    "M03-L09-R14"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 84
+  },
+  {
+   "v": 6,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L10"
+   ],
+   "plus": [
+    "M03-L10-R01",
+    "M03-L10-R02",
+    "M03-L10-R03",
+    "M03-L10-R04",
+    "M03-L10-R05",
+    "M03-L10-R06",
+    "M03-L10-R07",
+    "M03-L10-R08",
+    "M03-L10-R09",
+    "M03-L10-R10",
+    "M03-L10-R11",
+    "M03-L10-R12",
+    "M03-L10-R13",
+    "M03-L10-R14"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 98
+  },
+  {
+   "v": 7,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L11"
+   ],
+   "plus": [
+    "M03-L11-R01",
+    "M03-L11-R02",
+    "M03-L11-R03",
+    "M03-L11-R04",
+    "M03-L11-R05"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 103
+  },
+  {
+   "v": 8,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L18"
+   ],
+   "plus": [
+    "M03-L18-R01",
+    "M03-L18-R02",
+    "M03-L18-R03",
+    "M03-L18-R04",
+    "M03-L18-R05"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 108
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "M03-L11",
+ "titre": "Stratégie 6 : une niche avec une seule collection",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°6 (1 Seule Collection)",
+ "duree": "4 min",
+ "date": "2026-12-18",
+ "idee": "Une niche où tout est bon sauf les collections reste lançable : **une seule grande collection** suffit, si au moins un dropshipper y gagne déjà de l'argent.",
+ "bref": [
+  ["✅", "Recherches, CPC, marge, sourcing, tendance au vert : **ne te bloque pas** sur les collections."],
+  ["🧩", "Des variantes à 300 ou 400 recherches par mois ne font **pas** une collection."],
+  ["🕵️", "Condition : au moins **un concurrent en dropshipping** qui gagne de l'argent."],
+  ["📉", "Le revers : moins de recherches précises captées, et un **SEO moins fort**."]
+ ],
+ "blocs": [
+  {"k": "chiffres", "items": [
+   {"v": "1", "l": "collection peut suffire", "n": "Si tout le reste du tableau est bon."},
+   {"v": "300–400", "l": "recherches : trop peu", "n": "Pas assez pour créer une collection."},
+   {"v": "×3 à ×4", "l": "marge de l'exemple", "n": "Caméra de chasse : vendue environ 200 €, trouvée dès 29 €."}
+  ]},
+  {"k": "etapes", "items": [
+   {"t": "Vérifier tout le tableau", "d": "Recherches, CPC cohérent avec le prix, produits à sourcer, marge, tendance."},
+   {"t": "Chercher les collections dans Semrush", "d": "Si les variantes tombent à 300 ou 400 recherches : pas de collections."},
+   {"t": "Trouver un dropshipper qui gagne de l'argent", "d": "Condition obligatoire dans ce cas."},
+   {"t": "Lancer un site sur la niche entière", "d": "Beaucoup de produits dans une seule grande collection."}
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Abandonner une bonne niche faute de collections", "d": "Le formateur a lui-même lancé des niches à une seule collection."},
+   {"t": "Créer des collections sans recherches", "d": "300 à 400 recherches par mois ne suffisent pas."}
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Quand une seule collection est-elle acceptable ?", "r": "Quand tous les autres critères sont bons et qu'au moins un concurrent en dropshipping gagne de l'argent sur ces produits."},
+   {"q": "Quel est l'inconvénient d'une seule collection ?", "r": "On ne se place pas sur les recherches précises (couleur, type…), et le SEO est moins optimisé."},
+   {"q": "Google comprend-il quand même les produits précis ?", "r": "Oui : s'il voit une caméra nocturne dans le catalogue, il peut la montrer à qui cherche ce type précis."}
+  ]},
+  {"k": "verifier", "items": [
+   "Un commentaire du formateur sous la vidéo répond à une question qui n'apparaît pas : il n'est pas repris ici."
+  ]}
+ ],
+ "regles": [
+  {"id": "M03-L11-R01", "t": "Une seule collection : la niche reste lançable", "type": "regle", "force": "conseil", "m": ["niche"], "cle": "une-collection", "principal": 1,
+   "r": "Une niche où tous les critères sont bons mais qui n'offre pas plusieurs collections reste lançable : un site sur la niche entière, avec beaucoup de produits dans une seule grande collection. La stratégie fonctionne aussi dans ce cas.", "ts": "01:53 · 03:24"},
+  {"id": "M03-L11-R02", "t": "Une seule collection : un dropshipper doit déjà y gagner", "type": "regle", "force": "prerequis", "m": ["niche"], "valide": "niche", "pour": ["unique"],
+   "check": "Au moins un concurrent en dropshipping gagne de l'argent sur ces produits",
+   "r": "Condition quand la niche n'a qu'une collection : au moins un concurrent en dropshipping gagne de l'argent sur ces produits et sur cette niche.", "ts": "04:00"},
+  {"id": "M03-L11-R03", "t": "Pas de collection avec 300 ou 400 recherches", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Des variantes à 300 ou 400 recherches par mois ne suffisent pas pour créer une collection.",
+   "flou": "Les seuils habituels restent 1 000 (mono) ou 5 000 (classique) recherches par collection.", "ts": "01:46"},
+  {"id": "M03-L11-R04", "t": "Une seule collection : les limites", "type": "regle", "force": "repere", "m": ["niche", "seo"],
+   "r": "Limites : on ne se place pas sur les recherches précises (couleur, type), seulement sur des recherches larges, et le SEO est moins optimisé. Google peut tout de même montrer un produit précis à qui le cherche.", "ts": "03:37"},
+  {"id": "M03-L11-R05", "t": "Exemple : caméra de chasse", "type": "regle", "force": "repere", "m": ["niche"],
+   "r": "Exemple : recherches suffisantes, difficulté SEO basse, CPC cohérent, vendue environ 200 à 300 €, trouvée dès 29 € sur AliExpress (×3 à ×4), demande stable avec un pic en fin d'année ; pas de collections possibles.",
+   "flou": "Chiffres montrés à l'écran, peu détaillés dans la transcription.", "ts": "00:34 · 01:14"}
+ ]
+}

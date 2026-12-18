@@ -1,0 +1,603 @@
+{
+ "note": "Les missions du cerveau : à quoi sert chaque prompt, quelles leçons le nourrissent (mods = [module, première leçon, dernière leçon]). Ce fichier ne contient aucune règle de la formation : les règles viennent des leçons. Une mission sans leçon étudiée reste « à venir ».",
+ "missions": [
+  {
+   "id": "socle",
+   "t": "La stratégie Durability",
+   "court": "Stratégie",
+   "icon": "compass",
+   "base": 1,
+   "desc": "Le principe de la méthode : des boutiques qui durent, beaucoup de produits, des données au moindre coût.",
+   "mots": [
+    "stratégie",
+    "durable",
+    "durability",
+    "principe",
+    "long terme",
+    "méthode",
+    "données",
+    "data"
+   ]
+  },
+  {
+   "id": "niche",
+   "t": "Recherche de niche",
+   "court": "Niche",
+   "icon": "target",
+   "desc": "Trouver, comparer ou valider une micro-niche avec la méthode Durability.",
+   "role": "Ici, tu es mon spécialiste de la recherche de niche pour Google Shopping.",
+   "objectif": "Aide-moi à trouver et à valider une micro-niche rentable sur Google Shopping, ou à vérifier ma niche actuelle, en appliquant la méthode de ma formation.",
+   "livrables": [
+    "Un tableau des niches étudiées : micro-niche, type (classique ou mono), recherches par mois de chaque collection, collections possibles, CPC moyen, intention de recherche, concurrents déjà en Shopping, tendance, remarques",
+    "Le tableau de conformité de chaque niche face aux critères chiffrés de la formation",
+    "Un verdict par niche, et celle que tu retiendrais avec la raison"
+   ],
+   "donnees": [
+    "Le pays et la langue visés",
+    "Mes idées de départ ou ma niche actuelle",
+    "Le volume de recherche de chaque collection et le CPC moyen (Semrush ou Google Keyword Planner)",
+    "Les boutiques déjà présentes sur Google Shopping pour ces recherches",
+    "Le prix d'achat et le prix du marché de quelques produits"
+   ],
+   "outils": [
+    "Semrush : volumes, CPC, intention de recherche",
+    "Google Keyword Planner : volumes et CPC, gratuit",
+    "Centre de transparence des annonces Google : annonces des concurrents, gratuit",
+    "Trendtrack : boutiques et produits qui tournent",
+    "Recherche Google et onglet Shopping : qui est déjà là",
+    "AliExpress : sourcing et prix d'achat"
+   ],
+   "mods": [
+    [
+     3,
+     1,
+     18
+    ]
+   ],
+   "mots": [
+    "niche",
+    "micro-niche",
+    "marché",
+    "rentable",
+    "concurrents",
+    "concurrence",
+    "collection",
+    "recherches",
+    "volume",
+    "cpc",
+    "valider",
+    "idée",
+    "mono",
+    "classique",
+    "semrush",
+    "tendance",
+    "trouver"
+   ]
+  },
+  {
+   "id": "produits",
+   "t": "Produits et sourcing",
+   "court": "Produits",
+   "icon": "box",
+   "desc": "Choisir les produits à mettre en ligne et vérifier sourcing, qualité et marge.",
+   "role": "Ici, tu es mon spécialiste produits et sourcing.",
+   "objectif": "Aide-moi à choisir les produits de ma niche et à vérifier leur sourcing, leur qualité et leur marge selon la méthode de ma formation.",
+   "livrables": [
+    "Un tableau produit par produit : collection, lien du fournisseur, prix d'achat, prix du marché, prix de vente visé, marge et coefficient, remarque",
+    "Les produits à garder, à écarter, et ceux qui manquent, collection par collection",
+    "La liste de ce que tu n'as pas pu vérifier (qualité réelle, délais, stock)"
+   ],
+   "donnees": [
+    "Ma niche et mes collections",
+    "Mes produits actuels ou envisagés, avec leur prix d'achat livré",
+    "Les prix pratiqués par les concurrents",
+    "Mon fournisseur ou mon agent, et mes délais de livraison"
+   ],
+   "outils": [
+    "AliExpress : prix d'achat et qualité",
+    "Centre de transparence des annonces Google : produits que les concurrents poussent",
+    "Trendtrack : produits qui tournent",
+    "Recherche Google et onglet Shopping : prix du marché"
+   ],
+   "mods": [
+    [
+     3,
+     19,
+     25
+    ]
+   ],
+   "mots": [
+    "produit",
+    "produits",
+    "sourcing",
+    "sourcer",
+    "fournisseur",
+    "aliexpress",
+    "qualité",
+    "winner",
+    "gagnant",
+    "catalogue",
+    "ajouter",
+    "agent"
+   ]
+  },
+  {
+   "id": "finance",
+   "t": "Marges et rentabilité",
+   "court": "Marges",
+   "icon": "percent",
+   "transversal": 1,
+   "desc": "Vérifier les marges, le coût par clic supportable et la rentabilité.",
+   "role": "Ici, tu es mon contrôleur de rentabilité.",
+   "objectif": "Vérifie que mes prix, mes marges et mon coût par clic tiennent debout selon les seuils de ma formation, et dis-moi ce qu'il faut changer.",
+   "livrables": [
+    "Un tableau par produit : prix d'achat, prix de vente, marge, coefficient, résultat face aux seuils de la formation",
+    "Le coût par clic que ma marge peut supporter, avec le calcul détaillé",
+    "Les produits ou les prix à corriger en premier"
+   ],
+   "donnees": [
+    "Le prix d'achat livré et le prix de vente de chaque produit",
+    "La TVA, les frais de paiement et de livraison",
+    "Le CPC observé ou estimé",
+    "Le budget pub et les résultats réels (boutique, comptes publicitaires), si des campagnes tournent"
+   ],
+   "outils": [
+    "Semrush : CPC estimé",
+    "Google Keyword Planner : CPC estimé, gratuit"
+   ],
+   "mots": [
+    "marge",
+    "marges",
+    "rentable",
+    "rentabilité",
+    "prix",
+    "coût",
+    "cpc",
+    "bénéfice",
+    "coefficient",
+    "budget",
+    "argent",
+    "combien"
+   ]
+  },
+  {
+   "id": "comptes",
+   "t": "Comptes Google sans ban",
+   "court": "Comptes Google",
+   "icon": "shield",
+   "desc": "Protéger Google Ads et Merchant Center, et réagir en cas de suspension.",
+   "mods": [
+    [
+     4,
+     1,
+     5
+    ]
+   ],
+   "mots": [
+    "ban",
+    "banni",
+    "suspendu",
+    "suspension",
+    "merchant center",
+    "gmc",
+    "compte",
+    "bloqué",
+    "présentation trompeuse"
+   ]
+  },
+  {
+   "id": "boutique",
+   "t": "Boutique Shopify",
+   "court": "Boutique",
+   "icon": "bag",
+   "desc": "Construire ou auditer la boutique : thème, pages, fiches produits, applications.",
+   "mods": [
+    [
+     5,
+     1,
+     20
+    ],
+    [
+     6,
+     1,
+     2
+    ]
+   ],
+   "mots": [
+    "boutique",
+    "shopify",
+    "site",
+    "website",
+    "thème",
+    "fiche produit",
+    "page",
+    "branding",
+    "design",
+    "avatar client"
+   ]
+  },
+  {
+   "id": "offre",
+   "t": "Offre et conversion",
+   "court": "Offre et CRO",
+   "icon": "tag",
+   "desc": "Rendre l'offre plus forte et augmenter le taux de conversion.",
+   "mods": [
+    [
+     7,
+     1,
+     6
+    ],
+    [
+     15,
+     1,
+     7
+    ]
+   ],
+   "mots": [
+    "offre",
+    "conversion",
+    "cro",
+    "confiance",
+    "upsell",
+    "panier",
+    "convertir",
+    "taux",
+    "a/b test"
+   ]
+  },
+  {
+   "id": "miseenplace",
+   "t": "Mise en place Google",
+   "court": "Mise en place",
+   "icon": "layers",
+   "desc": "Configurer Google Ads, Merchant Center, le flux produits et le suivi des conversions.",
+   "mods": [
+    [
+     8,
+     1,
+     7
+    ]
+   ],
+   "mots": [
+    "merchant center",
+    "flux",
+    "tracking",
+    "suivi",
+    "conversion",
+    "search console",
+    "analytics",
+    "configuration",
+    "configurer"
+   ]
+  },
+  {
+   "id": "shopping",
+   "t": "Campagnes Shopping",
+   "court": "Shopping",
+   "icon": "cart",
+   "desc": "Lancer, optimiser et scaler les campagnes Shopping Durability.",
+   "mods": [
+    [
+     9,
+     1,
+     19
+    ]
+   ],
+   "mots": [
+    "shopping",
+    "campagne",
+    "google ads",
+    "optimisation",
+    "optimiser",
+    "roas",
+    "pmax",
+    "enchères",
+    "termes de recherche",
+    "lancer"
+   ]
+  },
+  {
+   "id": "search",
+   "t": "Campagnes Search",
+   "court": "Search",
+   "icon": "search",
+   "desc": "Mots-clés, annonces et campagnes de marque sur le réseau de recherche.",
+   "mods": [
+    [
+     10,
+     1,
+     6
+    ]
+   ],
+   "mots": [
+    "search",
+    "mots-clés",
+    "annonce",
+    "annonces",
+    "marque",
+    "recherche"
+   ]
+  },
+  {
+   "id": "scaling",
+   "t": "Scaling",
+   "court": "Scaling",
+   "icon": "trend",
+   "desc": "Passer de 10 000 à 50 000 € par mois, puis s'étendre à d'autres pays.",
+   "mods": [
+    [
+     11,
+     1,
+     11
+    ],
+    [
+     16,
+     1,
+     3
+    ]
+   ],
+   "mots": [
+    "scaling",
+    "scaler",
+    "augmenter",
+    "étranger",
+    "feed",
+    "passer en marque",
+    "grossir"
+   ]
+  },
+  {
+   "id": "seo",
+   "t": "SEO",
+   "court": "SEO",
+   "icon": "globe",
+   "desc": "Mots-clés, fiches produits, collections, images et liens pour des ventes gratuites.",
+   "mods": [
+    [
+     12,
+     1,
+     6
+    ]
+   ],
+   "mots": [
+    "seo",
+    "référencement",
+    "backlinks",
+    "naturel",
+    "ranker",
+    "positionnement"
+   ]
+  },
+  {
+   "id": "email",
+   "t": "Emailing",
+   "court": "Emailing",
+   "icon": "mail",
+   "desc": "Flux automatiques, newsletters et segmentation.",
+   "mods": [
+    [
+     13,
+     1,
+     9
+    ]
+   ],
+   "mots": [
+    "email",
+    "emailing",
+    "klaviyo",
+    "newsletter",
+    "flow",
+    "panier abandonné",
+    "récurrence"
+   ]
+  },
+  {
+   "id": "meta",
+   "t": "Meta Ads",
+   "court": "Meta Ads",
+   "icon": "megaphone",
+   "desc": "Créas, lancement, analyse et scaling sur Meta.",
+   "mods": [
+    [
+     14,
+     1,
+     23
+    ]
+   ],
+   "mots": [
+    "meta",
+    "facebook",
+    "instagram",
+    "créa",
+    "adset",
+    "retargeting"
+   ]
+  },
+  {
+   "id": "sav",
+   "t": "Service client",
+   "court": "Service client",
+   "icon": "headset",
+   "desc": "Process, communication, litiges, avis et téléphonie.",
+   "mods": [
+    [
+     17,
+     1,
+     5
+    ],
+    [
+     18,
+     1,
+     4
+    ]
+   ],
+   "mots": [
+    "sav",
+    "service client",
+    "litige",
+    "avis",
+    "paypal",
+    "stripe",
+    "téléphone",
+    "appel"
+   ]
+  },
+  {
+   "id": "cadre",
+   "t": "Cadre légal et fiscal",
+   "court": "Légal et fiscal",
+   "icon": "file",
+   "desc": "Statut d'entreprise et TVA (la formation parle du cadre français).",
+   "mods": [
+    [
+     2,
+     1,
+     10
+    ]
+   ],
+   "mots": [
+    "fiscalité",
+    "tva",
+    "société",
+    "micro-entreprise",
+    "statut",
+    "juridique",
+    "entreprise"
+   ]
+  },
+  {
+   "id": "perso",
+   "t": "Ma façon d'apprendre",
+   "court": "Ma méthode",
+   "icon": "cap",
+   "hors": 1,
+   "desc": "Comment suivre la formation : état d'esprit, rythme, entraide. Ne part pas dans les prompts.",
+   "mods": [
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     1,
+     1,
+     5
+    ]
+   ],
+   "mots": [
+    "mindset",
+    "état d'esprit",
+    "apprendre",
+    "rythme",
+    "organisation"
+   ]
+  }
+ ],
+ "mesures": {
+  "rech_col": {
+   "l": "Recherches par mois de ta plus petite collection",
+   "court": "Recherches par collection",
+   "u": "/mois",
+   "aide": "Le volume mensuel du mot-clé principal de chaque collection : note le plus petit."
+  },
+  "rech_total": {
+   "l": "Recherches par mois de toute la micro-niche",
+   "court": "Recherches de la micro-niche",
+   "u": "/mois",
+   "aide": "N'additionne pas des mots-clés qui se recoupent."
+  },
+  "collections": {
+   "l": "Nombre de collections",
+   "court": "Collections",
+   "u": ""
+  },
+  "produits": {
+   "l": "Nombre de produits au lancement",
+   "court": "Produits au lancement",
+   "u": ""
+  },
+  "cpc": {
+   "l": "Coût par clic moyen",
+   "court": "Coût par clic",
+   "u": "€",
+   "dec": 2,
+   "aide": "Le CPC moyen du marché ; ton CPC de départ peut être plus haut."
+  },
+  "kd": {
+   "l": "Difficulté SEO (Keyword Difficulty)",
+   "court": "Difficulté SEO",
+   "u": "%"
+  },
+  "pa": {
+   "l": "Prix d'achat moyen, livré",
+   "court": "Prix d'achat",
+   "u": "€",
+   "dec": 2
+  },
+  "pv": {
+   "l": "Prix de vente moyen",
+   "court": "Prix de vente",
+   "u": "€",
+   "dec": 2
+  },
+  "coef": {
+   "l": "Coefficient : prix de vente ÷ prix d'achat",
+   "court": "Coefficient",
+   "u": "×",
+   "dec": 2,
+   "calc": [
+    "div",
+    "pv",
+    "pa"
+   ]
+  },
+  "marge": {
+   "l": "Marge par produit",
+   "court": "Marge",
+   "u": "%",
+   "dec": 1,
+   "calc": [
+    "marge",
+    "pv",
+    "pa"
+   ]
+  },
+  "score": {
+   "l": "Score du tableau « Mes niches »",
+   "court": "Score de niche",
+   "u": "points"
+  }
+ },
+ "saisies": [
+  "rech_total",
+  "rech_col",
+  "collections",
+  "produits",
+  "cpc",
+  "kd",
+  "pa",
+  "pv",
+  "score"
+ ],
+ "validations": [
+  {
+   "id": "niche",
+   "t": "Vérifier une niche",
+   "profils": [
+    [
+     "classique",
+     "Classique"
+    ],
+    [
+     "mono",
+     "Mono"
+    ],
+    [
+     "unique",
+     "Une collection"
+    ]
+   ]
+  }
+ ]
+}

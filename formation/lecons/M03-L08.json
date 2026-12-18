@@ -1,0 +1,104 @@
+{
+ "id": "M03-L08",
+ "titre": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°3 (ChatGPT)",
+ "duree": "22 min",
+ "date": "2026-12-18",
+ "idee": "L'IA te donne des idées, jamais une niche : pour chaque idée, vérifie d'abord le **sourcing et la marge**, puis les recherches, la tendance et les concurrents.",
+ "bref": [
+  ["🤖", "Demande 10 idées, puis 10 autres, encore : l'IA sert à **explorer**."],
+  ["📝", "Note les idées dans un fichier à part, pas tout de suite dans le tableau."],
+  ["📦", "Commence par le **sourcing** : prix du marché sur Google, prix d'achat sur AliExpress."],
+  ["🇪🇺", "Sur AliExpress, regarde les entrepôts d'**Europe** : Allemagne, Espagne, Pologne."],
+  ["🕵️", "Assure-toi qu'au moins **un dropshipper** gagne de l'argent sur la niche."]
+ ],
+ "blocs": [
+  {"k": "etapes", "titre": "La recherche inversée, pas à pas", "items": [
+   {"t": "Demander 10 idées de niches à l'IA", "d": "Puis creuser celles qui plaisent : sous-niches, gros sites sur Google."},
+   {"t": "Noter les idées dans un fichier de notes", "d": "Le tableau « Mes niches » ne reçoit que celles qui tiennent."},
+   {"t": "Prix du marché sur Google", "d": "Regarder les prix affichés pour estimer le prix de vente moyen."},
+   {"t": "Prix d'achat sur AliExpress", "d": "Filtrer par pays d'expédition : France, puis Allemagne, Espagne, Pologne."},
+   {"t": "Semrush : recherches et CPC", "d": "Peu de recherches sur le mot exact ? Regarder tous les mots-clés autour."},
+   {"t": "Google Trends : 1 an, puis 5 ans", "d": "Repérer les pics et vérifier que la demande reste stable."},
+   {"t": "Concurrents", "d": "Au moins un dropshipper qui gagne de l'argent, annonces actives depuis 90 jours."}
+  ]},
+  {"k": "chiffres", "items": [
+   {"v": "90 jours", "l": "d'annonces actives au minimum", "n": "À 60 jours, le concurrent peut encore être en phase de test."},
+   {"v": "×2,5", "l": "marge de l'exemple", "n": "Mini-serre : achetée 25 à 35 € en Europe, vendue environ 80 €."},
+   {"v": "0,20 €", "l": "CPC de l'exemple", "n": "Plus de 10 000 recherches par mois, 3 à 4 collections."},
+   {"v": "≈ 71 €", "l": "Trendtrack par mois", "n": "Avec la réduction de 20 % ; l'outil n'est pas obligatoire."}
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Prendre une idée de l'IA et la lancer", "d": "Elle donne des pistes ; la validation se fait avec les chiffres."},
+   {"t": "Remplir le tableau avant d'avoir vu le sourcing", "d": "Le sourcing est la partie la plus difficile : on la regarde en premier."},
+   {"t": "Aller sur une niche sans aucun dropshipper", "d": "Seulement de grosses marques : risqué pour un débutant, à creuser avant."},
+   {"t": "Juger un concurrent sur 60 jours d'annonces", "d": "Il peut encore être en test : viser 90 jours."}
+  ]},
+  {"k": "outils", "items": [
+   {"n": "GPT « Yass Fox »", "d": "Des idées de niches à creuser", "info": "Gratuit", "u": "https://chatgpt.com/g/g-67b84198010c81918b95ecd39cc9c305-yass-fox-selection-de-niche"},
+   {"n": "AliExpress", "d": "Prix d'achat, pays d'expédition, recherche par image", "u": "https://fr.aliexpress.com/"},
+   {"n": "Google Trends", "d": "La demande sur 1 an et sur 5 ans", "info": "Gratuit", "u": "https://trends.google.fr/"},
+   {"n": "Annonces Google", "d": "Les annonces d'un concurrent, même une grosse marque", "info": "Gratuit", "u": "https://adstransparency.google.com/"},
+   {"n": "Trendtrack", "d": "Annonces Shopping actives depuis 90 jours, par niche et par pays", "info": "−20 % les 3 premiers mois", "u": "https://go.trendtrack.io/yass20"}
+  ]},
+  {"k": "copier", "titre": "Prompt pour relancer l'IA", "texte": "Donne-moi 10 idées de niches à lancer maintenant sur Google Shopping en France.\nPour chacune : les sous-niches possibles, le prix de vente habituel, et ce qui peut bloquer (sourcing, poids, grandes marques).\nEnsuite, redonne-m'en 10 autres, différentes."},
+  {"k": "lm", "items": [
+   "Demande à Claude, connecté à Trendtrack : les boutiques de luminaires dont les annonces Shopping tournent depuis 90 jours en France.",
+   "Recherche inversée sur tes produits : cherche la photo d'ORBE sur AliExpress pour voir qui vend la même applique, et à quel prix."
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Que regarde le formateur en premier quand une idée lui plaît ?", "r": "Le sourcing : le prix de vente moyen sur Google et le prix d'achat sur AliExpress, pour voir si la marge tient."},
+   {"q": "Pourquoi 90 jours d'annonces actives plutôt que 60 ?", "r": "À 60 jours, le concurrent peut encore être en test. À 90 jours, il continue parce que ça lui rapporte."},
+   {"q": "Aucun dropshipper sur la niche, seulement de grosses marques : que faire ?", "r": "Se méfier : c'est risqué pour un débutant. Creuser quand même pour voir si ces marques gagnent de l'argent sur ces produits."},
+   {"q": "À quoi sert la recherche par image sur AliExpress ?", "r": "À voir si le produit d'un concurrent vient d'AliExpress, donc s'il est sourçable, et à trouver d'autres idées."}
+  ]},
+  {"k": "verifier", "items": [
+   "Prix de Trendtrack : 89 € par mois ramenés à 71 € dans cette vidéo ; un autre montant est cité ailleurs. À vérifier sur le site.",
+   "Le formateur pense faire baisser un prix d'achat de 35 € vers 20 à 25 € avec un agent : une estimation, pas un fait.",
+   "4 courts passages sans paroles dans la transcription."
+  ]}
+ ],
+ "regles": [
+  {"id": "M03-L08-R01", "t": "Relancer l'IA jusqu'à avoir des pistes", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Demander 10 idées de niches à l'IA, puis 10 ou 20 autres, sans limite ; creuser chaque piste (sous-niches, gros sites sur Google). L'IA ne donne pas une niche prête à lancer.", "ts": "00:42 · 20:56"},
+  {"id": "M03-L08-R02", "t": "Noter les idées à part", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Noter les idées dans un fichier de notes, pas directement dans le tableau « Mes niches » : seules celles qui tiennent y entrent.", "ts": "01:28"},
+  {"id": "M03-L08-R03", "t": "Recherche inversée : le sourcing d'abord", "type": "methode", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Pour chaque idée, regarder d'abord le sourcing sous deux angles : Google pour le prix de vente moyen du marché, AliExpress pour le prix d'achat. Ensuite seulement Semrush, la tendance et les concurrents.",
+   "p": "Le sourcing est la partie la plus difficile ; inutile de remplir le reste si la marge ne tient pas.", "ts": "03:35 · 21:17"},
+  {"id": "M03-L08-R04", "t": "AliExpress : regarder les entrepôts d'Europe", "type": "methode", "force": "conseil", "m": ["produits", "niche"], "cle": "entrepot-europe", "principal": 1,
+   "r": "Sur AliExpress, filtrer par pays d'expédition : la France d'abord, puis l'Allemagne, l'Espagne et la Pologne, où se trouvent beaucoup d'entrepôts. Souvent moins cher qu'en France, avec une livraison en quelques jours, à noter dans les remarques.", "ts": "05:20 · 06:37"},
+  {"id": "M03-L08-R05", "t": "Une marge un peu juste peut se négocier", "type": "regle", "force": "repere", "m": ["finance", "produits"],
+   "r": "Un prix d'achat un peu trop haut au départ (exemple : ×2,2) ne bloque pas le formateur : il compte négocier ensuite avec son agent et compléter par des ventes additionnelles.",
+   "flou": "La baisse espérée (5 à 10 €) est une estimation du formateur, pas une garantie.", "ts": "05:50 · 11:10"},
+  {"id": "M03-L08-R06", "t": "Peu de recherches sur le mot exact : élargir", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Si le mot exact a peu de recherches, afficher tous les mots-clés autour dans Semrush : des variantes proches peuvent former les collections (mini-serre de jardin, serre de balcon, serre potager).", "ts": "07:52"},
+  {"id": "M03-L08-R07", "t": "Tendance : regarder 1 an, puis 5 ans", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Dans Google Trends, regarder la dernière année pour repérer les pics et les creux, puis les 5 dernières années pour l'évolution générale. Noter dans le tableau : stable ou non, mois de pic.", "ts": "09:55 · 10:47"},
+  {"id": "M03-L08-R08", "t": "Au moins un dropshipper qui gagne de l'argent", "type": "regle", "force": "conseil", "m": ["niche"], "valide": "niche", "pour": ["classique", "mono"],
+   "check": "Au moins un concurrent en dropshipping gagne de l'argent sur cette niche",
+   "r": "S'assurer qu'au moins un concurrent en dropshipping gagne de l'argent sur la niche, avec les mêmes produits AliExpress et les mêmes prix. Sans aucun dropshipper, la niche n'est pas impossible, mais risquée pour un débutant.",
+   "p": "Si quelqu'un qui travaille de la même façon y gagne de l'argent, c'est possible pour toi aussi.", "ts": "14:11 · 15:03"},
+  {"id": "M03-L08-R09", "t": "Reconnaître un dropshipper", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Indices : la boutique est sur Shopify (l'extension Trendtrack le signale) et ses produits se retrouvent sur AliExpress avec la recherche par image. Shopify seul ne prouve pas le dropshipping.", "ts": "12:08 · 13:50"},
+  {"id": "M03-L08-R10", "t": "Grosse marque : vérifier ses annonces Google", "type": "methode", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Coller l'adresse d'un concurrent, même une grosse marque, dans le Centre de transparence des annonces Google pour voir s'il fait de la publicité sur les produits visés.", "ts": "14:35"},
+  {"id": "M03-L08-R11", "t": "Trendtrack : annonces actives depuis 90 jours", "type": "seuil", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Dans Trendtrack (onglet Ads) : Google Ads, statut actif, actif depuis 90 jours au moins, type Google Shopping, format image, pays visé, niche. 60 jours peut encore être une phase de test.",
+   "seuil": {"op": ">=", "v": 90, "u": "jours", "sur": "ancienneté des annonces actives", "ctx": "veille des concurrents", "outil": "Trendtrack"}, "ts": "16:29 · 17:35"},
+  {"id": "M03-L08-R12", "t": "Trier par portée et par dépenses", "type": "methode", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Dans la bibliothèque Google Ads d'une boutique, trier par portée et dépenses les plus fortes : on voit les produits sur lesquels elle met le plus d'argent, donc ceux qui lui rapportent.",
+   "p": "Personne ne dépense longtemps sur un produit qui ne rapporte pas.", "ts": "19:42"},
+  {"id": "M03-L08-R13", "t": "Trendtrack n'est pas obligatoire", "type": "outil", "force": "conseil", "m": ["niche"],
+   "r": "Trendtrack fait gagner du temps et donne une vue du marché, mais le Centre de transparence des annonces Google, gratuit, permet le même travail. Prendre la formule qui inclut les annonces (Ads).",
+   "flou": "Prix cité : 89 € par mois, 71 € avec la réduction de 20 % ; un autre montant apparaît dans une autre vidéo.", "ts": "11:33 · 15:57"},
+  {"id": "M03-L08-R14", "t": "Exemple : mini-serre de jardin", "type": "regle", "force": "repere", "m": ["niche"],
+   "r": "Exemple déroulé : vendue environ 80 €, achetée 25 à 35 € en Europe, CPC autour de 0,20 €, plus de 10 000 recherches par mois, 3 à 4 collections, une trentaine de produits, demande stable avec un pic de février à mai.",
+   "flou": "Chiffres relevés en direct par le formateur : à revérifier avant de s'en servir.", "ts": "09:08 · 10:13"}
+ ],
+ "nuances": [
+  {"id": "M03-L08-N01", "t": "Sourcing avant ou après les recherches ?", "c": 1,
+   "note": "La leçon 4 regarde le sourcing dès qu'une niche a assez de recherches ; ici, le formateur commence par le sourcing. Dans les deux cas : le vérifier très tôt, avant de s'attacher à la niche.",
+   "ids": ["M03-L04-R05", "M03-L08-R03"]}
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "M03-L09",
+ "titre": "Stratégie 4 : Trendtrack pour repérer ce qui tourne",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°4 (Trendtrack)",
+ "duree": "22 min",
+ "date": "2026-12-18",
+ "idee": "Trendtrack montre les boutiques qui gagnent déjà de l'argent avec Google : sers-t'en pour **trouver des idées**, puis valide chacune avec la recherche inversée.",
+ "bref": [
+  ["🔎", "Toujours le même principe : voir ce qui marche, puis **vérifier à l'envers**."],
+  ["👥", "Filtre **5 000 visiteurs par mois** et **20 produits** au minimum."],
+  ["🎯", "Peu d'annonces Meta (moins de 20 à 30) : sa source principale est **Google**."],
+  ["🛒", "Chez un concurrent, **Shopping** doit passer avant Search et Display."],
+  ["💶", "Pas obligatoire : les annonces Google, gratuites, font le travail plus lentement."]
+ ],
+ "blocs": [
+  {"k": "etapes", "titre": "Régler la recherche par boutique (onglet Shop)", "items": [
+   {"t": "Trafic : 5 000 visiteurs par mois minimum", "d": "Signe que la boutique vend ; monter plus haut pour voir celles qui cartonnent."},
+   {"t": "Produits : 20 au minimum", "d": "Écarte les boutiques à un seul produit, rares sur Google Ads."},
+   {"t": "Pays des visiteurs : ceux que tu vises", "d": "La France d'abord ; d'autres pays d'Europe pour trouver des idées."},
+   {"t": "Applications ou pixels liés à Google", "d": "Suivi des conversions, flux produits : un filtre à faire varier."},
+   {"t": "Lire la colonne Meta", "d": "Moins de 20 à 30 annonces Meta : sans doute du reciblage, donc Google d'abord."},
+   {"t": "Enregistrer la vue", "d": "Ensuite, ne changer que le pays et les applications."},
+   {"t": "Noter les idées, puis recherche inversée", "d": "Tableau, marge sur AliExpress, tendance, CPC."}
+  ]},
+  {"k": "chiffres", "items": [
+   {"v": "5 000", "l": "visiteurs par mois minimum", "n": "Le filtre Trendtrack d'une boutique qui vend."},
+   {"v": "20", "l": "produits minimum sur le site"},
+   {"v": "90 jours", "l": "d'annonces actives", "n": "Onglet Ads : type Shopping, format image."},
+   {"v": "≈ 1 €", "l": "de ventes par visiteur", "n": "Repère du formateur en phase d'optimisation ; plutôt 0,30 € au début."}
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Se fier au trafic affiché", "d": "Trendtrack sous-estime : le formateur multiplie par 1,5 à 2."},
+   {"t": "Garder une seule application en filtre", "d": "Certains font du Google Ads sans elle : changer le filtre, ou n'en mettre aucun."},
+   {"t": "Étudier un concurrent surtout en Search ou Display", "d": "Vérifier que ses annonces Shopping dominent."},
+   {"t": "Commencer par les États-Unis", "d": "Trop vaste pour un débutant : rester sur la France et l'Europe."}
+  ]},
+  {"k": "outils", "items": [
+   {"n": "Trendtrack", "d": "Boutiques et annonces Google par pays, trafic, meilleures ventes", "info": "−20 % les 3 premiers mois", "u": "https://go.trendtrack.io/yass20"},
+   {"n": "Annonces Google", "d": "L'alternative gratuite, plus lente", "info": "Gratuit", "u": "https://adstransparency.google.com/"}
+  ]},
+  {"k": "mots", "items": [
+   {"m": "Recherche inversée", "d": "Partir de ce qui se vend déjà, puis vérifier marge, recherches, CPC et tendance."},
+   {"m": "Brand Tracker", "d": "La liste des boutiques suivies dans Trendtrack : on y voit leurs dépenses pub jour après jour."},
+   {"m": "Reciblage", "d": "Publicité montrée aux visiteurs déjà venus. Quelques annonces Meta chez un concurrent Google en sont souvent.", "c": 1}
+  ]},
+  {"k": "lm", "items": [
+   "À demander à Claude, connecté à Trendtrack : les boutiques de luminaires en France, 5 000 visiteurs par mois ou plus, annonces Shopping actives depuis 90 jours.",
+   "Leurs meilleures ventes te disent quels produits ajouter : tu n'en as que 5 en ligne."
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Quels sont les deux filtres de base de l'onglet Shop ?", "r": "5 000 visiteurs par mois minimum et 20 produits minimum, plus le pays des visiteurs."},
+   {"q": "Un concurrent a 15 annonces Meta et 200 annonces Google : que conclure ?", "r": "Meta sert sans doute au reciblage ; sa source principale de trafic est Google. Un bon concurrent à étudier."},
+   {"q": "Pourquoi exiger 90 jours d'activité pour les annonces ?", "r": "Pour ne garder que des annonces qui tournent depuis assez longtemps pour être rentables, pas des tests."},
+   {"q": "Que faire d'une idée trouvée dans Trendtrack ?", "r": "La noter, puis faire la recherche inversée : marge sur AliExpress, recherches et CPC, tendance, avant de l'entrer dans le tableau."}
+  ]},
+  {"k": "verifier", "items": [
+   "Prix de la formule Pro : 81 € par mois dans cette vidéo, 71 € dans une autre. À vérifier sur le site.",
+   "« 1 € de ventes par visiteur » : repère oral du formateur, sans source.",
+   "Les noms des applications cités (suivi des conversions, flux produits) sont déformés par la transcription."
+  ]}
+ ],
+ "regles": [
+  {"id": "M03-L09-R01", "t": "Toutes les stratégies sont des recherches inversées", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Toutes les stratégies de la formation suivent le même principe : regarder ce qui se fait déjà pour avoir des idées, puis vérifier chaque idée dans le tableau (CPC, recherches, sourcing, marge, collections). L'inverse de Meta ou TikTok.", "ts": "01:49 · 02:14"},
+  {"id": "M03-L09-R02", "t": "Trendtrack : 5 000 visiteurs par mois minimum", "type": "seuil", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Dans Trendtrack, filtrer les boutiques à 5 000 visiteurs par mois au minimum : signe qu'elles vendent. On peut monter plus haut pour voir celles qui cartonnent.",
+   "seuil": {"op": ">=", "v": 5000, "u": "visiteurs/mois", "sur": "trafic de la boutique concurrente", "outil": "Trendtrack"}, "ts": "02:37"},
+  {"id": "M03-L09-R03", "t": "Trendtrack : 20 produits minimum", "type": "seuil", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Filtrer les boutiques qui ont au moins 20 produits : ce sont très probablement des boutiques Shopping ; le mono-produit est rare sur Google Ads.",
+   "seuil": {"op": ">=", "v": 20, "u": "produits", "sur": "catalogue de la boutique concurrente", "outil": "Trendtrack"}, "ts": "03:12 · 08:54"},
+  {"id": "M03-L09-R04", "t": "Repère : environ 1 € de ventes par visiteur", "type": "regle", "force": "repere", "m": ["finance", "niche"],
+   "r": "Repère du formateur : une boutique fait à peu près 1 € de chiffre d'affaires par visiteur une fois optimisée, plutôt 0,30 € au début.",
+   "flou": "Repère oral, sans source ni précision sur la niche.", "ts": "02:52"},
+  {"id": "M03-L09-R05", "t": "Pays : ceux que l'on vise, pas les États-Unis au début", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Filtrer sur les pays visés (France, Royaume-Uni, Espagne, Allemagne, Pologne…), ou sur un seul pays. Les États-Unis sont déconseillés au début : trop vaste. Une boutique qui vend en Espagne peut donner une idée pour la France.", "ts": "03:59 · 16:35"},
+  {"id": "M03-L09-R06", "t": "Repérer les boutiques qui vivent de Google", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Filtrer avec les applications liées à Google (suivi des conversions, flux produits) ou les pixels Google, puis lire la colonne Meta : moins de 20 à 30 annonces Meta, c'est sans doute du reciblage, la source principale est Google.",
+   "sauf": ["Certains font du Google Ads sans ces applications : changer le filtre ou n'en mettre aucun"],
+   "flou": "Noms des applications déformés dans la transcription.", "ts": "06:10 · 07:28"},
+  {"id": "M03-L09-R07", "t": "Enregistrer la vue, ne changer que deux réglages", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Enregistrer la vue de recherche ; ensuite, ne faire varier que le pays des visiteurs et les applications.", "ts": "08:05 · 08:39"},
+  {"id": "M03-L09-R08", "t": "Lire la fiche d'une boutique", "type": "methode", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Sur la fiche d'une boutique : depuis quand elle tourne, la part du trafic par pays, le nombre d'annonces Google et Meta, ses meilleures ventes, les boutiques similaires. Si elle intéresse, la suivre dans le Brand Tracker pour voir ses dépenses jour après jour.", "ts": "11:07 · 14:00"},
+  {"id": "M03-L09-R09", "t": "Le trafic affiché par Trendtrack est sous-estimé", "type": "regle", "force": "repere", "m": ["niche"],
+   "r": "Le trafic affiché par Trendtrack est en dessous de la réalité : le formateur le multiplie par 1,5 à 2.",
+   "flou": "Estimation du formateur, sans source.", "ts": "12:18"},
+  {"id": "M03-L09-R10", "t": "Chez un concurrent, Shopping doit dominer", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Vérifier la répartition des annonces d'un concurrent : Shopping doit passer avant Search et Display. S'il tourne surtout en Search, le réseau de recherche marche peut-être mieux que Shopping sur cette niche.", "ts": "14:23 · 20:38"},
+  {"id": "M03-L09-R11", "t": "Onglet Ads : la recherche la plus directe", "type": "methode", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Deuxième méthode, jugée plus efficace : onglet Ads, Google, mêmes filtres (5 000 visiteurs, 20 produits, pays), annonces actives depuis 90 jours, type Shopping, format image ; avec ou sans niche (mode, maison et jardin…). Trier par portée et dépenses.", "ts": "15:52 · 17:35 · 18:31"},
+  {"id": "M03-L09-R12", "t": "Produits lourds : plus difficile pour un débutant", "type": "regle", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Les produits lourds ou volumineux sont plus compliqués pour un débutant : il faut le plus souvent livrer depuis la France ou l'Europe.", "ts": "20:20"},
+  {"id": "M03-L09-R13", "t": "Trendtrack : la formule à prendre", "type": "outil", "force": "conseil", "m": ["niche"],
+   "r": "Formule conseillée : Pro, car il faut les onglets Ads et annonceurs. L'outil n'est pas obligatoire : il accélère la recherche de niche et le sourcing.",
+   "flou": "Prix cité ici : 81 € par mois au lieu de 89 € ; 71 € dans une autre vidéo.", "ts": "00:31 · 01:00"},
+  {"id": "M03-L09-R14", "t": "Écarter les produits à tout petit prix", "type": "regle", "force": "conseil", "m": ["niche", "produits"],
+   "r": "Ne pas chercher des produits vendus 5, 10 ou 15 € : mettre un prix minimum d'environ 30 dans le filtre des meilleures ventes ; pour une recherche high ticket, 100 et plus.",
+   "flou": "Le filtre de prix de l'outil est en dollars.", "ts": "03:17 · 03:47"}
+ ]
+}

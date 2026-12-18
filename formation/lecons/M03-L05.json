@@ -284,5 +284,606 @@
     "Les diapos montrées à l'écran ne sont pas dans la transcription."
    ]
   }
+ ],
+ "regles": [
+  {
+   "id": "M03-L05-R01",
+   "t": "Des boutiques durables, rentables et duplicables",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle"
+   ],
+   "cle": "long-terme",
+   "principal": 1,
+   "r": "La stratégie vise des boutiques durables, rentables et duplicables, faites pour tourner sur le long terme (6 mois, 1 an, 5 ans, 10 ans), pas deux semaines.",
+   "ts": "00:07 · 07:26"
+  },
+  {
+   "id": "M03-L05-R02",
+   "t": "Objectif n°1 : des données au moindre coût",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "shopping"
+   ],
+   "r": "Le mot d'ordre : récolter un maximum de données avec Google Ads au moindre coût, pour aider Google à trouver les clients et payer chaque achat moins cher. Des CPC bas donnent des coûts par achat bas.",
+   "ts": "12:42 · 17:03"
+  },
+  {
+   "id": "M03-L05-R03",
+   "t": "Beaucoup de produits : Google trie",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "produits"
+   ],
+   "r": "Proposer plusieurs collections et plusieurs produits, et laisser Google Shopping repérer les produits gagnants, au lieu de tester produit par produit comme sur Meta ou TikTok.",
+   "ts": "05:54 · 14:47"
+  },
+  {
+   "id": "M03-L05-R04",
+   "t": "Pas de rentabilité en 48 heures",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "socle",
+    "finance",
+    "shopping"
+   ],
+   "r": "La rentabilité ne vient pas en 48 heures : il faut plusieurs semaines de données et d'optimisation, donc du temps et de l'argent, avant de repérer les produits rentables à scaler.",
+   "flou": "Durée et budget non chiffrés dans cette leçon.",
+   "ts": "01:43"
+  },
+  {
+   "id": "M03-L05-R05",
+   "t": "Avantages et inconvénients de la stratégie",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "socle"
+   ],
+   "r": "Avantages : une vraie marque, des ventes toute l'année presque automatiques une fois lancée, plusieurs produits testés à la fois, des ventes gratuites grâce au SEO. Inconvénients : gestion complexe au début et test lent.",
+   "ts": "00:58"
+  },
+  {
+   "id": "M03-L05-R06",
+   "t": "Prévoir la récurrence client",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "email"
+   ],
+   "r": "Pour tenir des années, prévoir la récurrence client : produits de qualité (satisfaction), emailing et reciblage (retargeting).",
+   "ts": "17:13"
+  },
+  {
+   "id": "M03-L05-R07",
+   "t": "Deux types : micro-niche classique ou mono",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Deux types de niche durable : la micro-niche classique (plusieurs produits différents) et la micro-niche mono (un seul produit en beaucoup de variantes). Aucun n'est meilleur, les deux fonctionnent.",
+   "ts": "02:11 · 04:41"
+  },
+  {
+   "id": "M03-L05-R08",
+   "t": "Le type se décide pendant la recherche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ne pas choisir le type à l'avance : ce sont la recherche et ses chiffres qui font ressortir une micro-niche classique ou mono.",
+   "ts": "02:16 · 16:23"
+  },
+  {
+   "id": "M03-L05-R09",
+   "t": "Classique : forces et faiblesses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Classique : test plus large et plus rapide, scaling sans limite (jusqu'à devenir une niche) ; mais plusieurs fournisseurs, donc qualité plus dure à garantir, et gestion plus complexe.",
+   "ts": "02:28"
+  },
+  {
+   "id": "M03-L05-R10",
+   "t": "Mono : forces et faiblesses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Mono : un seul fournisseur, gestion et service client plus simples, référencement (SEO) plus facile ; mais test plus long (plus de variantes) et scaling plus limité, possible en élargissant (portefeuille → accessoires).",
+   "ts": "03:23"
+  },
+  {
+   "id": "M03-L05-R11",
+   "t": "Classique : recherches par collection",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : au moins 5 000 recherches par mois pour chaque collection.",
+   "p": "Il faut de la demande sur la micro-niche, mais aussi sur chaque collection.",
+   "seuil": {
+    "op": ">=",
+    "v": 5000,
+    "u": "recherches/mois",
+    "sur": "chaque collection",
+    "ctx": "micro-niche classique",
+    "outil": "Semrush",
+    "mes": "rech_col",
+    "profil": "classique"
+   },
+   "flou": "Pays non précisé ; un ou plusieurs mots-clés par collection : non précisé.",
+   "ts": "05:02",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R12",
+   "t": "Classique : recherches au total",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : au moins 20 000 à 25 000 recherches par mois pour la micro-niche entière (5 collections × 5 000).",
+   "seuil": {
+    "op": ">=",
+    "v": 20000,
+    "u": "recherches/mois",
+    "sur": "la micro-niche entière",
+    "ctx": "micro-niche classique",
+    "mes": "rech_total",
+    "profil": "classique"
+   },
+   "flou": "Total obtenu en additionnant les collections ; les mots-clés qui se recoupent ne sont pas traités.",
+   "ts": "06:12",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R13",
+   "t": "Classique : nombre de collections",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche classique : 5 à 10 collections ; en général, pas de lancement avec moins de 5.",
+   "seuil": {
+    "op": "entre",
+    "v": 5,
+    "v2": 10,
+    "u": "collections",
+    "ctx": "micro-niche classique",
+    "mes": "collections",
+    "profil": "classique"
+   },
+   "sauf": [
+    "Selon la niche, il lui arrive de lancer avec 15 à 20 collections"
+   ],
+   "ts": "05:28",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R14",
+   "t": "Classique : nombre de produits",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Micro-niche classique : environ 5 à 10 produits par collection, soit 20 à 100 produits pour tester.",
+   "seuil": {
+    "op": "entre",
+    "v": 20,
+    "v2": 100,
+    "u": "produits",
+    "sur": "au lancement",
+    "ctx": "micro-niche classique",
+    "mes": "produits",
+    "profil": "classique"
+   },
+   "ts": "05:42 · 06:27",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R15",
+   "t": "Classique : coût par clic",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Micro-niche classique : CPC sous 0,40 €. Ses meilleures niches sont autour de 0,20 €, 0,30 € au maximum.",
+   "seuil": {
+    "op": "<",
+    "v": 0.4,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "micro-niche classique",
+    "outil": "Semrush",
+    "mes": "cpc",
+    "profil": "classique"
+   },
+   "si": [
+    "Dépend de la marge : un CPC élevé rend la marge difficile"
+   ],
+   "sauf": [
+    "Lancer à 0,40 € reste possible : le CPC baisse quand les données s'accumulent"
+   ],
+   "ts": "06:30",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R16",
+   "t": "Marge : ×2,5 minimum, viser ×3",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "finance",
+    "produits",
+    "niche"
+   ],
+   "cle": "marge-min",
+   "principal": 1,
+   "r": "Vendre au moins 2,5 fois le prix d'achat ; chercher ×3, puis ×5 à ×7 si possible. Ne pas viser ×2.",
+   "seuil": {
+    "op": ">=",
+    "v": 2.5,
+    "u": "x",
+    "sur": "prix de vente ÷ prix d'achat",
+    "mes": "coef"
+   },
+   "ts": "06:56",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R17",
+   "t": "Sourcing AliExpress : qualité et bon prix",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Sourcer sur AliExpress des produits de qualité, achetés à bon prix : être sûr de ce que l'on vend, puisque la boutique doit durer.",
+   "ts": "07:18",
+   "check": "Mes produits sont de bonne qualité et achetés à bon prix",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R18",
+   "t": "Veille concurrentielle : peut-on faire sa place ?",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Regarder qui est déjà positionné sur Google Shopping : si 3 boutiques de la même micro-niche y sont installées depuis des mois, se faire une place sera long et très cher (elles ont les données). Pas impossible, mais d'autres micro-niches seront plus intéressantes.",
+   "flou": "« 3 » est l'exemple du formateur, pas un seuil chiffré.",
+   "ts": "07:34",
+   "check": "J'ai regardé qui est déjà sur Google Shopping : je peux m'y faire une place",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R19",
+   "t": "Mono : recherches par collection",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche mono : au moins 1 000 recherches par mois pour chaque collection.",
+   "p": "Moins que la classique, car les ventes se répartissent sur beaucoup plus de variantes d'un seul produit.",
+   "seuil": {
+    "op": ">=",
+    "v": 1000,
+    "u": "recherches/mois",
+    "sur": "chaque collection",
+    "ctx": "micro-niche mono",
+    "outil": "Semrush",
+    "mes": "rech_col",
+    "profil": "mono"
+   },
+   "flou": "Pays non précisé.",
+   "ts": "08:12",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R20",
+   "t": "Mono : nombre de collections",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "r": "Micro-niche mono : 5 à 15 collections, selon le produit.",
+   "seuil": {
+    "op": "entre",
+    "v": 5,
+    "v2": 15,
+    "u": "collections",
+    "ctx": "micro-niche mono",
+    "mes": "collections",
+    "profil": "mono"
+   },
+   "sauf": [
+    "5 bonnes collections au-dessus de 1 000 recherches peuvent suffire, mais le scaling sera plus limité"
+   ],
+   "flou": "Passage 08:56–09:12 absent de la transcription.",
+   "ts": "08:33 · 09:12",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R21",
+   "t": "Mono : nombre de produits",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Micro-niche mono : 40 à 250 produits, pour offrir du choix. Exemple : 5 collections × 20 produits = 100 produits, assez pour tester ; 150 à 250 et plus seulement si la micro-niche est très large.",
+   "seuil": {
+    "op": "entre",
+    "v": 40,
+    "v2": 250,
+    "u": "produits",
+    "sur": "au lancement",
+    "ctx": "micro-niche mono",
+    "mes": "produits",
+    "profil": "mono"
+   },
+   "ts": "09:22",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R22",
+   "t": "Mono : coût par clic",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Micro-niche mono : CPC sous 0,35 €.",
+   "seuil": {
+    "op": "<",
+    "v": 0.35,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "micro-niche mono",
+    "outil": "Semrush",
+    "mes": "cpc",
+    "profil": "mono"
+   },
+   "si": [
+    "Dépend de la marge"
+   ],
+   "sauf": [
+    "Avec une forte marge (exemple : vendu 350 €, acheté 50 €), un CPC de 0,60 € ou même 1 € reste rentable"
+   ],
+   "ts": "10:16",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R23",
+   "t": "Produits à prix classique : CPC encore plus bas",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Pour des produits vendus entre 15 et 80 € (hors high ticket), viser un CPC sous 0,35 €, voire sous 0,30 € : les clients et les données coûtent moins cher, la rentabilité arrive plus vite.",
+   "seuil": {
+    "op": "<",
+    "v": 0.35,
+    "u": "€/clic",
+    "sur": "CPC moyen",
+    "ctx": "produits vendus 15 à 80 €",
+    "mes": "cpc"
+   },
+   "ts": "10:37",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R24",
+   "t": "Le CPC seul ne suffit pas",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Ne pas juger une niche sur le CPC seul : Semrush donne un CPC moyen du marché. S'il y a beaucoup de concurrents positionnés, le CPC réel au début sera bien plus élevé. Toujours regarder aussi les concurrents présents.",
+   "ts": "14:25"
+  },
+  {
+   "id": "M03-L05-R25",
+   "t": "Tout se vend sur Google, mais à quel coût",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "S'il y a de la demande avec des recherches transactionnelles ou commerciales, on peut vendre. Mais on choisit des niches précises, peu concurrentielles et aux CPC bas pour être rentable plus vite, avec moins d'argent au départ.",
+   "ts": "11:13",
+   "check": "Les recherches sont transactionnelles ou commerciales",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R26",
+   "t": "Niche très concurrentielle : ce que ça coûte",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Ordres de grandeur donnés pour une niche très concurrentielle aux CPC élevés : environ 6 mois et 15 000 €, ou 8 mois et 37 000 €, avant le premier euro de bénéfice.",
+   "flou": "Exemples illustratifs (« peut-être »), pas des mesures.",
+   "ts": "12:12 · 13:42"
+  },
+  {
+   "id": "M03-L05-R27",
+   "t": "Éviter les marchés de géants",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Proposer des produits capables de concurrencer ceux du marché. Oublier le gaming, les casques et les écouteurs Bluetooth : pas de qualité sur AliExpress et de très gros acteurs en place.",
+   "ts": "16:35",
+   "check": "Je n'affronte pas des géants (gaming, casques, écouteurs…)",
+   "valide": "niche"
+  },
+  {
+   "id": "M03-L05-R28",
+   "t": "Idées avec l'IA, analyse avec Semrush",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Chercher les idées de niches avec ChatGPT (ou Claude), puis analyser avec Semrush : CPC, recherches par mois, et demande transactionnelle ou commerciale.",
+   "ts": "15:37"
+  },
+  {
+   "id": "M03-L05-R29",
+   "t": "Creuser une niche pour en sortir une micro-niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Partir d'une grande niche et creuser : une de ses collections peut devenir la micro-niche (vélo → sac pour vélo, avec ses collections : imperméable, etc. ; musculation → CrossFit). Une recherche Google sur les sites de la grande niche montre leurs collections.",
+   "ts": "15:57 · 18:55"
+  },
+  {
+   "id": "M03-L05-R30",
+   "t": "Semrush : partir d'Amazon et de Cdiscount",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Avec Semrush, trouver des idées de niches à partir de ce qui se vend sur Amazon et Cdiscount, puis vérifier que les collections dépassent 1 000 (mono) ou 5 000 (classique) recherches par mois.",
+   "flou": "La méthode exacte est dans les vidéos pratiques, pas encore étudiées.",
+   "ts": "17:42"
+  },
+  {
+   "id": "M03-L05-R31",
+   "t": "Annonces Google : les produits gagnants d'un concurrent",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Entrer le site d'un concurrent dans la bibliothèque d'annonces de Google pour voir ses produits qui marchent. Surtout utile en micro-niche classique : bâtir la micro-niche autour de 20 à 30 produits qui fonctionnent déjà.",
+   "flou": "Nom de l'outil déformé dans la transcription (« Google Transparente ») : sans doute le Centre de transparence des annonces Google.",
+   "ts": "18:11"
+  },
+  {
+   "id": "M03-L05-R32",
+   "t": "Mono : ce que ça peut rapporter",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Une micro-niche mono avec 5 bonnes collections peut déjà rapporter 3 000, 5 000 ou 10 000 € de bénéfice par mois, selon le formateur.",
+   "flou": "Ordre de grandeur donné à l'oral, pas une promesse.",
+   "ts": "09:14"
+  },
+  {
+   "id": "M03-L05-R33",
+   "t": "Viser 4 à 5 produits rentables",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "On ajoute assez de produits pour être sûr d'obtenir au moins 4 à 5 produits rentables.",
+   "flou": "Le formateur parle de 50 € de bénéfice par jour et de 3 000 à 4 000 € par mois : le calcul exact n'est pas clair.",
+   "ts": "15:11"
+  },
+  {
+   "id": "M03-L05-R34",
+   "t": "Fichier « recherche de produit »",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur fournit un fichier Drive « recherche de produit » : en faire une copie (Fichier → Créer une copie) pour pouvoir le remplir.",
+   "ts": "note"
+  },
+  {
+   "id": "M03-L05-R35",
+   "t": "Ce qu'est une collection",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "c": 1,
+   "r": "Une collection est un groupe de produits qui répond à une recherche précise : « canapé d'angle », « canapé convertible », « bureau assis-debout ».",
+   "flou": "Exemples donnés par un élève en commentaire, pas par le formateur.",
+   "ts": "commentaire"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L05-N01",
+   "t": "Marge : 60 % ou ×2,5 ?",
+   "note": "Les deux leçons disent la même chose : vendre 2,5 fois le prix d'achat laisse 60 % de marge. ×2,5 est le plancher, ×3 l'objectif.",
+   "ids": [
+    "M03-L04-R07",
+    "M03-L05-R16"
+   ],
+   "c": 1
+  },
+  {
+   "id": "M03-L05-N02",
+   "t": "5 produits ou 20 à 100 ?",
+   "note": "Pas contradictoire : on met en ligne 20 à 100 produits (40 à 250 en mono) pour que Google en fasse ressortir quelques-uns ; 5 produits qui se vendent bien suffisent ensuite à gagner de l'argent.",
+   "ids": [
+    "M03-L04-R12",
+    "M03-L05-R14",
+    "M03-L05-R21",
+    "M03-L05-R33"
+   ],
+   "c": 1
+  },
+  {
+   "id": "M03-L05-N03",
+   "t": "CPC : 0,40 €, 0,35 € ou 0,30 € ?",
+   "note": "Trois repères qui s'emboîtent : sous 0,40 € en classique, sous 0,35 € en mono, et plutôt sous 0,30 € pour des produits vendus 15 à 80 €. Tous dépendent de la marge.",
+   "ids": [
+    "M03-L05-R15",
+    "M03-L05-R22",
+    "M03-L05-R23"
+   ],
+   "c": 1
+  }
  ]
 }

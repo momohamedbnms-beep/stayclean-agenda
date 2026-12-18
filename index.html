@@ -2428,12 +2428,13 @@ function spResume() {
 }
 /* ---- Mon Coran : apprendre, lire et réviser (coran.html, même appli, même compte) ----
    Le résumé de la carte est écrit par Mon Coran sur cet appareil (qr.summary.v1). */
-/* Mes Formations (18/12/2026) : fiches de cours vidéo par vidéo (formation.html). Résumé écrit par Mes Formations sur cet appareil (fm.summary.v1). */
+/* Mes Formations (18/12/2026, v3) : fiches de cours, cerveau (règles) et prompts de la formation (formation.html). Résumé écrit par Mes Formations sur cet appareil (fm.summary.v1 : fiches, règles, version du prompt). */
 var FM_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9 4.5 18 24 27l19.5-9z" fill="#1E3FAE" stroke="#0F1B3D" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 22.2v9.3c0 2.9 5.4 5.5 12 5.5s12-2.6 12-5.5v-9.3L24 27.7z" fill="#fff" stroke="#0F1B3D" stroke-width="2.4" stroke-linejoin="round"/><path d="M41 19.5v9.5" stroke="#0F1B3D" stroke-width="2.4" stroke-linecap="round"/><circle cx="41" cy="31.2" r="2.6" fill="#DB2777"/></svg>';
 function fmResume() {
   try {
     var r = JSON.parse(localStorage.getItem("fm.summary.v1") || "null");
     if (!r || typeof r.fiches !== "number") return '<span class="pst">Ecom Durability · 193 leçons</span>';
+    if (r.regles) return '<span class="pst">' + r.fiches + (r.fiches > 1 ? " fiches" : " fiche") + " · " + r.regles + " règles · prompt v" + (r.v || 1) + "</span>";
     return '<span class="pst">' + r.fiches + (r.fiches > 1 ? " fiches" : " fiche") + " · " + (r.maitrise || 0) + (r.maitrise > 1 ? " maîtrisées" : " maîtrisée") + " sur " + (r.total || 0) + "</span>";
   } catch (e) { return ""; }
 }
@@ -2494,7 +2495,7 @@ function renderPortal() {
     '<button class="pcard fm" data-act="go-formation" aria-label="Mes Formations : mes fiches de cours">' +
     '<span class="lg">' + FM_LOGO + '</span><span class="go">›</span>' +
     '<span class="tt" style="display:block">MES FORMATIONS</span>' +
-    '<span class="ss" style="display:block">Fiches de cours, vidéo par vidéo</span>' + fmResume() +
+    '<span class="ss" style="display:block">Fiches, cerveau et prompts de ma formation</span>' + fmResume() +
     "</button>" +
     '<button class="pcard vt" data-act="go-vault" aria-label="Vault : mon coffre-fort personnel">' +
     '<span class="lg">' + VT_LOGO + '</span><span class="go">›</span>' +
@@ -8083,7 +8084,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-18b";
+var APP_BUILD = "2026-12-18c";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */

@@ -1,0 +1,59 @@
+{
+ "id": "M03-L18",
+ "titre": "Tu tournes en rond ? Varie les stratégies",
+ "video": "J'ai l'impression de tourner en rond dans ma Recherche de Niche",
+ "duree": "5 min",
+ "date": "2026-12-18",
+ "idee": "Tourner en rond est normal quand on débute. La règle d'or : **ne pas rester sur une seule stratégie** de recherche, les utiliser toutes, et regarder d'autres pays.",
+ "bref": [
+  ["🌀", "Normal : d'après le formateur, **80 %** des élèves passent par là."],
+  ["🧭", "Règle d'or : **se diversifier**, ne pas rester sur une seule stratégie."],
+  ["🌍", "Une niche bloquée en France ? Regarde le **Royaume-Uni**, l'**Espagne**, l'**Allemagne**."],
+  ["⏳", "2, 4 ou 6 semaines : une question de **temps** et de pratique quotidienne."]
+ ],
+ "blocs": [
+  {"k": "etapes", "titre": "Les 8 pistes à cumuler", "items": [
+   {"t": "Semrush, à partir d'Amazon"},
+   {"t": "Les sites généralistes", "d": "Fouiller leurs catégories pour y trouver des sous-niches."},
+   {"t": "Trendtrack"},
+   {"t": "Le high ticket"},
+   {"t": "AliExpress, Temu, Alibaba", "d": "Partir directement des places de marché."},
+   {"t": "La niche à une seule collection"},
+   {"t": "Les forums"},
+   {"t": "Les autres pays", "d": "Royaume-Uni, Espagne, Allemagne…"}
+  ]},
+  {"k": "tableau", "titre": "Vendre dans un autre pays", "cols": ["", "Difficulté", "À savoir"], "rows": [
+   ["Espagne", "Aucune", "Comme la France"],
+   ["Allemagne", "Faible", "PayPal indispensable"],
+   ["Suède", "À étudier avant", "Douane, TVA, paiement"]
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Rester sur une seule stratégie", "d": "Tout le monde trouve alors les mêmes idées."},
+   {"t": "Abandonner une bonne niche parce que la France bloque", "d": "Trop de concurrents ou CPC trop haut : regarder un autre pays."},
+   {"t": "Croire que la langue est un obstacle", "d": "Avec l'IA, la traduction n'est plus un problème, selon le formateur."}
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Quelle est la règle d'or quand on tourne en rond ?", "r": "Se diversifier : utiliser toutes les stratégies de recherche, pas une seule."},
+   {"q": "Une niche est bonne mais trop concurrentielle en France : que faire ?", "r": "Regarder d'autres pays : Royaume-Uni, Espagne, Allemagne."},
+   {"q": "Quel pays demande une étude à part ?", "r": "La Suède : douane, TVA et moyens de paiement particuliers. Une vidéo de la formation y est consacrée."}
+  ]},
+  {"k": "verifier", "items": [
+   "« 80 % des élèves » et « 3 niches sur 5 qui fonctionnent » : des impressions du formateur, pas des mesures.",
+   "Suède : le moyen de paiement cité est déformé dans la transcription (sans doute Klarna)."
+  ]}
+ ],
+ "regles": [
+  {"id": "M03-L18-R01", "t": "Tourner en rond : normal quand on débute", "type": "regle", "force": "repere", "m": ["perso"],
+   "r": "Avoir l'impression de tourner en rond est normal au début : sans expérience, chaque idée demande une vraie recherche, là où le formateur en écarte dix en 30 secondes.",
+   "flou": "« 80 % des élèves » : une impression du formateur, pas une mesure.", "ts": "00:00"},
+  {"id": "M03-L18-R02", "t": "Règle d'or : varier les stratégies de recherche", "type": "methode", "force": "conseil", "m": ["niche"],
+   "r": "Ne pas rester sur une seule stratégie : cumuler Semrush à partir d'Amazon, les sites généralistes, Trendtrack, le high ticket, AliExpress, Temu ou Alibaba, la niche à une collection, les forums et les autres pays. Garder une vision large, puis creuser.", "ts": "00:49 · 01:23"},
+  {"id": "M03-L18-R03", "t": "Niche bloquée en France : regarder un autre pays", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Si une bonne niche bloque en France (pas assez de recherches, CPC trop haut, trop de concurrents), regarder le Royaume-Uni, l'Espagne ou l'Allemagne. La langue n'est plus un obstacle avec l'IA.", "ts": "02:44 · 03:18"},
+  {"id": "M03-L18-R04", "t": "Pays : les faciles et les moins faciles", "type": "regle", "force": "conseil", "m": ["niche"],
+   "r": "Espagne : comme la France. Allemagne : pareil, avec PayPal en plus. Suède : douane, TVA et moyens de paiement particuliers, à étudier avant (une vidéo y est consacrée).",
+   "flou": "Moyen de paiement suédois déformé dans la transcription (sans doute Klarna).", "ts": "03:00"},
+  {"id": "M03-L18-R05", "t": "Chercher chaque jour, pendant 2 à 6 semaines", "type": "regle", "force": "repere", "m": ["perso"],
+   "r": "Trouver sa niche est une question de temps et de pratique quotidienne : 2, 4 ou 6 semaines. C'est l'une des étapes les plus difficiles de la stratégie ; la boutique et les publicités sont plus simples ensuite.", "ts": "03:35 · 04:26"}
+ ]
+}

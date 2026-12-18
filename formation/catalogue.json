@@ -1,12 +1,12 @@
 {
- "app": "2026-12-18c",
- "build": "20261218111857",
+ "app": "2026-12-18d",
+ "build": "20261218123034",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
   "total": 193,
-  "vus": 15
+  "vus": 16
  },
  "modules": [
   {
@@ -180,7 +180,8 @@
     {
      "id": "M03-L05",
      "t": "La Recherche de Niche Durability - Théorie",
-     "p": 2
+     "p": 2,
+     "vu": 1
     },
     {
      "id": "M03-L06",
@@ -1220,6 +1221,36 @@
    "titre": "Micro-niche classique ou mono : les règles",
    "idee": "Vise une micro-niche où le clic coûte peu et la marge est forte, puis mets **beaucoup de produits** : Google Shopping trouve lui-même les gagnants.",
    "min": 6,
+   "date": "2026-12-18"
+  },
+  "M03-L08": {
+   "titre": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
+   "idee": "L'IA te donne des idées, jamais une niche : pour chaque idée, vérifie d'abord le **sourcing et la marge**, puis les recherches, la tendance et les concurrents.",
+   "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L09": {
+   "titre": "Stratégie 4 : Trendtrack pour repérer ce qui tourne",
+   "idee": "Trendtrack montre les boutiques qui gagnent déjà de l'argent avec Google : sers-t'en pour **trouver des idées**, puis valide chacune avec la recherche inversée.",
+   "min": 4,
+   "date": "2026-12-18"
+  },
+  "M03-L10": {
+   "titre": "Stratégie 5 : le high ticket, produits chers et lourds",
+   "idee": "Vendre cher rapporte beaucoup avec peu de ventes, mais coûte plus d'argent et de temps au départ : à réserver à qui a du **budget** et de la **patience**.",
+   "min": 4,
+   "date": "2026-12-18"
+  },
+  "M03-L11": {
+   "titre": "Stratégie 6 : une niche avec une seule collection",
+   "idee": "Une niche où tout est bon sauf les collections reste lançable : **une seule grande collection** suffit, si au moins un dropshipper y gagne déjà de l'argent.",
+   "min": 2,
+   "date": "2026-12-18"
+  },
+  "M03-L18": {
+   "titre": "Tu tournes en rond ? Varie les stratégies",
+   "idee": "Tourner en rond est normal quand on débute. La règle d'or : **ne pas rester sur une seule stratégie** de recherche, les utiliser toutes, et regarder d'autres pays.",
+   "min": 2,
    "date": "2026-12-18"
   }
  }
