@@ -1,0 +1,393 @@
+{
+ "id": "M03-L21",
+ "titre": "Sourcer des produits gagnants avec Trendtrack",
+ "video": "Durability - Sourcer des produits WINNERS - Stratégie n°3 (Trendtrack)",
+ "duree": "19 min",
+ "date": "2026-12-18",
+ "idee": "Regarde ce que les concurrents **paient pour montrer** depuis des mois : ce sont leurs gagnants. Puis vérifie chaque produit : trouvable, à quel prix, vendu combien.",
+ "bref": [
+  [
+   "📌",
+   "**Brand Tracker** : suis 3 à 5 concurrents, tu vois leurs nouveaux produits."
+  ],
+  [
+   "📣",
+   "Onglet **Ads** : Google Shopping, actif depuis 90 jours, tri par dépenses."
+  ],
+  [
+   "🏬",
+   "Onglet **Shop** : 10 000 visiteurs, 20 produits, peu ou pas d'annonces Meta."
+  ],
+  [
+   "🔁",
+   "Chaque produit : image inversée sur AliExpress, puis prix du marché sur Google."
+  ],
+  [
+   "🔟",
+   "Commence avec **20 produits** ; environ 10 % deviendront très rentables."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "Du concurrent au produit vérifié",
+   "items": [
+    {
+     "t": "Onglet Ads : filtrer les annonces qui durent",
+     "d": "Google, actif, depuis 90 jours, Google Shopping, pays visé, catégorie de la niche."
+    },
+    {
+     "t": "Trier par portée et dépenses",
+     "d": "Pas par « plus récent » : on veut les annonces sur lesquelles l'argent est dépensé."
+    },
+    {
+     "t": "Ouvrir une annonce",
+     "d": "Depuis quand tourne-t-elle ? Combien d'impressions ? Que vaut la boutique derrière ?"
+    },
+    {
+     "t": "Recherche par image sur AliExpress",
+     "d": "Capture d'écran du produit, collée dans AliExpress : le trouve-t-on, et à quel prix, port compris ?"
+    },
+    {
+     "t": "Prix du marché sur Google",
+     "d": "Recherche par image ou nom du produit : à combien se vend-il ? La marge tient-elle ?"
+    },
+    {
+     "t": "Suivre la boutique",
+     "d": "L'ajouter au Brand Tracker pour voir ses prochains produits, et regarder ses boutiques similaires."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "20",
+     "l": "produits à sourcer pour commencer",
+     "n": "Note sous la vidéo. Puis en ajouter au fur et à mesure."
+    },
+    {
+     "v": "≈ 10 %",
+     "l": "des produits sont très rentables",
+     "n": "Sur 30 produits, espérer 2 ou 3 gagnants au début."
+    },
+    {
+     "v": "10 à 15",
+     "l": "produits rentables, à terme",
+     "n": "L'objectif cité pour un revenu stable. Un ordre de grandeur, pas une promesse."
+    },
+    {
+     "v": "90 jours",
+     "l": "d'annonce active au minimum",
+     "n": "À 3 jours, le concurrent teste encore."
+    },
+    {
+     "v": "10 000",
+     "l": "visiteurs par mois (filtre Shop)",
+     "n": "Avec au moins 20 produits sur la boutique."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Copier le produit d'un concurrent sans vérifier",
+     "d": "D'abord : le trouve-t-on sur AliExpress, à quel prix, et à combien se vend-il ?"
+    },
+    {
+     "t": "Oublier le port sur un produit lourd",
+     "d": "Vu en direct : 250 € le produit, 800 € de livraison depuis la Chine. Chercher un envoi depuis l'Europe."
+    },
+    {
+     "t": "Se fier à la recherche par mot-clé de l'outil",
+     "d": "Elle rate des boutiques : l'enlever et revenir aux filtres."
+    },
+    {
+     "t": "Garder 90 jours sur une boutique qui vient d'exploser",
+     "d": "Ses gagnants sont récents : retirer le filtre et trier par dépenses."
+    },
+    {
+     "t": "S'arrêter aux 20 premiers produits",
+     "d": "Sans nouveaux produits, on n'apparaît pas sur les recherches plus précises."
+    }
+   ]
+  },
+  {
+   "k": "copier",
+   "titre": "5 questions pour devenir expert de ta niche",
+   "texte": "Pour ma niche [écris ta niche], réponds en citant tes sources :\n1. Qui sont mes clients ?\n2. Pourquoi achèteraient-ils chez moi plutôt qu'ailleurs ?\n3. Quels bienfaits mes produits leur apportent-ils ?\n4. Quels sont les produits tendance de la niche en ce moment ?\n5. Quels bonus, images et offres utilisent les meilleurs concurrents ?"
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Trendtrack",
+     "d": "Brand Tracker, onglets Ads et Shop",
+     "info": "−20 % les 3 premiers mois",
+     "u": "https://go.trendtrack.io/yass20"
+    },
+    {
+     "n": "AliExpress",
+     "d": "Recherche par image, tri par prix, pays d'expédition",
+     "u": "https://fr.aliexpress.com/"
+    },
+    {
+     "n": "Google Lens",
+     "d": "Recherche par image : les prix du marché pour un produit",
+     "info": "Gratuit",
+     "u": "https://lens.google.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Demande à Claude, connecté à Trendtrack : les annonces Google Shopping actives depuis 90 jours en France dans les luminaires, triées par dépenses.",
+    "Ajoute 3 à 5 boutiques de luminaires au suivi : tu verras quels nouveaux modèles d'appliques prennent des impressions.",
+    "Tu as 5 produits : la note du formateur demande d'en sourcer 20 pour commencer, puis d'en ajouter en continu."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi trier les annonces par portée et dépenses ?",
+     "r": "Pour voir les produits sur lesquels le concurrent met le plus d'argent : personne ne dépense longtemps sur un produit qui ne rapporte pas."
+    },
+    {
+     "q": "Que faire avant d'ajouter le produit d'un concurrent ?",
+     "r": "Recherche par image sur AliExpress (trouvable ? à quel prix, port compris ?), puis sur Google pour le prix du marché. La marge doit tenir."
+    },
+    {
+     "q": "À quoi sert le Brand Tracker ?",
+     "r": "À suivre une boutique concurrente : on voit ses nouveaux produits et ceux qui prennent des impressions, donc des idées à ajouter."
+    },
+    {
+     "q": "Une boutique a 0 annonce Meta et beaucoup de trafic. Qu'en déduire ?",
+     "r": "Son trafic vient très probablement de Google : c'est le genre de concurrent à étudier. À confirmer dans sa fiche."
+    },
+    {
+     "q": "Sur 30 produits, combien de gagnants espérer au début ?",
+     "r": "2 ou 3 : environ 10 % des produits. D'où l'ajout continu de produits."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Prix de Trendtrack : 71 € par mois avec la réduction, selon cette vidéo. À vérifier sur le site.",
+    "Noms d'applications mal transcrits (« Simprosi », « Naboo ») : sans doute Simprosys et Nabu.",
+    "« 10 % de produits très rentables » et « 4 000 à 5 000 € de bénéfice » : ordres de grandeur du formateur, pas des garanties.",
+    "Un élève demande si Trendtrack est indispensable pour une première boutique : pas de réponse sous la vidéo. La leçon 8 dit que non."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L21-R01",
+   "t": "Sourcing avec Trendtrack : trois entrées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Trois usages pour sourcer : l'onglet Ads (les annonces Google Shopping qui durent, triées par portée et dépenses), l'onglet Shop (les meilleures boutiques de la niche) et le Brand Tracker (le suivi des concurrents). Mêmes filtres qu'en recherche de niche : Google, actif depuis 90 jours, pays visé, catégorie.",
+   "ts": "00:00 · 01:31 · 03:04"
+  },
+  {
+   "id": "M03-L21-R02",
+   "t": "Brand Tracker : suivre ses meilleurs concurrents",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ajouter au suivi les boutiques en dropshipping de sa niche qui gagnent de l'argent, 3 à 5 par pays. On voit leurs nouveaux produits et ceux qui prennent des impressions : autant d'idées à ajouter au fil des semaines.",
+   "ts": "00:00 · 00:30 · 15:56"
+  },
+  {
+   "id": "M03-L21-R03",
+   "t": "Environ 10 % des produits sont très rentables",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "En général, environ 10 % des produits d'une boutique deviennent très rentables : avec 30 produits, espérer 2 ou 3 gagnants au début. L'objectif cité à terme : 10 à 15 produits rentables.",
+   "seuil": {
+    "op": "=",
+    "v": 10,
+    "u": "%",
+    "sur": "part des produits qui deviennent très rentables"
+   },
+   "flou": "Ordre de grandeur ; le revenu associé (4 000 à 5 000 € par mois) n'est pas une promesse.",
+   "ts": "01:01"
+  },
+  {
+   "id": "M03-L21-R04",
+   "t": "Ajouter des produits en continu",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "Un sourcing de départ de 20 à 30 bons produits ne suffit pas : il faut en ajouter au fur et à mesure pour répondre à plus de requêtes. Sans canapé rouge sur le site, on n'apparaît jamais sur « canapé rouge ».",
+   "ts": "00:30 · 01:01"
+  },
+  {
+   "id": "M03-L21-R05",
+   "t": "Sourcer 20 produits pour commencer",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Note du formateur sous la vidéo : sourcer uniquement 20 produits pour commencer ; le détail est donné dans le module « Avant de commencer ».",
+   "seuil": {
+    "op": "=",
+    "v": 20,
+    "u": "produits",
+    "sur": "produits sourcés pour commencer"
+   },
+   "ts": "note"
+  },
+  {
+   "id": "M03-L21-R06",
+   "t": "Lire la fiche d'une annonce",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Regarder depuis combien de jours l'annonce tourne, si elle est toujours active, ses impressions et leur évolution, puis la boutique derrière : trafic et tendance. Un produit montré depuis plus d'un an avec beaucoup d'impressions est un gagnant chez ce concurrent.",
+   "flou": "Les parts par réseau (Shopping, Display) affichées par l'outil ne sont pas fiables à 100 % ; le Display est souvent du reciblage.",
+   "ts": "04:05 · 04:37 · 06:09"
+  },
+  {
+   "id": "M03-L21-R07",
+   "t": "Vérifier chaque produit avant de l'ajouter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Ne pas copier le produit d'un concurrent tel quel. 1. Capture d'écran, puis recherche par image sur AliExpress : le trouve-t-on ? Trier par prix. 2. Recherche par image sur Google, ou par nom : à combien se vend-il sur le marché ? 3. La marge tient-elle, port compris ?",
+   "p": "Un sourcing mal fait donne une boutique qui ne gagne pas d'argent, même sur la meilleure niche.",
+   "ts": "06:39 · 07:09 · 07:39 · 10:16"
+  },
+  {
+   "id": "M03-L21-R08",
+   "t": "Produit lourd : le port peut dépasser le prix",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Sur un produit lourd ou encombrant, regarder la livraison avant tout : elle peut coûter plus cher que le produit. Chercher une expédition depuis un entrepôt européen avec le filtre de pays d'AliExpress.",
+   "flou": "Exemple vu en direct : 250 € le produit, 800 € de livraison depuis la Chine.",
+   "ts": "08:42 · 09:13"
+  },
+  {
+   "id": "M03-L21-R09",
+   "t": "Onglet Shop : trouver les boutiques de sa niche",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Filtres du formateur : au moins 10 000 visiteurs par mois, au moins 20 produits, pays des visiteurs = pays visé, catégorie de la niche. Préciser avec les pixels Google et les applications utilisées par les vendeurs Google. Peu ou pas d'annonces Meta : le trafic vient très probablement de Google.",
+   "seuil": {
+    "op": ">=",
+    "v": 10000,
+    "u": "visiteurs/mois",
+    "sur": "trafic de la boutique (filtre)",
+    "outil": "Trendtrack"
+   },
+   "ts": "11:18 · 11:50 · 12:51"
+  },
+  {
+   "id": "M03-L21-R10",
+   "t": "La recherche par mot-clé de l'outil est imparfaite",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "La recherche par mot-clé de Trendtrack ne lit que quelques champs de la boutique et rate des résultats : si elle ne donne rien, la retirer et revenir aux filtres. Même chose pour la recherche par image : taper le nom du produit à la main.",
+   "ts": "14:22 · 14:53 · 17:57"
+  },
+  {
+   "id": "M03-L21-R11",
+   "t": "Boutique qui vient d'exploser : retirer le filtre des 90 jours",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour un concurrent qui a mis un gros budget récemment (pic de trafic net), le filtre « actif depuis 90 jours » masque ses meilleurs produits. Le retirer, garder Google Shopping, trier par portée et dépenses : le pic de trafic sert de preuve.",
+   "ts": "16:26 · 16:56"
+  },
+  {
+   "id": "M03-L21-R12",
+   "t": "Boutiques similaires : élargir ses idées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Dans l'analyse d'une boutique, regarder la liste des boutiques similaires, y compris celles d'autres pays : elles donnent d'autres idées de produits à sourcer.",
+   "ts": "10:46 · 15:56"
+  },
+  {
+   "id": "M03-L21-R13",
+   "t": "Devenir expert de sa niche",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "offre",
+    "socle"
+   ],
+   "r": "Note du formateur : il faut absolument savoir qui sont ses clients, pourquoi ils achèteraient chez soi, quels bienfaits les produits leur apportent, quels sont les produits tendance de la niche, et quels bonus, images et offres utiliser. Sinon, on ne vend pas.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L21-N01",
+   "t": "Combien de produits gagnants viser ?",
+   "c": 1,
+   "note": "Leçon 5 : 4 à 5 produits rentables suffisent pour gagner de l'argent. Ici : 2 ou 3 au début sur 30 produits, et 10 à 15 à terme. Le premier chiffre est le seuil pour vivre de la boutique, le second l'objectif une fois installée.",
+   "ids": [
+    "M03-L05-R33",
+    "M03-L21-R03"
+   ]
+  },
+  {
+   "id": "M03-L21-N02",
+   "t": "Trendtrack : 5 000 ou 10 000 visiteurs ?",
+   "c": 1,
+   "note": "Leçon 9 (recherche de niche) : filtre à 5 000 visiteurs par mois. Ici (sourcing) : 10 000, pour ne garder que des boutiques qui tournent bien. Deux réglages pour deux usages.",
+   "ids": [
+    "M03-L09-R02",
+    "M03-L21-R09"
+   ]
+  },
+  {
+   "id": "M03-L21-N03",
+   "t": "90 jours d'annonce : toujours ?",
+   "c": 1,
+   "note": "Leçon 8 : garder les annonces actives depuis 90 jours au moins. Ici, le formateur retire ce filtre pour une boutique qui vient d'exploser, parce que le pic de trafic prouve déjà que ses produits se vendent.",
+   "ids": [
+    "M03-L08-R11",
+    "M03-L21-R11"
+   ]
+  }
+ ]
+}

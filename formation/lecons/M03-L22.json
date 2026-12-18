@@ -1,0 +1,281 @@
+{
+ "id": "M03-L22",
+ "titre": "Sourcer en direct : les 3 piliers",
+ "video": "Durability - Sourcer des produits WINNERS en LIVE",
+ "duree": "8 min",
+ "date": "2026-12-18",
+ "idee": "Trois sources pour remplir chaque collection : les **best-sellers** des concurrents en Shopping, ceux des premiers sites naturels, puis AliExpress pour compléter.",
+ "bref": [
+  [
+   "🛒",
+   "Pilier 1 : les best-sellers des e-commerçants vus dans Shopping."
+  ],
+  [
+   "🔎",
+   "Pilier 2 : le **top 5** des résultats naturels, leurs 2 ou 3 meilleures ventes."
+  ],
+  [
+   "📦",
+   "Pilier 3 : AliExpress, trié par nombre de commandes."
+  ],
+  [
+   "🗂️",
+   "Un sourcing **par collection** : 10 à 20 produits chacune, selon les coachs."
+  ],
+  [
+   "🏆",
+   "Un seul gagnant peut faire 50 à 70 % du chiffre d'affaires."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "Les 3 piliers, collection par collection",
+   "items": [
+    {
+     "t": "Shopping : les e-commerçants qui reviennent",
+     "d": "Chercher le nom de la collection, ouvrir les dropshippers vus plusieurs fois, pas les généralistes."
+    },
+    {
+     "t": "Relever leurs best-sellers",
+     "d": "Extension Trendtrack, collections triées par meilleures ventes, puis leurs annonces Google."
+    },
+    {
+     "t": "Résultats naturels : le top 5",
+     "d": "Sur chaque site, trier par meilleures ventes et prendre les 2 ou 3 premiers."
+    },
+    {
+     "t": "Retrouver chaque produit sur AliExpress",
+     "d": "Recherche par image : le même produit, ou un modèle ressemblant."
+    },
+    {
+     "t": "Compléter avec AliExpress",
+     "d": "Nom de la collection, tri par commandes : les 5 ou 6 premiers, bien notés."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "10 à 20",
+     "l": "produits par collection",
+     "n": "Selon les coachs. La note du formateur dit : 20 produits au total pour commencer."
+    },
+    {
+     "v": "Top 5",
+     "l": "des résultats naturels",
+     "n": "2 ou 3 meilleures ventes par site : déjà 10 à 15 produits."
+    },
+    {
+     "v": "50 à 70 %",
+     "l": "du chiffre d'affaires",
+     "n": "Ce qu'un seul produit gagnant peut représenter."
+    },
+    {
+     "v": "> 4 étoiles",
+     "l": "sur AliExpress",
+     "n": "Les produits aux milliers de commandes ont en général de très bonnes notes."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Sourcer sur le mot général de la niche",
+     "d": "Le sourcing se fait collection par collection : lampes de chevet, lampes de bureau…"
+    },
+    {
+     "t": "Oublier les variantes",
+     "d": "Un concurrent annonce 3 variantes d'un produit : les coachs sourceraient les 3."
+    },
+    {
+     "t": "Ne garder que des produits identiques",
+     "d": "Un modèle ressemblant, très commandé, est aussi un design à tester."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Trendtrack (extension)",
+     "d": "Gratuite : trafic et best-sellers d'une boutique Shopify",
+     "u": "https://go.trendtrack.io/yass20"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Les produits qu'un concurrent met en avant",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    },
+    {
+     "n": "AliExpress",
+     "d": "Recherche par image, tri par nombre de commandes",
+     "u": "https://fr.aliexpress.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Les coachs prennent encore **les lampes** en exemple : un sourcing pour les lampes de chevet, un autre pour les lampes de bureau, et ainsi de suite.",
+    "Fais-le pour « applique murale » : les best-sellers des 3 ou 4 e-commerçants qui reviennent dans Shopping, puis le top 5 naturel.",
+    "Le fichier de sourcing du formateur est en lien sous la vidéo (« Excel sourcing de produit »). Envoie-le-moi si tu veux que je l'ajoute ici."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quels sont les 3 piliers du sourcing des coachs ?",
+     "r": "Les best-sellers des e-commerçants en Shopping, ceux des 5 premiers résultats naturels, puis AliExpress trié par commandes pour compléter."
+    },
+    {
+     "q": "Sur quoi porte un sourcing : la niche ou la collection ?",
+     "r": "La collection. On refait le travail pour chacune : lampes de chevet, lampes de bureau, etc."
+    },
+    {
+     "q": "Le site en tête des résultats naturels n'est pas un dropshipper. Que faire de ses best-sellers ?",
+     "r": "Chercher sur AliExpress, par image, un produit ressemblant et très commandé : c'est un design à tester."
+    },
+    {
+     "q": "Pourquoi diversifier le sourcing ?",
+     "r": "Un seul gagnant peut faire 50 à 70 % du chiffre d'affaires : mieux vaut ne pas passer à côté."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Extension de recherche par image citée par les coachs (« Ali Tools ») : nom à confirmer.",
+    "Nombre de produits : 10 à 20 par collection selon les coachs, 20 au total pour commencer selon la note du formateur.",
+    "Lien du fichier « Excel sourcing de produit » : non visible dans la page copiée."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L22-R01",
+   "t": "Sourcing en 3 piliers",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Les coachs sourcent avec trois sources : 1. les concurrents directs vus dans Shopping (dropshippers et e-commerçants, pas les généralistes) ; 2. les 5 premiers résultats naturels ; 3. AliExpress, pour compléter. En se plaçant dans le pays visé pour faire les recherches.",
+   "ts": "00:00 · 00:31 · 07:38"
+  },
+  {
+   "id": "M03-L22-R02",
+   "t": "Le sourcing se fait collection par collection",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ne pas sourcer sur le mot général de la niche : refaire le travail pour chaque collection (pour des lampes : lampes de chevet, lampes de bureau, etc.).",
+   "ts": "01:03"
+  },
+  {
+   "id": "M03-L22-R03",
+   "t": "10 à 20 produits par collection pour commencer",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les coachs sourcent environ 10 à 20 produits par collection pour commencer, 15 à 20 une fois les trois piliers passés.",
+   "seuil": {
+    "op": "entre",
+    "v": 10,
+    "v2": 20,
+    "u": "produits",
+    "sur": "produits sourcés par collection"
+   },
+   "flou": "La note du formateur sous la vidéo dit de sourcer seulement 20 produits au total pour commencer.",
+   "ts": "01:03 · 07:07"
+  },
+  {
+   "id": "M03-L22-R04",
+   "t": "Pilier 1 : les best-sellers des e-commerçants en Shopping",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Chercher le nom de la collection dans Shopping, ouvrir les e-commerçants qui reviennent souvent, relever leurs best-sellers (extension Trendtrack, collections triées par meilleures ventes), puis leurs annonces dans le Centre de transparence. Sourcer aussi les variantes d'un produit annoncé.",
+   "ts": "01:03 · 02:04 · 03:05"
+  },
+  {
+   "id": "M03-L22-R05",
+   "t": "Pilier 2 : le top 5 des résultats naturels",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ouvrir les 5 premiers sites des résultats naturels, trier leurs produits par meilleures ventes et prendre les 2 ou 3 premiers de chacun : 10 à 15 produits. Si le site n'est pas un dropshipper, chercher par image sur AliExpress un produit ressemblant et très commandé.",
+   "ts": "04:05 · 05:06"
+  },
+  {
+   "id": "M03-L22-R06",
+   "t": "Pilier 3 : compléter avec AliExpress",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Taper le nom de la collection sur AliExpress, trier par nombre de commandes et prendre les 5 ou 6 premiers, bien notés (plus de 4 étoiles, des milliers de commandes), pour compléter la collection.",
+   "ts": "06:07 · 06:37"
+  },
+  {
+   "id": "M03-L22-R07",
+   "t": "Un gagnant peut faire 50 à 70 % du chiffre d'affaires",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "Selon les coachs, un seul produit gagnant peut représenter 50 à 70 % du chiffre d'affaires d'une boutique : diversifier le sourcing pour ne pas le manquer, et ajouter de temps en temps un produit choisi à l'intuition.",
+   "ts": "05:36"
+  },
+  {
+   "id": "M03-L22-R08",
+   "t": "Trafic Trendtrack : multiplier par 2 à 3",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans ce live, les coachs disent multiplier par 2 à 3 le nombre de visites affiché par Trendtrack, puis appliquer un taux de conversion et un panier moyen pour estimer le chiffre d'affaires d'un concurrent.",
+   "ts": "02:34"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L22-N01",
+   "t": "Combien de produits sourcer au départ ?",
+   "c": 1,
+   "note": "Masterclass (leçon 17) : démarrer avec les 20 à 40 meilleurs. Note du formateur (leçons 21 et 22) : 20 produits pour commencer. Coachs, ici : 10 à 20 par collection. Le plus récent et le plus répété : une vingtaine de très bons produits, puis ajouter.",
+   "ids": [
+    "M03-L17-R06",
+    "M03-L21-R05",
+    "M03-L22-R03"
+   ]
+  },
+  {
+   "id": "M03-L22-N02",
+   "t": "Trafic Trendtrack : quel multiplicateur ?",
+   "c": 1,
+   "note": "Leçon 9 : ×1,5 à 2. Leçon 12 : ×3 à 5. Ici : ×2 à 3. Trois estimations différentes : le chiffre affiché est un minimum, et le trafic réel se compte en « plusieurs fois plus ».",
+   "ids": [
+    "M03-L09-R09",
+    "M03-L12-R09",
+    "M03-L22-R08"
+   ]
+  }
+ ]
+}

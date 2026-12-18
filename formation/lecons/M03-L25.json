@@ -1,0 +1,487 @@
+{
+ "id": "M03-L25",
+ "titre": "High ticket mono : trouver un produit cher à vendre seul",
+ "video": "La Recherche de Produit High Ticket mono",
+ "duree": "53 min",
+ "date": "2026-12-18",
+ "idee": "Un seul produit **cher et de qualité**, avec une particularité, vendu sur une vraie page de vente : 3 ventes par jour suffisent, donc 5 000 recherches aussi.",
+ "bref": [
+  [
+   "💶",
+   "Prix de vente : **150 € et plus** ; marge ×3 à ×4."
+  ],
+  [
+   "🔎",
+   "**5 000 recherches** par mois au total suffisent."
+  ],
+  [
+   "⭐",
+   "Cherche une **spécificité** : ce que ton produit a, et que les autres n'ont pas."
+  ],
+  [
+   "🧾",
+   "Une vraie page de vente : histoire, image de marque, réassurance."
+  ],
+  [
+   "⚠️",
+   "Sois sûr du produit : un retour coûte une vente entière."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "pluscons",
+   "titre": "Vendre un produit cher, seul",
+   "plus": [
+    "De grosses marges par vente.",
+    "3 ventes à 350 € : déjà 1 000 € de ventes dans la journée.",
+    "Peu de clients, donc peu de service client.",
+    "Un produit de qualité se défend bien, et peut devenir une marque."
+   ],
+   "moins": [
+    "Le test coûte plus cher : 200, 300, 500 € avant la première vente.",
+    "Un produit décevant : remboursements et retours compliqués.",
+    "Il faut un site et une page de vente presque parfaits."
+   ]
+  },
+  {
+   "k": "etapes",
+   "titre": "Trouver le produit",
+   "items": [
+    {
+     "t": "Demander des idées à l'IA",
+     "d": "5 niches à prix élevé, puis des produits précis, puis 5 autres niches."
+    },
+    {
+     "t": "AliExpress : prix d'achat de 40 à 250 €",
+     "d": "Choisir la catégorie, trier par commandes, garder 4 étoiles et plus."
+    },
+    {
+     "t": "Amazon : prix de revente",
+     "d": "Filtrer à 100, 200 € et plus : à combien se vendent des produits équivalents ?"
+    },
+    {
+     "t": "Plateforme de gros : élargir",
+     "d": "Parcourir les sous-catégories donne des idées de niches très pointues."
+    },
+    {
+     "t": "Google : qui vend déjà ?",
+     "d": "Search et Shopping : des marques ou des dropshippers placés, c'est bon signe."
+    },
+    {
+     "t": "Remplir le tableau",
+     "d": "CPC, recherches, coût d'achat, prix de vente, marge, concurrents, remarques, tendance."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "150 €",
+     "l": "prix de vente minimum",
+     "n": "100 € possible. Pas de produit à 3 000 € pour débuter."
+    },
+    {
+     "v": "5 000",
+     "l": "recherches par mois, au total",
+     "n": "Tous les mots-clés du produit additionnés."
+    },
+    {
+     "v": "×3 à ×4",
+     "l": "de marge",
+     "n": "Acheté 100 €, vendu 330 à 350 €, si la valeur perçue suit."
+    },
+    {
+     "v": "40 à 250 €",
+     "l": "prix d'achat à filtrer",
+     "n": "Sur AliExpress, trié par nombre de commandes."
+    },
+    {
+     "v": "5 à 6 fois",
+     "l": "le client doit voir la marque",
+     "n": "Sur un produit très cher : e-mails, SMS, reciblage."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "L'exemple : table de pique-nique pliante",
+   "cols": [
+    "Critère",
+    "Relevé en direct"
+   ],
+   "rows": [
+    [
+     "Coût d'achat",
+     "≈ 80 €, plus 30 € de livraison"
+    ],
+    [
+     "Prix de vente envisagé",
+     "200 à 250 €"
+    ],
+    [
+     "Recherches par mois",
+     "5 400"
+    ],
+    [
+     "CPC",
+     "≈ 0,70 €"
+    ],
+    [
+     "Concurrents sur la version portable",
+     "Aucun"
+    ],
+    [
+     "Saison",
+     "Été ; creux en hiver"
+    ]
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Vendre 500 € un produit acheté 20 €",
+     "d": "Un marketing abusif peut vendre un temps, mais ne tient pas : chercher l'équilibre, autour de ×3."
+    },
+    {
+     "t": "Aller sur un marché tenu par des marques connues",
+     "d": "Clubs de golf, souris de jeu : les acheteurs connaissent déjà les marques."
+    },
+    {
+     "t": "Présenter un produit de niche comme un gadget",
+     "d": "En mono-produit, tout le site raconte pourquoi ce produit existe."
+    },
+    {
+     "t": "Lancer sans être sûr de la qualité",
+     "d": "Avis, photos de l'usine, commande test quand c'est possible."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Fichier « recherche de produit »",
+     "d": "Le tableau du formateur, onglet mono : Fichier, « Créer une copie »",
+     "u": "https://bit.ly/rechercheproduitdurability"
+    },
+    {
+     "n": "AliExpress",
+     "d": "Filtre de prix, tri par commandes, notes des vendeurs",
+     "u": "https://fr.aliexpress.com/"
+    },
+    {
+     "n": "Ubersuggest",
+     "d": "Recherches et CPC, avec quelques recherches gratuites par jour",
+     "u": "https://app.neilpatel.com/fr/login"
+    },
+    {
+     "n": "Google Keyword Planner",
+     "d": "Volumes exacts une fois que le compte a dépensé",
+     "info": "Gratuit",
+     "u": "https://business.google.com/fr/ad-tools/keyword-planner/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Cette leçon vise un produit vendu seul sur le réseau de recherche : un autre modèle que ta boutique à plusieurs produits.",
+    "À retenir pour ORBE (99 €) et COROLLE (119 €) : la **spécificité** à mettre dans le titre et dans l'annonce, et une fiche travaillée comme une page de vente.",
+    "Ta règle de vérité passe avant tout : l'histoire de la marque et les comparaisons de prix doivent être exactes."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi 5 000 recherches par mois suffisent-elles en high ticket ?",
+     "r": "Parce que quelques ventes font le chiffre : 3 ventes à 350 € donnent déjà 1 000 € dans la journée. Pas besoin de beaucoup de trafic."
+    },
+    {
+     "q": "Qu'est-ce qu'une « spécificité » ?",
+     "r": "Ce que le produit a de plus que les autres : une machine silencieuse, une table qui se range dans un sac. On la met en avant dans l'image et dans l'annonce."
+    },
+    {
+     "q": "Pourquoi écrire « portable » dans l'annonce si l'on vise « table de pique-nique » ?",
+     "r": "Pour filtrer : ceux qui cherchent une table fixe ne cliquent pas, et l'on ne paie que les clics des personnes intéressées."
+    },
+    {
+     "q": "Quel est le risque principal d'un produit cher ?",
+     "r": "Un produit décevant : chaque remboursement efface une vente entière, et le retour est compliqué. Il faut être sûr du produit et du fournisseur."
+    },
+    {
+     "q": "Pourquoi les outils de veille des réseaux sociaux ne servent-ils pas ici ?",
+     "r": "Ils montrent des produits nouveaux, en tendance. En high ticket, on vend des produits classiques, recherchés toute l'année."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Histoire de marque : l'exemple du formateur invente une équipe et deux ans de recherche. Une histoire fausse est une pratique trompeuse : raconte la tienne.",
+    "« −80 % » par rapport à une valeur totale estimée : une comparaison de prix doit pouvoir se prouver.",
+    "Exemple de la table, calcul refait : à 250 €, environ 60 € restent après le produit (80 €), la livraison (30 €) et la publicité (80 €) ; à 200 €, environ 10 €.",
+    "CPC de l'exemple : 0,50 € affiché par un outil, « environ 0,70 € » retenu par le formateur.",
+    "Vidéo ancienne : outils et prix cités sont datés ; les noms des outils d'estimation des ventes sont mal transcrits."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L25-R01",
+   "t": "High ticket mono : ce que la stratégie apporte",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "search"
+   ],
+   "r": "Un seul produit cher, vendu sur le réseau de recherche, puis en Shopping pour grossir. Atouts : grosses marges, peu de clients donc peu de service client, possibilité de bâtir une marque, fonctionnement presque automatique une fois en place. Repère : 3 ventes à 350 € font 1 000 € de ventes par jour.",
+   "ts": "00:00 · 01:01 · 02:33 · 07:43"
+  },
+  {
+   "id": "M03-L25-R02",
+   "t": "High ticket : prix de vente d'au moins 150 €",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Viser un produit vendu au moins 150 € (100 € possible), sans plafond. Mais pour débuter, éviter les produits à plusieurs milliers d'euros : plus le prix monte, plus il faut une image de marque solide et un dispositif de relance (e-mails, SMS, reciblage) pour que le client voie la marque 5 ou 6 fois.",
+   "seuil": {
+    "op": ">=",
+    "v": 150,
+    "u": "€",
+    "sur": "prix de vente d'un produit high ticket"
+   },
+   "ts": "05:05 · 05:35"
+  },
+  {
+   "id": "M03-L25-R03",
+   "t": "High ticket : 5 000 recherches par mois suffisent",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche",
+    "search"
+   ],
+   "r": "Pour un produit cher vendu seul, le formateur demande au moins 5 000 recherches par mois au total, tous les mots-clés du produit additionnés.",
+   "p": "Quelques ventes par jour font le chiffre : pas besoin de beaucoup de trafic.",
+   "seuil": {
+    "op": ">=",
+    "v": 5000,
+    "u": "recherches/mois",
+    "sur": "recherches au total, tous mots-clés du produit",
+    "ctx": "produit cher vendu seul"
+   },
+   "ts": "01:01 · 09:13 · 10:13"
+  },
+  {
+   "id": "M03-L25-R04",
+   "t": "Produit cher : marge ×3 à ×4, sans abus",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "r": "Viser ×3 à ×4 (acheté 100 €, vendu 330 à 350 €), si le produit a une vraie valeur perçue. Garder un équilibre : vendre 500 € un produit acheté 20 € relève d'un marketing abusif, qui ne tient pas sur le long terme.",
+   "ts": "00:30 · 06:40"
+  },
+  {
+   "id": "M03-L25-R05",
+   "t": "AliExpress : sur les produits chers, la qualité se trouve",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Quand on paie un produit 50, 100 ou 200 €, la qualité est en général au rendez-vous. Vérifier le fournisseur : étoiles, avis ; sans avis, lui demander des photos du produit et de l'usine. Comparer plusieurs fournisseurs, et commander le produit quand c'est possible.",
+   "ts": "01:01 · 01:31 · 02:02 · 05:05"
+  },
+  {
+   "id": "M03-L25-R06",
+   "t": "Être sûr de son produit avant de le vendre cher",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "sav"
+   ],
+   "r": "Sur un produit cher, chaque remboursement efface une vente entière, et le retour pose des problèmes : qui renvoie le produit, à qui, à quels frais. Livraison et service client doivent être irréprochables : interroger les fournisseurs avant, puis passer par un agent dès que le produit tourne.",
+   "ts": "03:33 · 04:03 · 10:44 · 11:14"
+  },
+  {
+   "id": "M03-L25-R07",
+   "t": "Chercher un produit qui a une spécificité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "offre"
+   ],
+   "r": "Préférer un produit qui a quelque chose de plus que les autres (une machine silencieuse, une table qui se range dans un sac) et le mettre en avant dans l'image Shopping et dans l'annonce. À défaut, trouver l'angle : pour qui, et pour quel usage, le produit est fait.",
+   "flou": "L'angle doit rester vrai : n'annoncer qu'une qualité que le produit a réellement.",
+   "ts": "07:11 · 07:43 · 08:43"
+  },
+  {
+   "id": "M03-L25-R08",
+   "t": "Transformer un produit simple en offre complète",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "produits"
+   ],
+   "r": "Un produit banal peut se vendre bien plus cher s'il devient une offre : guide, programme, suivi par un professionnel, abonnement. Exemple : un lot d'élastiques de sport à 30 ou 40 € devient une offre à 170 € avec programme et coach. Le client doit comprendre ce qu'il reçoit en plus.",
+   "flou": "Le formateur chiffre une « valeur totale » pour afficher une forte réduction : une comparaison de prix doit pouvoir se prouver.",
+   "ts": "13:21 · 14:22 · 15:56 · 16:26"
+  },
+  {
+   "id": "M03-L25-R09",
+   "t": "Mono-produit : une vraie page de vente",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "offre",
+    "produits"
+   ],
+   "r": "Sur Google, rien ne prépare la vente à part la photo Shopping ou l'annonce textuelle : le site doit faire tout le travail. Page de vente complète, article de présentation en amont, image de marque, histoire, équipe, réassurance. Tout le site est construit autour du seul produit.",
+   "flou": "L'exemple du formateur invente une histoire de jeune entreprise et deux ans de recherche : à ne reprendre que si c'est vrai.",
+   "ts": "04:03 · 10:13 · 31:26 · 33:00"
+  },
+  {
+   "id": "M03-L25-R10",
+   "t": "Où chercher un produit cher",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "1. L'IA : 5 niches à prix élevé, puis des produits précis, puis 5 autres. 2. AliExpress : une catégorie, prix d'achat de 40 à 250 €, tri par commandes, 4 étoiles et plus. 3. Amazon : produits revendus 100, 200 € et plus, pour estimer le prix de vente. 4. Une plateforme de gros : ses sous-catégories donnent des idées de niches pointues.",
+   "ts": "11:46 · 12:16 · 25:04 · 27:06 · 34:00"
+  },
+  {
+   "id": "M03-L25-R11",
+   "t": "Les outils de veille des réseaux sociaux ne servent pas ici",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les outils qui suivent les publicités des réseaux sociaux montrent des produits nouveaux, en tendance. En high ticket, on vend des produits classiques : ces outils servent pour la stratégie de tendance, pas pour celle-ci.",
+   "ts": "12:46"
+  },
+  {
+   "id": "M03-L25-R12",
+   "t": "Éviter les marchés tenus par des marques connues",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Là où les acheteurs connaissent déjà les marques (clubs de golf, chaussures de football, souris et cartes graphiques pour joueurs), personne n'achète chez un inconnu. Viser des produits sans grande marque installée.",
+   "ts": "36:32 · 37:03"
+  },
+  {
+   "id": "M03-L25-R13",
+   "t": "Valider le produit : recherches, concurrents, tendance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Vérifier les 5 000 recherches (Semrush, Ubersuggest ou Keyword Planner). Chercher le produit sur Google, en Search et en Shopping : des marques ou des dropshippers placés, c'est bon signe. Aucun concurrent ne veut pas dire aucune vente. La tendance est secondaire : elle sert à départager deux produits.",
+   "ts": "20:00 · 21:01 · 21:31 · 24:34"
+  },
+  {
+   "id": "M03-L25-R14",
+   "t": "Le tableau « produit mono »",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Une ligne par produit : nom, image, CPC moyen, recherches mensuelles, coût d'achat, prix de vente possible (autour de ×3, selon la valeur perçue), marge (prix de vente moins coût d'achat, avant les frais de boutique et de paiement), concurrents, remarques, tendance.",
+   "ts": "22:01 · 23:02 · 23:32"
+  },
+  {
+   "id": "M03-L25-R15",
+   "t": "Écrire la spécificité dans l'annonce pour filtrer les clics",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "produits"
+   ],
+   "r": "On peut viser un mot-clé large (« table de pique-nique ») en précisant la spécificité dans l'annonce textuelle (« portable ») : ceux qui cherchent autre chose ne cliquent pas, et les clics payés viennent de personnes intéressées.",
+   "ts": "44:23 · 44:53"
+  },
+  {
+   "id": "M03-L25-R16",
+   "t": "Exemple : table de pique-nique pliante",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Exemple déroulé : achetée environ 80 € plus 30 € de livraison, vendue 200 à 250 €, 5 400 recherches par mois, CPC d'environ 0,70 €, aucun concurrent sur la version portable, saison d'été. Le formateur dit qu'il la lancerait.",
+   "flou": "Calcul refait : avec 80 € de publicité par vente, il reste environ 60 € à 250 €, et environ 10 € à 200 €. Chiffres relevés en direct, à revérifier.",
+   "ts": "41:15 · 45:55 · 46:58 · 48:29"
+  },
+  {
+   "id": "M03-L25-R17",
+   "t": "Chercher un peu chaque jour, lancer le produit qui ressort",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur conseille une à deux heures de recherche par jour, en ajoutant les produits au tableau. Il n'attend plus d'en avoir dix pour choisir : il lance celui qui ressort nettement (période, recherches, CPC, angle).",
+   "ts": "49:29 · 50:00"
+  },
+  {
+   "id": "M03-L25-R18",
+   "t": "Une passion aide, sans être obligatoire",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Vendre dans un domaine que l'on connaît aide : on est son propre client type. Mais ce n'est pas un critère : d'abord choisir un produit qui remplit les conditions.",
+   "ts": "17:27 · 18:30"
+  },
+  {
+   "id": "M03-L25-R19",
+   "t": "Produits encombrants : fournisseurs européens, plus tard",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Certaines niches (canapés) sont difficiles depuis la Chine. Des applications Shopify donnent accès à des fournisseurs européens qui livrent en quelques jours, mais à des prix élevés : le formateur ne le recommande pas pour débuter.",
+   "ts": "19:00 · 19:30"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L25-N01",
+   "t": "Combien de recherches : 5 000, ou 10 000 et plus ?",
+   "c": 1,
+   "note": "Leçon 16 : pas sous 10 000 recherches, idéal de 20 000 à 40 000, pour une boutique à plusieurs produits. Ici, pour un seul produit cher : 5 000 au total suffisent, parce que quelques ventes par jour font le chiffre. Deux modèles, deux seuils.",
+   "ids": [
+    "M03-L16-R03",
+    "M03-L25-R03"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "v": 17,
+ "v": 21,
  "date": "2026-12-18",
- "build": "20261218131237",
+ "build": "20261218131928",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -244,6 +244,42 @@
    "i": 18,
    "date": "2026-12-18",
    "nb": 5
+  },
+  "M03-L21": {
+   "t": "Sourcer des produits gagnants avec Trendtrack",
+   "video": "Durability - Sourcer des produits WINNERS - Stratégie n°3 (Trendtrack)",
+   "duree": "19 min",
+   "m": 3,
+   "i": 21,
+   "date": "2026-12-18",
+   "nb": 13
+  },
+  "M03-L22": {
+   "t": "Sourcer en direct : les 3 piliers",
+   "video": "Durability - Sourcer des produits WINNERS en LIVE",
+   "duree": "8 min",
+   "m": 3,
+   "i": 22,
+   "date": "2026-12-18",
+   "nb": 8
+  },
+  "M03-L24": {
+   "t": "Produits de tendance : la stratégie « F-Cash » en pratique",
+   "video": "La Recherche de Produit F-Ca$h- Pratique",
+   "duree": "34 min",
+   "m": 3,
+   "i": 24,
+   "date": "2026-12-18",
+   "nb": 16
+  },
+  "M03-L25": {
+   "t": "High ticket mono : trouver un produit cher à vendre seul",
+   "video": "La Recherche de Produit High Ticket mono",
+   "duree": "53 min",
+   "m": 3,
+   "i": 25,
+   "date": "2026-12-18",
+   "nb": 19
   }
  },
  "missions": [
@@ -269,9 +305,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 13,
+   "nb": 15,
    "etat": "base",
-   "maj": 17
+   "maj": 20
   },
   {
    "id": "niche",
@@ -336,9 +372,9 @@
     "3 Stratégies",
     "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
    ],
-   "nb": 210,
+   "nb": 217,
    "etat": "pret",
-   "maj": 17
+   "maj": 21
   },
   {
    "id": "produits",
@@ -387,21 +423,17 @@
     "agent"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 4,
     "total": 7
    },
    "reste": [
     "Durability - Sourcer des produits WINNERS",
     "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
-    "Durability - Sourcer des produits WINNERS - Stratégie n°3 (Trendtrack)",
-    "Durability - Sourcer des produits WINNERS en LIVE",
-    "La Recherche de Produit F-Ca$h- Théorie",
-    "La Recherche de Produit F-Ca$h- Pratique",
-    "La Recherche de Produit High Ticket mono"
+    "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 44,
-   "etat": "partiel",
-   "maj": 17
+   "nb": 99,
+   "etat": "pret",
+   "maj": 21
   },
   {
    "id": "finance",
@@ -446,9 +478,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 34,
+   "nb": 40,
    "etat": "pret",
-   "maj": 17
+   "maj": 21
   },
   {
    "id": "comptes",
@@ -583,9 +615,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 13,
+   "nb": 15,
    "etat": "partiel",
-   "maj": 15
+   "maj": 21
   },
   {
    "id": "offre",
@@ -652,9 +684,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 7,
-   "etat": "avenir",
-   "maj": 15
+   "nb": 12,
+   "etat": "partiel",
+   "maj": 21
   },
   {
    "id": "miseenplace",
@@ -782,9 +814,9 @@
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)"
    ],
-   "nb": 13,
+   "nb": 16,
    "etat": "partiel",
-   "maj": 15
+   "maj": 19
   },
   {
    "id": "search",
@@ -835,9 +867,9 @@
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 0,
+   "nb": 3,
    "etat": "avenir",
-   "maj": 0
+   "maj": 21
   },
   {
    "id": "scaling",
@@ -1149,9 +1181,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 3,
+   "nb": 4,
    "etat": "avenir",
-   "maj": 15
+   "maj": 21
   },
   {
    "id": "cadre",
@@ -5500,6 +5532,815 @@
    "ts": "03:35 · 04:26",
    "l": "M03-L18",
    "v": 8
+  },
+  {
+   "id": "M03-L21-R01",
+   "t": "Sourcing avec Trendtrack : trois entrées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Trois usages pour sourcer : l'onglet Ads (les annonces Google Shopping qui durent, triées par portée et dépenses), l'onglet Shop (les meilleures boutiques de la niche) et le Brand Tracker (le suivi des concurrents). Mêmes filtres qu'en recherche de niche : Google, actif depuis 90 jours, pays visé, catégorie.",
+   "ts": "00:00 · 01:31 · 03:04",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R02",
+   "t": "Brand Tracker : suivre ses meilleurs concurrents",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ajouter au suivi les boutiques en dropshipping de sa niche qui gagnent de l'argent, 3 à 5 par pays. On voit leurs nouveaux produits et ceux qui prennent des impressions : autant d'idées à ajouter au fil des semaines.",
+   "ts": "00:00 · 00:30 · 15:56",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R03",
+   "t": "Environ 10 % des produits sont très rentables",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "En général, environ 10 % des produits d'une boutique deviennent très rentables : avec 30 produits, espérer 2 ou 3 gagnants au début. L'objectif cité à terme : 10 à 15 produits rentables.",
+   "seuil": {
+    "op": "=",
+    "v": 10,
+    "u": "%",
+    "sur": "part des produits qui deviennent très rentables"
+   },
+   "flou": "Ordre de grandeur ; le revenu associé (4 000 à 5 000 € par mois) n'est pas une promesse.",
+   "ts": "01:01",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R04",
+   "t": "Ajouter des produits en continu",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "Un sourcing de départ de 20 à 30 bons produits ne suffit pas : il faut en ajouter au fur et à mesure pour répondre à plus de requêtes. Sans canapé rouge sur le site, on n'apparaît jamais sur « canapé rouge ».",
+   "ts": "00:30 · 01:01",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R05",
+   "t": "Sourcer 20 produits pour commencer",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Note du formateur sous la vidéo : sourcer uniquement 20 produits pour commencer ; le détail est donné dans le module « Avant de commencer ».",
+   "seuil": {
+    "op": "=",
+    "v": 20,
+    "u": "produits",
+    "sur": "produits sourcés pour commencer"
+   },
+   "ts": "note",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R06",
+   "t": "Lire la fiche d'une annonce",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Regarder depuis combien de jours l'annonce tourne, si elle est toujours active, ses impressions et leur évolution, puis la boutique derrière : trafic et tendance. Un produit montré depuis plus d'un an avec beaucoup d'impressions est un gagnant chez ce concurrent.",
+   "flou": "Les parts par réseau (Shopping, Display) affichées par l'outil ne sont pas fiables à 100 % ; le Display est souvent du reciblage.",
+   "ts": "04:05 · 04:37 · 06:09",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R07",
+   "t": "Vérifier chaque produit avant de l'ajouter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Ne pas copier le produit d'un concurrent tel quel. 1. Capture d'écran, puis recherche par image sur AliExpress : le trouve-t-on ? Trier par prix. 2. Recherche par image sur Google, ou par nom : à combien se vend-il sur le marché ? 3. La marge tient-elle, port compris ?",
+   "p": "Un sourcing mal fait donne une boutique qui ne gagne pas d'argent, même sur la meilleure niche.",
+   "ts": "06:39 · 07:09 · 07:39 · 10:16",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R08",
+   "t": "Produit lourd : le port peut dépasser le prix",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Sur un produit lourd ou encombrant, regarder la livraison avant tout : elle peut coûter plus cher que le produit. Chercher une expédition depuis un entrepôt européen avec le filtre de pays d'AliExpress.",
+   "flou": "Exemple vu en direct : 250 € le produit, 800 € de livraison depuis la Chine.",
+   "ts": "08:42 · 09:13",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R09",
+   "t": "Onglet Shop : trouver les boutiques de sa niche",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Filtres du formateur : au moins 10 000 visiteurs par mois, au moins 20 produits, pays des visiteurs = pays visé, catégorie de la niche. Préciser avec les pixels Google et les applications utilisées par les vendeurs Google. Peu ou pas d'annonces Meta : le trafic vient très probablement de Google.",
+   "seuil": {
+    "op": ">=",
+    "v": 10000,
+    "u": "visiteurs/mois",
+    "sur": "trafic de la boutique (filtre)",
+    "outil": "Trendtrack"
+   },
+   "ts": "11:18 · 11:50 · 12:51",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R10",
+   "t": "La recherche par mot-clé de l'outil est imparfaite",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "La recherche par mot-clé de Trendtrack ne lit que quelques champs de la boutique et rate des résultats : si elle ne donne rien, la retirer et revenir aux filtres. Même chose pour la recherche par image : taper le nom du produit à la main.",
+   "ts": "14:22 · 14:53 · 17:57",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R11",
+   "t": "Boutique qui vient d'exploser : retirer le filtre des 90 jours",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour un concurrent qui a mis un gros budget récemment (pic de trafic net), le filtre « actif depuis 90 jours » masque ses meilleurs produits. Le retirer, garder Google Shopping, trier par portée et dépenses : le pic de trafic sert de preuve.",
+   "ts": "16:26 · 16:56",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R12",
+   "t": "Boutiques similaires : élargir ses idées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Dans l'analyse d'une boutique, regarder la liste des boutiques similaires, y compris celles d'autres pays : elles donnent d'autres idées de produits à sourcer.",
+   "ts": "10:46 · 15:56",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-R13",
+   "t": "Devenir expert de sa niche",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "offre",
+    "socle"
+   ],
+   "r": "Note du formateur : il faut absolument savoir qui sont ses clients, pourquoi ils achèteraient chez soi, quels bienfaits les produits leur apportent, quels sont les produits tendance de la niche, et quels bonus, images et offres utiliser. Sinon, on ne vend pas.",
+   "ts": "note",
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L22-R01",
+   "t": "Sourcing en 3 piliers",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Les coachs sourcent avec trois sources : 1. les concurrents directs vus dans Shopping (dropshippers et e-commerçants, pas les généralistes) ; 2. les 5 premiers résultats naturels ; 3. AliExpress, pour compléter. En se plaçant dans le pays visé pour faire les recherches.",
+   "ts": "00:00 · 00:31 · 07:38",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R02",
+   "t": "Le sourcing se fait collection par collection",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ne pas sourcer sur le mot général de la niche : refaire le travail pour chaque collection (pour des lampes : lampes de chevet, lampes de bureau, etc.).",
+   "ts": "01:03",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R03",
+   "t": "10 à 20 produits par collection pour commencer",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les coachs sourcent environ 10 à 20 produits par collection pour commencer, 15 à 20 une fois les trois piliers passés.",
+   "seuil": {
+    "op": "entre",
+    "v": 10,
+    "v2": 20,
+    "u": "produits",
+    "sur": "produits sourcés par collection"
+   },
+   "flou": "La note du formateur sous la vidéo dit de sourcer seulement 20 produits au total pour commencer.",
+   "ts": "01:03 · 07:07",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R04",
+   "t": "Pilier 1 : les best-sellers des e-commerçants en Shopping",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Chercher le nom de la collection dans Shopping, ouvrir les e-commerçants qui reviennent souvent, relever leurs best-sellers (extension Trendtrack, collections triées par meilleures ventes), puis leurs annonces dans le Centre de transparence. Sourcer aussi les variantes d'un produit annoncé.",
+   "ts": "01:03 · 02:04 · 03:05",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R05",
+   "t": "Pilier 2 : le top 5 des résultats naturels",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Ouvrir les 5 premiers sites des résultats naturels, trier leurs produits par meilleures ventes et prendre les 2 ou 3 premiers de chacun : 10 à 15 produits. Si le site n'est pas un dropshipper, chercher par image sur AliExpress un produit ressemblant et très commandé.",
+   "ts": "04:05 · 05:06",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R06",
+   "t": "Pilier 3 : compléter avec AliExpress",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Taper le nom de la collection sur AliExpress, trier par nombre de commandes et prendre les 5 ou 6 premiers, bien notés (plus de 4 étoiles, des milliers de commandes), pour compléter la collection.",
+   "ts": "06:07 · 06:37",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R07",
+   "t": "Un gagnant peut faire 50 à 70 % du chiffre d'affaires",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "shopping"
+   ],
+   "r": "Selon les coachs, un seul produit gagnant peut représenter 50 à 70 % du chiffre d'affaires d'une boutique : diversifier le sourcing pour ne pas le manquer, et ajouter de temps en temps un produit choisi à l'intuition.",
+   "ts": "05:36",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-R08",
+   "t": "Trafic Trendtrack : multiplier par 2 à 3",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans ce live, les coachs disent multiplier par 2 à 3 le nombre de visites affiché par Trendtrack, puis appliquer un taux de conversion et un panier moyen pour estimer le chiffre d'affaires d'un concurrent.",
+   "ts": "02:34",
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L24-R01",
+   "t": "Stratégie F-Cash : un complément, pas la base",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "socle"
+   ],
+   "r": "Se placer vite sur un produit en pleine tendance pour encaisser sur 2 ou 3 semaines. Le formateur s'en sert 1 ou 2 fois par an, en plus de sa stratégie durable ; lui se concentre sur le long terme. Celui qui veut en faire son activité principale doit suivre les réseaux sociaux de très près.",
+   "ts": "31:51 · 32:22 · 32:53",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R02",
+   "t": "Trois sortes de tendances",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "1. La tendance d'internet : TikTok, vidéos de créateurs qui testent des produits. 2. La tendance du monde : un grand événement, un sujet d'actualité. 3. La tendance saisonnière : les mêmes produits chaque année, à la même période.",
+   "ts": "30:18 · 30:50 · 31:21",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R03",
+   "t": "Une vidéo virale envoie des acheteurs sur Google",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit vu des millions de fois donne envie d'acheter ; ceux qui ne retrouvent pas la vidéo tapent son nom sur Google. Se placer à ce moment-là en Search et en Shopping : les vendeurs venus de TikTok maîtrisent mal Google.",
+   "ts": "03:36 · 11:34",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R04",
+   "t": "Vérifier la tendance dans Google Trends",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Chercher le nom du produit sur 12 mois, puis 5 ans : il faut un vrai pic au moment de la vidéo. Une courbe en dents de scie (des recherches, rien, des recherches) veut dire que le mot n'est pas le bon, ou que le produit n'est pas encore arrivé sur Google : essayer d'autres mots.",
+   "flou": "Exemple : l'intérêt passe de 28 à 100 en une semaine après la vidéo d'un créateur.",
+   "ts": "04:19 · 04:49 · 05:49 · 19:34",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R05",
+   "t": "Les outils de volume ratent les pics",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Semrush et les outils de volume donnent des moyennes mensuelles : le pic d'une semaine n'y apparaît pas. Sur une tendance pure, ne pas s'y fier ; regarder Google Trends.",
+   "ts": "10:02 · 10:33",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R06",
+   "t": "Pas de tableau : tester tout de suite",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour un produit de tendance, le formateur ne tient pas de tableau : si le produit coche les critères (énormément de vues, pic sur Google Trends), il crée le site et teste directement, pour ne pas perdre la fenêtre.",
+   "ts": "01:03 · 01:33",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R07",
+   "t": "Contrôles avant de se placer",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "1. Le produit se trouve sur AliExpress, avec des ventes et de bonnes notes. 2. Son prix d'achat laisse une forte marge sous le prix de la marque vue dans la vidéo. 3. Des vendeurs sont sur Google : leurs annonces dans le Centre de transparence montrent si le produit rapporte.",
+   "flou": "Exemple : produit vu à 300 € dans la vidéo, modèle équivalent à 43 € sur AliExpress ; marge annoncée peu claire.",
+   "ts": "00:32 · 21:37 · 27:07",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R08",
+   "t": "Marque chère dans la vidéo : proposer moins cher",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "offre"
+   ],
+   "r": "Quand le produit montré est une marque chère, beaucoup de gens cherchent une version moins chère : un modèle équivalent, vendu sous le prix de la marque sur un site soigné, peut prendre ces ventes.",
+   "flou": "Le formateur parle de « passer pour la vraie marque » : à ne pas faire si cela crée une confusion avec une marque existante.",
+   "ts": "20:37 · 22:37",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R09",
+   "t": "Éviter les produits liés à un film ou à un personnage",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit qui porte le nom d'un personnage est cherché toute l'année pour d'autres raisons : sa tendance se lit mal. Préférer un produit au nom propre, qui n'avait aucune recherche avant.",
+   "flou": "Ces produits sont aussi sous licence : point juridique non traité dans la vidéo.",
+   "ts": "15:26 · 15:56 · 16:57",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R10",
+   "t": "Produit introuvable chez les fournisseurs : passer",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit issu d'un projet original (financement participatif, marque propriétaire) ne se trouve pas chez les fournisseurs chinois : inutile d'insister.",
+   "ts": "12:34",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R11",
+   "t": "Crèmes : ne pas les sourcer en Chine",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur déconseille de sourcer des crèmes en Chine, même quand la recherche explose.",
+   "ts": "28:43",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R12",
+   "t": "Tendances du monde : Google Trends sur 30 à 90 jours",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Dans l'exploration de Google Trends, régler 30 jours (90 au maximum), choisir une catégorie, alterner recherche web et Google Shopping, lire les sujets et requêtes en hausse. Une hausse de 50 % ne justifie pas une boutique : tout au plus un produit à ajouter à un site existant.",
+   "ts": "27:38 · 28:09 · 29:17",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R13",
+   "t": "Tendance saisonnière : la même chaque année",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Certains produits remontent chaque année à la même période (gants chauffants en hiver). On peut bâtir une petite niche autour (gants, vestes, bonnets chauffants), avec une meilleure image de marque que les concurrents, et vendre pendant les 2 ou 3 semaines du pic.",
+   "ts": "29:47 · 30:18",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R14",
+   "t": "Fiche d'un produit de tendance : une vidéo",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Sur un produit qui se démontre, le formateur juge la vidéo obligatoire sur la fiche : la demander au fournisseur ou à l'agent. Autre idée citée : une seconde page et une annonce Search dédiées aux entreprises, avec une offre par lot.",
+   "ts": "23:07 · 23:39 · 24:09",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R15",
+   "t": "Le bon moment : avant ou pendant le pic",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "L'idéal est de se placer un peu avant la grosse vidéo, ou au moment du pic. Une fois la recherche retombée, le formateur ne lance plus le produit.",
+   "ts": "16:27 · 27:07",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L24-R16",
+   "t": "Sources à suivre pour repérer les tendances",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les créateurs YouTube qui testent des produits vus sur TikTok, les vidéos « TikTok m'a fait acheter ça », un outil de veille des publicités sociales, l'actualité. Le plus efficace selon le formateur : quelqu'un qui passe une à deux heures par jour sur TikTok.",
+   "ts": "00:00 · 02:04 · 32:53",
+   "l": "M03-L24",
+   "v": 20
+  },
+  {
+   "id": "M03-L25-R01",
+   "t": "High ticket mono : ce que la stratégie apporte",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "search"
+   ],
+   "r": "Un seul produit cher, vendu sur le réseau de recherche, puis en Shopping pour grossir. Atouts : grosses marges, peu de clients donc peu de service client, possibilité de bâtir une marque, fonctionnement presque automatique une fois en place. Repère : 3 ventes à 350 € font 1 000 € de ventes par jour.",
+   "ts": "00:00 · 01:01 · 02:33 · 07:43",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R02",
+   "t": "High ticket : prix de vente d'au moins 150 €",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Viser un produit vendu au moins 150 € (100 € possible), sans plafond. Mais pour débuter, éviter les produits à plusieurs milliers d'euros : plus le prix monte, plus il faut une image de marque solide et un dispositif de relance (e-mails, SMS, reciblage) pour que le client voie la marque 5 ou 6 fois.",
+   "seuil": {
+    "op": ">=",
+    "v": 150,
+    "u": "€",
+    "sur": "prix de vente d'un produit high ticket"
+   },
+   "ts": "05:05 · 05:35",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R03",
+   "t": "High ticket : 5 000 recherches par mois suffisent",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche",
+    "search"
+   ],
+   "r": "Pour un produit cher vendu seul, le formateur demande au moins 5 000 recherches par mois au total, tous les mots-clés du produit additionnés.",
+   "p": "Quelques ventes par jour font le chiffre : pas besoin de beaucoup de trafic.",
+   "seuil": {
+    "op": ">=",
+    "v": 5000,
+    "u": "recherches/mois",
+    "sur": "recherches au total, tous mots-clés du produit",
+    "ctx": "produit cher vendu seul"
+   },
+   "ts": "01:01 · 09:13 · 10:13",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R04",
+   "t": "Produit cher : marge ×3 à ×4, sans abus",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "r": "Viser ×3 à ×4 (acheté 100 €, vendu 330 à 350 €), si le produit a une vraie valeur perçue. Garder un équilibre : vendre 500 € un produit acheté 20 € relève d'un marketing abusif, qui ne tient pas sur le long terme.",
+   "ts": "00:30 · 06:40",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R05",
+   "t": "AliExpress : sur les produits chers, la qualité se trouve",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Quand on paie un produit 50, 100 ou 200 €, la qualité est en général au rendez-vous. Vérifier le fournisseur : étoiles, avis ; sans avis, lui demander des photos du produit et de l'usine. Comparer plusieurs fournisseurs, et commander le produit quand c'est possible.",
+   "ts": "01:01 · 01:31 · 02:02 · 05:05",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R06",
+   "t": "Être sûr de son produit avant de le vendre cher",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "produits",
+    "sav"
+   ],
+   "r": "Sur un produit cher, chaque remboursement efface une vente entière, et le retour pose des problèmes : qui renvoie le produit, à qui, à quels frais. Livraison et service client doivent être irréprochables : interroger les fournisseurs avant, puis passer par un agent dès que le produit tourne.",
+   "ts": "03:33 · 04:03 · 10:44 · 11:14",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R07",
+   "t": "Chercher un produit qui a une spécificité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "offre"
+   ],
+   "r": "Préférer un produit qui a quelque chose de plus que les autres (une machine silencieuse, une table qui se range dans un sac) et le mettre en avant dans l'image Shopping et dans l'annonce. À défaut, trouver l'angle : pour qui, et pour quel usage, le produit est fait.",
+   "flou": "L'angle doit rester vrai : n'annoncer qu'une qualité que le produit a réellement.",
+   "ts": "07:11 · 07:43 · 08:43",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R08",
+   "t": "Transformer un produit simple en offre complète",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "produits"
+   ],
+   "r": "Un produit banal peut se vendre bien plus cher s'il devient une offre : guide, programme, suivi par un professionnel, abonnement. Exemple : un lot d'élastiques de sport à 30 ou 40 € devient une offre à 170 € avec programme et coach. Le client doit comprendre ce qu'il reçoit en plus.",
+   "flou": "Le formateur chiffre une « valeur totale » pour afficher une forte réduction : une comparaison de prix doit pouvoir se prouver.",
+   "ts": "13:21 · 14:22 · 15:56 · 16:26",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R09",
+   "t": "Mono-produit : une vraie page de vente",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "offre",
+    "produits"
+   ],
+   "r": "Sur Google, rien ne prépare la vente à part la photo Shopping ou l'annonce textuelle : le site doit faire tout le travail. Page de vente complète, article de présentation en amont, image de marque, histoire, équipe, réassurance. Tout le site est construit autour du seul produit.",
+   "flou": "L'exemple du formateur invente une histoire de jeune entreprise et deux ans de recherche : à ne reprendre que si c'est vrai.",
+   "ts": "04:03 · 10:13 · 31:26 · 33:00",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R10",
+   "t": "Où chercher un produit cher",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "1. L'IA : 5 niches à prix élevé, puis des produits précis, puis 5 autres. 2. AliExpress : une catégorie, prix d'achat de 40 à 250 €, tri par commandes, 4 étoiles et plus. 3. Amazon : produits revendus 100, 200 € et plus, pour estimer le prix de vente. 4. Une plateforme de gros : ses sous-catégories donnent des idées de niches pointues.",
+   "ts": "11:46 · 12:16 · 25:04 · 27:06 · 34:00",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R11",
+   "t": "Les outils de veille des réseaux sociaux ne servent pas ici",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les outils qui suivent les publicités des réseaux sociaux montrent des produits nouveaux, en tendance. En high ticket, on vend des produits classiques : ces outils servent pour la stratégie de tendance, pas pour celle-ci.",
+   "ts": "12:46",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R12",
+   "t": "Éviter les marchés tenus par des marques connues",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Là où les acheteurs connaissent déjà les marques (clubs de golf, chaussures de football, souris et cartes graphiques pour joueurs), personne n'achète chez un inconnu. Viser des produits sans grande marque installée.",
+   "ts": "36:32 · 37:03",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R13",
+   "t": "Valider le produit : recherches, concurrents, tendance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Vérifier les 5 000 recherches (Semrush, Ubersuggest ou Keyword Planner). Chercher le produit sur Google, en Search et en Shopping : des marques ou des dropshippers placés, c'est bon signe. Aucun concurrent ne veut pas dire aucune vente. La tendance est secondaire : elle sert à départager deux produits.",
+   "ts": "20:00 · 21:01 · 21:31 · 24:34",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R14",
+   "t": "Le tableau « produit mono »",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "Une ligne par produit : nom, image, CPC moyen, recherches mensuelles, coût d'achat, prix de vente possible (autour de ×3, selon la valeur perçue), marge (prix de vente moins coût d'achat, avant les frais de boutique et de paiement), concurrents, remarques, tendance.",
+   "ts": "22:01 · 23:02 · 23:32",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R15",
+   "t": "Écrire la spécificité dans l'annonce pour filtrer les clics",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "produits"
+   ],
+   "r": "On peut viser un mot-clé large (« table de pique-nique ») en précisant la spécificité dans l'annonce textuelle (« portable ») : ceux qui cherchent autre chose ne cliquent pas, et les clics payés viennent de personnes intéressées.",
+   "ts": "44:23 · 44:53",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R16",
+   "t": "Exemple : table de pique-nique pliante",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Exemple déroulé : achetée environ 80 € plus 30 € de livraison, vendue 200 à 250 €, 5 400 recherches par mois, CPC d'environ 0,70 €, aucun concurrent sur la version portable, saison d'été. Le formateur dit qu'il la lancerait.",
+   "flou": "Calcul refait : avec 80 € de publicité par vente, il reste environ 60 € à 250 €, et environ 10 € à 200 €. Chiffres relevés en direct, à revérifier.",
+   "ts": "41:15 · 45:55 · 46:58 · 48:29",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R17",
+   "t": "Chercher un peu chaque jour, lancer le produit qui ressort",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur conseille une à deux heures de recherche par jour, en ajoutant les produits au tableau. Il n'attend plus d'en avoir dix pour choisir : il lance celui qui ressort nettement (période, recherches, CPC, angle).",
+   "ts": "49:29 · 50:00",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R18",
+   "t": "Une passion aide, sans être obligatoire",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Vendre dans un domaine que l'on connaît aide : on est son propre client type. Mais ce n'est pas un critère : d'abord choisir un produit qui remplit les conditions.",
+   "ts": "17:27 · 18:30",
+   "l": "M03-L25",
+   "v": 21
+  },
+  {
+   "id": "M03-L25-R19",
+   "t": "Produits encombrants : fournisseurs européens, plus tard",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Certaines niches (canapés) sont difficiles depuis la Chine. Des applications Shopify donnent accès à des fournisseurs européens qui livrent en quelques jours, mais à des prix élevés : le formateur ne le recommande pas pour débuter.",
+   "ts": "19:00 · 19:30",
+   "l": "M03-L25",
+   "v": 21
   }
  ],
  "nuances": [
@@ -5781,6 +6622,80 @@
    ],
    "l": "M03-L17",
    "v": 17
+  },
+  {
+   "id": "M03-L21-N01",
+   "t": "Combien de produits gagnants viser ?",
+   "c": 1,
+   "note": "Leçon 5 : 4 à 5 produits rentables suffisent pour gagner de l'argent. Ici : 2 ou 3 au début sur 30 produits, et 10 à 15 à terme. Le premier chiffre est le seuil pour vivre de la boutique, le second l'objectif une fois installée.",
+   "ids": [
+    "M03-L05-R33",
+    "M03-L21-R03"
+   ],
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-N02",
+   "t": "Trendtrack : 5 000 ou 10 000 visiteurs ?",
+   "c": 1,
+   "note": "Leçon 9 (recherche de niche) : filtre à 5 000 visiteurs par mois. Ici (sourcing) : 10 000, pour ne garder que des boutiques qui tournent bien. Deux réglages pour deux usages.",
+   "ids": [
+    "M03-L09-R02",
+    "M03-L21-R09"
+   ],
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L21-N03",
+   "t": "90 jours d'annonce : toujours ?",
+   "c": 1,
+   "note": "Leçon 8 : garder les annonces actives depuis 90 jours au moins. Ici, le formateur retire ce filtre pour une boutique qui vient d'exploser, parce que le pic de trafic prouve déjà que ses produits se vendent.",
+   "ids": [
+    "M03-L08-R11",
+    "M03-L21-R11"
+   ],
+   "l": "M03-L21",
+   "v": 18
+  },
+  {
+   "id": "M03-L22-N01",
+   "t": "Combien de produits sourcer au départ ?",
+   "c": 1,
+   "note": "Masterclass (leçon 17) : démarrer avec les 20 à 40 meilleurs. Note du formateur (leçons 21 et 22) : 20 produits pour commencer. Coachs, ici : 10 à 20 par collection. Le plus récent et le plus répété : une vingtaine de très bons produits, puis ajouter.",
+   "ids": [
+    "M03-L17-R06",
+    "M03-L21-R05",
+    "M03-L22-R03"
+   ],
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L22-N02",
+   "t": "Trafic Trendtrack : quel multiplicateur ?",
+   "c": 1,
+   "note": "Leçon 9 : ×1,5 à 2. Leçon 12 : ×3 à 5. Ici : ×2 à 3. Trois estimations différentes : le chiffre affiché est un minimum, et le trafic réel se compte en « plusieurs fois plus ».",
+   "ids": [
+    "M03-L09-R09",
+    "M03-L12-R09",
+    "M03-L22-R08"
+   ],
+   "l": "M03-L22",
+   "v": 19
+  },
+  {
+   "id": "M03-L25-N01",
+   "t": "Combien de recherches : 5 000, ou 10 000 et plus ?",
+   "c": 1,
+   "note": "Leçon 16 : pas sous 10 000 recherches, idéal de 20 000 à 40 000, pour une boutique à plusieurs produits. Ici, pour un seul produit cher : 5 000 au total suffisent, parce que quelques ventes par jour font le chiffre. Deux modèles, deux seuils.",
+   "ids": [
+    "M03-L16-R03",
+    "M03-L25-R03"
+   ],
+   "l": "M03-L25",
+   "v": 21
   }
  ],
  "versions": [
@@ -6261,6 +7176,110 @@
    "modif": [],
    "moins": [],
    "total": 271
+  },
+  {
+   "v": 18,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L21"
+   ],
+   "plus": [
+    "M03-L21-R01",
+    "M03-L21-R02",
+    "M03-L21-R03",
+    "M03-L21-R04",
+    "M03-L21-R05",
+    "M03-L21-R06",
+    "M03-L21-R07",
+    "M03-L21-R08",
+    "M03-L21-R09",
+    "M03-L21-R10",
+    "M03-L21-R11",
+    "M03-L21-R12",
+    "M03-L21-R13"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 284
+  },
+  {
+   "v": 19,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L22"
+   ],
+   "plus": [
+    "M03-L22-R01",
+    "M03-L22-R02",
+    "M03-L22-R03",
+    "M03-L22-R04",
+    "M03-L22-R05",
+    "M03-L22-R06",
+    "M03-L22-R07",
+    "M03-L22-R08"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 292
+  },
+  {
+   "v": 20,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L24"
+   ],
+   "plus": [
+    "M03-L24-R01",
+    "M03-L24-R02",
+    "M03-L24-R03",
+    "M03-L24-R04",
+    "M03-L24-R05",
+    "M03-L24-R06",
+    "M03-L24-R07",
+    "M03-L24-R08",
+    "M03-L24-R09",
+    "M03-L24-R10",
+    "M03-L24-R11",
+    "M03-L24-R12",
+    "M03-L24-R13",
+    "M03-L24-R14",
+    "M03-L24-R15",
+    "M03-L24-R16"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 308
+  },
+  {
+   "v": 21,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L25"
+   ],
+   "plus": [
+    "M03-L25-R01",
+    "M03-L25-R02",
+    "M03-L25-R03",
+    "M03-L25-R04",
+    "M03-L25-R05",
+    "M03-L25-R06",
+    "M03-L25-R07",
+    "M03-L25-R08",
+    "M03-L25-R09",
+    "M03-L25-R10",
+    "M03-L25-R11",
+    "M03-L25-R12",
+    "M03-L25-R13",
+    "M03-L25-R14",
+    "M03-L25-R15",
+    "M03-L25-R16",
+    "M03-L25-R17",
+    "M03-L25-R18",
+    "M03-L25-R19"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 327
   }
  ]
 }

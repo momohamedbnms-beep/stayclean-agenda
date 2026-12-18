@@ -1,0 +1,393 @@
+{
+ "id": "M03-L24",
+ "titre": "Produits de tendance : la stratégie « F-Cash » en pratique",
+ "video": "La Recherche de Produit F-Ca$h- Pratique",
+ "duree": "34 min",
+ "date": "2026-12-18",
+ "idee": "Quand une vidéo fait exploser un produit, les gens le cherchent sur Google pendant une à deux semaines : s'y placer vite, **en complément** de la boutique durable.",
+ "bref": [
+  [
+   "⚡",
+   "Un complément, 1 ou 2 fois par an : pas la base de la méthode."
+  ],
+  [
+   "📱",
+   "3 tendances : **réseaux sociaux**, actualité, saison."
+  ],
+  [
+   "📈",
+   "Preuve : un pic net sur Google Trends au moment de la vidéo."
+  ],
+  [
+   "🔎",
+   "Contrôles : trouvable sur AliExpress, bien noté, moins cher que la marque vue."
+  ],
+  [
+   "⏳",
+   "La fenêtre dure 1 à 2 semaines : après le pic, c'est trop tard."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "De la vidéo au produit testé",
+   "items": [
+    {
+     "t": "Repérer un produit vu partout",
+     "d": "TikTok, vidéos de créateurs qui testent des produits : des millions de vues en peu de temps."
+    },
+    {
+     "t": "Trouver son nom de recherche",
+     "d": "Essayer plusieurs mots dans Google Trends jusqu'à obtenir une courbe lisible."
+    },
+    {
+     "t": "Chercher le pic",
+     "d": "Sur 12 mois : la recherche décolle-t-elle au moment de la vidéo ?"
+    },
+    {
+     "t": "Vérifier le sourcing",
+     "d": "AliExpress : le produit existe, il est bien noté, et bien moins cher que la marque de la vidéo."
+    },
+    {
+     "t": "Regarder qui vend déjà sur Google",
+     "d": "Shopping, Search, puis le Centre de transparence : beaucoup d'annonces, c'est que ça rapporte."
+    },
+    {
+     "t": "Se placer tout de suite",
+     "d": "Un site soigné pour un seul produit, une vidéo sur la fiche, des annonces Search et Shopping."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "Les 3 tendances",
+   "cols": [
+    "Tendance",
+    "Où la voir",
+    "Exemple cité"
+   ],
+   "rows": [
+    [
+     "Réseaux sociaux",
+     "TikTok, YouTube",
+     "Ventouse électrique"
+    ],
+    [
+     "Actualité",
+     "Google Trends, médias",
+     "Grands événements"
+    ],
+    [
+     "Saison",
+     "Google Trends, 5 ans",
+     "Gants chauffants en hiver"
+    ]
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "28 → 100",
+     "l": "intérêt sur Google Trends",
+     "n": "En une semaine, après la vidéo d'un créateur : l'exemple de la ventouse électrique."
+    },
+    {
+     "v": "1 à 2 semaines",
+     "l": "de fenêtre",
+     "n": "Ensuite la recherche s'essouffle ; 2 à 3 semaines pour une tendance de saison."
+    },
+    {
+     "v": "30 à 90 jours",
+     "l": "période à régler dans Google Trends",
+     "n": "Pour explorer les hausses ; sur 7 jours, les données sont trop minces."
+    },
+    {
+     "v": "1 à 2 fois",
+     "l": "par an",
+     "n": "L'usage qu'en fait le formateur, en plus de sa stratégie durable."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Lire une courbe en dents de scie comme une tendance",
+     "d": "Des recherches, puis rien, puis des recherches : c'est le mauvais mot, ou le produit n'est pas encore sur Google."
+    },
+    {
+     "t": "Se fier au volume mensuel de Semrush",
+     "d": "C'est une moyenne : le pic d'une semaine n'y apparaît pas."
+    },
+    {
+     "t": "Lancer après le pic",
+     "d": "Le bon moment est avant, ou pendant. Après, la demande est retombée."
+    },
+    {
+     "t": "Choisir un produit lié à un film ou à un personnage",
+     "d": "Il est cherché toute l'année pour d'autres raisons, et il est sous licence."
+    },
+    {
+     "t": "Bâtir une boutique sur une hausse de 50 %",
+     "d": "Trop faible : au mieux, un produit à ajouter à une boutique existante."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Google Trends",
+     "d": "Explorer les hausses par catégorie, en recherche web ou Shopping",
+     "info": "Gratuit",
+     "u": "https://trends.google.fr/"
+    },
+    {
+     "n": "TikTok",
+     "d": "Chercher les produits qui font des millions de vues",
+     "u": "https://www.tiktok.com/"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Voir si un vendeur dépense beaucoup sur le produit",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    },
+    {
+     "n": "AliExpress",
+     "d": "Le produit existe-t-il, à quel prix, avec quelles notes ?",
+     "u": "https://fr.aliexpress.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Cette stratégie est à part : elle ne concerne pas ta boutique de luminaires, sauf pour **ajouter un produit** dont la recherche monte.",
+    "À surveiller pour toi : dans Google Trends, catégorie Maison, les requêtes en hausse sur 90 jours autour des lampes et des appliques."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi une vidéo TikTok crée-t-elle des recherches sur Google ?",
+     "r": "Les gens veulent le produit mais ne retrouvent pas la vidéo ou la publicité : ils tapent son nom sur Google. C'est là qu'on se place."
+    },
+    {
+     "q": "Google Trends affiche des recherches, puis rien, puis des recherches. Conclusion ?",
+     "r": "Ce n'est pas une tendance : le mot-clé n'est pas le bon, ou le produit n'est pas encore arrivé sur Google. Essayer d'autres mots."
+    },
+    {
+     "q": "Quelles sont les 3 tendances de la stratégie ?",
+     "r": "Celle des réseaux sociaux, celle de l'actualité du monde, et la tendance saisonnière qui revient chaque année."
+    },
+    {
+     "q": "Quelle place a cette stratégie dans la méthode ?",
+     "r": "Un complément : le formateur s'en sert 1 ou 2 fois par an, à côté de sa boutique durable, pour encaisser vite sur un produit qui explose."
+    },
+    {
+     "q": "La vidéo montre une marque à 300 €. Où est l'occasion ?",
+     "r": "Beaucoup de gens cherchent moins cher : un produit équivalent, bien noté sur AliExpress, vendu sous le prix de la marque avec une forte marge."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Prix d'achat du second modèle peu audible ; la marge « ×5 à ×6 » annoncée en dépend.",
+    "Produits sous licence (personnages, films) : vendre sans accord est un risque juridique. Non traité dans la vidéo.",
+    "« Passer pour la vraie marque » face au vendeur d'origine : attention à ne créer aucune confusion avec une marque existante.",
+    "Exemples datés de 2023 ; des extraits de vidéos d'un créateur se mêlent à la transcription (22 passages sans paroles)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L24-R01",
+   "t": "Stratégie F-Cash : un complément, pas la base",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "socle"
+   ],
+   "r": "Se placer vite sur un produit en pleine tendance pour encaisser sur 2 ou 3 semaines. Le formateur s'en sert 1 ou 2 fois par an, en plus de sa stratégie durable ; lui se concentre sur le long terme. Celui qui veut en faire son activité principale doit suivre les réseaux sociaux de très près.",
+   "ts": "31:51 · 32:22 · 32:53"
+  },
+  {
+   "id": "M03-L24-R02",
+   "t": "Trois sortes de tendances",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "1. La tendance d'internet : TikTok, vidéos de créateurs qui testent des produits. 2. La tendance du monde : un grand événement, un sujet d'actualité. 3. La tendance saisonnière : les mêmes produits chaque année, à la même période.",
+   "ts": "30:18 · 30:50 · 31:21"
+  },
+  {
+   "id": "M03-L24-R03",
+   "t": "Une vidéo virale envoie des acheteurs sur Google",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit vu des millions de fois donne envie d'acheter ; ceux qui ne retrouvent pas la vidéo tapent son nom sur Google. Se placer à ce moment-là en Search et en Shopping : les vendeurs venus de TikTok maîtrisent mal Google.",
+   "ts": "03:36 · 11:34"
+  },
+  {
+   "id": "M03-L24-R04",
+   "t": "Vérifier la tendance dans Google Trends",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Chercher le nom du produit sur 12 mois, puis 5 ans : il faut un vrai pic au moment de la vidéo. Une courbe en dents de scie (des recherches, rien, des recherches) veut dire que le mot n'est pas le bon, ou que le produit n'est pas encore arrivé sur Google : essayer d'autres mots.",
+   "flou": "Exemple : l'intérêt passe de 28 à 100 en une semaine après la vidéo d'un créateur.",
+   "ts": "04:19 · 04:49 · 05:49 · 19:34"
+  },
+  {
+   "id": "M03-L24-R05",
+   "t": "Les outils de volume ratent les pics",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Semrush et les outils de volume donnent des moyennes mensuelles : le pic d'une semaine n'y apparaît pas. Sur une tendance pure, ne pas s'y fier ; regarder Google Trends.",
+   "ts": "10:02 · 10:33"
+  },
+  {
+   "id": "M03-L24-R06",
+   "t": "Pas de tableau : tester tout de suite",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour un produit de tendance, le formateur ne tient pas de tableau : si le produit coche les critères (énormément de vues, pic sur Google Trends), il crée le site et teste directement, pour ne pas perdre la fenêtre.",
+   "ts": "01:03 · 01:33"
+  },
+  {
+   "id": "M03-L24-R07",
+   "t": "Contrôles avant de se placer",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "finance"
+   ],
+   "r": "1. Le produit se trouve sur AliExpress, avec des ventes et de bonnes notes. 2. Son prix d'achat laisse une forte marge sous le prix de la marque vue dans la vidéo. 3. Des vendeurs sont sur Google : leurs annonces dans le Centre de transparence montrent si le produit rapporte.",
+   "flou": "Exemple : produit vu à 300 € dans la vidéo, modèle équivalent à 43 € sur AliExpress ; marge annoncée peu claire.",
+   "ts": "00:32 · 21:37 · 27:07"
+  },
+  {
+   "id": "M03-L24-R08",
+   "t": "Marque chère dans la vidéo : proposer moins cher",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "offre"
+   ],
+   "r": "Quand le produit montré est une marque chère, beaucoup de gens cherchent une version moins chère : un modèle équivalent, vendu sous le prix de la marque sur un site soigné, peut prendre ces ventes.",
+   "flou": "Le formateur parle de « passer pour la vraie marque » : à ne pas faire si cela crée une confusion avec une marque existante.",
+   "ts": "20:37 · 22:37"
+  },
+  {
+   "id": "M03-L24-R09",
+   "t": "Éviter les produits liés à un film ou à un personnage",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit qui porte le nom d'un personnage est cherché toute l'année pour d'autres raisons : sa tendance se lit mal. Préférer un produit au nom propre, qui n'avait aucune recherche avant.",
+   "flou": "Ces produits sont aussi sous licence : point juridique non traité dans la vidéo.",
+   "ts": "15:26 · 15:56 · 16:57"
+  },
+  {
+   "id": "M03-L24-R10",
+   "t": "Produit introuvable chez les fournisseurs : passer",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Un produit issu d'un projet original (financement participatif, marque propriétaire) ne se trouve pas chez les fournisseurs chinois : inutile d'insister.",
+   "ts": "12:34"
+  },
+  {
+   "id": "M03-L24-R11",
+   "t": "Crèmes : ne pas les sourcer en Chine",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Le formateur déconseille de sourcer des crèmes en Chine, même quand la recherche explose.",
+   "ts": "28:43"
+  },
+  {
+   "id": "M03-L24-R12",
+   "t": "Tendances du monde : Google Trends sur 30 à 90 jours",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Dans l'exploration de Google Trends, régler 30 jours (90 au maximum), choisir une catégorie, alterner recherche web et Google Shopping, lire les sujets et requêtes en hausse. Une hausse de 50 % ne justifie pas une boutique : tout au plus un produit à ajouter à un site existant.",
+   "ts": "27:38 · 28:09 · 29:17"
+  },
+  {
+   "id": "M03-L24-R13",
+   "t": "Tendance saisonnière : la même chaque année",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Certains produits remontent chaque année à la même période (gants chauffants en hiver). On peut bâtir une petite niche autour (gants, vestes, bonnets chauffants), avec une meilleure image de marque que les concurrents, et vendre pendant les 2 ou 3 semaines du pic.",
+   "ts": "29:47 · 30:18"
+  },
+  {
+   "id": "M03-L24-R14",
+   "t": "Fiche d'un produit de tendance : une vidéo",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Sur un produit qui se démontre, le formateur juge la vidéo obligatoire sur la fiche : la demander au fournisseur ou à l'agent. Autre idée citée : une seconde page et une annonce Search dédiées aux entreprises, avec une offre par lot.",
+   "ts": "23:07 · 23:39 · 24:09"
+  },
+  {
+   "id": "M03-L24-R15",
+   "t": "Le bon moment : avant ou pendant le pic",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "L'idéal est de se placer un peu avant la grosse vidéo, ou au moment du pic. Une fois la recherche retombée, le formateur ne lance plus le produit.",
+   "ts": "16:27 · 27:07"
+  },
+  {
+   "id": "M03-L24-R16",
+   "t": "Sources à suivre pour repérer les tendances",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Les créateurs YouTube qui testent des produits vus sur TikTok, les vidéos « TikTok m'a fait acheter ça », un outil de veille des publicités sociales, l'actualité. Le plus efficace selon le formateur : quelqu'un qui passe une à deux heures par jour sur TikTok.",
+   "ts": "00:00 · 02:04 · 32:53"
+  }
+ ]
+}

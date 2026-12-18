@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18e",
- "build": "20261218131237",
+ "build": "20261218131928",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1293,6 +1293,30 @@
    "titre": "Tu tournes en rond ? Varie les stratégies",
    "idee": "Tourner en rond est normal quand on débute. La règle d'or : **ne pas rester sur une seule stratégie** de recherche, les utiliser toutes, et regarder d'autres pays.",
    "min": 2,
+   "date": "2026-12-18"
+  },
+  "M03-L21": {
+   "titre": "Sourcer des produits gagnants avec Trendtrack",
+   "idee": "Regarde ce que les concurrents **paient pour montrer** depuis des mois : ce sont leurs gagnants. Puis vérifie chaque produit : trouvable, à quel prix, vendu combien.",
+   "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L22": {
+   "titre": "Sourcer en direct : les 3 piliers",
+   "idee": "Trois sources pour remplir chaque collection : les **best-sellers** des concurrents en Shopping, ceux des premiers sites naturels, puis AliExpress pour compléter.",
+   "min": 4,
+   "date": "2026-12-18"
+  },
+  "M03-L24": {
+   "titre": "Produits de tendance : la stratégie « F-Cash » en pratique",
+   "idee": "Quand une vidéo fait exploser un produit, les gens le cherchent sur Google pendant une à deux semaines : s'y placer vite, **en complément** de la boutique durable.",
+   "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L25": {
+   "titre": "High ticket mono : trouver un produit cher à vendre seul",
+   "idee": "Un seul produit **cher et de qualité**, avec une particularité, vendu sur une vraie page de vente : 3 ventes par jour suffisent, donc 5 000 recherches aussi.",
+   "min": 6,
    "date": "2026-12-18"
   }
  }
