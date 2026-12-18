@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18e",
- "build": "20261218130320",
+ "build": "20261218131237",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1269,6 +1269,24 @@
    "titre": "Tester sa niche à l'étranger : la méthode en direct",
    "idee": "Niche trop disputée en France ? Refais **la même recherche** dans un autre pays : le bon mot-clé traduit, Google vu depuis le pays, les concurrents, les moyens de paiement.",
    "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L15": {
+   "titre": "Élargir sa recherche de niche : la méthode tentaculaire",
+   "idee": "Pars d'une niche et tire les fils : **plonge** dans ses collections, **élargis** au même univers, puis regarde l'étranger. Une niche peut en donner sept ou huit.",
+   "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L16": {
+   "titre": "Les chiffres d'une niche : le tableau, colonne par colonne",
+   "idee": "Chaque colonne du tableau répond à une question : le clic est-il **payable** avec ce prix de vente, la marge tient-elle, et peux-tu **sourcer** mieux que les autres ?",
+   "min": 5,
+   "date": "2026-12-18"
+  },
+  "M03-L17": {
+   "titre": "Masterclass : choisir une niche pour le 4e trimestre",
+   "idee": "Le 4e trimestre peut multiplier les ventes par 3 ou 4, mais il fausse les chiffres : choisis une niche qui **tient toute l'année** et dont le pic revient chaque hiver.",
+   "min": 6,
    "date": "2026-12-18"
   },
   "M03-L18": {

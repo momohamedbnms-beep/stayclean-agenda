@@ -389,7 +389,7 @@
    "id": "M03-L12-R14",
    "t": "Concurrents en dropshipping : entre 1 et 5",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche"
    ],
@@ -740,7 +740,7 @@
    "id": "M03-L12-N02",
    "t": "Aucun dropshipper : risqué, ou à éviter ?",
    "c": 1,
-   "note": "Le formateur dit qu'une niche sans dropshipper n'est « pas impossible, mais risquée pour un débutant » ; les coachs en font une condition : au moins 1 ou 2 concurrents en dropshipping. « Vérifier ma niche » applique la version des coachs.",
+   "note": "Le formateur dit qu'une niche sans dropshipper n'est « pas impossible, mais risquée pour un débutant » ; les coachs en font une condition : au moins 1 ou 2 concurrents en dropshipping. « Vérifier ma niche » le signale sans bloquer.",
    "ids": [
     "M03-L08-R08",
     "M03-L12-R14"

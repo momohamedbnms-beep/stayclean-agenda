@@ -1,7 +1,7 @@
 {
- "v": 12,
+ "v": 17,
  "date": "2026-12-18",
- "build": "20261218130320",
+ "build": "20261218131237",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -209,6 +209,33 @@
    "date": "2026-12-18",
    "nb": 18
   },
+  "M03-L15": {
+   "t": "Élargir sa recherche de niche : la méthode tentaculaire",
+   "video": "Recherche de niche en LIVE",
+   "duree": "27 min",
+   "m": 3,
+   "i": 15,
+   "date": "2026-12-18",
+   "nb": 11
+  },
+  "M03-L16": {
+   "t": "Les chiffres d'une niche : le tableau, colonne par colonne",
+   "video": "Analyser les datas d'une niche en LIVE",
+   "duree": "49 min",
+   "m": 3,
+   "i": 16,
+   "date": "2026-12-18",
+   "nb": 26
+  },
+  "M03-L17": {
+   "t": "Masterclass : choisir une niche pour le 4e trimestre",
+   "video": "Masterclass Q4 - Les Datas d'une niche Q4",
+   "duree": "30 min",
+   "m": 3,
+   "i": 17,
+   "date": "2026-12-18",
+   "nb": 18
+  },
   "M03-L18": {
    "t": "Tu tournes en rond ? Varie les stratégies",
    "video": "J'ai l'impression de tourner en rond dans ma Recherche de Niche",
@@ -242,9 +269,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 10,
+   "nb": 13,
    "etat": "base",
-   "maj": 10
+   "maj": 17
   },
   {
    "id": "niche",
@@ -301,20 +328,17 @@
     "trouver"
    ],
    "couv": {
-    "faites": 12,
+    "faites": 15,
     "total": 18
    },
    "reste": [
     "Google ads vs FB-Tiktok ads - Les bases",
     "3 Stratégies",
-    "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)",
-    "Recherche de niche en LIVE",
-    "Analyser les datas d'une niche en LIVE",
-    "Masterclass Q4 - Les Datas d'une niche Q4"
+    "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
    ],
-   "nb": 165,
+   "nb": 210,
    "etat": "pret",
-   "maj": 12
+   "maj": 17
   },
   {
    "id": "produits",
@@ -375,9 +399,9 @@
     "La Recherche de Produit F-Ca$h- Pratique",
     "La Recherche de Produit High Ticket mono"
    ],
-   "nb": 35,
+   "nb": 44,
    "etat": "partiel",
-   "maj": 10
+   "maj": 17
   },
   {
    "id": "finance",
@@ -422,9 +446,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 24,
+   "nb": 34,
    "etat": "pret",
-   "maj": 11
+   "maj": 17
   },
   {
    "id": "comptes",
@@ -559,9 +583,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 10,
+   "nb": 13,
    "etat": "partiel",
-   "maj": 12
+   "maj": 15
   },
   {
    "id": "offre",
@@ -628,9 +652,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 5,
+   "nb": 7,
    "etat": "avenir",
-   "maj": 12
+   "maj": 15
   },
   {
    "id": "miseenplace",
@@ -686,9 +710,9 @@
     "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 4,
+   "nb": 5,
    "etat": "avenir",
-   "maj": 12
+   "maj": 17
   },
   {
    "id": "shopping",
@@ -758,9 +782,9 @@
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)"
    ],
-   "nb": 10,
+   "nb": 13,
    "etat": "partiel",
-   "maj": 10
+   "maj": 15
   },
   {
    "id": "search",
@@ -879,9 +903,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 31,
+   "nb": 32,
    "etat": "partiel",
-   "maj": 12
+   "maj": 15
   },
   {
    "id": "seo",
@@ -933,9 +957,9 @@
     "Optimisation des Images Produits",
     "Les Backlinks"
    ],
-   "nb": 6,
+   "nb": 7,
    "etat": "avenir",
-   "maj": 12
+   "maj": 15
   },
   {
    "id": "email",
@@ -1125,9 +1149,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 2,
+   "nb": 3,
    "etat": "avenir",
-   "maj": 10
+   "maj": 15
   },
   {
    "id": "cadre",
@@ -1302,9 +1326,15 @@
    ]
   },
   "score": {
-   "l": "Score du tableau « Mes niches »",
+   "l": "Score de niche : prix de vente moyen ÷ CPC",
    "court": "Score de niche",
-   "u": "points"
+   "u": "points",
+   "dec": 0,
+   "calc": [
+    "div",
+    "pv",
+    "cpc"
+   ]
   },
   "concurrents": {
    "l": "Concurrents directs en dropshipping",
@@ -1322,8 +1352,7 @@
   "concurrents",
   "kd",
   "pa",
-  "pv",
-  "score"
+  "pv"
  ],
  "validations": [
   {
@@ -1893,7 +1922,7 @@
    "id": "M03-L05-R14",
    "t": "Classique : nombre de produits",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche",
     "produits"
@@ -1912,7 +1941,8 @@
    "ts": "05:42 · 06:27",
    "valide": "niche",
    "l": "M03-L05",
-   "v": 3
+   "v": 3,
+   "maj": 16
   },
   {
    "id": "M03-L05-R15",
@@ -2059,7 +2089,7 @@
    "id": "M03-L05-R21",
    "t": "Mono : nombre de produits",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche",
     "produits"
@@ -2078,7 +2108,8 @@
    "ts": "09:22",
    "valide": "niche",
    "l": "M03-L05",
-   "v": 3
+   "v": 3,
+   "maj": 16
   },
   {
    "id": "M03-L05-R22",
@@ -3630,7 +3661,7 @@
    "id": "M03-L12-R14",
    "t": "Concurrents en dropshipping : entre 1 et 5",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche"
    ],
@@ -3648,7 +3679,8 @@
    "flou": "Bornes hautes citées : « jusqu'à 4 ou 5 », « 5 ou 6 peut marcher », « 8, ça commence à faire beaucoup ».",
    "ts": "15:21 · 16:40",
    "l": "M03-L12",
-   "v": 10
+   "v": 10,
+   "maj": 14
   },
   {
    "id": "M03-L12-R15",
@@ -4566,6 +4598,843 @@
    "v": 12
   },
   {
+   "id": "M03-L15-R01",
+   "t": "Recherche tentaculaire : plonger, puis élargir",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Partir d'une niche trouvée et tirer les fils : plonger verticalement dans ses collections, puis s'étendre horizontalement au reste du même univers, enfin regarder à l'étranger. Une seule niche peut ainsi en donner 7 ou 8, moins disputées.",
+   "p": "Tout le monde fait la même recherche sur Amazon et tombe sur les mêmes niches : la variété fait la différence.",
+   "ts": "00:33 · 11:51 · 19:38",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R02",
+   "t": "Une collection très recherchée peut être une niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ouvrir chaque collection à gros volume (souvent plus de 10 000 recherches) : elle peut avoir ses propres collections, de meilleurs chiffres et moins de concurrence que la niche de départ. Une niche offre en général 2 ou 3 occasions de ce genre.",
+   "flou": "Exemple relevé en direct : « luminaire », 49 000 recherches et CPC très élevé ; « suspension luminaire », 33 000 recherches, CPC de 0,29 €.",
+   "ts": "03:40 · 04:40 · 06:14",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R03",
+   "t": "Collections : ne pas descendre sous 800 recherches",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour retenir une collection, les coachs essaient de ne pas descendre sous 800 recherches par mois.",
+   "seuil": {
+    "op": ">=",
+    "v": 800,
+    "u": "recherches/mois",
+    "sur": "recherches d'une collection",
+    "outil": "Semrush"
+   },
+   "ts": "05:13",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R04",
+   "t": "Croiser deux précisions pour créer une niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si une collection n'a pas assez de sous-collections, combiner deux précisions (« luminaire solaire » et « extérieur » donnent « luminaire solaire extérieur »), puis vérifier que la combinaison a des recherches et ses propres collections.",
+   "ts": "06:14 · 07:17",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R05",
+   "t": "Élargir : rester dans l'univers, regarder autour de soi",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Quand une niche ne passe pas, oublier Amazon et rester dans le même univers : pour la maison, papier peint, carrelage, miroirs, tables, rideaux… Regarder chez soi et en magasin, puis analyser les chiffres de chaque idée et replonger dans ses collections.",
+   "ts": "08:17 · 09:18 · 12:21",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R06",
+   "t": "Luminaires et papier peint : jugés saturés par les coachs",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Les coachs préviennent que les niches montrées en direct sont en général saturées : ils ne conseillent ni « luminaire » ni « papier peint ». Ils s'en servent pour montrer la méthode.",
+   "flou": "Dit en passant, sans chiffres. D'autres leçons jugent la niche jouable en se différenciant, ou à l'étranger.",
+   "ts": "09:48",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R07",
+   "t": "Les 3 indicateurs : CPC, volume, concurrence",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Pour les coachs, le score de niche n'est pas l'indicateur principal. Les trois points décisifs : le CPC, le volume de recherche et l'étude de la concurrence (un ou deux e-commerçants en place, et savoir sur quoi faire mieux). Un score de 110 ou 150 peut passer avec de fortes marges.",
+   "ts": "15:33 · 16:04 · 16:35",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R08",
+   "t": "Aucun e-commerçant sur une niche très recherchée : alerte",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Échec raconté par les coachs, sur les rideaux : volume correct, marges de ×3,5 à ×4, mais aucun e-commerçant, ni dans les 10 premiers résultats naturels, ni en Shopping ; seulement de grandes enseignes. Pour eux, sans au moins un e-commerçant en place, c'est très compliqué.",
+   "ts": "17:05 · 18:06",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R09",
+   "t": "Même produit qu'une grande enseigne : perdu d'avance",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Le prix est l'avantage concurrentiel n°1 : à produit identique, un prix double ne se vend pas. Éviter les niches où tout le monde vend les mêmes modèles que les grandes enseignes ; préférer celles où les designs peuvent vraiment varier.",
+   "flou": "Exemple donné : rideau occultant acheté 30 à 35 €, vendu 100 €, quand une grande enseigne vend le même à 50 €.",
+   "ts": "17:35 · 18:36 · 20:40",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R10",
+   "t": "Reconnaître un e-commerçant",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un e-commerçant n'est pas une grande marque connue : son site est sur Shopify (l'extension gratuite de Trendtrack le montre), ses mentions légales affichent une petite société, et ses annonces Shopping promettent souvent la livraison gratuite. Les grands groupes ont leur propre technologie.",
+   "ts": "19:06 · 21:41",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-R11",
+   "t": "Élargir les sources : autres sites, autres pays",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ne pas se limiter à amazon.fr. Faire la même recherche Semrush sur d'autres grands sites généralistes, et sur les Amazon étrangers (États-Unis, Royaume-Uni, Allemagne) : traduire le mot-clé qui inspire, puis vérifier ses chiffres sur la base France.",
+   "ts": "22:11 · 23:13 · 24:13",
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L16-R01",
+   "t": "Tous les points comptent, cinq sont primaires",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans le tableau de recherche de niche, tous les points sont importants, et cinq sont dits primaires. Le sourcing est le dernier d'entre eux ; la tendance est jugée « presque primaire ».",
+   "flou": "La liste des cinq n'est pas dite à l'oral (elle est colorée dans le tableau) : sans doute CPC, recherches, score de niche, marge et sourcing.",
+   "ts": "00:00 · 19:30 · 24:03",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R02",
+   "t": "Le CPC de Semrush est une moyenne du marché",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Le CPC affiché par Semrush est la moyenne de tous les annonceurs. Au début, sans données, on paie souvent plus ; avec des données, un bon taux de clics, de bonnes images et une page rapide, on peut arriver à ce niveau, voire en dessous. Il sert à repérer une niche trop chère : à 0,80 €, 100 visiteurs coûtent 80 €.",
+   "ts": "00:32 · 01:36 · 02:06",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R03",
+   "t": "Recherches : pas sous 10 000, idéal de 20 000 à 40 000",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Le formateur évite de regarder sous 10 000 recherches par mois (8 000 peut fonctionner) et juge bonne la fourchette de 20 000 à 40 000 : plus de potentiel pour grossir. Au-delà, c'est très bien aussi, à condition de vérifier de près les concurrents.",
+   "seuil": {
+    "op": "entre",
+    "v": 20000,
+    "v2": 40000,
+    "u": "recherches/mois",
+    "sur": "recherches mensuelles de la niche",
+    "ctx": "fourchette jugée bonne",
+    "outil": "Semrush"
+   },
+   "sauf": [
+    "Niche de passion à panier élevé (poterie, tricot) : 8 000 recherches peuvent suffire."
+   ],
+   "ts": "03:37 · 04:08 · 04:38",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R04",
+   "t": "Recherches et annonceurs se lisent ensemble",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Mieux vaut 15 000 recherches avec peu d'annonceurs que beaucoup de recherches avec énormément d'annonceurs. Un produit unique exige énormément de recherches ; une boutique à plusieurs produits peut en accepter moins.",
+   "ts": "03:07 · 04:08",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R05",
+   "t": "Collections : pas de règle stricte, viser 5 environ",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "boutique"
+   ],
+   "r": "Le tableau indique « plus de 3 » ; le formateur en vise 5, parfois 10. On peut lancer avec une seule collection, voire sans : Google ne pénalise pas. Leur intérêt : le référencement, la structure du site, puis celle des campagnes (repérer et isoler les gagnants par collection).",
+   "flou": "Exemple : 3 collections de 20 produits, soit 60 produits.",
+   "ts": "05:09 · 05:40 · 06:12",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R06",
+   "t": "Nombre de produits au lancement : 50 à 200",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Le formateur recommande 50 à 200 produits au lancement (40 possible) : assez peu pour choisir de bons produits et travailler chaque fiche, plutôt que des milliers pris au hasard. Lui-même lance aussi avec 50.",
+   "p": "Sur Google Ads, chaque visiteur coûte : une fiche non travaillée attire des clics qui n'achètent pas.",
+   "seuil": {
+    "op": "entre",
+    "v": 50,
+    "v2": 200,
+    "u": "produits",
+    "sur": "produits au lancement"
+   },
+   "flou": "Moins de produits : test plus rapide, mais moins de chances de trouver des gagnants.",
+   "ts": "06:43 · 07:43 · 15:24",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R07",
+   "t": "Sourcer les produits du moment",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Choisir les produits demandés cette année, pas des modèles datés : tendances sur TikTok, produits que les concurrents poussent dans le Centre de transparence des annonces, outils de veille. Sur une même niche, celui qui a bien sourcé vend ; l'autre, avec 50 produits quelconques, ne vend rien.",
+   "ts": "08:14 · 09:15 · 31:20",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R08",
+   "t": "Score de niche = prix de vente moyen ÷ CPC",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Le score de niche est le prix de vente moyen sur le marché divisé par le CPC moyen. Plus il est haut, moins il faut convertir pour être rentable ; le formateur recommande plus de 150. Un prix de vente élevé permet un CPC plus élevé.",
+   "flou": "Exemples : 50 € et CPC de 1 € : score 50. Même prix, CPC de 0,10 € : 500. Un score « de 200 » cité plus tard ne correspond pas au calcul.",
+   "ts": "11:50 · 17:29 · 18:00",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R09",
+   "t": "Vérifier la rentabilité par le calcul",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Produit à 50 €, CPC de 1 € : 50 visiteurs coûtent 50 € ; avec une vente (2 %, un bon taux), il ne reste rien pour payer le produit. Même produit, CPC de 0,10 € : 100 visiteurs coûtent 10 € ; une vente à 1 % laisse 50 − 10 − 20 de produit = 20 € de bénéfice.",
+   "ts": "09:46 · 10:47 · 12:50",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R10",
+   "t": "Marge : viser ×3 à ×4",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "finance"
+   ],
+   "r": "Le tableau indique ×3 au minimum ; ×2,5 reste correct sur des produits chers (vendu 250 €, acheté 100 €). Le formateur vise ×3 à ×4, et plus si la niche le permet : la marge paie la publicité, les applications, la logistique, le service client et les remboursements.",
+   "ts": "18:30 · 19:00 · 19:30",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R11",
+   "t": "Juger un vendeur AliExpress",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Un produit de qualité a beaucoup de commandes et beaucoup d'avis. Juger le vendeur sur ses produits principaux : s'ils sont bien notés, il est sérieux, même si d'autres produits n'ont pas encore d'avis. Rien n'empêche de commander le produit pour voir. Le sourcing peut invalider seul une niche : marge, poids, port.",
+   "ts": "19:30 · 20:30 · 40:42",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R12",
+   "t": "Concurrents : d'abord ceux qui vendent les mêmes produits",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Regarder surtout les dropshippers : ils ont exactement les mêmes variantes. Regarder aussi les grandes marques, pour s'assurer d'avoir des produits différents et un prix tenable : si une marque vend moins cher un produit proche du tien, elle prendra les ventes. Il faut un avantage concurrentiel.",
+   "ts": "20:30 · 21:00 · 21:30",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R13",
+   "t": "Peu ou pas de concurrents : pépite possible",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour le formateur, zéro concurrent n'est pas mauvais en soi : une de ses premières niches gagnantes n'en avait pas. Mais l'absence de concurrents cache souvent un problème de sourcing ou de marge : vérifier ces deux cases. Si elles sont bonnes et le reste validé, se lancer.",
+   "ts": "14:53 · 21:30 · 22:00",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R14",
+   "t": "Une dizaine de dropshippers : ne pas y aller",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Beaucoup de marques n'inquiètent pas le formateur, sauf si elles sont meilleures et moins chères. Des dropshippers qu'il sait battre (CPC, fiche produit, offre, bonus, garantie) non plus. Mais autour de 10 dropshippers, il juge inutile de s'y aventurer.",
+   "seuil": {
+    "op": "<",
+    "v": 10,
+    "u": "concurrents",
+    "sur": "dropshippers déjà placés sur la niche"
+   },
+   "ts": "22:00 · 22:31",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R15",
+   "t": "Tendance : presque un point primaire",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Lancer quand la niche approche d'un pic (un produit cadeau avant la fin d'année) : plus de trafic, des CPC globalement plus bas, et surtout des acheteurs plus décidés. La phase de récolte de données, non rentable, passe plus vite. Il ne s'agit pas de produits à la mode éphémères.",
+   "flou": "Il ajoute qu'il faut de la demande une bonne partie de l'année, pas seulement un pic ; passage peu audible.",
+   "ts": "22:31 · 23:32 · 24:03 · 41:12",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R16",
+   "t": "Ce qui décourage les autres peut être ta chance",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Un sourcing difficile (produit impossible à expédier de Chine, consommable introuvable là-bas) ou une marge faible décourage presque tous les dropshippers. Chercher un fournisseur en France ou en Europe ; ou, avec de l'expérience, lancer à ×2 puis remonter la marge en achetant du stock en gros.",
+   "sauf": [
+    "Lancer à ×2 pour remonter la marge ensuite : pas recommandé aux débutants."
+   ],
+   "ts": "25:14 · 26:14 · 27:16",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R17",
+   "t": "Trouver la niche la plus facile, pas seulement une niche",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Avec assez de budget, le formateur dit pouvoir faire fonctionner la grande majorité des niches. L'enjeu de la recherche est de trouver celle qui coche tous les critères : elle rapporte plus vite et demande moins d'argent pour récolter les données.",
+   "ts": "29:48 · 30:20 · 30:50",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R18",
+   "t": "Niches de passion : sous-estimées",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche très pointue portée par une passion (poterie, tricot) se vend plus facilement : l'achat est émotionnel, et l'on peut bâtir un univers d'expert autour (guides, articles). Si elle respecte les critères, c'est une vraie pépite, même avec moins de recherches.",
+   "ts": "04:38 · 32:21 · 32:52",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R19",
+   "t": "Les 4 fondations avant la publicité",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche"
+   ],
+   "r": "Le travail le plus important se fait en amont : une bonne niche, un bon sourcing, une bonne boutique avec un univers, un flux produits optimisé. La publicité n'en est que la répercussion : régler les CPC, lire les termes de recherche, couper et pousser des produits.",
+   "ts": "33:54 · 34:25",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R20",
+   "t": "Couper un produit sans vente : 1,5 fois son prix dépensé",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Règle du formateur : couper un produit qui n'a rien vendu après avoir dépensé 1,5 fois son prix. On peut couper plus tôt s'il a déjà reçu 100 à 150 clics. Ne pas chercher à comprendre pourquoi il ne vend pas : le marché n'en veut pas, passer aux produits plus faciles à vendre.",
+   "seuil": {
+    "op": ">=",
+    "v": 1.5,
+    "u": "x",
+    "sur": "dépense sans vente, en multiple du prix du produit"
+   },
+   "flou": "Règle détaillée dans une autre leçon ; un produit coupé peut être relancé si une tendance apparaît.",
+   "ts": "16:26 · 35:58 · 37:10",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R21",
+   "t": "Rester au-dessus de son ROAS minimum",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Le ROAS de rentabilité global doit rester au-dessus du ROAS minimum fixé dans le tableau du formateur (Shopping, Search), sinon la rentabilité ne tient pas quand on augmente les budgets.",
+   "flou": "Le tableau des ROAS minimums n'est pas montré ici : il vient d'une autre leçon.",
+   "ts": "35:27",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R22",
+   "t": "Délais de livraison longs : les afficher clairement",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Des délais de 3 à 6 semaines peuvent être viables selon la niche. Le formateur affiche clairement sur son site qu'il travaille avec des fournisseurs et que la livraison prend du temps. Regarder ce que font les concurrents, et la patience du client type.",
+   "ts": "36:28 · 36:40",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R23",
+   "t": "Tester une hausse de prix : 10 à 15 jours",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "Attendre que le produit soit confirmé comme gagnant avant d'augmenter son prix : une hausse fait baisser le taux de conversion. Laisser le test tourner au moins 10 à 15 jours.",
+   "ts": "39:10 · 39:41",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R24",
+   "t": "Collections croisées : suivre le volume de recherche",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Quand deux sortes de précisions se croisent (un thème et une couleur), bâtir les collections sur celle qui a le plus de recherches et ranger l'autre à l'intérieur. Un produit peut figurer dans plusieurs collections, sans en abuser.",
+   "ts": "14:53 · 42:44",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R25",
+   "t": "Produit aussi vendu sur Amazon : se différencier",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "niche"
+   ],
+   "r": "Un produit présent sur Amazon n'est pas saturé pour autant. Amazon sera moins cher : ne pas vendre exactement le même produit (au moins un visuel différent) et construire une offre qu'Amazon n'a pas : bonus, guide offert.",
+   "ts": "45:20 · 45:51",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-R26",
+   "t": "Beaucoup de fournisseurs : passer par un agent",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "produits"
+   ],
+   "r": "Avec beaucoup de fournisseurs différents, mieux vaut passer par un agent : les références disparaissent souvent d'un fournisseur à l'autre. AliExpress permet aussi de regrouper des commandes pour un même délai de livraison.",
+   "flou": "Le formateur dit ne pas utiliser lui-même ce regroupement AliExpress.",
+   "ts": "37:10",
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L17-R01",
+   "t": "Fin d'année : plus de recherches, et surtout plus d'achats",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Au 4e trimestre, les recherches montent dans la plupart des niches, et elles sont plus qualifiées : promotions, période d'achat. Deux fois plus de recherches peut donner 3 à 4 fois plus d'achats. Une niche irrégulière en été peut devenir très rentable en fin d'année.",
+   "flou": "Ordres de grandeur du formateur (« 80 % des niches », « ×3 à ×4 »), pas des données.",
+   "ts": "00:00 · 00:31 · 01:01",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R02",
+   "t": "Le piège : une niche qui ne vit qu'en fin d'année",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche qui explose au 4e trimestre peut ne presque rien rapporter ensuite : en janvier, on coupe presque les campagnes. Ce n'est pas interdit (c'est un choix, pour financer une autre niche), mais la méthode vise une niche stable le reste de l'année. Écarter un pic isolé suivi d'un retour à zéro.",
+   "sauf": [
+    "Choix assumé de gagner de l'argent sur une seule saison pour financer la suite."
+   ],
+   "ts": "01:31 · 02:01 · 17:09",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R03",
+   "t": "En fin d'année, les chiffres habituels sont faussés",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Au 4e trimestre, les recherches peuvent être multipliées par 5 à 10 et les CPC bougent dans les deux sens : plus de demande, mais plus d'annonceurs. Valider la niche sur ses chiffres du reste de l'année : toujours 10 000 recherches par mois au minimum, et un CPC cohérent avec le prix de vente.",
+   "ts": "02:31 · 03:31 · 04:34",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R04",
+   "t": "Score de niche : sous 100, on écarte",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "valide": "niche",
+   "r": "Paliers du formateur : sous 100, la niche est écartée ; entre 100 et 200, elle est viable ; au-delà, gros potentiel. 150 « tient très bien ».",
+   "seuil": {
+    "mes": "score",
+    "op": ">=",
+    "v": 100,
+    "u": "points",
+    "ctx": "en dessous, la niche est écartée"
+   },
+   "flou": "Borne haute dite « 200, 250 ». Le score seul ne tranche pas : voir la règle suivante.",
+   "ts": "04:34 · 05:04",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R05",
+   "t": "Les critères ne se cochent pas à 100 %",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Une niche parfaite de A à Z est très rare. Un score de 140 au lieu de 150 n'élimine pas une niche si la marge est forte et le reste cohérent : comprendre ce que mesure chaque critère, réfléchir, puis présenter la niche à l'équipe.",
+   "ts": "05:04 · 05:34 · 06:05",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R06",
+   "t": "Démarrer avec ses 20 à 40 meilleurs produits",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits",
+    "miseenplace"
+   ],
+   "r": "Plus il y a de produits, plus on répond à de requêtes. Mais le formateur recommande désormais de démarrer avec les 20 à 40 meilleurs produits de son catalogue, puis d'ajouter les autres au fur et à mesure, même si l'on en a sourcé 100.",
+   "p": "Merchant Center n'aime pas un site neuf qui arrive avec 100 à 150 produits ; et tester beaucoup de produits coûte cher, Google pouvant dépenser d'abord sur les moins bons.",
+   "seuil": {
+    "op": "entre",
+    "v": 20,
+    "v2": 40,
+    "u": "produits",
+    "sur": "produits mis en ligne au démarrage",
+    "ctx": "recommandation la plus récente"
+   },
+   "ts": "07:35 · 08:36 · 09:06",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R07",
+   "t": "Être convaincu de chacun de ses produits",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour chaque produit mis en ligne, avoir des preuves : il se vend bien chez un concurrent, il a des commandes sur AliExpress, les acheteurs en parlent en ligne. Choisir ce qui se vend cette année, pas des modèles datés. Un mauvais sourcing ruine une bonne niche.",
+   "ts": "09:06 · 09:37 · 24:17",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R08",
+   "t": "Prix de vente : 60 à 150 € le plus souvent",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "70 à 80 % des niches que le formateur conseille ont un prix de vente entre 60 et 150 €. Ce n'est pas une règle absolue : des niches marchent à 30 ou 40 €, d'autres à 500 €. C'est aussi la zone où il y a le plus de monde.",
+   "seuil": {
+    "op": "entre",
+    "v": 60,
+    "v2": 150,
+    "u": "€",
+    "sur": "prix de vente moyen des produits"
+   },
+   "flou": "La diapositive dit 80 à 150 € ; le formateur corrige à l'oral : « plutôt 60 ».",
+   "ts": "09:37 · 10:09 · 10:41",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R09",
+   "t": "Marge brute : 60 à 70 %, soit environ ×3",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "finance"
+   ],
+   "cle": "marge-min",
+   "echo": 1,
+   "r": "Rappel de la masterclass : viser 60 à 70 % de marge brute, soit environ ×3.",
+   "ts": "11:11",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R10",
+   "t": "« Niché » : centré sur un seul type de produit",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche Durability est centrée sur un type de produit, dans une pièce ou un usage précis : terrariums, tricot, lampes de chevet, canapés. Pas « tout pour la maison ».",
+   "ts": "07:05 · 07:35",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R11",
+   "t": "Tendance : regarder 2 à 5 ans, pas 12 mois",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans Google Trends, sur 2 à 5 ans : la niche doit être stable ou en hausse, avoir un pic au 4e trimestre chacune des 2 ou 3 dernières années, puis revenir à un niveau stable. Vérifier que le pic n'est pas un buzz d'une seule année, et qu'il tombe bien sur les derniers mois.",
+   "ts": "15:36 · 16:06 · 18:09",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R12",
+   "t": "Lancer la niche avant son pic, pas hors saison",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Avant la fin d'année, choisir une niche dont le pic arrive au 4e trimestre. Une niche dont le pic est en été (lunettes de soleil) n'est pas à lancer à ce moment-là.",
+   "ts": "17:39",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R13",
+   "t": "Preuve par les concurrents : trois vérifications",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "1. Google Shopping : ouvrir les concurrents directs (un dropshipper, ou une marque centrée sur ces produits, ce qui est rare). 2. Centre de transparence des annonces : ses annonces tournent-elles encore aujourd'hui, donc toute l'année ? 3. Trendtrack ou Similarweb : son trafic a-t-il grimpé l'hiver dernier, et reste-t-il stable ?",
+   "p": "Le meilleur signal : un concurrent a déjà gagné de l'argent sur cette niche au 4e trimestre précédent.",
+   "ts": "18:39 · 19:09 · 19:39",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R14",
+   "t": "1 à 5 concurrents : marché prouvé",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Aucun concurrent : un petit signal d'alerte, pas une impossibilité (le formateur a déjà été le premier sur une niche) ; parfois les gens cherchent sans acheter, ou une objection est impossible à lever. De 1 à 5 concurrents, même un seul qui vend : marché prouvé. Au-dessus de 5 : compliqué, regarder d'autres pays.",
+   "seuil": {
+    "op": "entre",
+    "v": 1,
+    "v2": 5,
+    "u": "concurrents",
+    "sur": "concurrents directs sur la niche"
+   },
+   "ts": "20:11 · 20:41 · 21:13",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R15",
+   "t": "Sourcing bloqué : produit lourd, ou marge trop faible",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Produit lourd : ne pas chercher en Chine, le port coûte trop cher ; sur AliExpress, choisir l'expédition depuis les Pays-Bas, l'Allemagne, l'Espagne ou la Pologne. Marge trop faible (×2) : regarder les prix de gros pour voir si ×3 sera possible plus tard, et accepter ×2,3 à ×2,5 au départ.",
+   "sauf": [
+    "Ne pas comparer un prix d'entrepôt européen, transport compris, à un prix de gros au départ de Chine."
+   ],
+   "flou": "Livraison « en 72 heures » depuis l'Allemagne : estimation du formateur, qui dit tester cette piste depuis peu.",
+   "ts": "24:47 · 25:17 · 26:18 · 26:49",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R16",
+   "t": "Test rapide : la marge absorbe-t-elle le coût par clic ?",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Avec 1 % de taux de conversion, le coût par achat vaut 100 fois le CPC : un CPC de 1 € donne 100 € par achat. Pour une vente à 200 € : viable si le produit coûte 50 €, pas s'il coûte 100 €.",
+   "ts": "27:19 · 27:49",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R17",
+   "t": "Grille finale : 5 critères, lancer à 5 sur 5",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Noter la niche sur 5 critères : volume et CPC ; critères Durability (niche centrée, catalogue, prix, marge, marché) ; tendance ; preuve concurrentielle ; marge et sourcing. 5 sur 5 : on lance. 4 sur 5 : on garde. 3 : on écarte.",
+   "ts": "28:20",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-R18",
+   "t": "Une niche validée vaut mieux que dix prometteuses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Inutile d'avoir 50 niches dans le tableau. Plan d'action proposé : trouver 3 niches vraiment intéressantes, en garder au moins 6 dans le tableau, écarter ce qui ne va pas, puis faire le point avec l'équipe.",
+   "ts": "29:21",
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
    "id": "M03-L18-R01",
    "t": "Tourner en rond : normal quand on débute",
    "type": "regle",
@@ -4737,7 +5606,7 @@
    "id": "M03-L12-N02",
    "t": "Aucun dropshipper : risqué, ou à éviter ?",
    "c": 1,
-   "note": "Le formateur dit qu'une niche sans dropshipper n'est « pas impossible, mais risquée pour un débutant » ; les coachs en font une condition : au moins 1 ou 2 concurrents en dropshipping. « Vérifier ma niche » applique la version des coachs.",
+   "note": "Le formateur dit qu'une niche sans dropshipper n'est « pas impossible, mais risquée pour un débutant » ; les coachs en font une condition : au moins 1 ou 2 concurrents en dropshipping. « Vérifier ma niche » le signale sans bloquer.",
    "ids": [
     "M03-L08-R08",
     "M03-L12-R14"
@@ -4781,6 +5650,137 @@
    ],
    "l": "M03-L14",
    "v": 12
+  },
+  {
+   "id": "M03-L15-N01",
+   "t": "Collection : 1 000 ou 800 recherches au minimum ?",
+   "c": 1,
+   "note": "Leçon 5 : 1 000 recherches par collection en micro-niche mono. Leçon 6 : 1 000, avec une tolérance autour de 880. Ici, les coachs disent 800. Même ordre de grandeur ; « Vérifier ma niche » applique 1 000.",
+   "ids": [
+    "M03-L05-R19",
+    "M03-L06-R07",
+    "M03-L15-R03"
+   ],
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-N02",
+   "t": "Score de niche : un seuil, ou un simple repère ?",
+   "c": 1,
+   "note": "Leçon 4 : viser un score au-dessus de 150. Leçon 12 : sous 150, le CPC est trop élevé pour le prix. Ici, les coachs disent que le score n'est pas l'indicateur principal et qu'un score de 110 ou 150 peut passer avec de fortes marges.",
+   "ids": [
+    "M03-L04-R04",
+    "M03-L12-R38",
+    "M03-L15-R07"
+   ],
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L15-N03",
+   "t": "Luminaires : saturés, ou jouables ?",
+   "c": 1,
+   "note": "Leçon 12 : appliques et lampadaires, « très bonne niche », mais beaucoup de concurrents en France. Leçon 13 : niche déjà occupée, ce qui n'empêche pas de gagner de l'argent en se différenciant. Ici : « je ne vous conseille pas ». Trois avis à peser : il faut une vraie différence, ou un autre pays.",
+   "ids": [
+    "M03-L12-R22",
+    "M03-L13-R04",
+    "M03-L15-R06"
+   ],
+   "l": "M03-L15",
+   "v": 13
+  },
+  {
+   "id": "M03-L16-N01",
+   "t": "Aucun concurrent : pépite, ou alerte ?",
+   "c": 1,
+   "note": "Le formateur : zéro concurrent peut être une mine d'or si sourcing et marge sont vérifiés. Les coachs (leçons 12 et 15) : il faut au moins un ou deux e-commerçants, et ils racontent un échec sans. Masterclass (leçon 17) : « petit signal d'alerte », et 1 à 5 concurrents = marché prouvé. « Vérifier ma niche » le signale sans bloquer.",
+   "ids": [
+    "M03-L12-R14",
+    "M03-L15-R08",
+    "M03-L16-R13",
+    "M03-L17-R14"
+   ],
+   "l": "M03-L16",
+   "v": 17
+  },
+  {
+   "id": "M03-L16-N02",
+   "t": "Collections : obligatoires, ou simple structure ?",
+   "c": 1,
+   "note": "Leçon 5 : 5 à 10 collections (classique) ou 5 à 15 (mono), donnés comme critères. Ici, le formateur dit qu'il n'y a « pas de règle » et qu'on peut lancer avec une seule collection. À lire comme une forte recommandation, pas comme un interdit.",
+   "ids": [
+    "M03-L05-R13",
+    "M03-L05-R20",
+    "M03-L16-R05"
+   ],
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-N03",
+   "t": "Combien de produits au lancement ?",
+   "c": 1,
+   "note": "Leçon 5 : 20 à 100 (classique), 40 à 250 (mono). Leçon 6 : 50 à 200 en mono. Ici : 50 à 200, 40 possible. Même zone ; « Vérifier ma niche » applique les fourchettes de la leçon 5.",
+   "ids": [
+    "M03-L05-R14",
+    "M03-L05-R21",
+    "M03-L06-R17",
+    "M03-L16-R06"
+   ],
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-N04",
+   "t": "Tendance : facultative, ou presque primaire ?",
+   "c": 1,
+   "note": "Leçon 6 : la tendance est « facultative », pas un facteur très important. Ici, le formateur dit qu'il la sous-estimait et la juge « presque primaire ». La vidéo la plus récente des deux n'est pas connue.",
+   "ids": [
+    "M03-L06-R24",
+    "M03-L16-R15"
+   ],
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L16-N05",
+   "t": "Quand un produit est-il testé ?",
+   "c": 1,
+   "note": "Coachs (leçon 12) : après 150 à 200 clics. Formateur : après une dépense de 1,5 fois son prix, ou dès 100 à 150 clics. Deux façons de compter qui se recoupent.",
+   "ids": [
+    "M03-L12-R28",
+    "M03-L16-R20"
+   ],
+   "l": "M03-L16",
+   "v": 15
+  },
+  {
+   "id": "M03-L17-N01",
+   "t": "Catalogue de départ : 20 à 40, ou 50 à 200 ?",
+   "c": 1,
+   "note": "Leçons 5 et 16 : 50 à 200 produits au lancement (20 à 100 en classique, 40 à 250 en mono). Masterclass, plus récente : démarrer avec les 20 à 40 meilleurs, puis ajouter. Les deux se concilient : sourcer large, publier peu au départ. « Vérifier ma niche » ne bloque pas sur ce point.",
+   "ids": [
+    "M03-L05-R14",
+    "M03-L05-R21",
+    "M03-L16-R06",
+    "M03-L17-R06"
+   ],
+   "l": "M03-L17",
+   "v": 17
+  },
+  {
+   "id": "M03-L17-N02",
+   "t": "Score de niche : 150, ou des paliers ?",
+   "c": 1,
+   "note": "Leçon 4 : viser plus de 150. Masterclass : sous 100 on écarte, 100 à 200 viable, au-delà gros potentiel, et 140 peut passer avec une forte marge. Coachs (leçon 15) : ce n'est pas l'indicateur principal. « Vérifier ma niche » bloque sous 100 et conseille plus de 150.",
+   "ids": [
+    "M03-L04-R04",
+    "M03-L15-R07",
+    "M03-L17-R04"
+   ],
+   "l": "M03-L17",
+   "v": 17
   }
  ],
  "versions": [
@@ -5143,6 +6143,124 @@
    "modif": [],
    "moins": [],
    "total": 216
+  },
+  {
+   "v": 13,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L15"
+   ],
+   "plus": [
+    "M03-L15-R01",
+    "M03-L15-R02",
+    "M03-L15-R03",
+    "M03-L15-R04",
+    "M03-L15-R05",
+    "M03-L15-R06",
+    "M03-L15-R07",
+    "M03-L15-R08",
+    "M03-L15-R09",
+    "M03-L15-R10",
+    "M03-L15-R11"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 227
+  },
+  {
+   "v": 14,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L12"
+   ],
+   "plus": [],
+   "modif": [
+    "M03-L12-R14"
+   ],
+   "moins": [],
+   "total": 227
+  },
+  {
+   "v": 15,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L16"
+   ],
+   "plus": [
+    "M03-L16-R01",
+    "M03-L16-R02",
+    "M03-L16-R03",
+    "M03-L16-R04",
+    "M03-L16-R05",
+    "M03-L16-R06",
+    "M03-L16-R07",
+    "M03-L16-R08",
+    "M03-L16-R09",
+    "M03-L16-R10",
+    "M03-L16-R11",
+    "M03-L16-R12",
+    "M03-L16-R13",
+    "M03-L16-R14",
+    "M03-L16-R15",
+    "M03-L16-R16",
+    "M03-L16-R17",
+    "M03-L16-R18",
+    "M03-L16-R19",
+    "M03-L16-R20",
+    "M03-L16-R21",
+    "M03-L16-R22",
+    "M03-L16-R23",
+    "M03-L16-R24",
+    "M03-L16-R25",
+    "M03-L16-R26"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 253
+  },
+  {
+   "v": 16,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L05"
+   ],
+   "plus": [],
+   "modif": [
+    "M03-L05-R14",
+    "M03-L05-R21"
+   ],
+   "moins": [],
+   "total": 253
+  },
+  {
+   "v": 17,
+   "date": "2026-12-18",
+   "lecons": [
+    "M03-L17"
+   ],
+   "plus": [
+    "M03-L17-R01",
+    "M03-L17-R02",
+    "M03-L17-R03",
+    "M03-L17-R04",
+    "M03-L17-R05",
+    "M03-L17-R06",
+    "M03-L17-R07",
+    "M03-L17-R08",
+    "M03-L17-R09",
+    "M03-L17-R10",
+    "M03-L17-R11",
+    "M03-L17-R12",
+    "M03-L17-R13",
+    "M03-L17-R14",
+    "M03-L17-R15",
+    "M03-L17-R16",
+    "M03-L17-R17",
+    "M03-L17-R18"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 271
   }
  ]
 }

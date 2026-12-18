@@ -767,9 +767,15 @@
    ]
   },
   "score": {
-   "l": "Score du tableau « Mes niches »",
+   "l": "Score de niche : prix de vente moyen ÷ CPC",
    "court": "Score de niche",
-   "u": "points"
+   "u": "points",
+   "dec": 0,
+   "calc": [
+    "div",
+    "pv",
+    "cpc"
+   ]
   },
   "concurrents": {
    "l": "Concurrents directs en dropshipping",
@@ -787,8 +793,7 @@
   "concurrents",
   "kd",
   "pa",
-  "pv",
-  "score"
+  "pv"
  ],
  "validations": [
   {

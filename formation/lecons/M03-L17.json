@@ -1,0 +1,526 @@
+{
+ "id": "M03-L17",
+ "titre": "Masterclass : choisir une niche pour le 4e trimestre",
+ "video": "Masterclass Q4 - Les Datas d'une niche Q4",
+ "duree": "30 min",
+ "date": "2026-12-18",
+ "idee": "Le 4e trimestre peut multiplier les ventes par 3 ou 4, mais il fausse les chiffres : choisis une niche qui **tient toute l'année** et dont le pic revient chaque hiver.",
+ "bref": [
+  [
+   "📈",
+   "2 fois plus de recherches peut donner **3 à 4 fois plus d'achats**."
+  ],
+  [
+   "🪤",
+   "Le piège : une niche qui ne vend qu'en fin d'année."
+  ],
+  [
+   "🧮",
+   "Score : sous 100, on écarte ; **100 à 200**, viable ; au-delà, gros potentiel."
+  ],
+  [
+   "📦",
+   "Démarre avec tes **20 à 40 meilleurs produits**, ajoute ensuite."
+  ],
+  [
+   "✅",
+   "Grille : 5 critères sur 5, on lance ; 4, on garde ; 3, on écarte."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "La grille en 5 critères",
+   "items": [
+    {
+     "t": "Volume et CPC",
+     "d": "10 000 recherches par mois hors fin d'année, CPC cohérent avec le prix de vente."
+    },
+    {
+     "t": "Critères Durability",
+     "d": "Niche centrée sur un type de produit, 20 à 40 produits, 60 à 150 €, marge autour de ×3."
+    },
+    {
+     "t": "Tendance",
+     "d": "Stable ou en hausse depuis 2 à 3 ans, un pic chaque fin d'année, puis un niveau stable."
+    },
+    {
+     "t": "Preuve concurrentielle",
+     "d": "1 à 5 concurrents directs, des annonces qui tournent toute l'année, plus de trafic l'hiver dernier."
+    },
+    {
+     "t": "Marge et sourcing",
+     "d": "La marge absorbe le coût par clic ; les produits se trouvent, et se livrent à un prix tenable."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "×3 à ×4",
+     "l": "d'achats en fin d'année",
+     "n": "Pour des recherches multipliées par 1,5 à 2 : les acheteurs sont plus décidés."
+    },
+    {
+     "v": "100 à 200",
+     "l": "score de niche : viable",
+     "n": "Sous 100, on écarte. Au-delà, gros potentiel. 150 « tient très bien »."
+    },
+    {
+     "v": "20 à 40",
+     "l": "produits pour démarrer",
+     "n": "Les meilleurs du catalogue ; les autres s'ajoutent au fur et à mesure."
+    },
+    {
+     "v": "60 à 150 €",
+     "l": "prix de vente, le plus souvent",
+     "n": "70 à 80 % des niches conseillées. Pas une règle absolue."
+    },
+    {
+     "v": "60 à 70 %",
+     "l": "de marge brute",
+     "n": "Soit environ ×3."
+    },
+    {
+     "v": "1 à 5",
+     "l": "concurrents : marché prouvé",
+     "n": "Un seul qui vend suffit. Au-dessus de 5, c'est compliqué."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "La bonne courbe sur Google Trends",
+   "cols": [
+    "Sur 2 à 5 ans",
+    "Verdict"
+   ],
+   "rows": [
+    [
+     "Stable, avec un pic chaque fin d'année",
+     "On garde"
+    ],
+    [
+     "En hausse régulière, pic en fin d'année",
+     "On garde"
+    ],
+    [
+     "Un pic, puis presque plus rien",
+     "On écarte"
+    ],
+    [
+     "Un pic une seule année (buzz)",
+     "On écarte"
+    ],
+    [
+     "Un pic en été",
+     "Pas pour maintenant"
+    ]
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "La marge absorbe-t-elle le clic ?",
+   "cols": [
+    "Pour 1 vente",
+    "Produit à 50 €",
+    "Produit à 100 €"
+   ],
+   "rows": [
+    [
+     "Prix de vente",
+     "200 €",
+     "200 €"
+    ],
+    [
+     "Coût par achat (CPC 1 €, 1 %)",
+     "100 €",
+     "100 €"
+    ],
+    [
+     "Coût du produit",
+     "50 €",
+     "100 €"
+    ],
+    [
+     "Ce qui reste",
+     "50 € : viable",
+     "0 € : non"
+    ]
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Valider une niche sur ses chiffres de fin d'année",
+     "d": "Volumes et CPC sont faussés : regarder ce qu'elle donne le reste de l'année."
+    },
+    {
+     "t": "Choisir une niche qui ne vit qu'en hiver",
+     "d": "En janvier, il reste une campagne à 10 € par jour et une vente tous les 2 ou 3 jours."
+    },
+    {
+     "t": "Mettre en ligne 150 produits d'un coup",
+     "d": "Merchant Center se méfie, et Google peut dépenser d'abord sur les moins bons."
+    },
+    {
+     "t": "Lancer une niche d'été en automne",
+     "d": "Ce n'est pas le moment : chercher un pic en fin d'année."
+    },
+    {
+     "t": "Comparer un prix d'entrepôt européen à un prix de gros en Chine",
+     "d": "Le premier inclut déjà le transport : la comparaison est faussée."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "La présentation du formateur",
+     "d": "Les diapositives de la masterclass, avec la grille finale",
+     "u": "https://docs.google.com/presentation/d/1xtqKpBJwiGu68XqnX6IWnDoHcxSXTyW6vpPNxyqRHnA/edit?usp=drive_link"
+    },
+    {
+     "n": "Google Trends",
+     "d": "La courbe sur 5 ans et les pics de fin d'année",
+     "info": "Gratuit",
+     "u": "https://trends.google.fr/"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Les annonces d'un concurrent qui tournent encore aujourd'hui",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    },
+    {
+     "n": "Similarweb",
+     "d": "Le trafic d'un concurrent l'hiver dernier",
+     "u": "https://www.similarweb.com/fr/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Le formateur cite les **lampes de chevet** comme exemple de niche bien centrée, environ deux fois plus recherchée en fin d'année.",
+    "Sa recommandation la plus récente : démarrer avec 20 à 40 produits. Tu en as 5 : l'écart avec sa méthode se réduit, mais il reste.",
+    "Regarde « applique murale » et « lampe sans fil » sur Google Trends, sur 5 ans : un pic chaque fin d'année, et un niveau stable ensuite ?",
+    "Il le dit lui-même : on peut connecter Claude à Semrush pour relever ces chiffres."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi 2 fois plus de recherches peuvent-elles donner 3 à 4 fois plus d'achats ?",
+     "r": "En fin d'année, les recherches sont plus qualifiées : les gens savent qu'il y a des promotions et qu'ils doivent acheter."
+    },
+    {
+     "q": "Quel est le piège du 4e trimestre ?",
+     "r": "Une niche qui rapporte en fin d'année puis presque rien : en janvier, on coupe presque les campagnes. La méthode vise une niche stable toute l'année."
+    },
+    {
+     "q": "Quels sont les paliers du score de niche ?",
+     "r": "Sous 100, on écarte. Entre 100 et 200, c'est viable. Au-delà, gros potentiel. 140 peut passer si la marge est forte."
+    },
+    {
+     "q": "Pourquoi démarrer avec 20 à 40 produits seulement ?",
+     "r": "Merchant Center n'aime pas un site neuf très fourni, et tester beaucoup de produits coûte cher. On publie les meilleurs, puis on ajoute."
+    },
+    {
+     "q": "Vente à 200 €, CPC de 1 €, 1 % de conversion. Jusqu'à quel coût de produit est-ce viable ?",
+     "r": "Le coût par achat est de 100 €. Avec un produit à 50 €, il reste 50 € ; à 100 €, il ne reste rien."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Prix de vente : la diapositive dit 80 à 150 €, le formateur corrige à l'oral en 60 à 150 €.",
+    "Paliers du score : « au-dessus de 200, 250 » : la borne haute est imprécise.",
+    "Chiffres de fin d'année (recherches multipliées par 5 à 10, conversion de 5 à 10 %) : des ordres de grandeur, pas des données.",
+    "Première partie d'une série : la boutique et le lancement sont annoncés pour les parties suivantes."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L17-R01",
+   "t": "Fin d'année : plus de recherches, et surtout plus d'achats",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Au 4e trimestre, les recherches montent dans la plupart des niches, et elles sont plus qualifiées : promotions, période d'achat. Deux fois plus de recherches peut donner 3 à 4 fois plus d'achats. Une niche irrégulière en été peut devenir très rentable en fin d'année.",
+   "flou": "Ordres de grandeur du formateur (« 80 % des niches », « ×3 à ×4 »), pas des données.",
+   "ts": "00:00 · 00:31 · 01:01"
+  },
+  {
+   "id": "M03-L17-R02",
+   "t": "Le piège : une niche qui ne vit qu'en fin d'année",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche qui explose au 4e trimestre peut ne presque rien rapporter ensuite : en janvier, on coupe presque les campagnes. Ce n'est pas interdit (c'est un choix, pour financer une autre niche), mais la méthode vise une niche stable le reste de l'année. Écarter un pic isolé suivi d'un retour à zéro.",
+   "sauf": [
+    "Choix assumé de gagner de l'argent sur une seule saison pour financer la suite."
+   ],
+   "ts": "01:31 · 02:01 · 17:09"
+  },
+  {
+   "id": "M03-L17-R03",
+   "t": "En fin d'année, les chiffres habituels sont faussés",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Au 4e trimestre, les recherches peuvent être multipliées par 5 à 10 et les CPC bougent dans les deux sens : plus de demande, mais plus d'annonceurs. Valider la niche sur ses chiffres du reste de l'année : toujours 10 000 recherches par mois au minimum, et un CPC cohérent avec le prix de vente.",
+   "ts": "02:31 · 03:31 · 04:34"
+  },
+  {
+   "id": "M03-L17-R04",
+   "t": "Score de niche : sous 100, on écarte",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "valide": "niche",
+   "r": "Paliers du formateur : sous 100, la niche est écartée ; entre 100 et 200, elle est viable ; au-delà, gros potentiel. 150 « tient très bien ».",
+   "seuil": {
+    "mes": "score",
+    "op": ">=",
+    "v": 100,
+    "u": "points",
+    "ctx": "en dessous, la niche est écartée"
+   },
+   "flou": "Borne haute dite « 200, 250 ». Le score seul ne tranche pas : voir la règle suivante.",
+   "ts": "04:34 · 05:04"
+  },
+  {
+   "id": "M03-L17-R05",
+   "t": "Les critères ne se cochent pas à 100 %",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Une niche parfaite de A à Z est très rare. Un score de 140 au lieu de 150 n'élimine pas une niche si la marge est forte et le reste cohérent : comprendre ce que mesure chaque critère, réfléchir, puis présenter la niche à l'équipe.",
+   "ts": "05:04 · 05:34 · 06:05"
+  },
+  {
+   "id": "M03-L17-R06",
+   "t": "Démarrer avec ses 20 à 40 meilleurs produits",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits",
+    "miseenplace"
+   ],
+   "r": "Plus il y a de produits, plus on répond à de requêtes. Mais le formateur recommande désormais de démarrer avec les 20 à 40 meilleurs produits de son catalogue, puis d'ajouter les autres au fur et à mesure, même si l'on en a sourcé 100.",
+   "p": "Merchant Center n'aime pas un site neuf qui arrive avec 100 à 150 produits ; et tester beaucoup de produits coûte cher, Google pouvant dépenser d'abord sur les moins bons.",
+   "seuil": {
+    "op": "entre",
+    "v": 20,
+    "v2": 40,
+    "u": "produits",
+    "sur": "produits mis en ligne au démarrage",
+    "ctx": "recommandation la plus récente"
+   },
+   "ts": "07:35 · 08:36 · 09:06"
+  },
+  {
+   "id": "M03-L17-R07",
+   "t": "Être convaincu de chacun de ses produits",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour chaque produit mis en ligne, avoir des preuves : il se vend bien chez un concurrent, il a des commandes sur AliExpress, les acheteurs en parlent en ligne. Choisir ce qui se vend cette année, pas des modèles datés. Un mauvais sourcing ruine une bonne niche.",
+   "ts": "09:06 · 09:37 · 24:17"
+  },
+  {
+   "id": "M03-L17-R08",
+   "t": "Prix de vente : 60 à 150 € le plus souvent",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "70 à 80 % des niches que le formateur conseille ont un prix de vente entre 60 et 150 €. Ce n'est pas une règle absolue : des niches marchent à 30 ou 40 €, d'autres à 500 €. C'est aussi la zone où il y a le plus de monde.",
+   "seuil": {
+    "op": "entre",
+    "v": 60,
+    "v2": 150,
+    "u": "€",
+    "sur": "prix de vente moyen des produits"
+   },
+   "flou": "La diapositive dit 80 à 150 € ; le formateur corrige à l'oral : « plutôt 60 ».",
+   "ts": "09:37 · 10:09 · 10:41"
+  },
+  {
+   "id": "M03-L17-R09",
+   "t": "Marge brute : 60 à 70 %, soit environ ×3",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "finance"
+   ],
+   "cle": "marge-min",
+   "echo": 1,
+   "r": "Rappel de la masterclass : viser 60 à 70 % de marge brute, soit environ ×3.",
+   "ts": "11:11"
+  },
+  {
+   "id": "M03-L17-R10",
+   "t": "« Niché » : centré sur un seul type de produit",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une niche Durability est centrée sur un type de produit, dans une pièce ou un usage précis : terrariums, tricot, lampes de chevet, canapés. Pas « tout pour la maison ».",
+   "ts": "07:05 · 07:35"
+  },
+  {
+   "id": "M03-L17-R11",
+   "t": "Tendance : regarder 2 à 5 ans, pas 12 mois",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Dans Google Trends, sur 2 à 5 ans : la niche doit être stable ou en hausse, avoir un pic au 4e trimestre chacune des 2 ou 3 dernières années, puis revenir à un niveau stable. Vérifier que le pic n'est pas un buzz d'une seule année, et qu'il tombe bien sur les derniers mois.",
+   "ts": "15:36 · 16:06 · 18:09"
+  },
+  {
+   "id": "M03-L17-R12",
+   "t": "Lancer la niche avant son pic, pas hors saison",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Avant la fin d'année, choisir une niche dont le pic arrive au 4e trimestre. Une niche dont le pic est en été (lunettes de soleil) n'est pas à lancer à ce moment-là.",
+   "ts": "17:39"
+  },
+  {
+   "id": "M03-L17-R13",
+   "t": "Preuve par les concurrents : trois vérifications",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "1. Google Shopping : ouvrir les concurrents directs (un dropshipper, ou une marque centrée sur ces produits, ce qui est rare). 2. Centre de transparence des annonces : ses annonces tournent-elles encore aujourd'hui, donc toute l'année ? 3. Trendtrack ou Similarweb : son trafic a-t-il grimpé l'hiver dernier, et reste-t-il stable ?",
+   "p": "Le meilleur signal : un concurrent a déjà gagné de l'argent sur cette niche au 4e trimestre précédent.",
+   "ts": "18:39 · 19:09 · 19:39"
+  },
+  {
+   "id": "M03-L17-R14",
+   "t": "1 à 5 concurrents : marché prouvé",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Aucun concurrent : un petit signal d'alerte, pas une impossibilité (le formateur a déjà été le premier sur une niche) ; parfois les gens cherchent sans acheter, ou une objection est impossible à lever. De 1 à 5 concurrents, même un seul qui vend : marché prouvé. Au-dessus de 5 : compliqué, regarder d'autres pays.",
+   "seuil": {
+    "op": "entre",
+    "v": 1,
+    "v2": 5,
+    "u": "concurrents",
+    "sur": "concurrents directs sur la niche"
+   },
+   "ts": "20:11 · 20:41 · 21:13"
+  },
+  {
+   "id": "M03-L17-R15",
+   "t": "Sourcing bloqué : produit lourd, ou marge trop faible",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Produit lourd : ne pas chercher en Chine, le port coûte trop cher ; sur AliExpress, choisir l'expédition depuis les Pays-Bas, l'Allemagne, l'Espagne ou la Pologne. Marge trop faible (×2) : regarder les prix de gros pour voir si ×3 sera possible plus tard, et accepter ×2,3 à ×2,5 au départ.",
+   "sauf": [
+    "Ne pas comparer un prix d'entrepôt européen, transport compris, à un prix de gros au départ de Chine."
+   ],
+   "flou": "Livraison « en 72 heures » depuis l'Allemagne : estimation du formateur, qui dit tester cette piste depuis peu.",
+   "ts": "24:47 · 25:17 · 26:18 · 26:49"
+  },
+  {
+   "id": "M03-L17-R16",
+   "t": "Test rapide : la marge absorbe-t-elle le coût par clic ?",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Avec 1 % de taux de conversion, le coût par achat vaut 100 fois le CPC : un CPC de 1 € donne 100 € par achat. Pour une vente à 200 € : viable si le produit coûte 50 €, pas s'il coûte 100 €.",
+   "ts": "27:19 · 27:49"
+  },
+  {
+   "id": "M03-L17-R17",
+   "t": "Grille finale : 5 critères, lancer à 5 sur 5",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Noter la niche sur 5 critères : volume et CPC ; critères Durability (niche centrée, catalogue, prix, marge, marché) ; tendance ; preuve concurrentielle ; marge et sourcing. 5 sur 5 : on lance. 4 sur 5 : on garde. 3 : on écarte.",
+   "ts": "28:20"
+  },
+  {
+   "id": "M03-L17-R18",
+   "t": "Une niche validée vaut mieux que dix prometteuses",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Inutile d'avoir 50 niches dans le tableau. Plan d'action proposé : trouver 3 niches vraiment intéressantes, en garder au moins 6 dans le tableau, écarter ce qui ne va pas, puis faire le point avec l'équipe.",
+   "ts": "29:21"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L17-N01",
+   "t": "Catalogue de départ : 20 à 40, ou 50 à 200 ?",
+   "c": 1,
+   "note": "Leçons 5 et 16 : 50 à 200 produits au lancement (20 à 100 en classique, 40 à 250 en mono). Masterclass, plus récente : démarrer avec les 20 à 40 meilleurs, puis ajouter. Les deux se concilient : sourcer large, publier peu au départ. « Vérifier ma niche » ne bloque pas sur ce point.",
+   "ids": [
+    "M03-L05-R14",
+    "M03-L05-R21",
+    "M03-L16-R06",
+    "M03-L17-R06"
+   ]
+  },
+  {
+   "id": "M03-L17-N02",
+   "t": "Score de niche : 150, ou des paliers ?",
+   "c": 1,
+   "note": "Leçon 4 : viser plus de 150. Masterclass : sous 100 on écarte, 100 à 200 viable, au-delà gros potentiel, et 140 peut passer avec une forte marge. Coachs (leçon 15) : ce n'est pas l'indicateur principal. « Vérifier ma niche » bloque sous 100 et conseille plus de 150.",
+   "ids": [
+    "M03-L04-R04",
+    "M03-L15-R07",
+    "M03-L17-R04"
+   ]
+  }
+ ]
+}

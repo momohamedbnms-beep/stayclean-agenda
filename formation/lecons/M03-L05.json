@@ -480,7 +480,7 @@
    "id": "M03-L05-R14",
    "t": "Classique : nombre de produits",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche",
     "produits"
@@ -632,7 +632,7 @@
    "id": "M03-L05-R21",
    "t": "Mono : nombre de produits",
    "type": "seuil",
-   "force": "prerequis",
+   "force": "conseil",
    "m": [
     "niche",
     "produits"

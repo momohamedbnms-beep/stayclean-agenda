@@ -1,0 +1,347 @@
+{
+ "id": "M03-L15",
+ "titre": "Élargir sa recherche de niche : la méthode tentaculaire",
+ "video": "Recherche de niche en LIVE",
+ "duree": "27 min",
+ "date": "2026-12-18",
+ "idee": "Pars d'une niche et tire les fils : **plonge** dans ses collections, **élargis** au même univers, puis regarde l'étranger. Une niche peut en donner sept ou huit.",
+ "bref": [
+  [
+   "⬇️",
+   "**Vertical** : une collection à plus de 10 000 recherches peut être une niche."
+  ],
+  [
+   "↔️",
+   "**Horizontal** : même univers, autres produits. Regarde autour de toi."
+  ],
+  [
+   "🌍",
+   "Autres sources : Etsy, Fnac, But, et les Amazon étrangers."
+  ],
+  [
+   "🎯",
+   "Les 3 indicateurs : **CPC, volume, concurrence**. Le score vient après."
+  ],
+  [
+   "⚠️",
+   "Aucun e-commerçant sur une niche très recherchée : mauvais signe."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "Tirer les fils d'une niche",
+   "items": [
+    {
+     "t": "Partir d'une niche trouvée",
+     "d": "Même si elle ne passe pas : CPC trop élevé, trop de concurrents."
+    },
+    {
+     "t": "Plonger : ouvrir ses grosses collections",
+     "d": "Chaque collection très recherchée peut avoir ses propres collections, de meilleurs chiffres, moins de concurrence."
+    },
+    {
+     "t": "Croiser deux précisions",
+     "d": "« Solaire » + « extérieur » : la combinaison a-t-elle assez de recherches et de collections ?"
+    },
+    {
+     "t": "Élargir : le même univers",
+     "d": "Oublier Amazon. Autour de la maison : papier peint, miroirs, tables… Vérifier les chiffres de chaque idée."
+    },
+    {
+     "t": "Changer de source",
+     "d": "Autres grands sites, Amazon d'un autre pays : traduire le mot-clé et vérifier ses chiffres en France."
+    },
+    {
+     "t": "Analyser la concurrence avant de se décider",
+     "d": "Y a-t-il un ou deux e-commerçants ? Sur quoi peux-tu faire mieux qu'eux ?"
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "49 000",
+     "l": "recherches pour « luminaire »",
+     "n": "Mais un CPC très élevé : trop de concurrence sur le mot principal."
+    },
+    {
+     "v": "33 000",
+     "l": "recherches pour « suspension luminaire »",
+     "n": "CPC de 0,29 € : une collection devenue une niche."
+    },
+    {
+     "v": "10 000",
+     "l": "recherches : collection à ouvrir",
+     "n": "Au-delà, elle a souvent ses propres collections."
+    },
+    {
+     "v": "800",
+     "l": "recherches minimum par collection",
+     "n": "« On essaie de ne pas descendre en dessous. »"
+    },
+    {
+     "v": "7 à 8",
+     "l": "niches à partir d'une seule",
+     "n": "En plongeant, puis en élargissant."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Ne chercher que sur amazon.fr",
+     "d": "Tout le monde fait la même recherche et tombe sur les mêmes niches."
+    },
+    {
+     "t": "Se fier au score de niche",
+     "d": "Les coachs regardent d'abord le CPC, le volume et la concurrence."
+    },
+    {
+     "t": "Aller sur une niche sans aucun e-commerçant",
+     "d": "Leur échec sur les rideaux : de bons chiffres, mais seulement de grandes enseignes."
+    },
+    {
+     "t": "Vendre le même produit qu'une grande enseigne",
+     "d": "Rideau acheté 30 à 35 €, vendu 100 € ; l'enseigne vend le même à 50 €. Perdu d'avance."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Semrush",
+     "d": "Les collections d'un mot-clé, leur volume et leur CPC",
+     "u": "https://fr.semrush.com/"
+    },
+    {
+     "n": "Trendtrack (extension)",
+     "d": "Gratuite : montre si un site est sur Shopify",
+     "u": "https://go.trendtrack.io/yass20"
+    },
+    {
+     "n": "GPT « Yass Fox »",
+     "d": "Des idées à creuser, pas des niches toutes faites",
+     "info": "Gratuit",
+     "u": "https://chatgpt.com/g/g-67b84198010c81918b95ecd39cc9c305-yass-fox-selection-de-niche"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Les coachs prennent **ta niche** en exemple : « luminaire », 49 000 recherches et un CPC très élevé ; « suspension luminaire », 33 000 recherches et 0,29 € de CPC.",
+    "Ils préviennent : les niches montrées en direct sont en général saturées, et ils ne conseillent pas « luminaire ». D'autres leçons jugent la niche jouable avec une vraie différence.",
+    "Applique la méthode à tes produits : « applique murale » par pièce (salon, chambre, salle de bain) et par matière. Demande les chiffres à Claude, connecté à Semrush."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Que veut dire « plonger verticalement » dans une niche ?",
+     "r": "Ouvrir ses collections les plus recherchées : chacune peut être une niche à part entière, avec ses propres collections et moins de concurrence."
+    },
+    {
+     "q": "Et « élargir horizontalement » ?",
+     "r": "Rester dans le même univers et chercher d'autres produits : pour la maison, papier peint, miroirs, tables, rideaux… puis vérifier leurs chiffres."
+    },
+    {
+     "q": "Quels sont les 3 indicateurs que les coachs regardent en premier ?",
+     "r": "Le CPC, le volume de recherche et la concurrence. Le score de niche vient après."
+    },
+    {
+     "q": "Pourquoi les coachs ont-ils échoué sur les rideaux ?",
+     "r": "Aucun e-commerçant sur la niche, seulement de grandes enseignes qui vendaient les mêmes rideaux deux fois moins cher."
+    },
+    {
+     "q": "Comment se servir d'Amazon aux États-Unis pour une niche en France ?",
+     "r": "Même recherche Semrush sur amazon.com ; on traduit le mot-clé qui inspire, puis on vérifie ses chiffres sur la base France."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Chiffres relevés en direct par les coachs (luminaire, suspension luminaire, papier peint) : à revérifier aujourd'hui.",
+    "Papier peint : volume dit « quatre-vingt-dix-quatre », sans doute 94 000 recherches, CPC de 0,40 €.",
+    "Passage peu audible sur la rentabilité (ROAS de 3, CPC réel de 0,31 €, CPC minimum de 0,22 €) : non repris.",
+    "Un second outil d'analyse est cité, plus cher que Trendtrack : nom à confirmer."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L15-R01",
+   "t": "Recherche tentaculaire : plonger, puis élargir",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Partir d'une niche trouvée et tirer les fils : plonger verticalement dans ses collections, puis s'étendre horizontalement au reste du même univers, enfin regarder à l'étranger. Une seule niche peut ainsi en donner 7 ou 8, moins disputées.",
+   "p": "Tout le monde fait la même recherche sur Amazon et tombe sur les mêmes niches : la variété fait la différence.",
+   "ts": "00:33 · 11:51 · 19:38"
+  },
+  {
+   "id": "M03-L15-R02",
+   "t": "Une collection très recherchée peut être une niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ouvrir chaque collection à gros volume (souvent plus de 10 000 recherches) : elle peut avoir ses propres collections, de meilleurs chiffres et moins de concurrence que la niche de départ. Une niche offre en général 2 ou 3 occasions de ce genre.",
+   "flou": "Exemple relevé en direct : « luminaire », 49 000 recherches et CPC très élevé ; « suspension luminaire », 33 000 recherches, CPC de 0,29 €.",
+   "ts": "03:40 · 04:40 · 06:14"
+  },
+  {
+   "id": "M03-L15-R03",
+   "t": "Collections : ne pas descendre sous 800 recherches",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour retenir une collection, les coachs essaient de ne pas descendre sous 800 recherches par mois.",
+   "seuil": {
+    "op": ">=",
+    "v": 800,
+    "u": "recherches/mois",
+    "sur": "recherches d'une collection",
+    "outil": "Semrush"
+   },
+   "ts": "05:13"
+  },
+  {
+   "id": "M03-L15-R04",
+   "t": "Croiser deux précisions pour créer une niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si une collection n'a pas assez de sous-collections, combiner deux précisions (« luminaire solaire » et « extérieur » donnent « luminaire solaire extérieur »), puis vérifier que la combinaison a des recherches et ses propres collections.",
+   "ts": "06:14 · 07:17"
+  },
+  {
+   "id": "M03-L15-R05",
+   "t": "Élargir : rester dans l'univers, regarder autour de soi",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Quand une niche ne passe pas, oublier Amazon et rester dans le même univers : pour la maison, papier peint, carrelage, miroirs, tables, rideaux… Regarder chez soi et en magasin, puis analyser les chiffres de chaque idée et replonger dans ses collections.",
+   "ts": "08:17 · 09:18 · 12:21"
+  },
+  {
+   "id": "M03-L15-R06",
+   "t": "Luminaires et papier peint : jugés saturés par les coachs",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Les coachs préviennent que les niches montrées en direct sont en général saturées : ils ne conseillent ni « luminaire » ni « papier peint ». Ils s'en servent pour montrer la méthode.",
+   "flou": "Dit en passant, sans chiffres. D'autres leçons jugent la niche jouable en se différenciant, ou à l'étranger.",
+   "ts": "09:48"
+  },
+  {
+   "id": "M03-L15-R07",
+   "t": "Les 3 indicateurs : CPC, volume, concurrence",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Pour les coachs, le score de niche n'est pas l'indicateur principal. Les trois points décisifs : le CPC, le volume de recherche et l'étude de la concurrence (un ou deux e-commerçants en place, et savoir sur quoi faire mieux). Un score de 110 ou 150 peut passer avec de fortes marges.",
+   "ts": "15:33 · 16:04 · 16:35"
+  },
+  {
+   "id": "M03-L15-R08",
+   "t": "Aucun e-commerçant sur une niche très recherchée : alerte",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Échec raconté par les coachs, sur les rideaux : volume correct, marges de ×3,5 à ×4, mais aucun e-commerçant, ni dans les 10 premiers résultats naturels, ni en Shopping ; seulement de grandes enseignes. Pour eux, sans au moins un e-commerçant en place, c'est très compliqué.",
+   "ts": "17:05 · 18:06"
+  },
+  {
+   "id": "M03-L15-R09",
+   "t": "Même produit qu'une grande enseigne : perdu d'avance",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Le prix est l'avantage concurrentiel n°1 : à produit identique, un prix double ne se vend pas. Éviter les niches où tout le monde vend les mêmes modèles que les grandes enseignes ; préférer celles où les designs peuvent vraiment varier.",
+   "flou": "Exemple donné : rideau occultant acheté 30 à 35 €, vendu 100 €, quand une grande enseigne vend le même à 50 €.",
+   "ts": "17:35 · 18:36 · 20:40"
+  },
+  {
+   "id": "M03-L15-R10",
+   "t": "Reconnaître un e-commerçant",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un e-commerçant n'est pas une grande marque connue : son site est sur Shopify (l'extension gratuite de Trendtrack le montre), ses mentions légales affichent une petite société, et ses annonces Shopping promettent souvent la livraison gratuite. Les grands groupes ont leur propre technologie.",
+   "ts": "19:06 · 21:41"
+  },
+  {
+   "id": "M03-L15-R11",
+   "t": "Élargir les sources : autres sites, autres pays",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ne pas se limiter à amazon.fr. Faire la même recherche Semrush sur d'autres grands sites généralistes, et sur les Amazon étrangers (États-Unis, Royaume-Uni, Allemagne) : traduire le mot-clé qui inspire, puis vérifier ses chiffres sur la base France.",
+   "ts": "22:11 · 23:13 · 24:13"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L15-N01",
+   "t": "Collection : 1 000 ou 800 recherches au minimum ?",
+   "c": 1,
+   "note": "Leçon 5 : 1 000 recherches par collection en micro-niche mono. Leçon 6 : 1 000, avec une tolérance autour de 880. Ici, les coachs disent 800. Même ordre de grandeur ; « Vérifier ma niche » applique 1 000.",
+   "ids": [
+    "M03-L05-R19",
+    "M03-L06-R07",
+    "M03-L15-R03"
+   ]
+  },
+  {
+   "id": "M03-L15-N02",
+   "t": "Score de niche : un seuil, ou un simple repère ?",
+   "c": 1,
+   "note": "Leçon 4 : viser un score au-dessus de 150. Leçon 12 : sous 150, le CPC est trop élevé pour le prix. Ici, les coachs disent que le score n'est pas l'indicateur principal et qu'un score de 110 ou 150 peut passer avec de fortes marges.",
+   "ids": [
+    "M03-L04-R04",
+    "M03-L12-R38",
+    "M03-L15-R07"
+   ]
+  },
+  {
+   "id": "M03-L15-N03",
+   "t": "Luminaires : saturés, ou jouables ?",
+   "c": 1,
+   "note": "Leçon 12 : appliques et lampadaires, « très bonne niche », mais beaucoup de concurrents en France. Leçon 13 : niche déjà occupée, ce qui n'empêche pas de gagner de l'argent en se différenciant. Ici : « je ne vous conseille pas ». Trois avis à peser : il faut une vraie différence, ou un autre pays.",
+   "ids": [
+    "M03-L12-R22",
+    "M03-L13-R04",
+    "M03-L15-R06"
+   ]
+  }
+ ]
+}
