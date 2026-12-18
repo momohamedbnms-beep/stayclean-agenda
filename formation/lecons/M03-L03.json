@@ -1,0 +1,57 @@
+{
+ "id": "M03-L03",
+ "titre": "Le bon état d'esprit pour trouver sa niche",
+ "video": "Le Mindset que vous devez absolument avoir (Niche)",
+ "duree": "7 min",
+ "date": "2026-12-18",
+ "idee": "Tu cherches une niche pour les **10 prochaines années**, pas un produit pour cette semaine : y passer **30 à 45 jours** est normal.",
+ "bref": [
+  ["⏳", "Compte **30 à 45 jours** pour valider une niche."],
+  ["🪑", "Sur Google, on vend des produits **basiques**, vendus depuis 20 ans."],
+  ["👥", "Des concurrents déjà installés ne sont **pas un problème**."],
+  ["🌀", "Tourner en rond est normal : sur Google, tu es **débutant**."],
+  ["📞", "**2 niches** trouvées → prends l'appel de la feuille de route."]
+ ],
+ "blocs": [
+  {"k": "chiffres", "items": [
+   {"v": "30–45 j", "l": "pour trouver ta niche", "n": "La durée prévue par la feuille de route."},
+   {"v": "3–6 sem.", "l": "pour une niche « pépite »", "n": "Rien après une semaine ? C'est normal."},
+   {"v": "2", "l": "niches avant l'appel", "n": "L'équipe valide ou corrige ensuite."},
+   {"v": "45 j–2 mois", "l": "sa propre dernière niche", "n": "Même avec environ 10 ans d'expérience."}
+  ]},
+  {"k": "versus", "items": [
+   ["Lancer un produit en 48 h", "Valider une niche en 30 à 45 jours"],
+   ["Fuir une niche à cause des concurrents", "Chercher un positionnement encore libre"],
+   ["Courir après la tendance du moment", "Choisir un produit basique et durable"],
+   ["Tout regarder, pratiquer après", "Pratiquer pendant la vidéo"]
+  ]},
+  {"k": "etapes", "items": [
+   {"t": "Bloque 45 jours dans ton agenda", "d": "Avec un point d'étape à J+21.", "c": 1},
+   {"t": "Note chaque idée de niche", "d": "Une ligne par idée : potentiel ? positionnement libre ?", "c": 1},
+   {"t": "Refais l'exercice pendant la vidéo", "d": "Pause, tu appliques, tu reprends."},
+   {"t": "Bloqué ? Pose ta question", "d": "Groupe privé, 2 lives par semaine et leurs rediffusions."},
+   {"t": "2 niches trouvées : prends l'appel", "d": "L'appel prévu sur la feuille de route."}
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Lancer un produit tendance par impatience", "d": "Il meurt en 2 semaines, et 150 autres le vendent déjà."},
+   {"t": "Chercher sans date limite", "d": "Le formateur ne veut pas que ça prenne 3 mois."},
+   {"t": "Croire que ton expérience Meta suffit", "d": "Même avec 500 000 € faits sur Meta, tu débutes sur Google."},
+   {"t": "Rester seul quand tu bloques", "d": "Le groupe et les appels sont faits pour ça."}
+  ]},
+  {"k": "copier", "titre": "Message pour le groupe privé", "c": 1, "texte": "Salut l'équipe 👋\nJe suis à J+[X] de ma recherche de niche.\nNiche étudiée : [niche]\nDéjà vérifié : [ce que j'ai regardé]\nJe bloque sur : [ma question précise]\nMon avis : [garder / jeter / je ne sais pas], parce que [raison].\nMerci !"},
+  {"k": "lm", "items": [
+   "Les luminaires sont un produit « basique » au sens de la vidéo : on en achète depuis toujours.",
+   "Pour ta prochaine niche : 45 jours maximum, et aucun produit tendance entre-temps."
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Combien de temps la feuille de route prévoit-elle pour trouver sa niche ?", "r": "30 à 45 jours. Et 3 à 6 semaines pour une niche « pépite »."},
+   {"q": "5 boutiques sont installées depuis des années sur une niche. Tu la jettes ?", "r": "Non : tu vérifies s'il reste un positionnement à prendre. Sur Google, avoir des gens devant toi n'est pas un problème."},
+   {"q": "Tu as fait 200 000 € sur Meta. Es-tu expérimenté sur Google ?", "r": "Non : la stratégie est différente, il faut la pratiquer pour gagner en expérience."},
+   {"q": "Quand prendre l'appel de la feuille de route ?", "r": "Après avoir trouvé tes 2 premières niches."}
+  ]},
+  {"k": "verifier", "items": [
+   "À 06:45, la transcription dit « appel dépendance » : sûrement l'appel de **validation**. Vérifie son nom sur la feuille de route.",
+   "« 80 à 90 % de 1re boutique rentable » : estimation orale du formateur (« je pense »), pas une statistique."
+  ]}
+ ]
+}

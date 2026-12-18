@@ -2,28 +2,31 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<!-- Politique stricte : aucun script ni style en ligne, aucune ressource distante. Rien de publicitaire ni de suivi. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<!-- Politique stricte : aucun script ni style en ligne, aucune ressource distante (police hébergée avec l'appli).
+     Rien de publicitaire ni de suivi. Le contenu (catalogue.json, lecons/*.json) est lu sur le même site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Mes Formations · StayClean</title>
-<meta name="theme-color" content="#0F1B3D">
+<meta name="theme-color" content="#E6ECFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A40" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="StayClean Agenda">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="formation/app.css?v=20261218a">
+<link rel="preload" href="formation/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="formation/app.css?v=2026-12-18c">
 </head>
 <body>
-<div id="app" class="app"></div>
-<div id="sheet" class="sheet-layer" hidden></div>
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="formation/data.js?v=20261218a"></script>
-<script src="formation/app.js?v=20261218a"></script>
+<main id="app" class="app"></main>
+<nav id="nav" class="nav" aria-label="Navigation" hidden></nav>
+<div id="sheet" hidden></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script src="formation/app.js?v=2026-12-18c"></script>
 </body>
 </html>

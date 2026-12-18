@@ -1,0 +1,75 @@
+{
+ "id": "M03-L04",
+ "titre": "Les outils et la règle des 60 %",
+ "video": "Introduction à la Recherche de Niche",
+ "duree": "8 min",
+ "date": "2026-12-18",
+ "idee": "Avant de t'attacher à une niche, vérifie que tu peux acheter tes produits à **40 % maximum** de leur prix de vente.",
+ "bref": [
+  ["📌", "Lis toujours le **texte sous les vidéos** : les mises à jour y sont."],
+  ["🤖", "Le GPT (ou Claude) sert à **explorer**, pas à choisir ta niche."],
+  ["📋", "Remplis le tableau **« Mes niches »** : l'équipe le suit en direct."],
+  ["📦", "Le **sourcing** bloque plus souvent que la demande : vérifie-le tôt."],
+  ["🧱", "Une **barrière à l'entrée** peut être un atout : moins de concurrents."]
+ ],
+ "blocs": [
+  {"k": "chiffres", "items": [
+   {"v": "60 %", "l": "de marge minimum", "n": "Des exceptions existent, mais c'est la barre."},
+   {"v": "×2,5", "l": "prix d'achat → prix de vente", "n": "La même règle que les 60 %, vue autrement."},
+   {"v": "150", "l": "score de niche", "n": "Vert au-dessus, rouge en dessous : calcul automatique."},
+   {"v": "5", "l": "produits peuvent suffire", "n": "Sur une ultra-niche, s'ils se vendent bien."}
+  ]},
+  {"k": "calcul"},
+  {"k": "etapes", "items": [
+   {"t": "Ouvre le tableau « Mes niches »", "d": "Feuille de route → Démarrage → Base et validation de la niche → Mes niches."},
+   {"t": "Une ligne par niche", "d": "Recherches par mois, collections, produits sourcés, marge, concurrents, tendance, remarques."},
+   {"t": "Contrôle éclair dès qu'elle est prévalidée", "d": "3 à 5 produits phares : prix d'achat livré et prix du marché."},
+   {"t": "Calcule la marge", "d": "Sous 60 % : autre fournisseur ou autre produit."},
+   {"t": "Niche validée : outil Sourcing", "d": "Lien AliExpress, prix d'achat, prix du marché, prix estimé, remarque."}
+  ]},
+  {"k": "versus", "items": [
+   ["Valider une niche sur le volume seul", "Vérifier sourcing et marge dès le début"],
+   ["Laisser l'IA choisir la niche", "L'IA explore, les données décident"],
+   ["Prix du produit sans la livraison", "Prix d'achat livré"],
+   ["Jeter une niche « sourcing difficile »", "Y voir une possible barrière à l'entrée"]
+  ]},
+  {"k": "pieges", "items": [
+   {"t": "Oublier la livraison dans le prix d'achat", "d": "La marge réelle est plus basse que prévu."},
+   {"t": "Oublier la TVA", "d": "Hors taxes (TVA 20 %), 62,8 % de marge devient 55,3 %.", "c": 1},
+   {"t": "Une niche avec un seul produit sourçable", "d": "Pas de collection, et tout dépend d'un fournisseur."},
+   {"t": "Lancer l'essai Semrush trop tôt", "d": "14 jours seulement : démarre-le quand tu cherches vraiment.", "c": 1}
+  ]},
+  {"k": "outils", "items": [
+   {"n": "GPT « Yass Fox »", "d": "Explorer des niches et des sous-niches", "info": "Gratuit", "u": "https://chatgpt.com/g/g-67b84198010c81918b95ecd39cc9c305-yass-fox-selection-de-niche"},
+   {"n": "Claude", "d": "Même usage, parfois plus pertinent selon la note", "info": "Déjà dans ton projet"},
+   {"n": "Semrush", "d": "Recherches par mois, CPC, concurrents", "info": "14 jours gratuits, puis « Pro »"},
+   {"n": "Trendtrack", "d": "Boutiques, produits et pubs des concurrents", "info": "−20 % 3 mois (lien du formateur)", "u": "https://go.trendtrack.io/yass20"},
+   {"n": "Keyword Planner", "d": "L'outil officiel de Google pour les mots-clés", "info": "Gratuit", "u": "https://business.google.com/fr/ad-tools/keyword-planner/"},
+   {"n": "Ubersuggest", "d": "Alternative moins chère à Semrush", "u": "https://app.neilpatel.com/fr/login"}
+  ]},
+  {"k": "copier", "titre": "Prompt pour explorer une niche", "c": 1, "texte": "Je cherche une niche à vendre sur Google Shopping en France.\nNiche : [ta niche]\n1. Donne 10 sous-niches ou collections possibles.\n2. Pour chacune : 3 mots-clés d'achat que les gens tapent sur Google.\n3. Les produits phares, leur prix de vente habituel, et si on peut les acheter à 40 % maximum de ce prix.\n4. Les barrières à l'entrée (sourcing, technique, saison).\nNe choisis pas à ma place : classe-les et explique pourquoi. Marque ce qui est estimé."},
+  {"k": "mots", "items": [
+   {"m": "Sourcing", "d": "Trouver où acheter tes produits, à quel prix, et en assez de références."},
+   {"m": "Marge", "d": "La part du prix de vente qui reste après le prix d'achat."},
+   {"m": "Coefficient", "d": "Prix de vente ÷ prix d'achat. ×2,5 = 60 % de marge."},
+   {"m": "Barrière à l'entrée", "d": "Ce qui rend un marché difficile à rejoindre pour les nouveaux."}
+  ]},
+  {"k": "lm", "items": [
+   "ORBE à 99 € passe la règle tant que ton coût livré reste sous **39,60 €**.",
+   "COROLLE à 119 € : coût livré maximum **47,60 €**.",
+   "Mets tes vrais chiffres dans le calculateur : ils restent sur ton téléphone."
+  ]},
+  {"k": "quiz", "items": [
+   {"q": "Quelle marge minimum vise la formation ?", "r": "60 %, soit un prix de vente d'environ 2,5 fois le prix d'achat."},
+   {"q": "Un produit coûte 32 € livré. Quel prix de vente minimum ?", "r": "32 × 2,5 = 80 €. À 80 €, la marge est de 60 %."},
+   {"q": "Achat 48 €, vente 119 € : ça passe ?", "r": "Non : (119 − 48) ÷ 119 = 59,7 %. Il faut vendre au moins 120 €."},
+   {"q": "La niche a des recherches et des CPC corrects. Que vérifier ensuite ?", "r": "Le sourcing : prix d'achat, prix du marché, marge, et assez de produits à sourcer."},
+   {"q": "Tu as noté « sourcing difficile ». Tu abandonnes la niche ?", "r": "Pas forcément : c'est peut-être une barrière à l'entrée qui éloigne les concurrents."}
+  ]},
+  {"k": "verifier", "items": [
+   "Le calcul du **score de niche** (seuil 150) n'est pas expliqué : regarde l'outil sur la feuille de route.",
+   "La vidéo ne dit pas si la marge se calcule TTC ou hors TVA. Ses exemples collent avec le prix affiché (TTC).",
+   "Des passages montrés à l'écran manquent dans la transcription (02:53–03:09, 04:27–04:50, 06:18–06:24)."
+  ]}
+ ]
+}

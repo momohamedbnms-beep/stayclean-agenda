@@ -1,0 +1,288 @@
+{
+ "id": "M03-L05",
+ "titre": "Micro-niche classique ou mono : les règles",
+ "video": "La Recherche de Niche Durability - Théorie",
+ "duree": "20 min",
+ "date": "2026-12-18",
+ "idee": "Vise une micro-niche où le clic coûte peu et la marge est forte, puis mets **beaucoup de produits** : Google Shopping trouve lui-même les gagnants.",
+ "bref": [
+  [
+   "🎯",
+   "Deux types : **classique** (plusieurs produits) ou **mono** (un produit, plein de variantes)."
+  ],
+  [
+   "🔎",
+   "Tu ne choisis pas le type au départ : **les chiffres** de ta recherche décident."
+  ],
+  [
+   "💸",
+   "Clic pas cher + marge **×2,5 minimum** = rentable plus vite."
+  ],
+  [
+   "📊",
+   "Objectif n°1 : **récolter des données** au moindre coût pour que Google trouve tes clients."
+  ],
+  [
+   "⏳",
+   "Pas de rentabilité en 48 h : compte **plusieurs semaines** de données."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "tableau",
+   "titre": "Classique ou mono ?",
+   "cols": [
+    "",
+    "Classique",
+    "Mono"
+   ],
+   "rows": [
+    [
+     "Recherches par collection",
+     "≥ 5 000 / mois",
+     "≥ 1 000 / mois"
+    ],
+    [
+     "Collections",
+     "5 à 10",
+     "5 à 15"
+    ],
+    [
+     "Produits au lancement",
+     "20 à 100",
+     "40 à 250"
+    ],
+    [
+     "Clic (CPC) visé",
+     "< 0,40 €",
+     "< 0,35 €"
+    ],
+    [
+     "Fournisseurs",
+     "Plusieurs",
+     "Un seul"
+    ],
+    [
+     "Tests",
+     "Plus rapides",
+     "Plus longs"
+    ],
+    [
+     "Croissance",
+     "Sans limite",
+     "Plus limitée"
+    ],
+    [
+     "Référencement (SEO)",
+     "Plus dur",
+     "Plus facile"
+    ],
+    [
+     "Service client",
+     "Plus lourd",
+     "Plus simple"
+    ]
+   ]
+  },
+  {
+   "k": "pluscons",
+   "titre": "Avantages et inconvénients",
+   "plus": [
+    "Une vraie marque, sur le long terme.",
+    "Des ventes toute l'année, presque en automatique une fois lancée.",
+    "Plusieurs produits testés à la fois : plus de chances d'avoir plusieurs gagnants.",
+    "Des ventes gratuites grâce au référencement (SEO)."
+   ],
+   "moins": [
+    "Une gestion complexe au début.",
+    "Pas rentable en 48 h : plusieurs semaines pour récolter assez de données.",
+    "Il faut investir du temps et de l'argent avant de repérer les produits gagnants."
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "20 000+",
+     "l": "recherches par mois pour la niche",
+     "n": "Classique : 5 collections × 5 000 = 20 à 25 000."
+    },
+    {
+     "v": "0,20–0,30 €",
+     "l": "le clic de ses meilleures niches",
+     "n": "Lancer à 0,40 € reste possible : il baisse avec les données."
+    },
+    {
+     "v": "×2,5 → ×3",
+     "l": "marge minimum, puis à viser",
+     "n": "×5, ×6, ×7 : pas de limite. Jamais ×2."
+    },
+    {
+     "v": "3–10 k€",
+     "l": "de bénéfice par mois en mono",
+     "n": "L'ordre de grandeur donné par le formateur."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Trouve des idées de niches",
+     "d": "ChatGPT (ou Claude) pour les idées ; Semrush pour ce qui se vend sur Amazon et Cdiscount."
+    },
+    {
+     "t": "Creuse une micro-niche dedans",
+     "d": "Exemples : vélo → sac pour vélo ; musculation → CrossFit."
+    },
+    {
+     "t": "Vérifie la demande de chaque collection",
+     "d": "Dans Semrush : 5 000 (classique) ou 1 000 (mono) recherches par mois."
+    },
+    {
+     "t": "Vérifie le clic ET les concurrents",
+     "d": "CPC sous 0,40 €, puis qui est déjà sur Google Shopping."
+    },
+    {
+     "t": "Vérifie la marge et la qualité",
+     "d": "Sourcing AliExpress : ×2,5 minimum, avec des produits de qualité."
+    },
+    {
+     "t": "Repère les produits gagnants",
+     "d": "Dans la bibliothèque d'annonces Google : ce qui marche chez les concurrents."
+    },
+    {
+     "t": "Pense déjà à faire revenir tes clients",
+     "d": "Produits de qualité, emailing et retargeting : la boutique doit durer des années."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Juger une niche sur le CPC seul",
+     "d": "Le CPC affiché est une moyenne : au début, tu paieras plus cher."
+    },
+    {
+     "t": "Arriver après 3 boutiques installées",
+     "d": "Elles ont 6 mois de données d'avance : possible, mais très cher."
+    },
+    {
+     "t": "Viser une marge ×2",
+     "d": "Trop juste pour payer la pub. Minimum ×2,5."
+    },
+    {
+     "t": "Attaquer des géants",
+     "d": "Gaming, écouteurs Bluetooth : grosses marques et peu de qualité sur AliExpress."
+    },
+    {
+     "t": "Foncer sur une niche très concurrentielle",
+     "d": "Exemple du formateur : 6 mois et 15 000 € avant d'être rentable."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "ChatGPT ou Claude",
+     "d": "Idées de niches et de micro-niches",
+     "info": "GPT du formateur",
+     "u": "https://chatgpt.com/g/g-67b84198010c81918b95ecd39cc9c305-yass-fox-selection-de-niche"
+    },
+    {
+     "n": "Semrush",
+     "d": "Ce qui se vend sur Amazon et Cdiscount, et l'analyse des collections",
+     "info": "Déjà relié à ton Claude"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Les produits qui marchent chez un concurrent",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    },
+    {
+     "n": "Recherche Google",
+     "d": "Les sites des grosses niches donnent des idées de collections"
+    },
+    {
+     "n": "Fichier « recherche de produit »",
+     "d": "Drive du formateur : Fichier → Créer une copie",
+     "u": "https://bit.ly/rechercheproduitdurability"
+    }
+   ]
+  },
+  {
+   "k": "copier",
+   "titre": "Fiche d'une niche à remplir",
+   "c": 1,
+   "texte": "Niche : \nType : classique / mono\nCollections (recherches par mois) :\n- \n- \n- \n- \n- \nProduits prévus : \nCPC moyen : \nMarge : ×\nConcurrents sur Google Shopping : \nVerdict : "
+  },
+  {
+   "k": "mots",
+   "items": [
+    {
+     "m": "Micro-niche",
+     "d": "Une petite partie d'une grande niche : « sac pour vélo » dans « vélo »."
+    },
+    {
+     "m": "Collection",
+     "d": "Un groupe de produits pour une recherche précise : « canapé d'angle », « bureau assis-debout ».",
+     "c": 1
+    },
+    {
+     "m": "Recherche transactionnelle",
+     "d": "La recherche de quelqu'un qui veut acheter."
+    },
+    {
+     "m": "CPC",
+     "d": "Coût par clic : ce que Google te fait payer pour chaque clic."
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Lampe et Maison est une micro-niche **classique** : appliques et lampes sans fil.",
+    "La méthode demande **20 à 100 produits** au lancement ; ta boutique en a **5** en ligne.",
+    "Volumes de ton audit du 25 nov. : « lampe champignon » 14 800 et « lampe sans fil » 8 100 passent les 5 000.",
+    "« applique murale design » (3 600) est sous 5 000 : vérifie d'autres mots-clés d'appliques dans Semrush."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Combien de recherches par collection, en classique et en mono ?",
+     "r": "5 000 par mois en classique, 1 000 en mono."
+    },
+    {
+     "q": "Combien de produits au lancement ?",
+     "r": "20 à 100 en classique (5 à 10 par collection). 40 à 250 en mono, pour offrir du choix."
+    },
+    {
+     "q": "Le CPC moyen affiché est bas. La voie est libre ?",
+     "r": "Pas forcément : c'est une moyenne du marché, tu paieras plus au début. Regarde aussi les concurrents présents."
+    },
+    {
+     "q": "Portefeuille vendu 350 €, acheté 50 € : un clic à 0,60 € est-il trop cher ?",
+     "r": "Non : avec cette marge, même 0,60 € ou 1 € le clic reste rentable. La règle du CPC dépend de la marge."
+    },
+    {
+     "q": "Quel est l'objectif n°1 de la stratégie ?",
+     "r": "Récolter un maximum de données au moindre coût, pour que Google trouve tes clients et baisse ton coût par achat."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "« 4 à 5 produits rentables à 50 € par jour… 3 000 à 4 000 € par mois » : 50 € par jour font 1 500 € par mois. Le chiffre exact n'est pas clair.",
+    "« Google Transparente » = sûrement le **Centre de transparence des annonces Google** (lien dans Outils et liens).",
+    "Le passage 08:56–09:12 manque dans la transcription.",
+    "Les diapos montrées à l'écran ne sont pas dans la transcription."
+   ]
+  }
+ ]
+}
