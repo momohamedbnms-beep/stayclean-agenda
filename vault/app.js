@@ -1044,7 +1044,7 @@
     L.innerHTML = `<div class="sheet__scrim" data-act="${sheetLocked ? '' : 'close'}"></div><div class="sheet${o && o.wide ? ' sheet--wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
     L.hidden = false; requestAnimationFrame(() => L.classList.add('is-on'));
     paint(L);
-    const f = $('input:not([type=hidden]):not([type=checkbox]),select,textarea,button.btn--primary', L); if (f && !isMobile()) setTimeout(() => f.focus(), 40);
+    const f = $('input:not([type=hidden]):not([type=checkbox]),select,textarea,button.btn--primary', L); if (f && !isMobile()) f.focus({ preventScroll: true });
   }
   function closeSheet() {
     const L = $('#sheet'); if (!L || L.hidden) return; L.classList.remove('is-on');
