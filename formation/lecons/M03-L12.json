@@ -1,0 +1,750 @@
+{
+ "id": "M03-L12",
+ "titre": "Analyser les concurrents : qui compte vraiment ?",
+ "video": "Comment Analyser les Concurrents? (En Live)",
+ "duree": "1 h 04",
+ "date": "2026-12-18",
+ "idee": "Un concurrent, c'est une boutique **spécialisée dans ta niche**, qui vend les mêmes produits AliExpress et vit de Google. Les grandes enseignes ne comptent pas.",
+ "bref": [
+  [
+   "🛒",
+   "Cherche dans l'onglet **Shopping** d'abord, puis dans les résultats naturels."
+  ],
+  [
+   "🔍",
+   "3 réflexes : Trendtrack, recherche par image sur AliExpress, annonces Google."
+  ],
+  [
+   "🏆",
+   "Ses 10 à 15 **best-sellers** : aucun de tes produits ? Pas un concurrent direct."
+  ],
+  [
+   "📅",
+   "Moins de 4 mois et moins de 5 000 visites : pas encore un concurrent validé."
+  ],
+  [
+   "⚖️",
+   "**1 à 4** concurrents en dropshipping : bon signe. Zéro, ou 8 et plus : méfiance."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "Passer un concurrent au crible",
+   "items": [
+    {
+     "t": "Taper le mot-clé, ouvrir l'onglet Shopping",
+     "d": "Ouvrir tous les sites qui vendent le produit. Puis ceux des résultats naturels."
+    },
+    {
+     "t": "Écarter les généralistes",
+     "d": "Grandes enseignes et places de marché : ce ne sont pas tes concurrents."
+    },
+    {
+     "t": "Lancer l'extension Trendtrack sur le site",
+     "d": "Trafic, Shopify ou non, annonces Meta actives, date de création."
+    },
+    {
+     "t": "Recherche par image sur AliExpress",
+     "d": "Retrouves-tu ses produits, et à quel prix ? Regarde aussi l'écart avec son prix de vente."
+    },
+    {
+     "t": "Regarder ses 10 à 15 best-sellers",
+     "d": "Les produits que tu vises y sont ? C'est un concurrent direct. Sinon, non."
+    },
+    {
+     "t": "Vérifier ses annonces Google",
+     "d": "Le Centre de transparence des annonces montre s'il fait du Shopping ou du Search."
+    },
+    {
+     "t": "Noter 2 ou 3 vrais concurrents dans le tableau",
+     "d": "Pas tout ce que tu as vu : seulement ceux qui passent ces contrôles."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "1 à 4",
+     "l": "concurrents en dropshipping",
+     "n": "Il en faut au moins 1 ou 2 ; à 8 ou 10, ça commence à faire trop."
+    },
+    {
+     "v": "4 mois",
+     "l": "d'ancienneté au minimum",
+     "n": "La vidéo dit aussi 3 à 6 mois. En dessous : on le suit, sans le valider."
+    },
+    {
+     "v": "5 000",
+     "l": "visites par mois au minimum",
+     "n": "Chiffre affiché par Trendtrack."
+    },
+    {
+     "v": "×3 à ×5",
+     "l": "trafic réel face à Trendtrack",
+     "n": "Constat des coachs sur leurs boutiques ; la leçon 9 dit ×1,5 à 2."
+    },
+    {
+     "v": "≈ 1 %",
+     "l": "taux de conversion pour estimer",
+     "n": "Entre 0,8 et 1,2 %. Ventes ≈ trafic réel × 1 % × panier moyen."
+    },
+    {
+     "v": "×3",
+     "l": "marge à garder",
+     "n": "Même pour s'aligner sur un concurrent : un gagnant à ×2 n'en est pas un."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "Concurrent ou pas ?",
+   "cols": [
+    "Ce que tu vois",
+    "Verdict"
+   ],
+   "rows": [
+    [
+     "Grande enseigne généraliste",
+     "Non"
+    ],
+    [
+     "Spécialisé, produits AliExpress",
+     "Oui"
+    ],
+    [
+     "Best-sellers hors de ta niche",
+     "Pas direct"
+    ],
+    [
+     "Moins de 4 mois, peu de trafic",
+     "À suivre"
+    ],
+    [
+     "Trafic surtout d'un autre pays",
+     "Inspiration seulement"
+    ],
+    [
+     "SEO seul, aucune annonce",
+     "Intéressant"
+    ],
+    [
+     "Produits AliExpress, rien sur Trendtrack",
+     "Oui, si 2 ou 3 autres validés"
+    ]
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Compter les grandes enseignes comme concurrents",
+     "d": "Elles vendent de tout : ce n'est pas la même activité que la tienne."
+    },
+    {
+     "t": "Lancer une niche sans aucun dropshipper",
+     "d": "22 000 recherches et personne dessus : les coachs trouvent ça suspect et ne le conseillent pas."
+    },
+    {
+     "t": "Baisser sa marge à ×2 pour s'aligner",
+     "d": "Chercher plutôt un fournisseur moins cher et garder ×3."
+    },
+    {
+     "t": "Copier tous les best-sellers d'un concurrent",
+     "d": "Ce qui marche chez lui ne marchera pas forcément chez toi : s'en inspirer, sans refaire tout le site."
+    },
+    {
+     "t": "Vendre du « luxe » médiocre en gros volume",
+     "d": "Beaucoup de ventes, beaucoup de plaintes : rien de solide. Les coachs le déconseillent."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Trendtrack (extension)",
+     "d": "Trafic, ancienneté, Shopify, annonces Meta d'une boutique",
+     "info": "−20 % les 3 premiers mois",
+     "u": "https://go.trendtrack.io/yass20"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Les annonces Shopping et Search d'un concurrent",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    },
+    {
+     "n": "AliExpress",
+     "d": "Recherche par image : le produit du concurrent et son prix d'achat",
+     "u": "https://fr.aliexpress.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Un élève cite ta niche en direct : appliques murales et lampadaires. Avis des coachs : **très bonne niche**, beaucoup de recherches, mais beaucoup de dropshippers en France.",
+    "Leur piste : regarder le même mot-clé à l'étranger (Danemark, Suisse, Royaume-Uni) et se démarquer par la **qualité**, là où les concurrents reçoivent de mauvais avis.",
+    "Fais le test des best-sellers sur tes concurrents. Demande à Claude, connecté à Trendtrack : le trafic, l'ancienneté et les produits phares de chacun.",
+    "Avis clients : ta règle reste « aucun faux avis ». Ne reprends pas d'avis d'une autre plateforme sans le dire clairement."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Une grande enseigne d'ameublement apparaît dans Shopping sur ton mot-clé. Concurrent ?",
+     "r": "Non. C'est un généraliste. Un concurrent est une boutique spécialisée dans ta niche, qui vend des produits trouvables sur AliExpress."
+    },
+    {
+     "q": "À quoi sert le test des best-sellers ?",
+     "r": "À voir sur quoi la boutique fait vraiment son chiffre. Si aucun de tes produits n'est dans ses 10 à 15 best-sellers, ce n'est pas un concurrent direct."
+    },
+    {
+     "q": "Trendtrack affiche 3 000 visites par mois, panier moyen 200 €. Combien vend-il à peu près ?",
+     "r": "3 000 × 5 = 15 000 visites réelles au plus ; × 1 % = 150 commandes ; × 200 € = environ 30 000 € par mois. Une estimation, pas un chiffre sûr."
+    },
+    {
+     "q": "Combien de concurrents en dropshipping pour une niche saine ?",
+     "r": "Entre 1 et 4, jusqu'à 5 ou 6. Zéro : les coachs ne conseillent pas. 8 à 10 : ça commence à faire trop."
+    },
+    {
+     "q": "Un site très bien placé en référencement naturel ne fait aucune annonce. Bonne ou mauvaise nouvelle ?",
+     "r": "Bonne : il ne prend pas le trafic des annonces. Tu peux le prendre, et t'inspirer de ce qu'il fait bien."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Trafic Trendtrack : ×3 à ×5 selon les coachs, ×1,5 à 2 selon la leçon 9. Deux estimations différentes.",
+    "Ancienneté minimale d'un concurrent : la vidéo dit « moins de 4 mois », puis « 3 à 6 mois ».",
+    "Avis repris d'autres sites : en Europe, il faut indiquer si et comment les avis sont vérifiés. À vérifier avant toute reprise.",
+    "Astuce citée et non reprise ici : recréer une adresse e-mail pour relancer l'essai gratuit de Semrush. C'est contraire aux conditions de l'outil.",
+    "Astuce citée et non reprise : rendre le numéro de suivi non cliquable dans l'e-mail d'expédition, pour ne pas montrer l'origine du colis. À toi de décider.",
+    "Séance en direct avec deux coachs, transcription approximative : plusieurs chiffres sont peu audibles, 26 passages sans paroles."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L12-R01",
+   "t": "Un vrai concurrent fait la même chose que toi",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Les généralistes (grandes enseignes d'ameublement ou de bricolage, places de marché) ne sont pas des concurrents. Un concurrent est une boutique en ligne spécialisée dans la niche, qui revend des produits trouvables sur AliExpress.",
+   "ts": "00:00 · 02:33"
+  },
+  {
+   "id": "M03-L12-R02",
+   "t": "Chercher les concurrents dans Shopping d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Taper le mot-clé et ouvrir tous les sites de l'onglet Shopping, puis ceux des résultats naturels. Shopping passe en premier, puisque c'est là que la boutique va se placer ; Meta et les réseaux sociaux viennent après.",
+   "ts": "00:31 · 09:43"
+  },
+  {
+   "id": "M03-L12-R03",
+   "t": "Un site qui ne fait que du SEO est une bonne nouvelle",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "seo"
+   ],
+   "r": "Un site bien placé en référencement naturel mais sans annonces reste un concurrent à étudier : il ne prend pas le trafic des annonces, que l'on peut donc prendre. S'en inspirer.",
+   "ts": "01:01 · 10:13"
+  },
+  {
+   "id": "M03-L12-R04",
+   "t": "Trois contrôles sur le site d'un concurrent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "1. Extension Trendtrack : trafic, Shopify ou non, annonces Meta actives. 2. Recherche par image sur AliExpress : ses produits s'y trouvent-ils, et à quel prix ? 3. Centre de transparence des annonces Google : fait-il de la publicité Shopping ou Search ?",
+   "ts": "01:31 · 03:33"
+  },
+  {
+   "id": "M03-L12-R05",
+   "t": "Les signes d'un concurrent direct",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Concurrent direct : des données de trafic sur Trendtrack, des produits AliExpress, une boutique spécialisée, peu ou pas d'annonces Meta (il vit de Google). Beaucoup d'annonces Meta actives : il ne joue peut-être pas sur le même terrain.",
+   "flou": "19 annonces Meta actives sont jugées « pas énorme » : aucun seuil précis n'est donné.",
+   "ts": "02:33 · 04:33 · 09:43"
+  },
+  {
+   "id": "M03-L12-R06",
+   "t": "Le test des best-sellers",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Regarder les 10 à 15 premiers best-sellers de la boutique. Si aucun des produits que l'on vise n'y figure, elle fait son chiffre sur autre chose : ce n'est pas un concurrent direct. S'ils y sont, c'en est un, même si la boutique est généraliste.",
+   "ts": "04:33 · 11:16"
+  },
+  {
+   "id": "M03-L12-R07",
+   "t": "Concurrent récent et peu visité : ne pas le valider",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une boutique qui tourne depuis moins de 4 mois, sous 5 000 visites par mois, n'est pas validée comme concurrent : la garder dans la liste et suivre son évolution. Les bons cas : plusieurs mois d'activité et plus de 5 000 visites.",
+   "seuil": {
+    "op": ">=",
+    "v": 4,
+    "u": "mois",
+    "sur": "ancienneté de la boutique concurrente",
+    "ctx": "avec au moins 5 000 visites par mois",
+    "outil": "Trendtrack"
+   },
+   "flou": "La vidéo dit « moins de 4 mois », puis « au moins 3 mois, 3 à 6 mois », et cite 6 mois comme bon cas.",
+   "ts": "06:38 · 08:41 · 12:17"
+  },
+  {
+   "id": "M03-L12-R08",
+   "t": "Produits AliExpress mais rien sur Trendtrack",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si 2 ou 3 concurrents sont déjà validés et qu'une autre boutique vend les mêmes produits AliExpress sans apparaître sur Trendtrack, la compter aussi : elle utilise sans doute un autre outil de création de site. Trendtrack repère mal les boutiques WordPress.",
+   "ts": "07:08 · 58:59"
+  },
+  {
+   "id": "M03-L12-R09",
+   "t": "Trafic Trendtrack : multiplier par 3 à 5",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "D'après ce que les coachs constatent sur leurs propres boutiques, le trafic réel vaut 3 à 5 fois le trafic affiché par Trendtrack. Ils prennent ×4 pour estimer.",
+   "ts": "03:03 · 18:14"
+  },
+  {
+   "id": "M03-L12-R10",
+   "t": "Estimer les ventes d'un concurrent",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Trafic affiché × 3 à 5 = trafic réel ; × taux de conversion d'environ 1 % (0,8 à 1,2 %) = commandes ; × panier moyen = ventes du mois. Exemple : 3 000 visites affichées, panier de 200 € : environ 30 000 € par mois. Un panier de 20 € rend la niche bien moins intéressante.",
+   "flou": "Repère cité : une boutique qui fait « 5 à 6 K » par mois depuis un an compte ; « 1 K » depuis 2 mois, non. L'unité n'est pas claire.",
+   "ts": "13:18 · 18:45"
+  },
+  {
+   "id": "M03-L12-R11",
+   "t": "Trafic surtout étranger : pas un concurrent sur ton marché",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une boutique dont l'essentiel du trafic vient d'un autre pays que celui visé n'est pas un vrai concurrent sur ce marché. On peut s'en inspirer : produits, site, offres.",
+   "ts": "14:19"
+  },
+  {
+   "id": "M03-L12-R12",
+   "t": "Trafic à zéro : à prendre avec des pincettes",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un trafic tombé à zéro sur Trendtrack ne prouve pas que la boutique est fermée : l'outil n'a pas toutes les données, ou la publicité est coupée. Vérifier ses réseaux sociaux. Récente et sous 5 000 visites : ne pas s'en inspirer en priorité.",
+   "ts": "11:47 · 12:17"
+  },
+  {
+   "id": "M03-L12-R13",
+   "t": "Trafic en dents de scie : la saison, pas un déclin",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une boutique ouverte depuis longtemps, avec des pics puis une baisse sur quelques mois, reste un concurrent intéressant : ses pics montrent la saison. Lancer sa boutique 1 à 2 mois avant le pic pour récolter des données à temps.",
+   "ts": "14:50"
+  },
+  {
+   "id": "M03-L12-R14",
+   "t": "Concurrents en dropshipping : entre 1 et 5",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "niche"
+   ],
+   "valide": "niche",
+   "r": "Condition des coachs : au moins 1 ou 2 concurrents en dropshipping sur la niche. De 1 à 4 ou 5, c'est viable ; 5 ou 6 peut encore marcher ; à 8 ou 10, cela commence à faire trop. Aucun dropshipper, même avec 22 000 recherches : ils ne conseillent pas.",
+   "p": "Une niche très recherchée que personne n'a lancée, c'est suspect ; trop de concurrents, la place est chère.",
+   "seuil": {
+    "mes": "concurrents",
+    "op": "entre",
+    "v": 1,
+    "v2": 5,
+    "u": "concurrents",
+    "ctx": "boutiques en dropshipping spécialisées sur la niche"
+   },
+   "flou": "Bornes hautes citées : « jusqu'à 4 ou 5 », « 5 ou 6 peut marcher », « 8, ça commence à faire beaucoup ».",
+   "ts": "15:21 · 16:40"
+  },
+  {
+   "id": "M03-L12-R15",
+   "t": "Concurrent moins cher : le prix reste l'avantage le plus fort",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "offre"
+   ],
+   "r": "Face à un concurrent moins cher, un plus beau site ne suffit pas toujours. On peut se faire une place en apportant plus de valeur perçue et de confiance : certains clients paieront plus. Mais c'est un risque.",
+   "ts": "10:46"
+  },
+  {
+   "id": "M03-L12-R16",
+   "t": "Garder la marge ×3, même face aux concurrents",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Ne pas descendre à ×2 pour s'aligner sur les prix des concurrents : chercher plutôt le produit moins cher chez d'autres fournisseurs. Un produit qui devient gagnant avec une marge ×2 n'est pas vraiment gagnant.",
+   "ts": "16:22 · 16:40"
+  },
+  {
+   "id": "M03-L12-R17",
+   "t": "Prix élevés : ×2 peut passer si le CPC est bas",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "finance"
+   ],
+   "r": "Sur des produits chers, une marge ×2 dépend du CPC : à 300 € le produit, un CPC de 0,70 € ne laisse pas assez ; un CPC de 0,20 € avec ×2,3 ou ×2,4 peut passer. Regarder aussi la marge en euros, et proposer le paiement en plusieurs fois.",
+   "flou": "Chiffres donnés à l'oral, peu audibles : des ordres de grandeur.",
+   "ts": "17:12 · 17:43"
+  },
+  {
+   "id": "M03-L12-R18",
+   "t": "Casser les prix : oui, si la marge ×3 tient",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "offre"
+   ],
+   "r": "Se placer moins cher que les concurrents est un vrai avantage quand les clients jugent l'offre du marché trop chère, à condition de garder ×3. Sur une fiche produit, on regarde d'abord l'image, le prix et la preuve sociale.",
+   "ts": "26:59 · 27:59"
+  },
+  {
+   "id": "M03-L12-R19",
+   "t": "Niche à 10 000 ou à 50 000 recherches",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "À 50 000 recherches : plus de clients, des données plus vite, un effet boule de neige plus fort, mais plus de concurrents et plus de dépenses pour émerger. À 10 000 : moins de concurrents, mais plus lent et plus dur à faire grossir. Les deux choix se valent ; les coachs regardent de près la taille du marché.",
+   "ts": "20:49 · 21:50"
+  },
+  {
+   "id": "M03-L12-R20",
+   "t": "Sans barrière à l'entrée, la concurrence viendra",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Avec des produits AliExpress, n'importe quel concurrent peut arriver sur la niche. Pour se protéger : personnaliser les produits qui marchent et construire sa propre marque.",
+   "ts": "20:19"
+  },
+  {
+   "id": "M03-L12-R21",
+   "t": "Plusieurs niches validées : la saison décide de l'ordre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Les coachs ne tranchent pas entre leurs niches validées : ils les placent dans un calendrier. Passe en premier celle dont le pic approche (pic en décembre : s'y mettre dès septembre), en tenant compte du travail à fournir.",
+   "ts": "29:30 · 30:31"
+  },
+  {
+   "id": "M03-L12-R22",
+   "t": "Exemple : appliques murales et lampadaires",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Un élève compte environ 8 dropshippers en France sur cette micro-niche, avec beaucoup d'avis négatifs sur la qualité. Avis des coachs : très bonne niche, très recherchée ; peut-être trop de concurrents en France, donc regarder le même mot-clé au Danemark, en Suisse ou au Royaume-Uni. Niche à ne pas jeter.",
+   "flou": "Constat d'un élève en direct, non vérifié.",
+   "ts": "32:43 · 34:22"
+  },
+  {
+   "id": "M03-L12-R23",
+   "t": "Qualité : valider le produit, puis l'améliorer avec un agent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "sav"
+   ],
+   "r": "Au début, avec des fournisseurs AliExpress, des retours négatifs peuvent arriver. Dès qu'un produit est validé, passer par un agent : demander la meilleure qualité possible, corriger ce que signalent les clients (une pièce plus solide), chiffrer le surcoût, prendre un petit stock si besoin.",
+   "ts": "34:53 · 35:54"
+  },
+  {
+   "id": "M03-L12-R24",
+   "t": "Gros volume et produits médiocres : déconseillé",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "sav",
+    "socle"
+   ],
+   "r": "Prendre tout un catalogue AliExpress, le vendre comme du haut de gamme et pousser un gros budget fait du chiffre, mais avec une majorité de plaintes : rien de solide. Les coachs le déconseillent ; de beaux sites avec de bons produits et peu de mauvais avis existent, cela demande plus de travail.",
+   "ts": "36:55 · 37:56"
+  },
+  {
+   "id": "M03-L12-R25",
+   "t": "Avis clients : jamais de faux avis automatiques",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Selon les coachs, on peut reprendre des avis du même produit publiés sur d'autres sites, avec une mention indiquant qu'ils viennent d'autres plateformes. Jamais d'avis générés par des robots : Google peut sanctionner.",
+   "flou": "Point juridique non traité dans la vidéo : en Europe, il faut dire si et comment les avis sont vérifiés. À vérifier avant de s'en servir.",
+   "ts": "19:47"
+  },
+  {
+   "id": "M03-L12-R26",
+   "t": "Bandeau cookies : mettre en place le Consent Mode v2",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "miseenplace"
+   ],
+   "r": "Le mode de consentement v2 de Google est à mettre en place avec le bandeau de cookies, sinon la perte de suivi des conversions est trop importante. Un module de la formation doit y être consacré.",
+   "ts": "38:27"
+  },
+  {
+   "id": "M03-L12-R27",
+   "t": "Budget de test selon le nombre de produits",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Repères des coachs : 30 à 35 produits avec 30 € par jour, c'est très bien, jusqu'à 50 € par jour en test. 150 produits : 50 € par jour. 300 produits : au moins 100 € par jour. Ajouter 10 à 20 produits à la fois. Un petit budget teste simplement plus lentement.",
+   "flou": "Rythme d'ajout : « par semaine », puis « toutes les 2 semaines » ; la vidéo dit les deux.",
+   "ts": "40:02 · 40:38 · 55:26"
+  },
+  {
+   "id": "M03-L12-R28",
+   "t": "Un produit est testé après 150 à 200 clics",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Les coachs considèrent un produit comme testé quand il a reçu 150 à 200 clics. Selon la période et le nombre de produits, cela va très vite ou très lentement.",
+   "seuil": {
+    "op": "entre",
+    "v": 150,
+    "v2": 200,
+    "u": "clics",
+    "sur": "clics reçus par un produit en test"
+   },
+   "ts": "44:19"
+  },
+  {
+   "id": "M03-L12-R29",
+   "t": "En test, les ventes ne sont pas régulières",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "En phase de test, 3 à 5 ventes d'affilée puis rien pendant une semaine, c'est normal. La régularité vient quand on sort les produits gagnants, qu'on baisse le budget du test et qu'on passe les gagnants en stratégie d'enchères intelligente ou en Performance Max.",
+   "ts": "38:57 · 39:29"
+  },
+  {
+   "id": "M03-L12-R30",
+   "t": "Commencer en CPC manuel plutôt qu'en Performance Max",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Pour les coachs, Performance Max n'est pas le meilleur choix au lancement : elle demande plus de budget. Le CPC manuel est très bien pour commencer. Selon la boutique, le nombre de produits et la période, certains élèves démarrent quand même en Performance Max.",
+   "ts": "44:51 · 50:47"
+  },
+  {
+   "id": "M03-L12-R31",
+   "t": "Monter le budget par paliers de 20 %",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Cas d'un seul produit en Performance Max : démarrer à 20 ou 30 € par jour. Après 2 ou 3 jours rentables, augmenter le budget de 20 %, et recommencer. Jours non rentables, ou marge qui s'écroule : stabiliser et ne toucher à rien.",
+   "ts": "45:22"
+  },
+  {
+   "id": "M03-L12-R32",
+   "t": "Campagne des « perdants » : ROAS cible d'au moins 400 %",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Pour une campagne Performance Max regroupant les produits qui dépensaient trop sans être rentables, les coachs mettraient un ROAS cible d'au moins 400 % ; 250 %, c'est trop bas. Tout le monde ne fait pas ce type de campagne.",
+   "seuil": {
+    "op": ">=",
+    "v": 400,
+    "u": "%",
+    "sur": "ROAS cible",
+    "ctx": "campagne Performance Max des produits « perdants »",
+    "outil": "Google Ads"
+   },
+   "ts": "51:47 · 52:17"
+  },
+  {
+   "id": "M03-L12-R33",
+   "t": "Nouvelle campagne : Google peut attendre 5 à 6 jours",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Une campagne qui ne dépense pas au début, c'est normal : Google peut mettre 5 à 6 jours à démarrer. Ne rien toucher et attendre une semaine.",
+   "ts": "55:57 · 56:29"
+  },
+  {
+   "id": "M03-L12-R34",
+   "t": "Structure habituelle : une campagne de test, une de gagnants",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Les coachs gardent en général une campagne de test et une campagne de gagnants, puis segmentent selon ce que demande la niche. La troisième campagne de la structure d'origine n'est pas systématique.",
+   "flou": "Le nom de la troisième campagne est mal transcrit (« draineur »).",
+   "ts": "60:39"
+  },
+  {
+   "id": "M03-L12-R35",
+   "t": "Grossir : autres marchés, autres canaux",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Pour passer de quelques centaines de milliers d'euros par an à un million, les coachs citent : les marchés étrangers, Meta, l'e-mailing et davantage de produits gagnants. Pinterest reste un complément, environ 6 mois par an.",
+   "flou": "Montants peu audibles dans la vidéo.",
+   "ts": "43:16 · 47:55"
+  },
+  {
+   "id": "M03-L12-R36",
+   "t": "Dropshipping avec agent, puis marque : pas une obligation",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "socle"
+   ],
+   "r": "Rester en dropshipping avec un agent convient très bien un temps, et certains gros e-commerçants n'ont jamais créé de marque. Passer en marque est un autre métier, où certains ont perdu de l'argent. Pour durer : se professionnaliser, déléguer, créer des barrières à l'entrée et une vraie identité.",
+   "ts": "49:10 · 50:47"
+  },
+  {
+   "id": "M03-L12-R37",
+   "t": "Le SEO garde sa valeur, y compris pour les IA",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "r": "Pour les coachs, le référencement naturel reste important : les assistants IA s'appuient beaucoup sur lui pour faire leurs suggestions.",
+   "ts": "26:59"
+  },
+  {
+   "id": "M03-L12-R38",
+   "t": "Score de niche sous 150 : CPC trop élevé pour le prix",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Le score du tableau relie le CPC au prix de vente : sous 150, le CPC est trop élevé pour le prix des produits. Un CPC de 0,50 € avec des produits à 100 € passe ; 0,70 € avec des produits à 30 € ne passe pas.",
+   "ts": "63:13 · 63:43"
+  },
+  {
+   "id": "M03-L12-R39",
+   "t": "Merchant Center suspendu : changer de domaine ne règle rien",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Après des demandes d'examen refusées, changer de nom de domaine peut être vu comme un contournement : traiter le problème de fond. Les services tiers qui promettent de lever une suspension ne sont pas conseillés : on ne sait pas pourquoi on a été suspendu, et cela peut recommencer.",
+   "ts": "27:59 · 46:55"
+  },
+  {
+   "id": "M03-L12-R40",
+   "t": "Angles et personas : regarder ce que les concurrents ne visent pas",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "offre"
+   ],
+   "r": "Relever les profils de clients et les angles utilisés par les concurrents, puis chercher, avec l'aide de l'IA, des profils encore non visés et les tester (exemple : un produit courant, vendu à un public précis).",
+   "ts": "58:59 · 59:31"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L12-N01",
+   "t": "Trafic Trendtrack : ×1,5 à 2, ou ×3 à 5 ?",
+   "c": 1,
+   "note": "La leçon 9 dit que le trafic affiché est sous-estimé d'un facteur 1,5 à 2 ; ici, les coachs constatent ×3 à ×5 sur leurs boutiques. Dans les deux cas : le chiffre affiché est un minimum, à prendre comme un ordre de grandeur.",
+   "ids": [
+    "M03-L09-R09",
+    "M03-L12-R09"
+   ]
+  },
+  {
+   "id": "M03-L12-N02",
+   "t": "Aucun dropshipper : risqué, ou à éviter ?",
+   "c": 1,
+   "note": "Le formateur dit qu'une niche sans dropshipper n'est « pas impossible, mais risquée pour un débutant » ; les coachs en font une condition : au moins 1 ou 2 concurrents en dropshipping. « Vérifier ma niche » applique la version des coachs.",
+   "ids": [
+    "M03-L08-R08",
+    "M03-L12-R14"
+   ]
+  }
+ ]
+}

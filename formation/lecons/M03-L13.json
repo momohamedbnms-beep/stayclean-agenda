@@ -1,0 +1,504 @@
+{
+ "id": "M03-L13",
+ "titre": "France ou étranger : où lancer sa boutique ?",
+ "video": "Lancer son shop en France ou à l'étranger? - Théorie",
+ "duree": "21 min",
+ "date": "2026-12-18",
+ "idee": "Fais ta recherche de niche **en France**, puis regarde les mêmes niches ailleurs : un pays ne vaut le coup que si Google, les paiements et le CPC suivent.",
+ "bref": [
+  [
+   "🇫🇷",
+   "France : ta langue, des CPC de **0,20 à 0,50 €**, Stripe et PayPal suffisent."
+  ],
+  [
+   "🌍",
+   "Ailleurs : moins de concurrence, mais plus de choses à vérifier."
+  ],
+  [
+   "✅",
+   "3 contrôles : Google n°1 avec Shopping, paiement par carte, CPC cohérent avec le prix."
+  ],
+  [
+   "🔢",
+   "Recherches minimum : **10 000 à 15 000** en France ; ailleurs, à proportion de la population."
+  ],
+  [
+   "🗣️",
+   "Traduis avec les mots que les gens **tapent vraiment**, pas mot à mot."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "pluscons",
+   "titre": "Le marché français",
+   "plus": [
+    "Ta langue : le marketing sonne juste, sans traduction.",
+    "La méthode de la formation y a été testée à 70 ou 80 %.",
+    "Paiements simples : Stripe et PayPal suffisent.",
+    "CPC cohérents : 0,20 à 0,50 € sur la plupart des niches.",
+    "Une boutique française se revend plus facilement."
+   ],
+   "moins": [
+    "Plus de concurrence que dans les pays peu exploités.",
+    "La plupart des niches sont déjà occupées : il faut se différencier."
+   ]
+  },
+  {
+   "k": "etapes",
+   "titre": "Les 3 contrôles avant un autre pays",
+   "items": [
+    {
+     "t": "Google : n°1, avec Shopping",
+     "d": "Google est le premier moteur, Shopping est disponible, et les annonces y tournent depuis longtemps."
+    },
+    {
+     "t": "Paiements : la carte bancaire",
+     "d": "Éviter les pays du paiement à la livraison, ou ceux où tout dépend de PayPal."
+    },
+    {
+     "t": "CPC, pouvoir d'achat, recherches",
+     "d": "CPC cohérent avec le prix de vente, pouvoir d'achat élevé, assez de recherches pour la population."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "Pourquoi un CPC de 1 € ne passe pas",
+   "cols": [
+    "Poste",
+    "Montant"
+   ],
+   "rows": [
+    [
+     "Prix de vente",
+     "100 €"
+    ],
+    [
+     "60 clics à 1 € pour 1 vente",
+     "− 60 €"
+    ],
+    [
+     "Coût du produit",
+     "− 30 €"
+    ],
+    [
+     "Frais et applications",
+     "− 10 €"
+    ],
+    [
+     "Bénéfice",
+     "0 €"
+    ]
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "0,20 à 0,50 €",
+     "l": "CPC habituel en France",
+     "n": "États-Unis : 0,40 à 0,50 € au minimum, parfois 1 €."
+    },
+    {
+     "v": "1 %",
+     "l": "taux de conversion pour estimer",
+     "n": "France et Europe. États-Unis : 1,5 %, parfois 2 %."
+    },
+    {
+     "v": "10 000 à 15 000",
+     "l": "recherches minimum sur la niche",
+     "n": "Pour environ 70 millions d'habitants."
+    },
+    {
+     "v": "0,015 %",
+     "l": "de la population du pays visé",
+     "n": "Même proportion qu'en France : 10 500 recherches pour 70 millions."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "titre": "Configurer pour un autre pays",
+   "items": [
+    {
+     "t": "Shopify",
+     "d": "Devise, paiements locaux, langue du thème, taxes, transporteurs, pages légales du pays, e-mails traduits."
+    },
+    {
+     "t": "Mots-clés du pays",
+     "d": "Titres, descriptions et fiches : reprendre les requêtes vues dans Semrush sur ce pays."
+    },
+    {
+     "t": "Google Ads",
+     "d": "Le compte reste celui de la société. Sous-compte, ciblage « Présence » dans le pays visé."
+    },
+    {
+     "t": "Merchant Center",
+     "d": "Un sous-compte et un flux par pays : langue, prix, devise, livraison et retours locaux."
+    },
+    {
+     "t": "Commande test",
+     "d": "Tester tout le parcours client avant de lancer la publicité."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Traduire mot à mot",
+     "d": "Si les gens ne tapent pas ces mots-là, les fiches et le flux ne répondent à aucune recherche."
+    },
+    {
+     "t": "Arriver avec Stripe sans se renseigner",
+     "d": "Chaque pays a ses prestataires et ses habitudes de paiement : à vérifier avant."
+    },
+    {
+     "t": "Viser un pays où le CPC dépasse ce que le prix supporte",
+     "d": "Faire le calcul : clics nécessaires, coût du produit, frais."
+    },
+    {
+     "t": "Vendre à l'étranger en cachant qui vend",
+     "d": "Société lointaine, aucun contact local : Google s'en méfie."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Checklist « lancer à l'étranger »",
+     "d": "La liste du formateur : Shopify, Google Ads, Merchant Center",
+     "info": "Fichier, puis « Créer une copie »",
+     "u": "https://docs.google.com/document/d/1Bpu_lKmLRxFlY4hKGbbrciofWYXYsZGFivGEbQabMlY/edit?usp=sharing"
+    },
+    {
+     "n": "Semrush",
+     "d": "Changer la base de pays : recherches, CPC, requêtes locales",
+     "u": "https://fr.semrush.com/"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Depuis quand les concurrents du pays font tourner leurs annonces",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Le formateur cite les **luminaires** parmi les niches déjà occupées en France : pour lui, cela n'empêche pas de gagner de l'argent, à condition de se différencier.",
+    "Tu vends déjà en France et en Belgique. Avant un autre pays : refais les 3 contrôles, et regarde « applique murale » dans Semrush sur la base de ce pays.",
+    "Ta règle actuelle : jamais de deuxième compte Google Ads ou Merchant Center. Un autre pays se prépare avec la checklist, et se valide avant de toucher aux comptes."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Par quel marché commencer sa recherche de niche ?",
+     "r": "Par la France. Ensuite, dans un autre onglet du tableau, on regarde les mêmes niches dans d'autres pays, sans tout refaire en profondeur."
+    },
+    {
+     "q": "Quelles sont les 3 conditions côté Google pour viser un pays ?",
+     "r": "Google y est le premier moteur de recherche, Google Shopping y est disponible, et les gens y achètent : les annonces des concurrents tournent depuis longtemps."
+    },
+    {
+     "q": "Produit à 100 €, CPC à 1 €, une vente tous les 60 clics. Que reste-t-il ?",
+     "r": "Rien : 60 € de clics, 30 € de produit, 10 € de frais. Le CPC n'est pas cohérent avec le prix de vente."
+    },
+    {
+     "q": "Comment traduire « canapé en cuir » pour l'Allemagne ?",
+     "r": "Pas mot à mot : on regarde dans Semrush, sur la base allemande, comment les gens formulent vraiment cette recherche, et on reprend ces mots."
+    },
+    {
+     "q": "Une société américaine vend en France. Que demande Google ?",
+     "r": "Une identité claire (société, nom et prénom) et un point de contact en France : téléphone, adresse, e-mail, réponses en français."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "« 0,015 » : le formateur ne donne pas l'unité. En pourcentage de la population, le calcul tombe juste : 10 500 recherches pour 70 millions d'habitants.",
+    "Taux de conversion aux États-Unis : 1,5 à 2 % d'un côté, 4 % dans un exemple. Pas un chiffre sûr.",
+    "Retirer son adresse du site une fois approuvé par Google : le formateur l'évoque. À vérifier dans les règles officielles avant de le faire.",
+    "Afficher son adresse personnelle : à peser avec tes règles de vie privée.",
+    "TVA et immatriculation dans un autre pays : la vidéo dit seulement de vérifier. Question à poser à un comptable."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L13-R01",
+   "t": "Rechercher sa niche en France, rester ouvert aux autres pays",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Faire la recherche de niche sur le marché français (un tableau d'une dizaine de niches). Puis, dans un autre onglet, regarder les mêmes niches dans d'autres pays avec Semrush, sans recherche en profondeur : recherches, CPC, concurrents. Une pépite peut en sortir.",
+   "ts": "11:16 · 12:17 · 20:26"
+  },
+  {
+   "id": "M03-L13-R02",
+   "t": "Marché français : les avantages",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "La langue maternelle et un marketing qui sonne juste ; une méthode testée à 70 ou 80 % en France ; des paiements simples (Stripe et PayPal) ; des CPC cohérents ; une boutique plus facile à revendre.",
+   "ts": "00:31 · 02:02"
+  },
+  {
+   "id": "M03-L13-R03",
+   "t": "CPC en France : 0,20 à 0,50 € sur la plupart des niches",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "En France, la plupart des niches ont un CPC entre 0,20 € et 0,40 €, 0,50 € au maximum, sauf exception. Aux États-Unis : 0,40 à 0,50 € au minimum, et jusqu'à 1 € sur certaines niches.",
+   "seuil": {
+    "op": "entre",
+    "v": 0.2,
+    "v2": 0.5,
+    "u": "€/clic",
+    "sur": "CPC habituel d'une niche",
+    "ctx": "marché français"
+   },
+   "flou": "Constat du formateur, donné sans date.",
+   "ts": "01:32"
+  },
+  {
+   "id": "M03-L13-R04",
+   "t": "Marché français : plus de concurrence, mais viable",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Il y a plus de concurrence en France que dans les pays peu exploités, et la plupart des niches sont déjà occupées (le formateur cite les luminaires). Cela n'empêche pas de gagner de l'argent : il faut se différencier par l'offre, les bonus, l'image de marque et la confiance.",
+   "ts": "02:33 · 03:37"
+  },
+  {
+   "id": "M03-L13-R05",
+   "t": "Pays où Google Shopping rapporte déjà",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Le formateur a gagné de l'argent en France, aux États-Unis et au Royaume-Uni. Ses collaborateurs : pays nordiques, Allemagne, Espagne, Italie, Europe en général.",
+   "ts": "04:07 · 05:09"
+  },
+  {
+   "id": "M03-L13-R06",
+   "t": "Pays visé : Google n°1 et Shopping disponible",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Trois conditions côté Google : Google est le premier moteur de recherche du pays ; Google Shopping y est disponible ; les gens y achètent vraiment. Le Centre de transparence des annonces le montre : des annonces mises en avant, qui tournent depuis longtemps.",
+   "ts": "05:09 · 06:09"
+  },
+  {
+   "id": "M03-L13-R07",
+   "t": "Pays visé : le paiement par carte est indispensable",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "scaling",
+    "boutique"
+   ],
+   "r": "Il faut que les gens paient par carte bancaire. Éviter les pays du paiement à la livraison, et ceux où tout dépend de PayPal (l'Allemagne est citée). Se renseigner avant sur les habitudes de paiement et les prestataires disponibles dans le pays.",
+   "ts": "06:09 · 07:41"
+  },
+  {
+   "id": "M03-L13-R08",
+   "t": "PayPal : facultatif, mais encouragé",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Sans PayPal, avec la carte seule, une boutique reste viable. Le formateur encourage quand même PayPal malgré les blocages et les mises en réserve : rester patient et dialoguer avec eux.",
+   "flou": "En France, PayPal pèserait 20 à 30 % des paiements d'après son expérience.",
+   "ts": "06:40 · 07:10"
+  },
+  {
+   "id": "M03-L13-R09",
+   "t": "Pays visé : CPC cohérent avec le prix de vente",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Faire le calcul avant de viser un pays. Exemple : produit à 100 €, CPC à 1 €, une vente pour 60 clics : 60 € de clics, 30 € de produit, 10 € de frais, bénéfice nul. Le même CPC passe avec un produit plus cher ou un meilleur taux de conversion.",
+   "ts": "07:41 · 08:43"
+  },
+  {
+   "id": "M03-L13-R10",
+   "t": "Taux de conversion à prendre pour estimer : 1 %",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "finance",
+    "niche"
+   ],
+   "r": "Pour ses estimations, le formateur prend 1 % de taux de conversion en France et en Europe ; aux États-Unis, 1,5 %, parfois 2 %.",
+   "seuil": {
+    "op": "=",
+    "v": 1,
+    "u": "%",
+    "sur": "taux de conversion estimé",
+    "ctx": "France et Europe"
+   },
+   "flou": "Un exemple de la vidéo utilise 4 % aux États-Unis : incohérent avec le reste.",
+   "ts": "09:13"
+  },
+  {
+   "id": "M03-L13-R11",
+   "t": "Pays visé : un pouvoir d'achat élevé",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Éviter les pays où le pouvoir d'achat est faible. On peut y vendre, mais avec des produits à petit prix et d'autres stratégies : ce n'est pas ce que le formateur recommande.",
+   "ts": "09:13 · 10:15"
+  },
+  {
+   "id": "M03-L13-R12",
+   "t": "Recherches minimum : à proportion de la population",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "En France, le formateur recommande 10 000 à 15 000 recherches par mois au minimum sur la niche. Pour un autre pays, garder la même proportion : environ 0,015 % de la population, soit 10 500 recherches pour 70 millions d'habitants.",
+   "seuil": {
+    "op": ">=",
+    "v": 10000,
+    "u": "recherches/mois",
+    "sur": "recherches sur la niche",
+    "ctx": "France, environ 70 millions d'habitants"
+   },
+   "flou": "Le formateur dit « 0,015 » sans unité : le calcul ne tombe juste qu'en pourcentage. Repère associé : 2 000 à 3 000 € de bénéfice par mois, sans garantie.",
+   "ts": "10:15 · 10:45"
+  },
+  {
+   "id": "M03-L13-R13",
+   "t": "Marché déjà connu ou langue maternelle : y aller",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Celui qui connaît déjà un marché étranger (paiements, façon de parler aux clients) ou dont c'est la langue maternelle peut s'y lancer directement : les concurrents y ont encore moins la méthode qu'en France.",
+   "ts": "12:48 · 13:19"
+  },
+  {
+   "id": "M03-L13-R14",
+   "t": "Traduire d'après les requêtes réelles du pays",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "boutique",
+    "seo"
+   ],
+   "r": "Mots-clés, méta-titres, méta-descriptions et fiches : reprendre les formulations que les gens tapent dans le pays, relevées dans Semrush, et non une traduction littérale. Traduire le site avec l'IA, puis faire relire par une personne dont c'est la langue.",
+   "p": "Si les mots ne correspondent pas aux recherches, tout le reste est mal fait.",
+   "ts": "13:49 · 14:50"
+  },
+  {
+   "id": "M03-L13-R15",
+   "t": "Shopify pour un autre pays : la liste de contrôle",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "boutique"
+   ],
+   "r": "Devise locale, langue du thème, fuseau horaire, adresse et taxes locales, moyens de paiement du pays, numéro de TVA (vérifier si une immatriculation est nécessaire), transporteurs locaux, mentions légales et retours selon la loi du pays, service client et e-mails dans la langue. Finir par une commande test.",
+   "ts": "16:21 · 17:24 · 18:24"
+  },
+  {
+   "id": "M03-L13-R16",
+   "t": "Google Ads : le compte suit la société, pas le pays visé",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "scaling"
+   ],
+   "r": "Le compte Google Ads se crée dans le pays et la langue de la société (France ou Belgique), avec le fuseau horaire de sa localisation ; on peut demander ensuite à Google, par e-mail, de le changer. Pour un autre pays : un sous-compte, un ciblage « Présence » dans le pays, et vérifier les produits interdits localement.",
+   "ts": "14:50 · 15:51 · 17:24"
+  },
+  {
+   "id": "M03-L13-R17",
+   "t": "Merchant Center : un sous-compte et un flux par pays",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "scaling"
+   ],
+   "r": "Créer un sous-compte sous le compte administrateur (ou choisir le pays cible dès la création, si l'on commence par lui). Envoyer un flux propre au pays : langue, prix, devise, catégories traduites. Adapter livraison, retours et taxes, et vérifier les exigences de Shopping, qui varient selon les pays.",
+   "ts": "15:51 · 17:24 · 18:24"
+  },
+  {
+   "id": "M03-L13-R18",
+   "t": "Société étrangère : identité claire et contact local",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Quand la société est enregistrée ailleurs que dans le pays où l'on vend (société américaine qui vend en France, ou l'inverse) : mentions légales avec la société, le nom et le prénom, la précision du pays d'enregistrement, et un point de contact dans le pays de vente : téléphone, adresse, e-mail, réponses dans la langue.",
+   "p": "Google craint les vendeurs qui se cachent derrière une société lointaine pour mal servir les clients.",
+   "sauf": [
+    "Une société française qui vend ailleurs en Europe : pas de difficulté particulière, selon le formateur."
+   ],
+   "flou": "Il évoque le retrait de l'adresse une fois approuvé : à vérifier dans les règles officielles. Détails annoncés dans le module sur les suspensions.",
+   "ts": "18:24 · 19:55 · 20:26"
+  },
+  {
+   "id": "M03-L13-R19",
+   "t": "Checklist du formateur pour un nouveau pays",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Le formateur fournit sous la vidéo une liste à cocher pour lancer dans un autre pays : réglages Shopify, Google Ads et Merchant Center. En faire une copie et la suivre point par point.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L13-N01",
+   "t": "Recherches minimum : 10 000, 15 000 ou 20 000 ?",
+   "c": 1,
+   "note": "Leçon 5 : 20 000 au total pour une micro-niche classique. Leçon 6 : 15 000 sur le mot principal. Ici : 10 000 à 15 000 au minimum « sur la niche ». Trois repères du même ordre, donnés dans des contextes différents ; « Vérifier ma niche » applique 20 000 (classique) et 15 000 (mono).",
+   "ids": [
+    "M03-L05-R12",
+    "M03-L06-R04",
+    "M03-L13-R12"
+   ]
+  }
+ ]
+}

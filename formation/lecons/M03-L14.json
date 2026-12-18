@@ -1,0 +1,496 @@
+{
+ "id": "M03-L14",
+ "titre": "Tester sa niche à l'étranger : la méthode en direct",
+ "video": "Lancer son shop en France ou à l'étranger? - Pratique en LIVE",
+ "duree": "27 min",
+ "date": "2026-12-18",
+ "idee": "Niche trop disputée en France ? Refais **la même recherche** dans un autre pays : le bon mot-clé traduit, Google vu depuis le pays, les concurrents, les moyens de paiement.",
+ "bref": [
+  [
+   "🔁",
+   "Même méthode qu'en France : Semrush du pays, tendance, concurrents, sourcing."
+  ],
+  [
+   "🔤",
+   "Un mot a plusieurs traductions : garde celle qui a **le plus de recherches**."
+  ],
+  [
+   "🕵️",
+   "Regarde Google **comme depuis le pays**, onglet Shopping, en navigation privée."
+  ],
+  [
+   "💳",
+   "Chaque pays a son paiement local : iDEAL, Bancontact, P24, Vipps, TWINT."
+  ],
+  [
+   "🇬🇧",
+   "D'abord Royaume-Uni, Allemagne, Pays-Bas ; les États-Unis, plus tard."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "La méthode, pas à pas",
+   "items": [
+    {
+     "t": "Partir d'une niche validée en France",
+     "d": "Elle passe tous les critères, mais les coachs la jugent trop disputée sur le marché français."
+    },
+    {
+     "t": "Trouver la bonne traduction",
+     "d": "Lister les traductions possibles (traducteur, IA), puis comparer leur volume dans Semrush, base du pays."
+    },
+    {
+     "t": "Chercher sur Google comme depuis le pays",
+     "d": "Position réglée sur le pays, navigation privée, onglet Shopping : qui vend ?"
+    },
+    {
+     "t": "Analyser les concurrents, comme en France",
+     "d": "Trendtrack, recherche par image sur AliExpress, best-sellers, annonces Google."
+    },
+    {
+     "t": "Finir la validation",
+     "d": "Tendance, sourcing, marge, puis les moyens de paiement du pays."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "Les marchés en un coup d'œil",
+   "cols": [
+    "Pays",
+    "À savoir",
+    "Paiement local"
+   ],
+   "rows": [
+    [
+     "Royaume-Uni",
+     "Très gros, beaucoup de généralistes",
+     "Classique ; TVA à part"
+    ],
+    [
+     "Allemagne",
+     "2e marché d'Europe",
+     "PayPal indispensable"
+    ],
+    [
+     "Pays-Bas",
+     "Très bon marché",
+     "iDEAL"
+    ],
+    [
+     "Belgique",
+     "Citée avec les Pays-Bas",
+     "Bancontact"
+    ],
+    [
+     "Pologne",
+     "En forte expansion",
+     "Przelewy24 (P24)"
+    ],
+    [
+     "Italie",
+     "Proche de la France, plus petit",
+     "Classique"
+    ],
+    [
+     "Espagne",
+     "En croissance, saison d'été",
+     "Classique"
+    ],
+    [
+     "Pays nordiques",
+     "Petits, très fort pouvoir d'achat",
+     "Vipps en Norvège"
+    ],
+    [
+     "Suisse",
+     "Citée pour son paiement local",
+     "TWINT"
+    ],
+    [
+     "États-Unis",
+     "Immense, CPC de 0,80 à 1 €",
+     "Classique"
+    ],
+    [
+     "Australie",
+     "Fort pouvoir d'achat, souvent oubliée",
+     "Classique"
+    ]
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "22 000",
+     "l": "recherches pour « lustre » en Pologne",
+     "n": "Avec la bonne traduction, CPC de 0,19 € ; l'autre mot est bien moins recherché."
+    },
+    {
+     "v": "1 à 5",
+     "l": "concurrents : bon signe",
+     "n": "Zéro : mauvais signe. 8 à 10 : saturé. Même règle qu'à la leçon 12."
+    },
+    {
+     "v": "0,80 à 1 €",
+     "l": "CPC aux États-Unis",
+     "n": "Là où le marché français tourne autour de 0,30 €."
+    },
+    {
+     "v": "10 000 à 20 000",
+     "l": "visites par mois : déjà très bien",
+     "n": "Pour une boutique spécialisée. À 800 000, c'est un généraliste."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Prendre la première traduction venue",
+     "d": "Elle peut n'avoir presque aucune recherche dans le pays."
+    },
+    {
+     "t": "Valider la niche avec des généralistes",
+     "d": "Des boutiques à 800 000 visites et des dizaines de collections ne prouvent rien pour ta niche."
+    },
+    {
+     "t": "Lancer les États-Unis en première boutique",
+     "d": "Marché le plus dur : CPC élevés, taxes par État, logistique différente."
+    },
+    {
+     "t": "Oublier le moyen de paiement local",
+     "d": "Sans P24 en Pologne ou sans PayPal en Allemagne, les ventes ne suivent pas."
+    },
+    {
+     "t": "Demander son numéro de TVA britannique au dernier moment",
+     "d": "Le délai peut dépasser un mois : s'y prendre en avance."
+    }
+   ]
+  },
+  {
+   "k": "mots",
+   "items": [
+    {
+     "m": "Paiements « classiques »",
+     "d": "Carte bancaire, PayPal, Apple Pay et Google Pay : la base, dans tous les pays cités."
+    },
+    {
+     "m": "Site thématique",
+     "d": "Une boutique centrée sur un seul thème (les rideaux, par exemple), face à des généralistes qui vendent de tout."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Checklist des coachs",
+     "d": "Le document joint sous la vidéo",
+     "u": "https://drive.google.com/file/d/1f1nQfWvKKwm122rjZS1-6cdqZxqpwTIQ/view?usp=sharing"
+    },
+    {
+     "n": "Semrush",
+     "d": "Base du pays : volume et CPC de chaque traduction",
+     "u": "https://fr.semrush.com/"
+    },
+    {
+     "n": "DeepL",
+     "d": "Lister les traductions possibles d'un mot-clé",
+     "info": "Gratuit",
+     "u": "https://www.deepl.com/fr/translator"
+    },
+    {
+     "n": "Annonces Google",
+     "d": "Les annonces des concurrents, pays par pays",
+     "info": "Gratuit",
+     "u": "https://adstransparency.google.com/"
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "L'exemple du live est une niche voisine de la tienne : les **lustres**, jugés trop disputés en France. Testés en Pologne : 22 000 recherches, CPC de 0,19 €.",
+    "Tu vends en Belgique : vérifie que **Bancontact** est bien proposé au paiement. Les coachs le jugent important là-bas.",
+    "Pour tester « applique murale » ailleurs : demande à Claude, connecté à Semrush, les traductions possibles et leur volume aux Pays-Bas, en Allemagne et en Pologne."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Un mot-clé a 3 traductions possibles dans le pays visé. Laquelle garder ?",
+     "r": "Celle qui a le plus de recherches dans Semrush, sur la base de ce pays. On compare aussi le CPC."
+    },
+    {
+     "q": "Comment voir les vrais concurrents d'un autre pays ?",
+     "r": "En cherchant le mot-clé sur Google comme depuis ce pays, en navigation privée, dans l'onglet Shopping. Puis la même analyse qu'en France."
+    },
+    {
+     "q": "Quel moyen de paiement est obligatoire pour vendre en Pologne ?",
+     "r": "Przelewy24, dit P24. PayPal reste conseillé en plus."
+    },
+    {
+     "q": "Pourquoi les coachs voient-ils une occasion au Royaume-Uni ?",
+     "r": "On y trouve surtout des généralistes. Un site centré sur un seul thème, bâti sur leurs best-sellers, peut prendre l'avantage."
+    },
+    {
+     "q": "Faut-il commencer par les États-Unis ?",
+     "r": "Non pour une première boutique : CPC de 0,80 à 1 €, forte concurrence, taxes par État. Plutôt après 2 ou 3 boutiques."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Noms de moyens de paiement mal transcrits (« bon contact », « payé 24 », « vivre ») : reconstitués en Bancontact, Przelewy24 et Vipps. À confirmer.",
+    "Fiche « Marchés » (PDF joint à la leçon) : non reçue. Envoie-la-moi pour compléter.",
+    "Numéro de TVA au Royaume-Uni : 1 à 2 semaines selon les coachs, plus de 40 jours selon un élève.",
+    "TVA à l'étranger, taxes par État aux États-Unis : obligations à faire confirmer par un comptable.",
+    "Klarna en paiement unique, sans pénalité : les coachs ne sont pas sûrs. À vérifier chez le prestataire."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L14-R01",
+   "t": "Niche trop disputée en France : la tester ailleurs",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Partir d'une niche validée en France mais jugée trop concurrentielle, et refaire exactement la même recherche dans un autre pays : Semrush sur la base du pays, tendance, concurrents en Shopping, annonces, sourcing. Tout ce qui vaut pour la France vaut ailleurs.",
+   "ts": "00:00 · 05:34 · 09:09"
+  },
+  {
+   "id": "M03-L14-R02",
+   "t": "Marchés conseillés par les coachs",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "En premier : Royaume-Uni, Allemagne, Pays-Bas. Ensuite : Espagne et Italie (plutôt pour des produits d'été), Pologne, puis les pays nordiques. Le choix dépend de la niche : refaire l'étude à chaque fois.",
+   "ts": "00:30 · 01:00 · 20:53"
+  },
+  {
+   "id": "M03-L14-R03",
+   "t": "Garder la traduction la plus recherchée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling",
+    "seo"
+   ],
+   "r": "Un même mot a souvent 2 à 4 traductions. Les lister (traducteur, IA), puis garder celle qui a le plus de recherches dans Semrush sur la base du pays. Les coachs insistent : c'est le point le plus important.",
+   "flou": "Exemple donné : deux mots polonais pour « lustre », l'un à 22 000 recherches et 0,19 € de CPC, l'autre bien moins recherché.",
+   "ts": "01:00 · 02:03 · 06:04"
+  },
+  {
+   "id": "M03-L14-R04",
+   "t": "Regarder Google comme depuis le pays",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Chercher le mot-clé sur Google en se plaçant dans le pays visé (les coachs règlent un VPN sur ce pays), en navigation privée, et regarder l'onglet Shopping : c'est là que l'on voit les concurrents de la niche. Traduire les pages si besoin.",
+   "ts": "02:03 · 03:03 · 08:06"
+  },
+  {
+   "id": "M03-L14-R05",
+   "t": "Des généralistes à très gros trafic ne valident pas la niche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Des boutiques à plusieurs centaines de milliers de visites, avec énormément de collections, sont des généralistes : elles ne prouvent pas que la niche marche. Il faut des boutiques spécialisées ; 10 000 à 20 000 visites par mois, c'est déjà très bien.",
+   "ts": "04:34 · 05:34"
+  },
+  {
+   "id": "M03-L14-R06",
+   "t": "Intention « informationnelle » : la concurrence tranche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Sur certaines niches, Semrush affiche beaucoup de recherches informationnelles. Ce qui tranche : la présence de concurrents en Shopping sur ces produits. D'abord les chiffres (volume, CPC), ensuite la concurrence.",
+   "ts": "08:06 · 08:37"
+  },
+  {
+   "id": "M03-L14-R07",
+   "t": "Paiements de base, dans tous les pays",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "boutique"
+   ],
+   "r": "La base partout : carte bancaire, PayPal, Apple Pay et Google Pay. Shop Pay arrive sur certaines niches, sans être indispensable. S'y ajoutent les moyens de paiement locaux du pays.",
+   "ts": "10:11 · 26:01"
+  },
+  {
+   "id": "M03-L14-R08",
+   "t": "Moyens de paiement locaux, pays par pays",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "boutique"
+   ],
+   "r": "Allemagne : PayPal indispensable. Pays-Bas : iDEAL. Belgique : Bancontact. Pologne : Przelewy24 (P24), obligatoire. Norvège : Vipps. Suisse : TWINT. Certains demandent l'aide d'un développeur pour être installés.",
+   "flou": "Noms mal transcrits dans la vidéo, reconstitués ici : à confirmer avec la fiche « Marchés » jointe à la leçon.",
+   "ts": "16:16 · 23:26 · 24:27 · 25:30 · 26:31"
+  },
+  {
+   "id": "M03-L14-R09",
+   "t": "Royaume-Uni : de la place pour des sites thématiques",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Avec l'Allemagne, le plus gros marché d'Europe, plutôt concurrentiel, dominé par des généralistes. L'occasion : repérer les best-sellers d'un généraliste et bâtir un site centré sur ce seul thème. Quand le Royaume-Uni marche, États-Unis et Australie peuvent suivre : même langue.",
+   "ts": "10:41 · 12:11"
+  },
+  {
+   "id": "M03-L14-R10",
+   "t": "États-Unis : pas pour une première boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "scaling"
+   ],
+   "r": "Marché immense mais le plus dur : très concurrentiel, CPC de 0,80 à 1 € là où la France tourne autour de 0,30 €, taxes selon l'État, logistique différente. Déconseillé pour une première boutique ; envisageable après 2 ou 3 boutiques. Le sourcing depuis la Chine n'y pose pas de problème connu.",
+   "ts": "13:44 · 14:12 · 18:18"
+  },
+  {
+   "id": "M03-L14-R11",
+   "t": "Australie et Canada : des marchés souvent oubliés",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "L'Australie se lance en général avec le Royaume-Uni et les États-Unis : même langue, fort pouvoir d'achat, goût pour la mode et les produits d'été. Le Canada est lui aussi souvent oublié. Regarder les chiffres avant de décider.",
+   "ts": "15:13 · 16:16"
+  },
+  {
+   "id": "M03-L14-R12",
+   "t": "Italie, Espagne, Portugal",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Italie : proche de la France, plus petite, pouvoir d'achat un peu moindre, acheteurs moins exigeants. Espagne : en croissance, tournée vers l'été, souvent négligée, un bon marché. Portugal : plus petit, à tester. Paiements classiques dans les trois.",
+   "ts": "21:24 · 22:56"
+  },
+  {
+   "id": "M03-L14-R13",
+   "t": "Pologne : un marché en forte expansion",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "De plus en plus de vendeurs s'y lancent ; selon les coachs, à peu près toutes les niches lançables en France peuvent l'être en Pologne. Przelewy24 y est obligatoire, PayPal conseillé.",
+   "ts": "23:57 · 24:57"
+  },
+  {
+   "id": "M03-L14-R14",
+   "t": "Pays nordiques : petits marchés, gros pouvoir d'achat",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Norvège, Suède, Danemark : des marchés pas énormes, mais un pouvoir d'achat supérieur à celui des Français et des Anglais. Choisir des niches adaptées à un climat froid.",
+   "ts": "24:57 · 25:30"
+  },
+  {
+   "id": "M03-L14-R15",
+   "t": "Paiement en plusieurs fois : les coachs ne le proposent pas",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "boutique",
+    "offre",
+    "scaling"
+   ],
+   "r": "Klarna est apprécié en Allemagne, surtout sur les gros paniers. Les coachs ne proposent pas le paiement en plusieurs fois, pour une raison religieuse : les intérêts. Selon le prestataire, on peut ne garder que le paiement en une fois. L'Allemagne se lance très bien sans.",
+   "flou": "Fonctionnement exact (pénalités, paiement unique) : les coachs disent ne pas être sûrs.",
+   "ts": "17:17 · 19:51 · 26:31"
+  },
+  {
+   "id": "M03-L14-R16",
+   "t": "Autre pays : nouvelle boutique, ou boutique traduite",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "miseenplace"
+   ],
+   "r": "Deux montages possibles : une nouvelle boutique sur le domaine du pays, avec tout le processus et son compte Google Ads ; ou la boutique actuelle, traduite, avec le pays ajouté au compte Google Ads existant. Dans les deux cas, le prestataire de paiement doit être adapté au pays.",
+   "ts": "20:21"
+  },
+  {
+   "id": "M03-L14-R17",
+   "t": "TVA hors Union européenne : s'y prendre en avance",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "cadre"
+   ],
+   "r": "Le Royaume-Uni n'est pas dans l'Union européenne : pour y vendre, la société s'enregistre auprès de l'administration fiscale britannique (HMRC) pour obtenir un numéro de TVA et déclarer. Faire la demande en avance. Aux États-Unis, des taxes s'appliquent selon l'État au-delà d'un certain chiffre.",
+   "flou": "Délai : 1 à 2 semaines selon les coachs, plus de 40 jours selon un élève. Obligations exactes à faire confirmer par un comptable.",
+   "ts": "14:43 · 19:20"
+  },
+  {
+   "id": "M03-L14-R18",
+   "t": "Fiche « Marchés » des coachs",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Un document joint à la leçon résume chaque marché : particularités et moyens de paiement. S'y reporter avant de choisir un pays.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L14-N01",
+   "t": "Paiement en plusieurs fois : à proposer, ou non ?",
+   "c": 1,
+   "note": "Leçon 12 : sur les produits chers, la plupart des vendeurs proposent le paiement en plusieurs fois. Ici, les coachs expliquent qu'ils ne le proposent pas eux-mêmes, à cause des intérêts. C'est un choix personnel, pas une règle de la méthode.",
+   "ids": [
+    "M03-L12-R17",
+    "M03-L14-R15"
+   ]
+  },
+  {
+   "id": "M03-L14-N02",
+   "t": "Autre pays : sous-compte, ou nouvelle boutique ?",
+   "c": 1,
+   "note": "Leçon 13 : un sous-compte Merchant Center et un flux par pays. Ici : soit une nouvelle boutique avec son propre compte Google Ads, soit la boutique traduite avec le pays ajouté au compte existant. Plusieurs montages sont cités ; aucun n'est présenté comme le seul bon.",
+   "ids": [
+    "M03-L13-R17",
+    "M03-L14-R16"
+   ]
+  }
+ ]
+}

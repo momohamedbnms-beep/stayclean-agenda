@@ -33,7 +33,8 @@ with sync_playwright() as p:
     pg.click(".now [data-act=cp]"); pg.wait_for_timeout(250)
     t=pg.evaluate("navigator.clipboard.readText()"); ok("objectif Audit pris en compte", t.startswith("PROMPT ACTUEL — Audit") and "Fais l'audit complet" in t)
     pg.click(".seg--dark [data-v=maj]"); pg.wait_for_timeout(200); pg.click(".now [data-act=cp]"); pg.wait_for_timeout(250)
-    t=pg.evaluate("navigator.clipboard.readText()"); ok("Nouveautés seules", t.startswith("MISE À JOUR") and "M03-L18-R02" in t and "M03-L05-R11" not in t)
+    t=pg.evaluate("navigator.clipboard.readText()"); neuve=pg.evaluate("(()=>{var C=window.__FM.cerveau();return C.regles.filter(r=>r.v===C.v&&r.force!=='repere'&&!r.m.includes('perso'))[0].id})()")
+    ok("Nouveautés seules", t.startswith("MISE À JOUR") and neuve in t and "M03-L05-R11 " not in t and "M03-L05-R11]" not in t, neuve)
     pg.click(".seg--dark [data-v=plan]"); pg.wait_for_timeout(200)
     # mission
     pg.click(".mcard__go[data-id=niche]"); pg.wait_for_timeout(300)
@@ -63,7 +64,7 @@ with sync_playwright() as p:
     pg.goto(BASE+"#/verifier"); pg.wait_for_timeout(400)
     champs=pg.evaluate("[...document.querySelectorAll('[data-mes]')].map(x=>x.dataset.mes)")
     print("   champs (mono) :",champs)
-    for k,v in {"rech_total":"12000","rech_col":"1500","collections":"6","produits":"60","cpc":"0,31","pa":"30","pv":"80"}.items():
+    for k,v in {"rech_total":"16000","rech_col":"1500","collections":"6","produits":"60","cpc":"0,31","concurrents":"3","pa":"30","pv":"80"}.items():
         if k in champs: pg.fill("[data-mes=%s]"%k,v)
     pg.wait_for_timeout(600)
     ok("vérif mono : verdict En attente (coches à faire)", "En attente" in pg.locator(".verd__t").inner_text(), pg.locator(".verd__n").inner_text().replace("\n"," "))

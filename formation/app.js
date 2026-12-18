@@ -11,7 +11,7 @@
    - Résumé de la carte de l'accueil : « fm.summary.v1 ». Rien n'est lu ni écrit dans l'agenda ni dans Supabase. */
 (function () {
   "use strict";
-  var APP = "2026-12-18d";
+  var APP = "2026-12-18e";
   var KEY = "fm.state.v1";
 
   var $app = document.getElementById("app");
@@ -832,7 +832,7 @@
   }
   var TYPE_IC = { seuil: "hash", regle: "check", methode: "list", piege: "alert", outil: "link" };
   function regleHTML(r) {
-    var l = BR.lecons[r.l], src = l ? modLabel({ n: l.m }) + " · Leçon " + l.i + (/^\d/.test(r.ts) ? " · " + r.ts.replace(/ · /g, ", ") : r.ts === "note" ? " · note sous la vidéo" : " · commentaire") : r.l;
+    var l = BR.lecons[r.l], src = l ? modLabel({ n: l.m }) + " · Leçon " + l.i + (/^\d/.test(r.ts) ? " · " + r.ts.replace(/ · /g, ", ") : r.ts === "note" ? " · note sous la vidéo" : r.ts === "reponse" ? " · réponse du formateur sous la vidéo" : " · commentaire") : r.l;
     function kv(k, v) { return v ? '<div class="kv"><span>' + k + "</span><p>" + fmt(v) + "</p></div>" : ""; }
     return '<details class="rule rule--' + r.type + '"><summary><span class="rule__ic">' + ic(TYPE_IC[r.type]) + '</span><span class="rule__main"><span class="rule__t">' + fmt(r.t) + "</span>" +
       (r.seuil || r.force === "prerequis" ? '<span class="rule__sub">' + (r.seuil ? '<span class="rule__s">' + fmt(M.seuilTexte(r.seuil)) + "</span>" : "") + (r.force === "prerequis" ? '<span class="rule__o">Obligatoire</span>' : "") + "</span>" : "") + "</span>" + ic("down", "fold__chev") + "</summary>" +

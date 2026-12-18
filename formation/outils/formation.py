@@ -200,7 +200,7 @@ PRIVE = [
 TYPES = ("seuil", "regle", "methode", "piege", "outil")
 FORCES = ("prerequis", "conseil", "repere")
 OPS = (">=", ">", "<=", "<", "entre", "=")
-RE_TS = re.compile(r"^(\d{1,2}:\d{2}(:\d{2})?( · \d{1,2}:\d{2}(:\d{2})?)*|note|commentaire)$")
+RE_TS = re.compile(r"^(\d{1,2}:\d{2}(:\d{2})?( · \d{1,2}:\d{2}(:\d{2})?)*|note|commentaire|reponse)$")
 LIM_REGLE = {"t": 70, "r": 340, "p": 240, "flou": 220, "check": 110}
 CHAMPS_REGLE = {"id", "t", "type", "force", "m", "r", "p", "si", "sauf", "seuil", "flou", "ts", "c", "cle", "principal", "echo", "valide", "check", "elim", "pour"}
 CHAMPS_SEUIL = {"mes", "profil", "op", "v", "v2", "u", "sur", "ctx", "outil", "haut"}
@@ -251,7 +251,7 @@ def verifier_regles(j, conf):
                 if not isinstance(x, str) or not x.strip() or len(x) > 200:
                     e(c + " : phrase vide ou trop longue")
         if not RE_TS.match(str(r.get("ts", ""))):
-            e("repère de temps invalide : %s (mm:ss, « note » ou « commentaire »)" % r.get("ts"))
+            e("repère de temps invalide : %s (mm:ss, « note », « reponse » ou « commentaire »)" % r.get("ts"))
         s = r.get("seuil")
         if r.get("type") == "seuil" and not s:
             e("type seuil sans seuil chiffré")
@@ -384,7 +384,7 @@ def construire_cerveau(cat):
             etat = "pret" if nb >= 5 else "avenir"
         elif faites:
             etat = "pret"
-        elif nb >= 5:
+        elif nb >= 8:  # moins de 8 règles glanées ailleurs : trop mince pour un prompt de mission
             etat = "partiel"
         else:
             etat = "avenir"

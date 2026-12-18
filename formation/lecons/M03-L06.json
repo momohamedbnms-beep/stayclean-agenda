@@ -1,0 +1,698 @@
+{
+ "id": "M03-L06",
+ "titre": "Stratégie 1 en pratique : trouver et valider avec Semrush",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°1 (Classique)",
+ "duree": "55 min",
+ "date": "2026-12-18",
+ "idee": "Pars d'Amazon dans Semrush pour trouver des idées, lis les **collections** dans les mots-clés, puis valide dans l'ordre : chiffres, marge, sourcing, concurrents.",
+ "bref": [
+  [
+   "🧭",
+   "4 étapes : **chercher**, noter dans le tableau, **analyser** 3 à 5 micro-niches, **valider**."
+  ],
+  [
+   "🔎",
+   "Semrush sur amazon.fr : top 10, **15 000 à 35 000** recherches, intention d'achat."
+  ],
+  [
+   "🗂️",
+   "Une collection = une précision du produit, au-dessus de **1 000 recherches** par mois."
+  ],
+  [
+   "🚫",
+   "Marque, enseigne, « pas cher », doublon : ce ne sont pas des collections."
+  ],
+  [
+   "✅",
+   "De bons chiffres mais une marge trop faible : la niche n'est **pas validée**."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "titre": "La méthode Semrush, pas à pas",
+   "items": [
+    {
+     "t": "Taper amazon.fr dans Semrush, base France",
+     "d": "Ou le pays où tu veux vendre. Puis « Recherche organique » et « Voir tous les mots-clés »."
+    },
+    {
+     "t": "Régler 3 filtres, trier par volume",
+     "d": "Position : top 10. Volume : 15 000 à 35 000. Intention : commerciale ou transactionnelle."
+    },
+    {
+     "t": "Ouvrir dans un nouvel onglet ce qui inspire",
+     "d": "Des collections possibles ? Des produits à ajouter ? Une micro-niche dedans ?"
+    },
+    {
+     "t": "Keyword Magic Tool sur chaque mot retenu",
+     "d": "Trier par volume : les précisions au-dessus de 1 000 recherches sont les collections possibles."
+    },
+    {
+     "t": "Noter la micro-niche dans le tableau",
+     "d": "CPC, recherches, collections, nombre de produits, marge, sourcing, concurrents, tendance."
+    },
+    {
+     "t": "Valider : marge, sourcing, concurrents",
+     "d": "AliExpress pour le prix d'achat ; Semrush et Google pour voir qui est spécialisé sur la micro-niche."
+    },
+    {
+     "t": "Niche validée : exporter les collections",
+     "d": "Cocher les collections dans Keyword Magic Tool, exporter : mot-clé, intention, volume, difficulté, CPC."
+    }
+   ]
+  },
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "15 000",
+     "l": "recherches minimum sur le mot principal",
+     "n": "18 000 est jugé « limite mais suffisant »."
+    },
+    {
+     "v": "1 000",
+     "l": "recherches par collection (mono)",
+     "n": "Autour de 880, le formateur garde quand même la collection."
+    },
+    {
+     "v": "< 35 %",
+     "l": "difficulté SEO (KD)",
+     "n": "Bon signe pour le référencement naturel plus tard ; pas un critère prioritaire."
+    },
+    {
+     "v": "≈ 0,35 €",
+     "l": "CPC : la limite recommandée",
+     "n": "Acceptable à la limite si le produit se vend cher (chaises par lots, 80 € et plus)."
+    },
+    {
+     "v": "50 à 200",
+     "l": "produits pour une micro-niche mono",
+     "n": "Environ 20 produits par collection ; la leçon 5 dit 40 à 250."
+    },
+    {
+     "v": "3 à 5",
+     "l": "micro-niches analysées en détail",
+     "n": "Celles qui restent après le premier tri."
+    }
+   ]
+  },
+  {
+   "k": "tableau",
+   "titre": "Les cas vus en direct",
+   "cols": [
+    "Mot-clé",
+    "Verdict",
+    "Pourquoi"
+   ],
+   "rows": [
+    [
+     "Lampe",
+     "Trop large",
+     "Grosse niche, CPC élevés par endroits"
+    ],
+    [
+     "Lampe sur pied",
+     "Intéressant",
+     "18 000 recherches, 9 collections"
+    ],
+    [
+     "Chaise scandinave",
+     "Non validée",
+     "Bons chiffres, marge trop faible"
+    ],
+    [
+     "Détecteur de métaux",
+     "Une collection",
+     "Gros volume, pas de sous-collection"
+    ],
+    [
+     "Poussette canne",
+     "Écarté",
+     "Surtout des marques et des enseignes"
+    ],
+    [
+     "Barbecue",
+     "Écarté",
+     "Sourcing trop complexe"
+    ],
+    [
+     "Bambou",
+     "Écarté",
+     "Pas assez de recherches"
+    ],
+    [
+     "Gourde",
+     "À creuser",
+     "CPC élevés : filtrer à 0,35 € max"
+    ]
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Prendre une marque ou une enseigne pour une collection",
+     "d": "« Ikea », « Leclerc », « pas cher » : on ne crée pas de collection avec ça."
+    },
+    {
+     "t": "Oublier un filtre resté actif",
+     "d": "Un filtre de CPC oublié cache des résultats : le formateur s'y fait prendre en direct."
+    },
+    {
+     "t": "Croire l'intention affichée à 100 %",
+     "d": "« Lampe sur pied en bois » est notée informationnelle, alors que la recherche vise un achat."
+    },
+    {
+     "t": "Se fier au CPC bas quand le volume est énorme",
+     "d": "Beaucoup de volume attire du monde : analyser les concurrents avant de conclure."
+    },
+    {
+     "t": "S'arrêter aux bons chiffres",
+     "d": "Sans marge suffisante, la micro-niche n'est pas validée, même avec de bons volumes et CPC."
+    },
+    {
+     "t": "Viser trop haut en volume quand on débute",
+     "d": "Autour de 15 000 à 20 000 recherches : moins de concurrents, CPC plus bas, plus facile."
+    }
+   ]
+  },
+  {
+   "k": "outils",
+   "items": [
+    {
+     "n": "Semrush",
+     "d": "Recherche organique, Keyword Magic Tool, Keyword Overview",
+     "info": "Essai gratuit de 14 jours",
+     "u": "https://fr.semrush.com/"
+    },
+    {
+     "n": "Google Keyword Planner",
+     "d": "L'outil officiel de Google pour analyser les mots-clés",
+     "info": "Gratuit",
+     "u": "https://business.google.com/fr/ad-tools/keyword-planner/"
+    },
+    {
+     "n": "Ubersuggest",
+     "d": "Alternative économique à Semrush",
+     "u": "https://app.neilpatel.com/fr/login"
+    },
+    {
+     "n": "GPT « Yass Fox »",
+     "d": "Des idées de niches à creuser",
+     "info": "Gratuit",
+     "u": "https://chatgpt.com/g/g-67b84198010c81918b95ecd39cc9c305-yass-fox-selection-de-niche"
+    },
+    {
+     "n": "Google Trends",
+     "d": "La demande sur 12 mois, puis sur 5 ans",
+     "info": "Gratuit",
+     "u": "https://trends.google.fr/"
+    },
+    {
+     "n": "Fichier « recherche de produit »",
+     "d": "Le tableau du formateur : Fichier, puis « Créer une copie »",
+     "u": "https://bit.ly/rechercheproduitdurability"
+    }
+   ]
+  },
+  {
+   "k": "mots",
+   "items": [
+    {
+     "m": "Keyword Magic Tool",
+     "d": "L'outil de Semrush qui liste toutes les recherches contenant un mot-clé, avec volume, CPC et intention."
+    },
+    {
+     "m": "Difficulté (KD)",
+     "d": "Note de 0 à 100 % : plus elle est basse, plus il est facile d'apparaître en référencement naturel."
+    },
+    {
+     "m": "Intention",
+     "d": "Ce que veut la personne : acheter (transactionnelle, commerciale), s'informer, ou trouver un site précis."
+    }
+   ]
+  },
+  {
+   "k": "lm",
+   "items": [
+    "Le formateur analyse « lampe » en direct : pour lui, une **grosse niche**, avec des CPC élevés sur certaines collections. Il conseille de creuser une micro-niche dedans.",
+    "Son exemple « lampe sur pied » : environ 18 000 recherches et 9 collections au-dessus de 1 000. Refais le même relevé pour « applique murale » et « lampe sans fil ».",
+    "Demande à Claude, connecté à Semrush : pour chacune de tes collections, le volume, le CPC, la difficulté et l'intention. Puis compare aux seuils dans « Vérifier ma niche »."
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quels sont les 3 filtres posés dans Semrush après avoir tapé amazon.fr ?",
+     "r": "Position dans le top 10, volume entre 15 000 et 35 000 recherches, intention commerciale ou transactionnelle. Puis tri par volume."
+    },
+    {
+     "q": "« Poussette canne Leclerc » : collection ou pas ?",
+     "r": "Non. Une enseigne ou une marque n'est pas une collection. « Poussette canne double » ou « compacte » en sont."
+    },
+    {
+     "q": "Un mot-clé à 37 000 recherches, sans aucune précision au-dessus de 1 000 : qu'en faire ?",
+     "r": "Pas une micro-niche mono. On peut en faire une collection de 30 produits ou plus dans une micro-niche classique, avec d'autres collections pour le même client."
+    },
+    {
+     "q": "Pourquoi « chaise scandinave » n'est-elle pas validée ?",
+     "r": "Volume, CPC, collections et concurrence sont bons, mais les prix d'achat sur AliExpress sont proches des prix de vente : la marge ×3 n'y est pas."
+    },
+    {
+     "q": "Le CPC est à la limite de 0,35 € : quand est-ce acceptable ?",
+     "r": "Quand le produit se vend cher : des chaises vendues par lots, à 80 € et plus, supportent un clic un peu plus cher."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Volumes et CPC cités (lampe sur pied 18 000, chaise scandinave 33 000…) : relevés en direct par le formateur, à revérifier aujourd'hui.",
+    "Seuil de 15 000 recherches : sur le mot principal, ou sur le total des collections ? La vidéo dit les deux.",
+    "Les CPC de « lampe » sont dits « 55, 39, 44 » : sans doute 0,55 €, 0,39 € et 0,44 €.",
+    "« Gourde Harry Potter » : le formateur note que c'est sous licence, sans dire quoi faire. À traiter avec prudence.",
+    "51 passages sans paroles dans la transcription (recherches à l'écran) : des chiffres affichés n'ont pas été dits."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L06-R01",
+   "t": "Stratégie classique : les 4 étapes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "1. Chercher des niches et des micro-niches (IA, ses propres idées, Semrush, Google). 2. Noter les micro-niches dans le tableau et creuser les niches. 3. Analyser 3 à 5 micro-niches dans Semrush. 4. Valider : marge, sourcing, concurrents. Puis exporter les collections.",
+   "ts": "00:00 · 02:04"
+  },
+  {
+   "id": "M03-L06-R02",
+   "t": "Semrush : partir d'amazon.fr avec 3 filtres",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Taper amazon.fr, choisir la base du pays visé, ouvrir Recherche organique puis tous les mots-clés. Filtres : position top 10, volume, intention commerciale ou transactionnelle (ni informationnelle, ni navigationnelle). Trier par volume et ouvrir ce qui inspire.",
+   "p": "Amazon sert à trouver des idées de niches et de produits, et à voir ce que les gens recherchent.",
+   "ts": "06:32 · 08:06"
+  },
+  {
+   "id": "M03-L06-R03",
+   "t": "Filtre de volume : 15 000 à 35 000 pour une micro-niche",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour tomber directement sur des micro-niches, filtrer le volume entre 15 000 et 35 000 recherches par mois. Pour trouver des niches à creuser ensuite : 70 000 à 135 000.",
+   "seuil": {
+    "op": "entre",
+    "v": 15000,
+    "v2": 35000,
+    "u": "recherches/mois",
+    "sur": "volume du mot-clé",
+    "ctx": "filtre pour trouver directement des micro-niches",
+    "outil": "Semrush"
+   },
+   "flou": "Fourchettes données « pour l'exemple » ; le formateur dit aussi 15 000 à 30 000.",
+   "ts": "07:34"
+  },
+  {
+   "id": "M03-L06-R04",
+   "t": "Mono : 15 000 recherches minimum sur le mot principal",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "valide": "niche",
+   "r": "Le formateur recommande au moins 15 000 recherches par mois pour la micro-niche ; 18 000 est « limite mais suffisant ». À l'export, il veut aussi que le total des collections approche 15 000 à 20 000.",
+   "seuil": {
+    "mes": "rech_total",
+    "profil": "mono",
+    "op": ">=",
+    "v": 15000,
+    "u": "recherches/mois",
+    "ctx": "mot-clé principal de la micro-niche",
+    "outil": "Semrush"
+   },
+   "flou": "Mot principal ou total des collections : la vidéo dit les deux. À 12 000 au total, il juge la niche limite mais encore intéressante.",
+   "ts": "21:43 · 53:36"
+  },
+  {
+   "id": "M03-L06-R05",
+   "t": "Débutant : préférer des volumes plus bas",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Quand on débute, chercher plutôt autour de 15 000 à 20 000 recherches par mois : moins de concurrents, des CPC plus faibles, une place plus facile à prendre. En échange, moins de potentiel pour grossir.",
+   "flou": "Le formateur évoque 3 000 à 5 000 € de bénéfice mensuel possibles : un ordre de grandeur, pas une promesse.",
+   "ts": "12:51"
+  },
+  {
+   "id": "M03-L06-R06",
+   "t": "Se projeter avant d'ouvrir un mot-clé",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Pour chaque mot-clé, se demander : puis-je créer des collections autour ? Y a-t-il des produits à ajouter ? Une micro-niche dedans ? Écarter d'emblée ce qui est dur à sourcer, très cher ou tenu par de gros concurrents. Débutant : en ouvrir beaucoup, le tri vient avec l'expérience.",
+   "ts": "09:06 · 10:37"
+  },
+  {
+   "id": "M03-L06-R07",
+   "t": "Keyword Magic Tool : lire les collections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Sur un mot-clé retenu, ouvrir Keyword Magic Tool et trier par volume : les recherches « produit + précision » sont les collections possibles. Regarder d'abord le volume et ce qui ressort au-dessus de 1 000 recherches par mois, puis le CPC, la difficulté et l'intention.",
+   "flou": "Autour de 880 recherches, le formateur garde quand même la collection.",
+   "ts": "13:23 · 14:24"
+  },
+  {
+   "id": "M03-L06-R08",
+   "t": "Ce qui fait une collection",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une collection est une précision sur le produit : usage, forme, taille, matière, style, couleur. N'en sont pas : une enseigne ou une marque, « pas cher », un doublon d'une collection déjà notée, une recherche d'information, un mot qui exprime une crainte (« solide »).",
+   "ts": "15:26 · 22:14 · 26:55"
+  },
+  {
+   "id": "M03-L06-R09",
+   "t": "Surtout des marques : micro-niche trop limitée",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Si les précisions les plus recherchées sont surtout des marques ou des enseignes, il ne reste que 2 ou 3 collections : trop limité, on passe à la suivante.",
+   "ts": "15:57"
+  },
+  {
+   "id": "M03-L06-R10",
+   "t": "Une marque isolée n'est pas un danger",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Tomber sur une marque ne veut pas dire abandonner la niche : une seule marque parmi les recherches n'est pas un grand danger.",
+   "ts": "reponse"
+  },
+  {
+   "id": "M03-L06-R11",
+   "t": "L'intention affichée n'est pas fiable à 100 %",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Semrush peut noter « informationnelle » une recherche qui vise un achat (une lampe sur pied en bois), et la même recherche apparaît ailleurs en transactionnelle. Juger aussi avec le sens du mot-clé.",
+   "ts": "22:46 · 23:17"
+  },
+  {
+   "id": "M03-L06-R12",
+   "t": "Intention mixte : acceptable si c'est cohérent",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une recherche dont l'intention est en partie informationnelle peut passer, tant que l'ensemble reste cohérent avec un achat.",
+   "ts": "reponse"
+  },
+  {
+   "id": "M03-L06-R13",
+   "t": "Semrush : « Tous les mots-clés », pas « Requête large »",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "shopping"
+   ],
+   "r": "Dans Keyword Magic Tool, garder l'onglet « Tous les mots-clés » plutôt que « Requête large » : Google Shopping se positionne sur tous les mots-clés, alors que la requête large est un choix propre au réseau de recherche.",
+   "ts": "reponse"
+  },
+  {
+   "id": "M03-L06-R14",
+   "t": "Mot-clé énorme sans précision : en faire une collection",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un produit très recherché mais sans précision au-dessus de 1 000 recherches (exemple : détecteur de métaux) ne fait pas une micro-niche mono. Le formateur en ferait une collection d'au moins 30 produits, à plusieurs prix, dans une micro-niche classique bâtie autour du même client.",
+   "ts": "16:57 · 41:01"
+  },
+  {
+   "id": "M03-L06-R15",
+   "t": "Le nom de la micro-niche n'a pas besoin d'être recherché",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Une micro-niche classique peut porter un nom d'univers (exemple : « aventurier ») sans volume de recherche : ce sont ses collections qui doivent avoir des recherches et des CPC faibles.",
+   "ts": "42:03"
+  },
+  {
+   "id": "M03-L06-R16",
+   "t": "Trouver les collections d'une micro-niche classique",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Regarder les collections des concurrents, demander des idées à l'IA, puis vérifier chaque idée dans Semrush : la collection doit atteindre le minimum de 5 000 recherches. 3 ou 4 collections peuvent déjà suffire si la collection principale est très recherchée.",
+   "flou": "Pour atteindre 5 000, le formateur additionne ici les recherches proches d'une même collection (3 600 + 1 600 + 1 600).",
+   "ts": "44:16"
+  },
+  {
+   "id": "M03-L06-R17",
+   "t": "Nombre de produits : selon le volume de recherche",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Plus la micro-niche est recherchée, plus il faut de produits. Repère du formateur : environ 20 produits par collection ; pour une micro-niche mono, entre 50 et 200 produits au total.",
+   "ts": "02:34 · 45:49"
+  },
+  {
+   "id": "M03-L06-R18",
+   "t": "CPC à la limite : acceptable si le produit se vend cher",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Le formateur recommande souvent un CPC sous 0,35 €. À la limite (autour de 0,35 €), il accepte si le produit se vend cher : des chaises vendues par lots de 2 ou 4, à 80 € et plus, supportent un clic un peu plus cher.",
+   "ts": "28:36 · 46:51"
+  },
+  {
+   "id": "M03-L06-R19",
+   "t": "Produit bon marché : filtrer le CPC à 0,35 € maximum",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Sur un produit qui ne peut pas se vendre cher (une gourde), filtrer tout de suite les mots-clés à 0,35 € de CPC maximum et voir ce qui reste. Sur un produit qui peut se vendre cher (un sac à dos), ne pas filtrer le CPC au départ.",
+   "ts": "33:21 · 34:24 · 39:32"
+  },
+  {
+   "id": "M03-L06-R20",
+   "t": "Vérifier les filtres restés actifs",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Un filtre laissé actif (le CPC maximum, par exemple) fausse la recherche suivante : des mots-clés disparaissent sans raison apparente. Remettre les filtres à zéro avant chaque nouveau mot-clé.",
+   "ts": "36:13"
+  },
+  {
+   "id": "M03-L06-R21",
+   "t": "Gros volume et CPC bas : regarder quand même la concurrence",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Quand un mot-clé a énormément de volume, un CPC faible peut tromper : analyser les concurrents avant de conclure.",
+   "ts": "25:25"
+  },
+  {
+   "id": "M03-L06-R22",
+   "t": "Sourcing bloquant : la niche attend un fournisseur",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Une niche aux bons chiffres mais difficile à sourcer sur AliExpress (barbecues) n'est pas à lancer telle quelle. Si tous les autres feux sont au vert, le formateur ne s'arrête pas là : autres fournisseurs, son agent, ou un fournisseur en Europe, même si c'est plus rare.",
+   "ts": "24:50 · 51:29"
+  },
+  {
+   "id": "M03-L06-R23",
+   "t": "Concurrents : chercher les spécialistes de la micro-niche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Ce qui pose problème : un site professionnel positionné exclusivement sur la micro-niche. Dans Semrush, Keyword Overview sur le mot-clé, ouvrir les 10 premiers sites en référencement naturel ; vérifier aussi l'onglet Shopping de Google. Les généralistes (places de marché, grandes enseignes) ne comptent pas.",
+   "p": "Un site spécialisé bien placé en référencement naturel fait très probablement aussi du Google Shopping.",
+   "ts": "47:52 · 48:54"
+  },
+  {
+   "id": "M03-L06-R24",
+   "t": "Tendance : facultative, un plus au lancement",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "La tendance n'est pas un critère important. Mais lancer pendant une légère hausse (un produit à 50 points toute l'année sur Google Trends, à 65 au lancement) apporte plus de trafic, donc des données plus vite.",
+   "ts": "03:06 · 50:27"
+  },
+  {
+   "id": "M03-L06-R25",
+   "t": "Niche validée : exporter les collections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "boutique"
+   ],
+   "r": "Une fois la micro-niche validée, cocher dans Keyword Magic Tool les collections à lancer et les exporter en tableur : mot-clé, intention, volume, difficulté et CPC. C'est le plan des collections de la boutique.",
+   "ts": "52:01 · 53:04"
+  },
+  {
+   "id": "M03-L06-R26",
+   "t": "Difficulté SEO sous 35 % : un bon signe",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "seo"
+   ],
+   "valide": "niche",
+   "r": "Une difficulté de mot-clé sous 35 % indique qu'on peut se placer assez facilement en référencement naturel plus tard. Le formateur la note sans en faire un critère prioritaire : c'est un indicateur SEO.",
+   "seuil": {
+    "mes": "kd",
+    "op": "<",
+    "v": 35,
+    "u": "%",
+    "outil": "Semrush"
+   },
+   "ts": "01:04 · 01:34"
+  },
+  {
+   "id": "M03-L06-R27",
+   "t": "Accessoires : pas obligatoires en mono",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "En micro-niche mono avec un seul fournisseur, les accessoires (housses de chaise) ne sont pas obligatoires ; mais le fournisseur les propose souvent, et c'est toujours intéressant de les ajouter.",
+   "ts": "52:32"
+  },
+  {
+   "id": "M03-L06-R28",
+   "t": "Les micro-niches mono se trouvent plus facilement",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Avec cette méthode, on tombe surtout sur des micro-niches mono : chercher un produit décliné en collections est plus simple que plusieurs collections de produits différents.",
+   "ts": "40:01"
+  },
+  {
+   "id": "M03-L06-R29",
+   "t": "Exemple : chaise scandinave, non validée",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "Exemple déroulé : 33 000 recherches, CPC autour de 0,35 €, 5 collections et plus, pas de concurrent spécialisé, demande stable avec un pic en fin d'année. Mais des prix d'achat proches des prix de vente : sans marge ×3, la niche n'est pas validée.",
+   "flou": "Chiffres relevés en direct par le formateur : à revérifier avant de s'en servir.",
+   "ts": "45:18 · 50:58"
+  },
+  {
+   "id": "M03-L06-R30",
+   "t": "Exemple : « lampe », une grosse niche à creuser",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "niche"
+   ],
+   "r": "« Lampe » est vue comme une grosse niche : CPC élevés et forte concurrence sur certaines collections, et un site complet demanderait des centaines de produits. En creusant : « lampe sur pied », environ 18 000 recherches, 9 collections au-dessus de 1 000, CPC autour de 0,25 €.",
+   "flou": "Chiffres relevés en direct par le formateur : à revérifier avant de s'en servir.",
+   "ts": "18:32 · 21:43"
+  },
+  {
+   "id": "M03-L06-R31",
+   "t": "Marché : la France d'abord, puis dupliquer",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Le formateur recommande de commencer par le marché français seul, puis de dupliquer la boutique sur d'autres marchés.",
+   "ts": "reponse"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M03-L06-N01",
+   "t": "Mono : 40 à 250 ou 50 à 200 produits ?",
+   "c": 1,
+   "note": "La leçon 5 donne 40 à 250 produits pour une micro-niche mono ; ici, le formateur dit « entre 50 et 200 », avec environ 20 produits par collection. Même ordre de grandeur : l'appli vérifie avec la fourchette de la leçon 5.",
+   "ids": [
+    "M03-L05-R21",
+    "M03-L06-R17"
+   ]
+  },
+  {
+   "id": "M03-L06-N02",
+   "t": "La France d'abord, ou un autre pays ?",
+   "c": 1,
+   "note": "Sous cette vidéo, le formateur recommande de commencer par la France seule. La leçon 18 propose un autre pays quand la niche est bloquée en France. Les deux se complètent : la France par défaut, un autre pays en solution de repli.",
+   "ids": [
+    "M03-L06-R31",
+    "M03-L18-R03"
+   ]
+  },
+  {
+   "id": "M03-L06-N03",
+   "t": "5 000 recherches par collection : comment compter ?",
+   "c": 1,
+   "note": "La leçon 5 demande 5 000 recherches par collection en micro-niche classique. Ici, le formateur atteint ce seuil en additionnant les recherches proches d'une même collection, et accepte 3 ou 4 collections si la principale est très recherchée.",
+   "ids": [
+    "M03-L05-R11",
+    "M03-L06-R16"
+   ]
+  }
+ ]
+}

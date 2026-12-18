@@ -74,6 +74,7 @@
     var l = lecon(C, r.l), base = l ? modLabel(l.m) + " · Leçon " + l.i : r.l;
     if (r.ts === "note") return base + ", note sous la vidéo";
     if (r.ts === "commentaire") return base + ", commentaire d'un élève sous la vidéo (pas le formateur)";
+    if (r.ts === "reponse") return base + ", réponse écrite du formateur sous la vidéo";
     return base + ", à " + r.ts.replace(/ · /g, " et ");
   }
   function horsPrompt(C, r) { return r.m.every(function (id) { var m = mission(C, id); return m && m.hors; }); }

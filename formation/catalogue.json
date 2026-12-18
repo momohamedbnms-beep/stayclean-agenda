@@ -1,6 +1,6 @@
 {
- "app": "2026-12-18d",
- "build": "20261218123034",
+ "app": "2026-12-18e",
+ "build": "20261218130320",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1223,6 +1223,12 @@
    "min": 6,
    "date": "2026-12-18"
   },
+  "M03-L06": {
+   "titre": "Stratégie 1 en pratique : trouver et valider avec Semrush",
+   "idee": "Pars d'Amazon dans Semrush pour trouver des idées, lis les **collections** dans les mots-clés, puis valide dans l'ordre : chiffres, marge, sourcing, concurrents.",
+   "min": 7,
+   "date": "2026-12-18"
+  },
   "M03-L08": {
    "titre": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
    "idee": "L'IA te donne des idées, jamais une niche : pour chaque idée, vérifie d'abord le **sourcing et la marge**, puis les recherches, la tendance et les concurrents.",
@@ -1245,6 +1251,24 @@
    "titre": "Stratégie 6 : une niche avec une seule collection",
    "idee": "Une niche où tout est bon sauf les collections reste lançable : **une seule grande collection** suffit, si au moins un dropshipper y gagne déjà de l'argent.",
    "min": 2,
+   "date": "2026-12-18"
+  },
+  "M03-L12": {
+   "titre": "Analyser les concurrents : qui compte vraiment ?",
+   "idee": "Un concurrent, c'est une boutique **spécialisée dans ta niche**, qui vend les mêmes produits AliExpress et vit de Google. Les grandes enseignes ne comptent pas.",
+   "min": 6,
+   "date": "2026-12-18"
+  },
+  "M03-L13": {
+   "titre": "France ou étranger : où lancer sa boutique ?",
+   "idee": "Fais ta recherche de niche **en France**, puis regarde les mêmes niches ailleurs : un pays ne vaut le coup que si Google, les paiements et le CPC suivent.",
+   "min": 6,
+   "date": "2026-12-18"
+  },
+  "M03-L14": {
+   "titre": "Tester sa niche à l'étranger : la méthode en direct",
+   "idee": "Niche trop disputée en France ? Refais **la même recherche** dans un autre pays : le bon mot-clé traduit, Google vu depuis le pays, les concurrents, les moyens de paiement.",
+   "min": 5,
    "date": "2026-12-18"
   },
   "M03-L18": {
