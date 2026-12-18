@@ -1,4 +1,5 @@
-var V = "stayclean-agenda-cache-v74";
+var V = "stayclean-agenda-cache-v75";
+/* v75 (18/12/2026) : VAULT — coffre-fort personnel (vault.html + vault/), chiffré sur l'appareil ; seul son code passe par ce cache, jamais ses données (texte chiffré dans IndexedDB et dans l'espace privé du compte). */
 /* v74 (15/12/2026) : Mon Programme v8.2 — abdos à la fin des séances (jamais au milieu) ; le coach peut régler une séance à sa façon, pour toutes les fois suivantes. */
 /* v73 (14/12/2026) : Mon Programme v8.1 — les « détails » (cou, trapèzes, avant-bras, tibias, V) seulement le samedi, à sa demande. */
 /* v72 (14/12/2026) : Mon Programme v8 — 3 séances du haut + 2 de jambes, tapis incliné à chaque séance, HIIT en marche inclinée, samedi « détails » (cou, avant-bras, tibias, obliques) et course en marche / course. */
