@@ -1,4 +1,4 @@
-var V = "stayclean-agenda-cache-v79";
+var V = "stayclean-agenda-cache-v80";
 /* v79 (18/12/2026) : MES FORMATIONS v3 — le cerveau (toutes les règles de la formation, formation/cerveau.json), les prompts reconstruits à chaque leçon (formation/moteur.js), « Vérifier ma niche », mes projets sur l'appareil, leçon en 4 onglets, colonne de navigation sur Mac. */
 /* v78 (18/12/2026) : MES FORMATIONS v2 — même famille visuelle que Mon Coran : module par module, chaque leçon dans l'appli (idée clé, 30 secondes, blocs qui s'ouvrent), Essentiels, Réviser, bouton Actualiser ; contenu lu dans formation/catalogue.json et formation/lecons/ (réseau d'abord, comme le reste). */
 /* v77 (18/12/2026) : MES FORMATIONS — fiches de cours vidéo par vidéo (formation.html + formation/), rangées par module et par importance ; statuts gardés sur l'appareil. */

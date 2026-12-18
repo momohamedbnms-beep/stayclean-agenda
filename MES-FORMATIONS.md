@@ -23,9 +23,10 @@ Ce que la V3 ne fait pas : pas de serveur, donc l'appli n'exécute rien elle-mê
 - **Une leçon** : l'idée clé, « En 30 secondes » (3 à 5 lignes), puis des blocs qui s'ouvrent et se ferment : chiffres, tableau, avantages et inconvénients, comment faire, débutant ou pro, pièges, calculateur, outils et liens, à copier, les mots, pour Lampe et Maison, me tester, à vérifier. Statut en un geste ; « J'ai compris » ; fiche suivante. Menu ⋯ : PDF (tous les blocs ouverts, A4), envoi vers Notes ou Notion, copie en Markdown.
 - **Essentiels** : les leçons qui comptent le plus, dans l'ordre de la formation ; les « importantes » repliées en dessous.
 - **Réviser** : les questions de toutes les fiches en cartes ; « Je savais » espace la carte (1, 3, 7, 14, 30 jours), « À revoir » la remet au lendemain. Pastille = cartes du jour.
+- **Pose ta question** (en haut de Prompts) : une question libre devient un prompt complet. Le moteur (`pourQuestion` dans `formation/moteur.js`) choisit les règles utiles : mots de la question, groupes de synonymes, poids selon la rareté du mot, puis les règles obligatoires des 3 sujets les plus touchés (environ 60 à 80 règles, 15 000 tokens). Le prompt demande à Claude de reformuler la question en demande complète, de répondre avec les codes des règles, de faire le travail et de dire ce qu'il n'a pas pu vérifier. La question reste sur l'appareil (`S.pr.q`).
 - Une leçon sans fiche explique quoi faire : copier toute la page de la plateforme et la coller dans Claude.
 
-Statuts, révisions, valeurs du calculateur, projets, chiffres, favoris et réglages de prompts restent **sur l'appareil** (localStorage `fm.state.v1`) ; ils ne passent pas d'un appareil à l'autre. Rien n'est lu ni écrit dans l'agenda ni dans Supabase. Le résumé de la carte de l'accueil est écrit dans `fm.summary.v1`.
+Statuts, révisions, valeurs du calculateur, projets, chiffres, favoris, question en cours et réglages de prompts restent **sur l'appareil** (localStorage `fm.state.v1`) ; ils ne passent pas d'un appareil à l'autre. Rien n'est lu ni écrit dans l'agenda ni dans Supabase. Le résumé de la carte de l'accueil est écrit dans `fm.summary.v1`.
 
 ## Comment c'est construit
 

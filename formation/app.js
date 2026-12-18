@@ -11,7 +11,7 @@
    - Résumé de la carte de l'accueil : « fm.summary.v1 ». Rien n'est lu ni écrit dans l'agenda ni dans Supabase. */
 (function () {
   "use strict";
-  var APP = "2026-12-18e";
+  var APP = "2026-12-18f";
   var KEY = "fm.state.v1";
 
   var $app = document.getElementById("app");
@@ -730,6 +730,12 @@
       if (box) { box.innerHTML = d.in === "q" ? listeRegles() : listeMissions(); after(box); }
       return;
     }
+    if (t.hasAttribute && t.hasAttribute("data-qq")) {
+      S.pr.q = t.value;
+      clearTimeout(input.q);
+      input.q = setTimeout(function () { var z = document.getElementById("qinfo"); if (z) z.innerHTML = fmt(infoQuestion()); save(); }, 250);
+      return;
+    }
     if (d.mes) {
       cible().mes[d.mes] = t.value;
       var vr = document.getElementById("vres");
@@ -787,10 +793,12 @@
     if (a[0] === "lecon") return { cible: "lecon", lecon: a[1], objectif: UI.lp[a[1]] || "appliquer" };
     if (a[0] === "maj") return { cible: "complet", objectif: "maj", version: +a[1], depuis: +a[1] - 1 };
     if (a[0] === "verif") return { cible: "mission", mission: "niche", objectif: "audit", verif: 1 };
+    if (a[0] === "question") return { cible: "question", objectif: "question" };
     return { cible: "complet", objectif: S.pr.obj || "plan" };
   }
   function faire(p) {
     var b = baseDe(p), o = { cible: b.cible, mission: b.mission, lecon: b.lecon, objectif: b.objectif, detail: S.pr.detail || "complet", conso: S.pr.conso || "eco", projet: actif() };
+    if (b.cible === "question") o.q = S.pr.q || "";
     if (b.version) o.version = b.version;
     if (b.depuis != null) o.depuis = b.depuis;
     if (b.verif && !o.projet) { var L = libre(); o.projet = { nom: "Niche à vérifier", type: L.type, mes: L.mes }; }
@@ -803,6 +811,11 @@
     setTimeout(function () { if (btn.isConnected) { btn.innerHTML = w; btn.classList.remove("is-ok"); delete btn.dataset.w; } }, 1500);
   }
   function copierPrompt(p, btn) {
+    if (p === "question" && !String(S.pr.q || "").trim()) {
+      toast("Écris d'abord ta question", true);
+      var z = document.querySelector("[data-qq]"); if (z) z.focus();
+      return;
+    }
     var R = faire(p);
     copyText(R.texte).then(function (ok) {
       if (ok) eclair(btn);
@@ -885,6 +898,7 @@
     if (!BR) return h + errorBox("Le cerveau ne se charge pas.");
     var obj = S.pr.obj || "plan", R = faire("complet"), m = R.meta, nl = Object.keys(BR.lecons).length;
     h += barreProjet();
+    h += blocQuestion();
     h += '<section class="now"><div class="now__top"><span class="now__k">' + ic("bolt", "sm") + 'Prompt actuel</span><span class="now__v">v' + BR.v + " · " + esc(M.dateFr(BR.date)) + "</span></div>" +
       '<p class="now__t">' + fmt(plur(nl, "leçon", "leçons") + " sur " + BR.formation.total + " · " + plur(m.regles, "règle", "règles")) + "</p>" +
       seg("obj", [["plan", "Plan d'action"], ["audit", "Audit"], ["maj", "Nouveautés"]], obj, "seg--dark") +
@@ -897,6 +911,21 @@
     h += historique();
     h += '<p class="fine center">Colle le prompt dans Claude : c\'est lui qui a les outils (Semrush, Trendtrack, Shopify). Rien n\'est envoyé depuis cette page.</p>';
     return h;
+  }
+  /* Une question libre → un prompt complet : les règles utiles de la formation, mon projet, et la question reformulée par Claude. */
+  function infoQuestion() {
+    var q = String(S.pr.q || "").trim();
+    if (!q) return "Exemples : « La Suède est-elle un bon pays pour mes lampes ? » · « Quel budget pour tester 20 produits ? » · « Comment trouver un produit gagnant ? »";
+    var Q = M.pourQuestion(BR, q), noms = Q.missions.map(function (id) { return M.mission(BR, id).t; });
+    if (!Q.trouve) return "Aucune règle ne répond directement à ces mots : le prompt joindra les règles obligatoires. Ajoute des mots précis (marge, CPC, collection, pays…).";
+    return plur(Q.ids.length, "règle utile", "règles utiles") + " sur " + BR.regles.length + (noms.length ? " · sujets : " + noms.join(", ") : "");
+  }
+  function blocQuestion() {
+    return '<section class="ask"><div class="ask__top"><span class="ask__k">' + ic("bolt", "sm") + 'Pose ta question</span></div>' +
+      '<label class="fld fld--ask"><span class="sr-only">Ta question</span><textarea data-qq rows="3" placeholder="Pose n\'importe quelle question sur ton projet ou ta formation…">' + esc(S.pr.q || "") + "</textarea></label>" +
+      '<p class="ask__i" id="qinfo">' + fmt(infoQuestion()) + "</p>" +
+      '<div class="ask__b"><button class="btn btn--primary" data-act="cp" data-p="question">' + ic("copy", "sm") + 'Copier le prompt</button><button class="btn btn--soft" data-act="voir" data-p="question">' + ic("eye", "sm") + "Voir</button></div>" +
+      '<p class="fine">L\'appli fabrique le prompt avec les règles de ta formation qui touchent ta question et ton projet. Colle-le dans Claude : il reformule ta question, répond et fait le travail.</p></section>';
   }
   function chips(list) { return '<div class="chiprow">' + list.map(function (t) { return '<span class="chip">' + t + "</span>"; }).join("") + "</div>"; }
   function sheetMission(id) {

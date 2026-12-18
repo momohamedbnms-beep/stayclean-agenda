@@ -106,5 +106,23 @@ propre("données", JSON.stringify(J).replace(/null/g, ""));
 /* 9. Chaque règle a une source lisible */
 t("chaque règle a une source", C.regles.every(function (r) { return /Leçon|Introduction/.test(M.source(C, r)); }));
 
+/* Question libre → prompt complet */
+(function () {
+  var qs = [
+    ["Est-ce que la Suède est un bon pays pour lancer mes lampes ?", ["M03-L14-R01", "M03-L18-R03", "M03-L13-R12"]],
+    ["combien je dois mettre en budget pub au début", ["M03-L12-R27", "M03-L12-R28", "M03-L16-R20"]],
+    ["Comment je trouve un produit winner", ["M03-L21-R01", "M03-L22-R01", "M03-L21-R07"]],
+    ["quelle marge minimum je dois avoir", ["M03-L05-R16", "M03-L04-R07"]]
+  ];
+  qs.forEach(function (x) {
+    var R = M.construire(C, { cible: "question", q: x[0] });
+    t("question recopiée : " + x[0], R.texte.indexOf("## Ma question\n" + x[0]) >= 0);
+    x[1].forEach(function (id) { t("règle " + id + " jointe pour « " + x[0] + " »", R.texte.indexOf(id) >= 0); });
+    t("texte propre : " + x[0], !/undefined|NaN|\[object/.test(R.texte));
+    t("prompt plus court que le complet : " + x[0], R.meta.tokens < 30000);
+  });
+  var V = M.construire(C, { cible: "question", q: "bonjour" });
+  t("question sans mot utile : règles obligatoires + avertissement", V.meta.trouve === 0 && V.meta.regles > 0 && V.meta.manques.some(function (m) { return /Aucune règle/.test(m); }));
+})();
 console.log((ko ? "ÉCHEC" : "OK") + " · " + ok + " vérifications réussies" + (ko ? ", " + ko + " en échec" : "") + " · cerveau v" + C.v + " · " + C.regles.length + " règles");
 process.exit(ko ? 1 : 0);

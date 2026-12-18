@@ -591,3 +591,11 @@ a.tool > svg { color: var(--brand-ink); }
   a.tool > svg { display: none; }
   a.tool::after { content: attr(href); flex-basis: 100%; font-size: 8.5pt; color: var(--ink-3); word-break: break-all; }
 }
+
+/* Pose ta question */
+.ask { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1, none); }
+.ask__k { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: .04em; }
+.fld--ask > textarea { min-height: 92px; }
+.ask__i { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.ask__b { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.ask .fine { margin: 0; }

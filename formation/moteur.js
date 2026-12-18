@@ -234,7 +234,7 @@
   }
 
   /* ---------- Le prompt ---------- */
-  /* o = { cible: "complet" | "mission" | "lecon", mission, lecon, objectif: "plan" | "audit" | "maj" | "appliquer" | "entrainer",
+  /* o = { cible: "complet" | "mission" | "lecon" | "question", mission, lecon, q (texte de la question), objectif: "plan" | "audit" | "maj" | "appliquer" | "entrainer",
            detail: "complet" | "essentiel", conso: "eco" | "zero" | "appro", projet: {...} | null, version, depuis } */
   function construire(C, o) {
     o = o || {};
@@ -246,13 +246,19 @@
     var M = cible === "mission" ? mission(C, o.mission) : null;
     var L = cible === "lecon" ? lecon(C, o.lecon) : null;
     if (cible === "mission" && !M) throw new Error("mission inconnue : " + o.mission);
+    var Q = cible === "question" ? pourQuestion(C, o.q || "") : null;
+    if (Q) objectif = "question";
     if (cible === "lecon" && !L) throw new Error("leçon inconnue : " + o.lecon);
 
     /* 1. Les règles retenues */
     var base = C.regles.filter(function (r) { return r.v <= asOf; });
     var sel;
     if (cible === "lecon") sel = base.filter(function (r) { return r.l === o.lecon && (objectif === "entrainer" || !horsPrompt(C, r)); });
-    else {
+    else if (Q) {
+      var ordre = {};
+      Q.ids.forEach(function (id, i) { ordre[id] = i; });
+      sel = sansEchos(base.filter(function (r) { return ordre[r.id] != null; }));
+    } else {
       sel = base.filter(function (r) { return !horsPrompt(C, r); });
       if (M) sel = sel.filter(function (r) { return r.m.indexOf(M.id) >= 0 || estSocle(C, r); });
       sel = sansEchos(sel);
@@ -321,6 +327,36 @@
         "2. Complète le tableau de conformité pour les règles nouvelles ou modifiées seulement.",
         "3. Donne-moi les actions qui s'ajoutent ou qui changent : 3 au maximum.",
         "Si tu n'as pas la version " + depuis + " sous les yeux, dis-le : je t'enverrai le prompt complet.");
+    } else if (Q) {
+      var question = String(o.q || "").trim() || "(question vide)";
+      var nomsM = Q.missions.map(function (id) { return mission(C, id).t; });
+      titre = "QUESTION — « " + (question.length > 90 ? question.slice(0, 87) + "…" : question) + " »";
+      out.push(titre, notes + " · " + plur(nbLecons, "leçon étudiée", "leçons étudiées") + " sur " + F.total, "",
+        "## Ma question", question, "",
+        "## Ton rôle", ROLE, ROLE2, "",
+        "## Ta référence : la méthode de ma formation", REFERENCE.join("\n"), "",
+        P.texte, "",
+        regles("## Ce que ma formation dit d'utile pour cette question (" + plur(sel.length, "règle choisie", "règles choisies") + " sur " + C.regles.length + ")"),
+        "",
+        "Ces règles ont été choisies automatiquement d'après les mots de ma question" + (nomsM.length ? " (sujets touchés : " + nomsM.join(", ") + ")" : "") + ". S'il te manque une règle de ma formation pour bien répondre, dis-le : je t'enverrai le prompt complet ou celui de la mission concernée.");
+      if (blocNuances()) out.push("", blocNuances());
+      var peQ = blocPasEncore(C, null);
+      if (peQ) out.push("", peQ);
+      out.push("", "## Ta mission maintenant",
+        "1. Reformule ma question en une demande précise et complète : mon objectif, le contexte de mon projet, les contraintes, ce que j'attends comme résultat. Si elle est floue, choisis la lecture la plus utile pour vendre rentable et dis laquelle.",
+        "2. Réponds à cette demande en appliquant les règles ci-dessus. Cite le code de chaque règle que tu utilises. Si ma formation ne couvre pas le sujet, écris « Méthode de la formation encore indisponible » puis donne une bonne pratique étiquetée 💡.",
+        "3. Fais toi-même ce que tu peux faire tout de suite avec tes outils (recherches, relevés, calculs, tableaux), au lieu de m'expliquer comment faire. Ne fabrique aucune donnée.",
+        "4. Si une décision coûte de l'argent ou ne peut pas être annulée, ne la prends pas : présente-la et attends mon « oui ».",
+        "", blocCredits, "",
+        "## Format de ta réponse",
+        "1. Ma question, reformulée en une demande complète (3 à 5 lignes)",
+        "2. La réponse directe, en quelques lignes",
+        "3. Ce que dit ma formation : les règles utilisées (code) et ce qu'elles donnent pour mon cas",
+        "4. Ce que tu ajoutes hors formation, étiqueté (📊 📚 🧠 💡 🧪 ⚠️)",
+        "5. Le travail fait (données, tableaux, calculs), avec les sources",
+        "6. Actions : 3 au maximum, avec la phrase exacte à te répondre pour valider",
+        "7. Ce que tu n'as pas pu vérifier",
+        "", "## Garde-fous", GARDE.join("\n"));
     } else if (cible === "lecon") {
       titre = "PROMPT DE LEÇON — « " + L.t + " » (" + modLabel(L.m) + " · Leçon " + L.i + ")";
       out.push(titre, notes + " · vidéo « " + L.video + " », " + L.duree, "",
@@ -377,6 +413,7 @@
     });
     var manques = objectif === "entrainer" ? [] : P.manques.slice();
     if (M && M.reste && M.reste.length) manques.push(plur(M.reste.length, "leçon de cette mission pas encore étudiée", "leçons de cette mission pas encore étudiées"));
+    if (Q && !Q.trouve) manques.push("Aucune règle ne répond directement à ces mots : seules les règles obligatoires sont jointes. Reformule avec des mots précis (marge, CPC, collection, pays…)");
     if (cible === "complet") {
       var av = C.missions.filter(function (m) { return m.etat === "avenir"; }).length;
       if (av) manques.push(plur(av, "sujet pas encore étudié", "sujets pas encore étudiés") + " (liste dans le prompt)");
@@ -389,7 +426,8 @@
         regles: sel.length, obligatoires: sel.filter(function (r) { return r.force === "prerequis"; }).length,
         lecons: Object.keys(lecons).sort(), modules: Object.keys(modules).map(Number).sort(function (a, b) { return a - b; }),
         outils: Object.keys(outils), car: texte.length, mots: texte.split(/\s+/).length,
-        tokens: Math.max(100, Math.round(texte.length / 2.9 / 100) * 100), manques: manques, nuances: nuances.length
+        tokens: Math.max(100, Math.round(texte.length / 2.9 / 100) * 100), manques: manques, nuances: nuances.length,
+        missions: Q ? Q.missions : [], trouve: Q ? Q.trouve : null
       }
     };
   }
@@ -491,6 +529,70 @@
     };
   }
 
+  /* ---------- Question libre → règles utiles ---------- */
+  /* Groupes de mots qui veulent dire la même chose dans une question (en plus des mots eux-mêmes). */
+  var SYN = [
+    ["gagnant", "winner", "best-seller", "meilleure vente", "rentable", "tester", "test"],
+    ["produit", "produits", "sourcing", "sourcer", "catalogue", "aliexpress", "fournisseur", "agent", "trendtrack", "best-seller"],
+    ["trouver", "chercher", "recherche", "sourcing", "sourcer", "trendtrack", "pilier"],
+    ["niche", "micro-niche", "collection", "collections", "recherches", "volume"],
+    ["concurrent", "concurrence", "concurrents", "dropshipper", "dropshippers", "sature", "satur"],
+    ["pays", "etranger", "autre pays", "suede", "allemagne", "espagne", "royaume", "belgique", "europe", "langue", "traduction", "traduire", "ailleurs"],
+    ["prix", "marge", "coefficient", "rentabilite", "cout", "benefice", "panier"],
+    ["cpc", "clic", "enchere", "score"],
+    ["pub", "publicite", "campagne", "google ads", "shopping", "search", "merchant", "flux"],
+    ["budget", "depense", "depenser", "test", "tester", "clics", "couper", "lancer"],
+    ["site", "boutique", "fiche", "shopify", "page", "conversion", "confiance", "avis"],
+    ["tendance", "trends", "saison", "tiktok", "viral"],
+    ["cher", "high ticket", "haut de gamme", "mono"]
+  ];
+  function pourQuestion(C, q) {
+    var base = mots(q).map(racine), ws = base.slice();
+    base.forEach(function (w) {
+      SYN.forEach(function (g) {
+        if (g.some(function (x) { var y = racine(plat(x)); return y.indexOf(w) === 0 || w.indexOf(y) === 0; })) g.forEach(function (x) { var y = racine(plat(x)); if (ws.indexOf(y) < 0) ws.push(y); });
+      });
+    });
+    var res = { ids: [], missions: [], mots: base, trouve: 0 };
+    if (!base.length) return res;
+    var actives = C.regles.filter(function (r) { return !horsPrompt(C, r); });
+    function champs(r) { return [[plat(r.t), 4], [plat(r.r), 2], [plat(r.p || ""), 1], [plat((r.sauf || []).join(" ") + " " + (r.flou || "")), 1], [plat(r.seuil ? seuilTexte(r.seuil) + " " + (r.seuil.ctx || "") : ""), 2]]; }
+    var CH = {}, N = actives.length;
+    actives.forEach(function (r) { CH[r.id] = champs(r); });
+    /* Poids d'un mot : rare dans les règles = précieux ; présent partout = presque sans valeur. */
+    var IDF = {};
+    ws.forEach(function (w) {
+      var df = 0;
+      actives.forEach(function (r) { if (CH[r.id].some(function (c) { return c[0].indexOf(w) >= 0; })) df++; });
+      IDF[w] = df ? Math.log(1 + N / df) : 0;
+    });
+    function sc(r) {
+      var t = 0;
+      ws.forEach(function (w, i) {
+        var b = 0;
+        CH[r.id].forEach(function (c) { if (c[0].indexOf(w) >= 0) b = Math.max(b, c[1]); });
+        if (b) t += b * IDF[w] * (i < base.length ? 2 : 1) * (b === 4 ? 1.5 : 1);
+      });
+      return t;
+    }
+    var notes = actives.map(function (r) { return [sc(r) * (r.force === "prerequis" ? 1.15 : 1), r]; }).filter(function (x) { return x[0] >= 6; })
+      .sort(function (a, b) { return b[0] - a[0]; });
+    res.trouve = notes.length;
+    var pris = {}, out = [];
+    notes.slice(0, 60).forEach(function (x) { pris[x[1].id] = 1; out.push(x[1]); });
+    /* Les missions les plus touchées : on ajoute leurs règles obligatoires (le minimum à ne pas oublier). */
+    var cpt = {};
+    out.forEach(function (r) { r.m.forEach(function (m) { cpt[m] = (cpt[m] || 0) + 1; }); });
+    res.missions = Object.keys(cpt).filter(function (m) { var x = mission(C, m); return x && !x.base && !x.hors; })
+      .sort(function (a, b) { return cpt[b] - cpt[a]; }).slice(0, 3);
+    actives.forEach(function (r) {
+      if (r.force === "prerequis" && !pris[r.id] && r.m.some(function (m) { return res.missions.indexOf(m) >= 0; })) { pris[r.id] = 1; out.push(r); }
+    });
+    if (!out.length) actives.forEach(function (r) { if (r.force === "prerequis") out.push(r); });
+    res.ids = out.map(function (r) { return r.id; });
+    return res;
+  }
+
   /* ---------- Exports ---------- */
   /* Le dossier complet, en un seul fichier Markdown : prompt maître, cerveau, critères, nuances, sources, historique. */
   function dossier(C) {
@@ -560,7 +662,7 @@
   }
 
   return {
-    construire: construire, evaluer: evaluer, tableauSeuils: tableauSeuils, chercher: chercher, dossier: dossier, donnees: donnees,
+    construire: construire, pourQuestion: pourQuestion, evaluer: evaluer, tableauSeuils: tableauSeuils, chercher: chercher, dossier: dossier, donnees: donnees,
     seuilTexte: seuilTexte, seuilCourt: seuilCourt, seuilContexte: seuilContexte, source: source, mesureValeur: mesureValeur, mesureTexte: mesureTexte, chiffresProjet: chiffresProjet,
     mission: mission, principale: principale, horsPrompt: horsPrompt, trier: trier, dateFr: dateFr, nf: nf, num: num, plur: plur,
     FORCE: FORCE, FORCE_L: FORCE_L, TYPE_L: TYPE_L, ETAPES: ETAPES, TYPES_NICHE: TYPES_NICHE, CONSO: CONSO, OBJECTIFS: OBJECTIFS, VERDICTS: VERDICTS
