@@ -43,7 +43,7 @@ try:
         page.fill('form[data-form=setup] input[name=pw]', 'azerty123')
         page.fill('form[data-form=setup] input[name=pw2]', 'azerty123')
         page.click('form[data-form=setup] button[type=submit]')
-        ok(page.locator('.form__err').is_visible(), 'mot de passe faible refusé')
+        ok(page.locator('.form__err').is_visible() and page.locator('[data-weak-ok]').count() == 1, 'mot de passe faible : avertissement + case à cocher')
         page.fill('form[data-form=setup] input[name=pw]', PW)
         page.fill('form[data-form=setup] input[name=pw2]', PW)
         shot(page, '02-creation-mot-de-passe')

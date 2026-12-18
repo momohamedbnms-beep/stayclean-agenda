@@ -448,10 +448,10 @@
       <form class="sheet__body form" data-form="setup" autocomplete="off" novalidate>
         <p class="muted">Choisis un mot de passe maître <b>long</b> et <b>unique</b>, que tu n’utilises nulle part ailleurs. Une phrase de plusieurs mots est idéale. Personne ne peut le récupérer à ta place.</p>
         <label class="field"><span class="field__label">Mot de passe maître</span>
-          <span class="field__row"><input type="password" name="pw" autocomplete="new-password" required minlength="12" spellcheck="false" autocapitalize="off">
+          <span class="field__row"><input type="password" name="pw" autocomplete="new-password" required spellcheck="false" autocapitalize="off">
           <button type="button" class="icon-btn" data-act="peek" aria-label="Afficher">${ic('eye')}</button>
           <button type="button" class="icon-btn" data-act="suggest-pass" aria-label="Proposer une phrase de passe">${ic('dice')}</button></span>
-          <span class="meter" data-meter><i></i><i></i><i></i><i></i></span><span class="field__hint" data-meter-label>12 caractères minimum.</span>
+          <span class="meter" data-meter><i></i><i></i><i></i><i></i></span><span class="field__hint" data-meter-label>Conseillé : 12 caractères ou plus.</span>
         </label>
         <label class="field"><span class="field__label">Confirme-le</span><input type="password" name="pw2" autocomplete="new-password" required spellcheck="false" autocapitalize="off"></label>
         <label class="check"><input type="checkbox" name="prep" checked><span>Préparer mes 31 comptes (IONOS, WordPress, Apple, Google…) vides, à compléter</span></label>
@@ -459,11 +459,23 @@
         <button class="btn btn--primary btn--lg" type="submit">Créer le coffre</button>
       </form>`);
   }
+  /* Mot de passe maître faible : on prévient, puis c'est le choix de Mohamed (case à cocher) */
+  function weakOk(form, pw, fail) {
+    if (!pw) { fail('Saisis un mot de passe.'); return false; }
+    if (pw.length >= 12 && VC.strength(pw).score >= 3) return true;
+    let box = $('[data-weak-ok]', form);
+    if (box && box.checked) return true;
+    if (!box) {
+      const err = $('.form__err', form);
+      err.insertAdjacentHTML('beforebegin', `<label class="check check--warn"><input type="checkbox" data-weak-ok><span>Je garde ce mot de passe quand même. Je sais qu’il est plus facile à deviner si quelqu’un récupère une copie chiffrée du coffre.</span></label>`);
+    }
+    fail('Ce mot de passe est faible. Coche la case ci-dessus pour le garder quand même.');
+    return false;
+  }
   async function doSetup(form) {
     const err = $('.form__err', form); const pw = form.pw.value; const s = VC.strength(pw);
     const fail = (m) => { err.textContent = m; err.hidden = false; };
-    if (pw.length < 12) return fail('12 caractères minimum.');
-    if (s.score < 3) return fail('Trop prévisible. Allonge-le ou utilise une phrase de passe (bouton dé).');
+    if (!weakOk(form, pw, fail)) return;
     if (pw !== form.pw2.value) return fail('Les deux mots de passe ne sont pas identiques.');
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Chiffrement…';
     const { env, vk, recovery } = await VC.createVault(pw);
@@ -507,7 +519,7 @@
   async function doRecover(form) {
     const err = $('.form__err', form); const fail = (m) => { err.textContent = m; err.hidden = false; };
     const pw = form.pw.value;
-    if (VC.strength(pw).score < 3 || pw.length < 12) return fail('Mot de passe trop faible (12 caractères minimum, difficile à deviner).');
+    if (!weakOk(form, pw, fail)) return;
     if (pw !== form.pw2.value) return fail('Les deux mots de passe ne sont pas identiques.');
     let vk;
     try { vk = await VC.unlockWithRecovery(St.env, form.rk.value, true); } catch (e) { return fail('Clé de secours incorrecte.'); }
@@ -1161,7 +1173,7 @@
     const m = $('[data-meter]', wrap); const l = $('[data-meter-label]', wrap); if (!m) return;
     const s = VC.strength(inp.value);
     m.className = 'meter meter--' + s.score;
-    if (l) l.textContent = inp.value ? `${s.label} · environ ${s.bits} bits${s.penalties && s.penalties.length ? ' · ' + [...new Set(s.penalties)].join(', ') : ''}` : (inp.name === 'pw' ? '12 caractères minimum.' : '');
+    if (l) l.textContent = inp.value ? `${s.label} · environ ${s.bits} bits${s.penalties && s.penalties.length ? ' · ' + [...new Set(s.penalties)].join(', ') : ''}` : (inp.name === 'pw' ? 'Conseillé : 12 caractères ou plus.' : '');
   }
 
   /* --- Modifier un seul champ --- */
@@ -1456,7 +1468,7 @@
   async function doPwChange(form) {
     const err = $('.form__err', form); const fail = (m) => { err.textContent = m; err.hidden = false; };
     let vk; try { vk = await VC.unlockWithPassword(St.env, form.old.value, true); } catch (e) { return fail('Mot de passe actuel incorrect.'); }
-    if (form.pw.value.length < 12 || VC.strength(form.pw.value).score < 3) return fail('Nouveau mot de passe trop faible.');
+    if (!weakOk(form, form.pw.value, fail)) return;
     if (form.pw.value !== form.pw2.value) return fail('Les deux mots de passe ne sont pas identiques.');
     await VC.rewrapPassword(St.env, vk, form.pw.value); St.env.wrapsAt = now();
     form.old.value = form.pw.value = form.pw2.value = '';

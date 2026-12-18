@@ -612,3 +612,4 @@ a.det__url:hover { color: var(--accent-text); }
   .frow__a .icon-btn--s { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.check--warn { padding: 10px 12px; border-radius: var(--r3); background: var(--amber-soft); color: var(--amber-text); font-size: 13px; }
