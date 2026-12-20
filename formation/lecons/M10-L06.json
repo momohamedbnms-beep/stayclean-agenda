@@ -1,0 +1,103 @@
+{
+ "id": "M10-L06",
+ "titre": "Search : scaler SKAG, MCT puis ROAS cible",
+ "video": "Scaling",
+ "duree": "34 min",
+ "date": "2026-12-20",
+ "idee": "Scaler la **SKAG** : budget **+30 % toutes les 72 h**, CPC par groupe, mots rentables de la **MCT** basculés en SKAG. Vers ~100 ventes : copie de la SKAG passée en **ROAS cible**.",
+ "bref": [
+  [
+   "📈",
+   "Budget campagne +30 % tous les 3 jours si le ROAS tient."
+  ],
+  [
+   "✂️",
+   "Mot-clé MCT non rentable à ~50 % du prix produit : couper."
+  ],
+  [
+   "⬇️",
+   "Groupe en chute : CPC −30 %, revoir à 72 h."
+  ],
+  [
+   "🎯",
+   "Part d'impressions 50–80 % : chercher le bénéfice, pas le CA."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Le seuil de passage en ROAS cible est dicté de façon confuse (« 120 », « 100 ventes », « 50 ») : retenu ~100 ventes, à vérifier sur la vidéo."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L06-R01",
+   "t": "Monter le budget Search",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Groupes rentables : augmenter le budget de la campagne de 30 % toutes les 72 h et piloter chaque groupe par son CPC ; groupe dont le ROAS chute : CPC −30 % et revoir à 72 h, jusqu'à rentabilité ou coupure.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L06-R02",
+   "t": "Couper un mot-clé MCT en high ticket",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 0.4,
+    "v2": 0.6,
+    "u": "× prix du produit",
+    "sur": "dépense d'un mot-clé MCT non rentable avant de le couper (high ticket)"
+   },
+   "r": "En high ticket, couper (mettre en veille) un mot-clé MCT non rentable vers 40–60 % du prix du produit dépensé ; un terme rentable passe en SKAG (mot-clé exact, annonce dédiée) et est exclu de la MCT.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L06-R03",
+   "t": "Budget bloqué : qualité ou CPC",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Si le budget ne se dépense plus : niveau de qualité sous 7 → l'améliorer ; au-dessus → regarder la part d'impressions par groupe : sous 75 %, CPC +30 % ; au-dessus, inutile de surenchérir, on peut même baisser de 30 %.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L06-R04",
+   "t": "Campagne rentable, pas chaque groupe",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Viser une campagne rentable plutôt que chaque groupe à 100 % : un groupe peut ne dépenser que 20 €/jour à CPC très bas et rester utile. Stabiliser la part d'impressions entre 50 et 80 % : on court après le bénéfice, pas le chiffre d'affaires.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L06-R05",
+   "t": "Passage de la SKAG en ROAS cible",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Vers ~100 ventes : dupliquer la SKAG, passer l'originale (avec ses données) en ROAS cible à environ 1,3× son ROAS moyen, monter son budget de 30 % toutes les 72 h ; la copie vidée continue à recevoir les mots rentables de la MCT.",
+   "ts": "note"
+  }
+ ]
+}

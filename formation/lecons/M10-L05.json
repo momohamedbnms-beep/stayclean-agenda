@@ -1,0 +1,140 @@
+{
+ "id": "M10-L05",
+ "titre": "Search : analyser et optimiser le test",
+ "video": "Analyse des résultats et optimisation",
+ "duree": "32 min",
+ "date": "2026-12-20",
+ "idee": "Colonnes clés (ROAS, part d'impressions, qualité), CPC réglés chaque jour par mot-clé, puis arbre : **couper**, **leviers** ou **scaler** selon le ROAS face au seuil de rentabilité.",
+ "bref": [
+  [
+   "📋",
+   "Colonnes : coût, conversions, ROAS, part d'impr., qualité."
+  ],
+  [
+   "⚖️",
+   "Un mot-clé à ~80 % des dépenses : CPC −30 % ; un muet : +30 %."
+  ],
+  [
+   "🧭",
+   "Ne dépense pas : CPC +20 %/jour ; si CPC absurde, c'est la qualité."
+  ],
+  [
+   "🚀",
+   "Scaler vers 1,5× (tendance) ou 1,2× (high ticket) le seuil."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L05-R01",
+   "t": "Lire la part d'impressions",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 75,
+    "v2": 80,
+    "u": "%",
+    "sur": "part d'impressions Search où l'on tient presque tout le marché"
+   },
+   "r": "Vers 75–80 % de part d'impressions, monter budget ou CPC ne sert plus à grand-chose ; à 30–40 %, il reste de la place : monter le budget, ou le CPC si le budget n'est déjà pas dépensé.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R02",
+   "t": "Rééquilibrer les CPC entre mots-clés",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Chaque jour : si un mot-clé capte l'essentiel du budget (cas extrême ~80 %), baisser son CPC de 30 % ; s'il ne dépense presque pas, monter le sien de 30 %. Normal que le mot-clé principal prenne autour de 60 %.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R03",
+   "t": "Campagne qui ne dépense pas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Monter le CPC de 20 % toutes les 24 h jusqu'à dépenser le budget ; si le CPC nécessaire devient très supérieur aux estimations des outils, travailler le niveau de qualité (CTR, pertinence de l'annonce, page de destination).",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R04",
+   "t": "Couper un produit tendance",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search",
+    "produits"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 1.5,
+    "u": "× prix du produit",
+    "sur": "dépense sans vente avant de changer de produit tendance"
+   },
+   "r": "Produit tendance sans vente après 1,5 fois son prix dépensé (3 à 5 jours) : changer de produit. ROAS sous le seuil : leviers puis réanalyse à 24–48 h ; scaler vers 1,5× le ROAS de rentabilité (1,3× suffit si la marge est bonne).",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R05",
+   "t": "Analyser un produit high ticket",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "produits"
+   ],
+   "r": "Analyser après 0,7 à 1 fois le prix du produit dépensé. Sans vente et 0 à 2 ajouts au panier : changer d'angle marketing, réanalyser à 24–48 h, puis couper (sauf si la MCT vend). Scaler dès environ 1,2 fois le ROAS de rentabilité.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R06",
+   "t": "Qualité correcte : baisser le CPC",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Rentable mais juste : si le niveau de qualité est d'au moins 6, baisser les CPC de 30 % et laisser 48 h ; sinon améliorer annonce, CTR et page. Couper ou laisser mourir les mots-clés non rentables plutôt que tout le produit.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L05-R07",
+   "t": "Leviers boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Leviers : angle marketing (et annonces à réadapter), prix et livraison (baisser le prix donne souvent de moins bons résultats qu'augmenter), panier moyen via produits complémentaires, coût fournisseur, aide à la vente sur le site.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M10-L05-N01",
+   "t": "Chat et téléphone : pas pour Mohamed",
+   "note": "La vidéo conseille un chat en direct ou un numéro de téléphone pour conclure. Mohamed ne veut pas d'appels clients : préférer une FAQ solide et contact@lampeetmaison.com ; jamais le téléphone personnel de la titulaire.",
+   "ids": [
+    "M10-L05-R07"
+   ]
+  }
+ ]
+}

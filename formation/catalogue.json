@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220030942",
+ "build": "20261220032054",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1832,6 +1832,18 @@
   "M10-L04": {
    "titre": "Campagne marque (branding)",
    "idee": "Campagne Search sur **son propre nom de marque** : rattrape les visiteurs qui reviennent te chercher et rassure. Taux d'impression **100 % en haut de page**, enchère max ~0,50 €.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M10-L05": {
+   "titre": "Search : analyser et optimiser le test",
+   "idee": "Colonnes clés (ROAS, part d'impressions, qualité), CPC réglés chaque jour par mot-clé, puis arbre : **couper**, **leviers** ou **scaler** selon le ROAS face au seuil de rentabilité.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M10-L06": {
+   "titre": "Search : scaler SKAG, MCT puis ROAS cible",
+   "idee": "Scaler la **SKAG** : budget **+30 % toutes les 72 h**, CPC par groupe, mots rentables de la **MCT** basculés en SKAG. Vers ~100 ventes : copie de la SKAG passée en **ROAS cible**.",
    "min": 2,
    "date": "2026-12-20"
   },
