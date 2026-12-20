@@ -1,0 +1,45 @@
+{
+ "id": "M02-L06",
+ "titre": "Société commerciale : charges et impôt",
+ "video": "Société commerciale",
+ "duree": "18 min",
+ "date": "2026-12-20",
+ "idee": "En société, l'impôt porte sur le **bénéfice** après **charges déductibles** (stock, pub, outils, comptable). Le cabinet la conseille dès **3 000 € de ventes/mois**.",
+ "bref": [
+  [
+   "🧾",
+   "Charges déductibles : stock, pub, prestataires, comptable, salaire."
+  ],
+  [
+   "🏦",
+   "Tout passe par le compte pro de la société, factures à son nom."
+  ],
+  [
+   "📊",
+   "Impôt calculé sur l'exercice entier, pas au mois."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Chiffres de 2021-2022 cités par le cabinet : à revérifier sur les sites officiels. Règles françaises (Mohamed vend via une entreprise belge).",
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L06-R01",
+   "t": "Société : bénéfice imposé, flux séparés",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En société, l'impôt porte sur le bénéfice après charges déductibles (marchandises, publicité, prestataires, honoraires, salaire). Toutes les entrées et sorties passent par le compte pro, factures au nom de la société, justificatifs conservés. Le cabinet conseille la société dès environ 3 000 € de ventes par mois.",
+   "ts": "note"
+  }
+ ]
+}

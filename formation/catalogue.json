@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220015555",
+ "build": "20261220015739",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1229,6 +1229,42 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M01-L01": {
+   "titre": "L'état d'esprit gagnant",
+   "idee": "Parcours de Yass : un an d'échecs avant la première réussite, puis Google faute de Facebook. L'e-commerce est un **vrai travail**, **régulier**, et les échecs font partie du chemin.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M01-L05": {
+   "titre": "Clarifier et atteindre ses objectifs",
+   "idee": "Écrire son **pourquoi** (ce qui motive vraiment), des **objectifs à 1 an, 6 mois, 3 mois** et, à 3 mois, des **disciplines** (heures de travail, sommeil, sport).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L03": {
+   "titre": "Prérequis juridiques avant de vendre",
+   "idee": "Cabinet comptable invité : **immatriculé avant la 1re vente**, CGV, mentions légales, cookies, et **pas de faux minuteur, faux stock ni faux prix barré**. Déposer sa marque.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L06": {
+   "titre": "Société commerciale : charges et impôt",
+   "idee": "En société, l'impôt porte sur le **bénéfice** après **charges déductibles** (stock, pub, outils, comptable). Le cabinet la conseille dès **3 000 € de ventes/mois**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L09": {
+   "titre": "La TVA en e-commerce",
+   "idee": "TVA due = **collectée − déductible**. Franchise possible sous un seuil de CA ; au-delà, TVA due dès le 1er jour du mois. Règles UE depuis le **1er juillet 2021**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M03-L02": {
+   "titre": "Les 3 stratégies : Durabilité, Fast Cash, High Ticket",
+   "idee": "**Durabilité** (micro-niche, 30 à 200 produits, ~80 % du temps), **Fast Cash** (tendance, quelques semaines), **High Ticket** (mono-produit ≥ 80 €, avec expérience et budget).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M03-L03": {
    "titre": "Le bon état d'esprit pour trouver sa niche",
    "idee": "Tu cherches une niche pour les **10 prochaines années**, pas un produit pour cette semaine : y passer **30 à 45 jours** est normal.",
@@ -1319,6 +1355,12 @@
    "min": 2,
    "date": "2026-12-18"
   },
+  "M03-L20": {
+   "titre": "Sourcer des produits gagnants (Durabilité, suite)",
+   "idee": "Sourcer **50 à 200 produits** : **~80 %** prouvés (meilleures ventes Temu/AliExpress, concurrents, TikTok), **~20 %** à l'instinct. Produits lourds : fournisseur en **Europe**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M03-L21": {
    "titre": "Sourcer des produits gagnants avec Trendtrack",
    "idee": "Regarde ce que les concurrents **paient pour montrer** depuis des mois : ce sont leurs gagnants. Puis vérifie chaque produit : trouvable, à quel prix, vendu combien.",
@@ -1347,6 +1389,12 @@
    "titre": "Warm up anti-ban du Merchant Center",
    "idee": "Prime sur le reste du module. Avant le GMC, **chauffer** la boutique **4 à 6 semaines** : 15 produits soignés, pages légales, SEO, DSA ; puis GMC vide 1 semaine, flux, **72 h**, Shopping.",
    "min": 3,
+   "date": "2026-12-20"
+  },
+  "M04-L03": {
+   "titre": "Éviter les bannissements Google (mise à jour 2025)",
+   "idee": "Ban = surtout **incohérence** site / Merchant Center / Ads. Délais écrits **mot pour mot** pareil, politiques complètes, contacts en pied de page, **liens qui marchent**, Clarity.",
+   "min": 2,
    "date": "2026-12-20"
   },
   "M05-L16": {
@@ -1430,6 +1478,12 @@
   "M09-L16": {
    "titre": "Passer de la perte à la rentabilité",
    "idee": "La rentabilité ne vient pas en attendant : devenir **expert de sa niche**, travailler les **images** et l'**offre**, récolter de **vrais avis** dès les premières ventes.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L17": {
+   "titre": "Problèmes de suivi des conversions",
+   "idee": "Les conversions peuvent mettre **24-48 h** à remonter. Si après 48 h il manque **plus de 40 %** des ventes, réinstaller le suivi, sinon faire appel à un spécialiste.",
    "min": 2,
    "date": "2026-12-20"
   },

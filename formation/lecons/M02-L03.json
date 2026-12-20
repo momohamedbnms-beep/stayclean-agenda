@@ -1,0 +1,52 @@
+{
+ "id": "M02-L03",
+ "titre": "Prérequis juridiques avant de vendre",
+ "video": "Prérequis juridiques",
+ "duree": "17 min",
+ "date": "2026-12-20",
+ "idee": "Cabinet comptable invité : **immatriculé avant la 1re vente**, CGV, mentions légales, cookies, et **pas de faux minuteur, faux stock ni faux prix barré**. Déposer sa marque.",
+ "bref": [
+  [
+   "🏛️",
+   "Immatriculation avant la première vente (sinon comptes bloqués)."
+  ],
+  [
+   "📄",
+   "CGV, mentions légales, bannière cookies."
+  ],
+  [
+   "🚫",
+   "Faux minuteur, faux stock, prix barré injustifié : sanctionnables."
+  ],
+  [
+   "™️",
+   "Déposer la marque quand la boutique marche."
+  ],
+  [
+   "⚠️",
+   "Pas de montage étranger « 0 % d'impôt »."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Chiffres de 2021-2022 cités par le cabinet : à revérifier sur les sites officiels. Règles françaises (Mohamed vend via une entreprise belge).",
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L03-R01",
+   "t": "Vendre en règle dès le départ",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "cadre"
+   ],
+   "r": "Être immatriculé avant la première vente, afficher CGV et mentions légales, gérer le consentement cookies, déposer la marque quand la boutique décolle. Pas de minuteur qui se relance, de stock limité ou de prix barré qu'on ne peut pas justifier. Éviter les montages fiscaux à l'étranger promis à 0 %.",
+   "ts": "note"
+  }
+ ]
+}

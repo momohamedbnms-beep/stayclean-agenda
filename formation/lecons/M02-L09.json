@@ -1,0 +1,45 @@
+{
+ "id": "M02-L09",
+ "titre": "La TVA en e-commerce",
+ "video": "TVA",
+ "duree": "31 min",
+ "date": "2026-12-20",
+ "idee": "TVA due = **collectée − déductible**. Franchise possible sous un seuil de CA ; au-delà, TVA due dès le 1er jour du mois. Règles UE depuis le **1er juillet 2021**.",
+ "bref": [
+  [
+   "➗",
+   "TVA due = collectée sur ventes − déductible sur achats."
+  ],
+  [
+   "📏",
+   "Franchise en base sous un seuil de CA, sinon assujetti."
+  ],
+  [
+   "🇪🇺",
+   "Réforme 1er juillet 2021 : vente à distance de biens importés."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Chiffres de 2021-2022 cités par le cabinet : à revérifier sur les sites officiels. Règles françaises (Mohamed vend via une entreprise belge).",
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L09-R01",
+   "t": "TVA : bases à connaître",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "TVA à reverser = TVA collectée sur les ventes moins TVA déductible sur les achats. La franchise en base n'est possible que sous un seuil de chiffre d'affaires ; une fois dépassé, la TVA est due dès le premier jour du mois. Les ventes à distance dans l'UE suivent les règles du 1er juillet 2021. Faire valider par un comptable.",
+   "ts": "note"
+  }
+ ]
+}

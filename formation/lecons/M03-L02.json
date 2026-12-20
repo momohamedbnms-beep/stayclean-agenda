@@ -1,0 +1,66 @@
+{
+ "id": "M03-L02",
+ "titre": "Les 3 stratégies : Durabilité, Fast Cash, High Ticket",
+ "video": "Les 3 stratégies",
+ "duree": "39 min",
+ "date": "2026-12-20",
+ "idee": "**Durabilité** (micro-niche, 30 à 200 produits, ~80 % du temps), **Fast Cash** (tendance, quelques semaines), **High Ticket** (mono-produit ≥ 80 €, avec expérience et budget).",
+ "bref": [
+  [
+   "🌳",
+   "Durabilité : 10-20 % des produits gagnants suffisent."
+  ],
+  [
+   "⚡",
+   "Fast Cash : réagir à une tendance (YouTubeur, TikTok, saison)."
+  ],
+  [
+   "💎",
+   "High Ticket : plus tard, avec expérience et budget."
+  ],
+  [
+   "⏳",
+   "Google a besoin de ~3 semaines de données avant d'être rentable."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper) : chiffres à prendre comme ordres de grandeur."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L02-R01",
+   "t": "Stratégie par défaut : Durabilité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Passer environ 80 % du temps sur la Durabilité (micro-niche de 30 à 200 produits, boutique durable), environ 10 % sur le Fast Cash quand une tendance apparaît, et garder le High Ticket (mono-produit d'au moins 80 €) pour quand on a de l'expérience et 5 à 10 k€ de côté.",
+   "ts": "note"
+  },
+  {
+   "id": "M03-L02-R02",
+   "t": "Laisser ~3 semaines de données à Google",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "niche"
+   ],
+   "r": "Ne pas juger une boutique Durabilité trop tôt : Google teste les produits par vagues et il est normal de ne pas être rentable avant environ 3 semaines.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 3,
+    "u": "semaines",
+    "sur": "collecte de données avant de juger la rentabilité"
+   }
+  }
+ ]
+}

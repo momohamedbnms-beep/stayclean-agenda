@@ -1,0 +1,72 @@
+{
+ "id": "M03-L20",
+ "titre": "Sourcer des produits gagnants (Durabilité, suite)",
+ "video": "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
+ "duree": "39 min",
+ "date": "2026-12-20",
+ "idee": "Sourcer **50 à 200 produits** : **~80 %** prouvés (meilleures ventes Temu/AliExpress, concurrents, TikTok), **~20 %** à l'instinct. Produits lourds : fournisseur en **Europe**.",
+ "bref": [
+  [
+   "📈",
+   "Trier par meilleures ventes, recherche par image, boutiques de fournisseurs."
+  ],
+  [
+   "🇪🇺",
+   "Gros produits : entrepôt local en Europe, sinon livraison trop chère."
+  ],
+  [
+   "🎥",
+   "TikTok : objections, idées de bonus (e-book), partenariats."
+  ],
+  [
+   "🔎",
+   "Concurrents Shopify : leurs meilleures ventes et collections."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper). Exemple de niche utilisé : poulaillers."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L20-R01",
+   "t": "Sourcing 80 % donnée, 20 % instinct",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Mettre 50 à 200 produits, pas des milliers. Environ 80 % doivent avoir des preuves (meilleures ventes sur Temu/AliExpress, vendus par des concurrents, vus sur TikTok) ; environ 20 % peuvent être des paris d'instinct sur une tendance montante.",
+   "ts": "note"
+  },
+  {
+   "id": "M03-L20-R02",
+   "t": "Produits lourds : stock en Europe",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour les produits volumineux, privilégier les fournisseurs avec entrepôt en Europe (livraison rapide et moins chère), quitte à avoir moins de variantes au départ, puis élargir avec le fournisseur.",
+   "ts": "note"
+  },
+  {
+   "id": "M03-L20-R03",
+   "t": "TikTok et vidéos de passionnés pour la fiche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique",
+    "offre"
+   ],
+   "r": "Regarder les vidéos de passionnés de la niche pour relever objections, critères d'achat et idées de bonus (guide offert, accessoires), et repérer de futurs partenaires.",
+   "ts": "note"
+  }
+ ]
+}

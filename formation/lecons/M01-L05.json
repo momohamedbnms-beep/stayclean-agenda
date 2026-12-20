@@ -1,0 +1,47 @@
+{
+ "id": "M01-L05",
+ "titre": "Clarifier et atteindre ses objectifs",
+ "video": "Clarifier et atteignez vos objectifs",
+ "duree": "19 min",
+ "date": "2026-12-20",
+ "idee": "Écrire son **pourquoi** (ce qui motive vraiment), des **objectifs à 1 an, 6 mois, 3 mois** et, à 3 mois, des **disciplines** (heures de travail, sommeil, sport).",
+ "bref": [
+  [
+   "✍️",
+   "Pourquoi écrit noir sur blanc, relu souvent."
+  ],
+  [
+   "📆",
+   "Objectifs 1 an → 6 mois → 3 mois."
+  ],
+  [
+   "🎬",
+   "Idée de Yass : un « vision board » en vidéo d'une minute."
+  ],
+  [
+   "💪",
+   "Se donner à fond quelques mois."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M01-L05-R01",
+   "t": "Pourquoi écrit et objectifs découpés",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Écrire son pourquoi, puis des objectifs à 1 an, 6 mois et 3 mois ; à 3 mois, préférer des disciplines concrètes (heures de travail quotidiennes, sommeil, sport) à des chiffres.",
+   "ts": "note"
+  }
+ ]
+}

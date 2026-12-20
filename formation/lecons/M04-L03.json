@@ -1,0 +1,76 @@
+{
+ "id": "M04-L03",
+ "titre": "Éviter les bannissements Google (mise à jour 2025)",
+ "video": "Évitez les bans Google et Merchant Center (2025)",
+ "duree": "23 min",
+ "date": "2026-12-20",
+ "idee": "Ban = surtout **incohérence** site / Merchant Center / Ads. Délais écrits **mot pour mot** pareil, politiques complètes, contacts en pied de page, **liens qui marchent**, Clarity.",
+ "bref": [
+  [
+   "🔁",
+   "Mêmes termes partout (« du lundi au vendredi », pas « jours ouvrés » d'un côté)."
+  ],
+  [
+   "↩️",
+   "Retours : délai, état, frais, adresse, comme déclarés dans Merchant Center."
+  ],
+  [
+   "🔗",
+   "Un bouton ou lien cassé = « déclaration trompeuse »."
+  ],
+  [
+   "🎥",
+   "Clarity pour voir ce que l'agent Google a regardé."
+  ],
+  [
+   "💳",
+   "Logos de paiement : désormais conseillés s'ils sont réels."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper) : chiffres à prendre comme ordres de grandeur.",
+    "Exemple de Yass : retours 14 jours ; Lampe et Maison annonce 30 jours, c'est permis tant que c'est identique partout."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M04-L03-R01",
+   "t": "Cohérence mot pour mot site ↔ Merchant Center",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Écrire délais de traitement et de livraison, conditions de retour et contacts exactement avec les mêmes termes sur le site et dans Merchant Center (les agents traduisent et comparent). Pied de page : horaires du SAV et au moins deux moyens de contact (e-mail pro, adresse, téléphone).",
+   "ts": "note"
+  },
+  {
+   "id": "M04-L03-R02",
+   "t": "Tester chaque lien avant la validation",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Un bouton, une collection ou une politique qui ne s'ouvre pas est traité comme une déclaration trompeuse. Cliquer tout le site, ajout au panier et paiement compris, avant de demander la validation.",
+   "ts": "note"
+  },
+  {
+   "id": "M04-L03-R03",
+   "t": "Clarity pour comprendre un rejet",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Installer Microsoft Clarity dès la création du site. En cas de contrôle manuel, repérer la session de l'agent (souvent Chrome OS, depuis l'étranger) et voir où il s'est arrêté, corriger, puis faire la demande. Un contrôle automatique se règle souvent par une simple demande après vérification.",
+   "ts": "note"
+  }
+ ]
+}

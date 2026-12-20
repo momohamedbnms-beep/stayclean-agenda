@@ -1,7 +1,7 @@
 {
- "v": 76,
+ "v": 85,
  "date": "2026-12-20",
- "build": "20261220015555",
+ "build": "20261220015739",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -146,6 +146,60 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M01-L01": {
+   "t": "L'état d'esprit gagnant",
+   "video": "L'état d'esprit gagnant pour réussir",
+   "duree": "40 min",
+   "m": 1,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M01-L05": {
+   "t": "Clarifier et atteindre ses objectifs",
+   "video": "Clarifier et atteignez vos objectifs",
+   "duree": "19 min",
+   "m": 1,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L03": {
+   "t": "Prérequis juridiques avant de vendre",
+   "video": "Prérequis juridiques",
+   "duree": "17 min",
+   "m": 2,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L06": {
+   "t": "Société commerciale : charges et impôt",
+   "video": "Société commerciale",
+   "duree": "18 min",
+   "m": 2,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L09": {
+   "t": "La TVA en e-commerce",
+   "video": "TVA",
+   "duree": "31 min",
+   "m": 2,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M03-L02": {
+   "t": "Les 3 stratégies : Durabilité, Fast Cash, High Ticket",
+   "video": "Les 3 stratégies",
+   "duree": "39 min",
+   "m": 3,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M03-L03": {
    "t": "Le bon état d'esprit pour trouver sa niche",
    "video": "Le Mindset que vous devez absolument avoir (Niche)",
@@ -281,6 +335,15 @@
    "date": "2026-12-18",
    "nb": 5
   },
+  "M03-L20": {
+   "t": "Sourcer des produits gagnants (Durabilité, suite)",
+   "video": "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
+   "duree": "39 min",
+   "m": 3,
+   "i": 20,
+   "date": "2026-12-20",
+   "nb": 3
+  },
   "M03-L21": {
    "t": "Sourcer des produits gagnants avec Trendtrack",
    "video": "Durability - Sourcer des produits WINNERS - Stratégie n°3 (Trendtrack)",
@@ -325,6 +388,15 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 12
+  },
+  "M04-L03": {
+   "t": "Éviter les bannissements Google (mise à jour 2025)",
+   "video": "Évitez les bans Google et Merchant Center (2025)",
+   "duree": "23 min",
+   "m": 4,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 3
   },
   "M05-L16": {
    "t": "Configurer une fiche produit Shopify",
@@ -451,6 +523,15 @@
    "i": 16,
    "date": "2026-12-20",
    "nb": 6
+  },
+  "M09-L17": {
+   "t": "Problèmes de suivi des conversions",
+   "video": "Problèmes de tracking",
+   "duree": "2 min",
+   "m": 9,
+   "i": 17,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M09-L18": {
    "t": "Live : d'un ROAS autour de 1 à la rentabilité",
@@ -791,9 +872,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 18,
+   "nb": 20,
    "etat": "base",
-   "maj": 57
+   "maj": 83
   },
   {
    "id": "niche",
@@ -850,17 +931,16 @@
     "trouver"
    ],
    "couv": {
-    "faites": 15,
+    "faites": 16,
     "total": 18
    },
    "reste": [
     "Google ads vs FB-Tiktok ads - Les bases",
-    "3 Stratégies",
     "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
    ],
-   "nb": 223,
+   "nb": 226,
    "etat": "pret",
-   "maj": 60
+   "maj": 85
   },
   {
    "id": "produits",
@@ -909,17 +989,16 @@
     "agent"
    ],
    "couv": {
-    "faites": 4,
+    "faites": 5,
     "total": 7
    },
    "reste": [
     "Durability - Sourcer des produits WINNERS",
-    "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
     "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 105,
+   "nb": 108,
    "etat": "pret",
-   "maj": 50
+   "maj": 85
   },
   {
    "id": "finance",
@@ -964,9 +1043,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 48,
+   "nb": 50,
    "etat": "pret",
-   "maj": 49
+   "maj": 81
   },
   {
    "id": "comptes",
@@ -1011,18 +1090,17 @@
     "Règles officielles de Google Merchant Center et de Google Ads"
    ],
    "couv": {
-    "faites": 1,
+    "faites": 2,
     "total": 5
    },
    "reste": [
     "Evitez les bans de Google Ads et du Merchant Center",
-    "Evitez les bans de Google Ads et du Merchant Center - Maj",
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 32,
+   "nb": 35,
    "etat": "pret",
-   "maj": 48
+   "maj": 84
   },
   {
    "id": "boutique",
@@ -1097,9 +1175,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 50,
+   "nb": 53,
    "etat": "pret",
-   "maj": 52
+   "maj": 85
   },
   {
    "id": "offre",
@@ -1165,9 +1243,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 33,
+   "nb": 34,
    "etat": "pret",
-   "maj": 64
+   "maj": 85
   },
   {
    "id": "miseenplace",
@@ -1219,9 +1297,9 @@
     "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 10,
+   "nb": 11,
    "etat": "pret",
-   "maj": 47
+   "maj": 82
   },
   {
    "id": "shopping",
@@ -1267,7 +1345,7 @@
     "Boutique : ventes et panier moyen réels"
    ],
    "couv": {
-    "faites": 8,
+    "faites": 9,
     "total": 19
    },
    "reste": [
@@ -1280,12 +1358,11 @@
     "Scaling 2 - ROAS Cible",
     "Scaling 3 - PMAX",
     "Scaling - DSA",
-    "Pourquoi ma niche n'a pas fonctionné?",
-    "CAS: Problème de Tracking des conversions"
+    "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 72,
+   "nb": 74,
    "etat": "pret",
-   "maj": 48
+   "maj": 83
   },
   {
    "id": "search",
@@ -1658,24 +1735,21 @@
     "Sites officiels des administrations concernées"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 3,
     "total": 10
    },
    "reste": [
     "Créer son entreprise en 5 minutes",
     "Créer son entreprise en 5 minutes - Guillaume",
-    "Préprequis juridiques",
     "Micro entreprise",
     "Société commerciale",
-    "Type de sociétés",
     "SARL EURL",
     "SAS SASU",
-    "TVA",
     "Conclusion"
    ],
-   "nb": 1,
-   "etat": "avenir",
-   "maj": 12
+   "nb": 4,
+   "etat": "pret",
+   "maj": 81
   },
   {
    "id": "perso",
@@ -1704,19 +1778,17 @@
     "organisation"
    ],
    "couv": {
-    "faites": 4,
+    "faites": 6,
     "total": 9
    },
    "reste": [
-    "L'état d'esprit gagnant pour réussir",
     "Planifier votre succès",
     "Maîtrisez l'art de la priorisation",
-    "Le secret des affirmations",
-    "Clarifiez et atteignez vos objectifs ultimes"
+    "Le secret des affirmations"
    ],
-   "nb": 12,
+   "nb": 14,
    "etat": "hors",
-   "maj": 73
+   "maj": 78
   }
  ],
  "mesures": {
@@ -1923,6 +1995,108 @@
    "l": "M00-L04",
    "v": 55,
    "maj": 58
+  },
+  {
+   "id": "M01-L01-R01",
+   "t": "Régularité et échecs normaux",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "perso"
+   ],
+   "r": "Traiter l'e-commerce comme un vrai business : travailler chaque jour (1 à 2 h minimum si on a un emploi), ne pas s'arrêter au premier produit perdant, corriger et relancer. Fixer des objectifs un peu au-dessus de ce qu'on vise.",
+   "ts": "note",
+   "l": "M01-L01",
+   "v": 78
+  },
+  {
+   "id": "M01-L05-R01",
+   "t": "Pourquoi écrit et objectifs découpés",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Écrire son pourquoi, puis des objectifs à 1 an, 6 mois et 3 mois ; à 3 mois, préférer des disciplines concrètes (heures de travail quotidiennes, sommeil, sport) à des chiffres.",
+   "ts": "note",
+   "l": "M01-L05",
+   "v": 77
+  },
+  {
+   "id": "M02-L03-R01",
+   "t": "Vendre en règle dès le départ",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "cadre"
+   ],
+   "r": "Être immatriculé avant la première vente, afficher CGV et mentions légales, gérer le consentement cookies, déposer la marque quand la boutique décolle. Pas de minuteur qui se relance, de stock limité ou de prix barré qu'on ne peut pas justifier. Éviter les montages fiscaux à l'étranger promis à 0 %.",
+   "ts": "note",
+   "l": "M02-L03",
+   "v": 79
+  },
+  {
+   "id": "M02-L06-R01",
+   "t": "Société : bénéfice imposé, flux séparés",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En société, l'impôt porte sur le bénéfice après charges déductibles (marchandises, publicité, prestataires, honoraires, salaire). Toutes les entrées et sorties passent par le compte pro, factures au nom de la société, justificatifs conservés. Le cabinet conseille la société dès environ 3 000 € de ventes par mois.",
+   "ts": "note",
+   "l": "M02-L06",
+   "v": 80
+  },
+  {
+   "id": "M02-L09-R01",
+   "t": "TVA : bases à connaître",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "TVA à reverser = TVA collectée sur les ventes moins TVA déductible sur les achats. La franchise en base n'est possible que sous un seuil de chiffre d'affaires ; une fois dépassé, la TVA est due dès le premier jour du mois. Les ventes à distance dans l'UE suivent les règles du 1er juillet 2021. Faire valider par un comptable.",
+   "ts": "note",
+   "l": "M02-L09",
+   "v": 81
+  },
+  {
+   "id": "M03-L02-R01",
+   "t": "Stratégie par défaut : Durabilité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "socle"
+   ],
+   "r": "Passer environ 80 % du temps sur la Durabilité (micro-niche de 30 à 200 produits, boutique durable), environ 10 % sur le Fast Cash quand une tendance apparaît, et garder le High Ticket (mono-produit d'au moins 80 €) pour quand on a de l'expérience et 5 à 10 k€ de côté.",
+   "ts": "note",
+   "l": "M03-L02",
+   "v": 83
+  },
+  {
+   "id": "M03-L02-R02",
+   "t": "Laisser ~3 semaines de données à Google",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "niche"
+   ],
+   "r": "Ne pas juger une boutique Durabilité trop tôt : Google teste les produits par vagues et il est normal de ne pas être rentable avant environ 3 semaines.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 3,
+    "u": "semaines",
+    "sur": "collecte de données avant de juger la rentabilité"
+   },
+   "l": "M03-L02",
+   "v": 83
   },
   {
    "id": "M03-L03-R01",
@@ -6051,6 +6225,48 @@
    "v": 8
   },
   {
+   "id": "M03-L20-R01",
+   "t": "Sourcing 80 % donnée, 20 % instinct",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Mettre 50 à 200 produits, pas des milliers. Environ 80 % doivent avoir des preuves (meilleures ventes sur Temu/AliExpress, vendus par des concurrents, vus sur TikTok) ; environ 20 % peuvent être des paris d'instinct sur une tendance montante.",
+   "ts": "note",
+   "l": "M03-L20",
+   "v": 85
+  },
+  {
+   "id": "M03-L20-R02",
+   "t": "Produits lourds : stock en Europe",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits"
+   ],
+   "r": "Pour les produits volumineux, privilégier les fournisseurs avec entrepôt en Europe (livraison rapide et moins chère), quitte à avoir moins de variantes au départ, puis élargir avec le fournisseur.",
+   "ts": "note",
+   "l": "M03-L20",
+   "v": 85
+  },
+  {
+   "id": "M03-L20-R03",
+   "t": "TikTok et vidéos de passionnés pour la fiche",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique",
+    "offre"
+   ],
+   "r": "Regarder les vidéos de passionnés de la niche pour relever objections, critères d'achat et idées de bonus (guide offert, accessoires), et repérer de futurs partenaires.",
+   "ts": "note",
+   "l": "M03-L20",
+   "v": 85
+  },
+  {
    "id": "M03-L21-R01",
    "t": "Sourcing avec Trendtrack : trois entrées",
    "type": "methode",
@@ -7048,6 +7264,47 @@
    "v": 37
   },
   {
+   "id": "M04-L03-R01",
+   "t": "Cohérence mot pour mot site ↔ Merchant Center",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Écrire délais de traitement et de livraison, conditions de retour et contacts exactement avec les mêmes termes sur le site et dans Merchant Center (les agents traduisent et comparent). Pied de page : horaires du SAV et au moins deux moyens de contact (e-mail pro, adresse, téléphone).",
+   "ts": "note",
+   "l": "M04-L03",
+   "v": 84
+  },
+  {
+   "id": "M04-L03-R02",
+   "t": "Tester chaque lien avant la validation",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Un bouton, une collection ou une politique qui ne s'ouvre pas est traité comme une déclaration trompeuse. Cliquer tout le site, ajout au panier et paiement compris, avant de demander la validation.",
+   "ts": "note",
+   "l": "M04-L03",
+   "v": 84
+  },
+  {
+   "id": "M04-L03-R03",
+   "t": "Clarity pour comprendre un rejet",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Installer Microsoft Clarity dès la création du site. En cas de contrôle manuel, repérer la session de l'agent (souvent Chrome OS, depuis l'étranger) et voir où il s'est arrêté, corriger, puis faire la demande. Un contrôle automatique se règle souvent par une simple demande après vérification.",
+   "ts": "note",
+   "l": "M04-L03",
+   "v": 84
+  },
+  {
    "id": "M05-L16-R01",
    "t": "Titre produit : clair, sans référence, avec une marque",
    "type": "methode",
@@ -7953,6 +8210,26 @@
    "ts": "18:06",
    "l": "M09-L16",
    "v": 30
+  },
+  {
+   "id": "M09-L17-R01",
+   "t": "Seuil d'alerte suivi des conversions",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "shopping"
+   ],
+   "r": "Attendre 24 à 48 h. Si ensuite plus de 40 % des ventes Shopify manquent dans Google Ads, réinstaller le suivi des conversions, puis faire appel à un spécialiste si ça persiste.",
+   "ts": "note",
+   "seuil": {
+    "op": ">",
+    "v": 40,
+    "u": "%",
+    "sur": "écart entre ventes réelles et conversions remontées après 48 h"
+   },
+   "l": "M09-L17",
+   "v": 82
   },
   {
    "id": "M09-L18-R01",
@@ -11276,6 +11553,128 @@
    "modif": [],
    "moins": [],
    "total": 511
+  },
+  {
+   "v": 77,
+   "date": "2026-12-20",
+   "lecons": [
+    "M01-L05"
+   ],
+   "plus": [
+    "M01-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 512
+  },
+  {
+   "v": 78,
+   "date": "2026-12-20",
+   "lecons": [
+    "M01-L01"
+   ],
+   "plus": [
+    "M01-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 513
+  },
+  {
+   "v": 79,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L03"
+   ],
+   "plus": [
+    "M02-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 514
+  },
+  {
+   "v": 80,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L06"
+   ],
+   "plus": [
+    "M02-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 515
+  },
+  {
+   "v": 81,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L09"
+   ],
+   "plus": [
+    "M02-L09-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 516
+  },
+  {
+   "v": 82,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L17"
+   ],
+   "plus": [
+    "M09-L17-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 517
+  },
+  {
+   "v": 83,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L02"
+   ],
+   "plus": [
+    "M03-L02-R01",
+    "M03-L02-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 519
+  },
+  {
+   "v": 84,
+   "date": "2026-12-20",
+   "lecons": [
+    "M04-L03"
+   ],
+   "plus": [
+    "M04-L03-R01",
+    "M04-L03-R02",
+    "M04-L03-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 522
+  },
+  {
+   "v": 85,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L20"
+   ],
+   "plus": [
+    "M03-L20-R01",
+    "M03-L20-R02",
+    "M03-L20-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 525
   }
  ]
 }

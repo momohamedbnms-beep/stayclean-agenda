@@ -1,0 +1,50 @@
+{
+ "id": "M09-L17",
+ "titre": "Problèmes de suivi des conversions",
+ "video": "Problèmes de tracking",
+ "duree": "2 min",
+ "date": "2026-12-20",
+ "idee": "Les conversions peuvent mettre **24-48 h** à remonter. Si après 48 h il manque **plus de 40 %** des ventes, réinstaller le suivi, sinon faire appel à un spécialiste.",
+ "bref": [
+  [
+   "⏳",
+   "Attendre 24-48 h avant de conclure."
+  ],
+  [
+   "🚨",
+   "Écart > 40 % après 48 h : problème réel."
+  ],
+  [
+   "🔧",
+   "Réinstaller le suivi des conversions."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper) : chiffres à prendre comme ordres de grandeur."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L17-R01",
+   "t": "Seuil d'alerte suivi des conversions",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "shopping"
+   ],
+   "r": "Attendre 24 à 48 h. Si ensuite plus de 40 % des ventes Shopify manquent dans Google Ads, réinstaller le suivi des conversions, puis faire appel à un spécialiste si ça persiste.",
+   "ts": "note",
+   "seuil": {
+    "op": ">",
+    "v": 40,
+    "u": "%",
+    "sur": "écart entre ventes réelles et conversions remontées après 48 h"
+   }
+  }
+ ]
+}

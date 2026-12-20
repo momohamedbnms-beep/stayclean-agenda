@@ -1,0 +1,48 @@
+{
+ "id": "M01-L01",
+ "titre": "L'état d'esprit gagnant",
+ "video": "L'état d'esprit gagnant pour réussir",
+ "duree": "40 min",
+ "date": "2026-12-20",
+ "idee": "Parcours de Yass : un an d'échecs avant la première réussite, puis Google faute de Facebook. L'e-commerce est un **vrai travail**, **régulier**, et les échecs font partie du chemin.",
+ "bref": [
+  [
+   "🧭",
+   "Yass a mis environ un an avant ses premiers vrais résultats."
+  ],
+  [
+   "🧪",
+   "Son 1er produit Google = « produit d'expérience », beaucoup de tests."
+  ],
+  [
+   "⏰",
+   "1 à 2 h par jour suffisent si c'est tous les jours."
+  ],
+  [
+   "🎯",
+   "Viser plus haut que l'objectif réel."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper) : chiffres de son parcours à prendre comme ordres de grandeur."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M01-L01-R01",
+   "t": "Régularité et échecs normaux",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "perso"
+   ],
+   "r": "Traiter l'e-commerce comme un vrai business : travailler chaque jour (1 à 2 h minimum si on a un emploi), ne pas s'arrêter au premier produit perdant, corriger et relancer. Fixer des objectifs un peu au-dessus de ce qu'on vise.",
+   "ts": "note"
+  }
+ ]
+}
