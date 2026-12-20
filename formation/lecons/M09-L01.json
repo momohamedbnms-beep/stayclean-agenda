@@ -1,0 +1,115 @@
+{
+ "id": "M09-L01",
+ "titre": "L'état d'esprit avant les campagnes",
+ "video": "Le Mindset que vous devez absolument avoir (Ads)",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Sur Google, on vend du basique : **pas rentable au début**, c'est normal. On vise un **ROAS d'environ 0,5** au départ et la rentabilité après **3 à 5 mois** de données.",
+ "bref": [
+  [
+   "⏳",
+   "Pas rentable les premières semaines, parfois **3 à 5 mois** (jusqu'à 8-9)."
+  ],
+  [
+   "📉",
+   "Repère de départ : **ROAS 0,5** (200 € dépensés → 80 à 100 € de CA)."
+  ],
+  [
+   "🧠",
+   "Deux données à récolter : celles de Google (qui cibler) et **les tiennes** (clients, objections)."
+  ],
+  [
+   "✂️",
+   "La rentabilité vient en **coupant** ce qui ne marche pas et en isolant ce qui marche."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "0,5",
+     "l": "ROAS attendu au début",
+     "n": "200 € de pub → environ 80 à 100 € de CA."
+    },
+    {
+     "v": "3 à 5 mois",
+     "l": "avant la rentabilité",
+     "n": "Parfois 8 à 9 mois ; perte de 300 à 500 €/mois au début."
+    },
+    {
+     "v": "≈ 2 500 €",
+     "l": "dépensés avant de trouver la rentabilité",
+     "n": "Exemple du formateur, pas une règle."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Attendre d'être rentable en 3 semaines",
+     "d": "Sauf Q4 ou niche en pleine tendance, ça n'arrive pas sur Google."
+    },
+    {
+     "t": "Rester passif pendant la collecte",
+     "d": "Appeler les clients, contrer les objections, retravailler images et offre."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quel ROAS espérer au tout début ?",
+     "r": "Environ 0,5 : pour 200 € dépensés, 80 à 100 € de chiffre d'affaires."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L01-R01",
+   "t": "Pas rentable au début : c'est normal",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "perso"
+   ],
+   "r": "Prévoir plusieurs mois sans rentabilité (souvent 3 à 5, parfois 8 à 9), avec une perte de l'ordre de 300 à 500 € par mois qui doit diminuer chaque mois.",
+   "ts": "00:00 · 01:30 · 03:30"
+  },
+  {
+   "id": "M09-L01-R02",
+   "t": "ROAS de départ : environ 0,5",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Au lancement, un ROAS d'environ 0,5 est l'attente normale. Un élève à 0 vente après 500 € a fait 700 € de CA à 700 € dépensés.",
+   "ts": "01:30",
+   "seuil": {
+    "op": "=",
+    "v": 0.5,
+    "u": "ROAS",
+    "sur": "ROAS attendu au lancement",
+    "ctx": "début de campagne"
+   }
+  },
+  {
+   "id": "M09-L01-R03",
+   "t": "Agir sur la donnée récoltée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "offre",
+    "sav"
+   ],
+   "r": "Pendant que Google apprend, appeler les clients, comprendre l'avatar, contrer les objections, retravailler images et offre, couper les produits non rentables et se concentrer sur ce qui marche.",
+   "ts": "00:30 · 02:30"
+  }
+ ]
+}

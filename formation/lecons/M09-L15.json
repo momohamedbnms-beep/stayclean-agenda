@@ -1,0 +1,94 @@
+{
+ "id": "M09-L15",
+ "titre": "Trier les termes de recherche avec ChatGPT",
+ "video": "Optimiser vos termes de recherches comme un pro",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Un mot qui coûte 5 € ici et là peut coûter **150 à 500 €** au cumul. Exporter les termes de recherche, faire **cumuler par mot** dans ChatGPT, puis exclure ce qui ne rapporte pas.",
+ "bref": [
+  [
+   "📤",
+   "Exporter le rapport des termes de recherche en **XLSX** (avec les conversions)."
+  ],
+  [
+   "🤖",
+   "ChatGPT cumule dépense, conversions et ROAS **par mot** (« pas cher », « homme »…)."
+  ],
+  [
+   "✂️",
+   "Mot sous le break-even : **l'exclure** (tout le compte au début)."
+  ],
+  [
+   "🔤",
+   "Guillemets = dès que le mot apparaît ; crochets = seulement la requête exacte."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Exporter",
+     "d": "Insights et rapports → Termes de recherche → télécharger en XLSX, colonnes conversions et valeur incluses."
+    },
+    {
+     "t": "Cumuler",
+     "d": "Prompt sous la vidéo : dépense, conversions et ROAS totaux d'un mot, quel que soit le reste de la requête."
+    },
+    {
+     "t": "Décider",
+     "d": "ROAS sous le break-even → exclure ; mot qui surperforme → le renforcer dans titres et méta."
+    },
+    {
+     "t": "Exclure",
+     "d": "Audiences et mots-clés → mots-clés à exclure, sur tout le compte au début."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quand exclure un mot entre crochets plutôt qu'entre guillemets ?",
+     "r": "Quand la requête seule ne marche pas mais que les requêtes plus longues qui la contiennent convertissent."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L15-R01",
+   "t": "Cumuler les termes de recherche par mot",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exporter tous les termes de recherche et faire calculer par ChatGPT, pour un mot donné, la dépense, les conversions et le ROAS cumulés sur toutes les requêtes qui le contiennent. Demander aussi le top 10 des mots qui ont le plus dépensé au cumul.",
+   "ts": "00:00 · 01:30 · 06:01"
+  },
+  {
+   "id": "M09-L15-R02",
+   "t": "Exclure un mot sous le break-even",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Un mot dont le ROAS cumulé est sous le ROAS break-even s'exclut (sur tout le compte au début). Un mot qui surperforme se renforce dans les titres, méta-titres et méta-descriptions.",
+   "ts": "03:01 · 04:31"
+  },
+  {
+   "id": "M09-L15-R03",
+   "t": "Guillemets ou crochets",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "search"
+   ],
+   "r": "Exclusion entre guillemets : on n'apparaît plus dès que le mot est dans la requête. Entre crochets : seulement sur la requête exacte, pour garder les requêtes plus longues qui convertissent (cas d'un mot principal trop large).",
+   "ts": "04:31"
+  }
+ ]
+}

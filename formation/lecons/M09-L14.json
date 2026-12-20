@@ -1,0 +1,108 @@
+{
+ "id": "M09-L14",
+ "titre": "Pas rentable après des mois : le ROAS cible global",
+ "video": "Je ne suis pas rentable après des mois de data",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Cas extrême seulement : après des mois, ROAS global **stable ou en baisse** malgré tout le travail. On arrête d'isoler et on passe la campagne de test en **ROAS cible 180-220 %**.",
+ "bref": [
+  [
+   "🚨",
+   "Seulement si le ROAS global **ne monte plus depuis des mois** malgré les optimisations."
+  ],
+  [
+   "📈",
+   "Si le ROAS monte chaque semaine : **patienter** ou rester sur la stratégie classique."
+  ],
+  [
+   "🎯",
+   "Passer la campagne CPC manuel en **ROAS cible ≈ 220 %** (180-220)."
+  ],
+  [
+   "⚖️",
+   "Plus rapide vers la rentabilité, mais **moins scalable** et des produits jamais testés."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "180-220 %",
+     "l": "ROAS cible de départ",
+     "n": "Commencer à 220 % ; baisser si ça ne dépense presque rien."
+    },
+    {
+     "v": "≈ 20 €/jour",
+     "l": "budget de la campagne unique",
+     "n": "Peut ne dépenser que 7-8 € par jour."
+    }
+   ]
+  },
+  {
+   "k": "pluscons",
+   "plus": [
+    "Rentabilité plus rapide",
+    "Plus de CPC à gérer",
+    "Moins de budget"
+   ],
+   "moins": [
+    "Peu scalable (≈ 1 vente par jour)",
+    "Testing des produits ralenti",
+    "Certains produits jamais testés"
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Ton ROAS global monte chaque semaine mais ton budget est limité : que faire ?",
+     "r": "Patienter : ne pas passer en ROAS cible, le temps et l'optimisation vont faire monter le ROAS."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L14-R01",
+   "t": "ROAS cible global : seulement en cas extrême",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "À utiliser seulement après avoir appliqué les vidéos « niche qui ne marche pas » et « perte à rentable » et plusieurs mois de patience : ROAS global stable ou en baisse sur plusieurs mois, besoin urgent de rentabilité, ou produits qui s'effondrent à chaque isolement même après 2 mois.",
+   "ts": "00:01 · 01:32 · 03:04"
+  },
+  {
+   "id": "M09-L14-R02",
+   "t": "ROAS en hausse : patienter ou continuer",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Si le ROAS global augmente chaque semaine : patienter quand le budget est limité, continuer la stratégie classique (isolement) quand il y a du budget.",
+   "ts": "03:04 · 04:34"
+  },
+  {
+   "id": "M09-L14-R03",
+   "t": "Passer la campagne de test en ROAS cible 220 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Garder tous les produits dans une seule campagne, passer l'enchère en ROAS cible entre 180 et 220 % (départ 220 %, à baisser si elle ne dépense presque rien), budget vers 20 €/jour ; ensuite jouer seulement sur le ROAS et le budget. Option : campagne annexe pour les produits « zombies ».",
+   "ts": "06:04 · 09:05 · 10:39",
+   "seuil": {
+    "op": "entre",
+    "v": 180,
+    "v2": 220,
+    "u": "%",
+    "sur": "ROAS cible de la campagne unique"
+   }
+  }
+ ]
+}

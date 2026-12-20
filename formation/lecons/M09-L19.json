@@ -1,0 +1,330 @@
+{
+ "id": "M09-L19",
+ "titre": "Live 2 : isoler, passer en ROAS cible, gratter la marge",
+ "video": "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)",
+ "duree": "79 min",
+ "date": "2026-12-20",
+ "idee": "Les **4 piliers** (niche, bons produits, boutique qui convertit, **flux**), puis la méthode : CPC, termes, coupes, **isolement** et **ROAS cible 220 %** par expérience.",
+ "bref": [
+  [
+   "🏛️",
+   "4 piliers : niche validée, **bons produits**, boutique « à 80 % parfaite », flux produit."
+  ],
+  [
+   "🎚️",
+   "CPC : +10 % aux produits peu testés ; ensuite **ne plus trop toucher**."
+  ],
+  [
+   "🧲",
+   "Isoler vers **150 clics, 3 ventes, ROAS ≥ 1,3 × break-even**."
+  ],
+  [
+   "🧪",
+   "Passer l'isolement en ROAS cible **220 %** via une expérience, après ~15 jours."
+  ],
+  [
+   "🛒",
+   "Panier moyen conseillé : **40 € minimum**, idéalement 70-80 €."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "≈ 150 clics",
+     "l": "avant de juger un produit",
+     "n": "3 ventes et ROAS au-dessus de 1,3 × break-even → isoler."
+    },
+    {
+     "v": "+10 à 20 %",
+     "l": "CPC d'un produit isolé",
+     "n": "Il a plus de budget pour moins de produits."
+    },
+    {
+     "v": "220 %",
+     "l": "ROAS cible de départ de l'isolement",
+     "n": "Testé en expérience, retour arrière possible."
+    },
+    {
+     "v": "300 %",
+     "l": "ROAS cible en basse saison",
+     "n": "Budget élevé, Google dépense ce qu'il peut."
+    },
+    {
+     "v": "40 €",
+     "l": "panier moyen minimum conseillé",
+     "n": "Sous 30 €, ça devient compliqué."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "CPC",
+     "d": "Trier par coût ; +10 % aux produits à peu de clics ou une vente ; lot +10 % pour ceux sous 10 € dépensés."
+    },
+    {
+     "t": "Termes de recherche",
+     "d": "Tous les 2-3 mois, cumuler par mot ; exclure en expression ce qui est sûr à 100 %."
+    },
+    {
+     "t": "Couper",
+     "d": "Produit à 0,5 × son prix dépensé sans vente : exclure."
+    },
+    {
+     "t": "Isoler",
+     "d": "Exclure du test, nouvelle campagne identique, subdivision par ID, CPC +10-20 %."
+    },
+    {
+     "t": "ROAS cible",
+     "d": "Après ~15 jours et 15 conversions sur 30 jours : expérience à 220 %."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Toucher les CPC toutes les 48 h",
+     "d": "Au début tous les 3 jours, ensuite une fois par mois : laisser tourner."
+    },
+    {
+     "t": "Exclure toutes les marques",
+     "d": "Certaines convertissent très bien : n'exclure que ce qui est sûr."
+    },
+    {
+     "t": "Attendre la rentabilité en campagne de test",
+     "d": "Son rôle : dépenser et vendre vite pour passer en ROAS cible."
+    },
+    {
+     "t": "Upsell après achat",
+     "d": "Bugs de suivi : préférer l'upsell au panier."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Que fait Google quand une campagne isolée mélange des produits à ROAS 1,7 et 3 et passe en ROAS cible 250 % ?",
+     "r": "Il rééquilibre : plus de dépense sur les produits forts, moins sur les faibles, pour atteindre environ 250 % sur l'ensemble."
+    },
+    {
+     "q": "Que faire en basse saison sur une boutique saisonnière ?",
+     "r": "Demander un ROAS élevé (ex. 300 %) avec un budget large et laisser Google gérer."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L19-R01",
+   "t": "Les 4 piliers de la rentabilité",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "produits",
+    "boutique",
+    "shopping"
+   ],
+   "r": "Niche validée (critères du tableau), bons produits sourcés (ce que les gens cherchent vraiment), boutique qui convertit (pas « à peu près » : au moins 80 % parfaite) et trafic qualifié, porté d'abord par le flux produit. Si un pilier manque, pas de rentabilité.",
+   "ts": "03:16 · 06:16 · 09:16"
+  },
+  {
+   "id": "M09-L19-R02",
+   "t": "Sourcer ce que les gens cherchent",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "produits"
+   ],
+   "r": "Le bon produit compte autant que la niche : comprendre la demande via termes de recherche, ChatGPT, concurrents, meilleures ventes Amazon, Centre de transparence Google, grossistes chinois, TikTok. Une niche aux bons chiffres mais au sourcing impossible (marge faible, qualité) n'est pas bonne tant qu'on n'a pas de solution.",
+   "ts": "06:16 · 09:16"
+  },
+  {
+   "id": "M09-L19-R03",
+   "t": "Offre : au moins 3 des 5 principes",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Valeur (images, branding), bonus (ex. serviette offerte avec les sandales), garantie, rareté, urgence : en avoir au moins 3. Plus un vrai branding (couleurs, logo) et un copywriting qui raconte, pas une fiche technique.",
+   "ts": "12:16 · 15:16"
+  },
+  {
+   "id": "M09-L19-R04",
+   "t": "Le flux produit est le levier n°1 du trafic",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique",
+    "seo"
+   ],
+   "r": "Google scanne le site et le flux (méta-titre, méta-description, âge, sexe, couleur, taille, images) pour savoir à qui montrer l'annonce : la campagne se prépare dès la création du site.",
+   "ts": "15:16"
+  },
+  {
+   "id": "M09-L19-R05",
+   "t": "Ajuster les CPC au début, puis laisser",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Au début, +10 % aux produits qui ont peu de clics ou une vente, et un ajustement par lot (+10 %) pour ceux qui ont dépensé moins de 10 €. Toucher les CPC tous les 3 jours au plus au début, puis environ une fois par mois.",
+   "ts": "36:19 · 42:20 · 01:00:22"
+  },
+  {
+   "id": "M09-L19-R06",
+   "t": "Rôle de la campagne de test",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "En CPC manuel, on cherche à perdre le moins possible tout en dépensant assez pour vendre et atteindre vite le ROAS cible : c'est là qu'on gagne de l'argent ensuite.",
+   "ts": "45:20 · 01:03:22"
+  },
+  {
+   "id": "M09-L19-R07",
+   "t": "Quand isoler un produit",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Vers 150 clics, au moins 3 ventes et un ROAS supérieur à environ 1,3 fois son break-even : isoler. Au pire il stagne, au mieux il devient rentable vite.",
+   "ts": "01:03:22",
+   "seuil": {
+    "op": ">=",
+    "v": 150,
+    "u": "clics",
+    "sur": "données avant d'isoler un produit",
+    "ctx": "avec 3 ventes et ROAS ≥ 1,3 × break-even"
+   }
+  },
+  {
+   "id": "M09-L19-R08",
+   "t": "Isoler : la procédure",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure le produit de la campagne de test, créer une campagne identique, l'ajouter par son ID en subdivision, reprendre son ancien CPC +10 à 20 % (il a plus de budget pour moins de produits). Normal que ça soit lent au début.",
+   "ts": "01:06:22"
+  },
+  {
+   "id": "M09-L19-R09",
+   "t": "Passer l'isolement en ROAS cible par expérience",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Après environ 15 jours et 15 conversions sur 30 jours, créer une expérience (test) en ROAS cible vers 220 %, revenir en arrière si ça ne prend pas. Sans les 15 conversions : augmenter budget et enchères pour y arriver plutôt qu'attendre.",
+   "ts": "48:21 · 51:21 · 01:09:23",
+   "seuil": {
+    "op": "=",
+    "v": 220,
+    "u": "%",
+    "sur": "ROAS cible de départ de la campagne isolée"
+   }
+  },
+  {
+   "id": "M09-L19-R10",
+   "t": "ROAS cible : Google rééquilibre",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Dans une campagne isolée mêlant des produits entre 1,7 et 3 de ROAS, un ROAS cible de 250 % donne un équilibre : plus de dépense sur les forts, moins sur les faibles. Les produits qui « meurent » : les sortir dans une campagne à ROAS plus bas ou les remettre en test (souvent des produits de Q4).",
+   "ts": "39:19 · 48:21"
+  },
+  {
+   "id": "M09-L19-R11",
+   "t": "Termes de recherche : prudence avec les marques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Revoir les termes tous les 2-3 mois en cumulant par mot ; exclure en expression ce qui est sûr à 100 % (« crayon » pour des stylos). Les noms de marque peuvent très bien convertir : ne les exclure que si leur cumul n'est pas rentable.",
+   "ts": "42:20 · 54:21 · 57:21"
+  },
+  {
+   "id": "M09-L19-R12",
+   "t": "Boutique saisonnière",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "En haute saison : monter budgets, CPC ou ROAS pour gagner les enchères. En basse saison : ROAS cible élevé (ex. 300 %), budget large, et laisser Google gérer. Viser plusieurs niches pour lisser l'année.",
+   "ts": "42:20"
+  },
+  {
+   "id": "M09-L19-R13",
+   "t": "Panier moyen : 40 € minimum",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Panier moyen conseillé d'au moins 40 €, mieux 70 à 80 €. Sous 30 €, rentabiliser Google devient compliqué.",
+   "ts": "42:20 · 45:20",
+   "seuil": {
+    "op": ">=",
+    "v": 40,
+    "u": "€",
+    "sur": "panier moyen"
+   }
+  },
+  {
+   "id": "M09-L19-R14",
+   "t": "Upsell au panier plutôt qu'après achat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "miseenplace"
+   ],
+   "r": "Les upsells après achat ont causé des ventes non suivies ; le formateur met ses upsells au panier, avant l'achat.",
+   "ts": "45:20"
+  },
+  {
+   "id": "M09-L19-R15",
+   "t": "Changer l'image d'un produit isolé qui stagne",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Un produit isolé qui reste vers 0,8 à 1,2 de ROAS malgré le ROAS cible : changer son image principale ; ça perturbe un peu mais ne fait pas perdre la donnée.",
+   "ts": "01:03:22"
+  },
+  {
+   "id": "M09-L19-R16",
+   "t": "GMC perdu : réisoler les gagnants connus",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "comptes",
+    "shopping"
+   ],
+   "r": "Sur un nouveau Merchant Center, mettre directement les anciens gagnants dans une campagne d'isolement (ex. 10 €/jour) et le reste en test (ex. 20 €/jour).",
+   "ts": "01:09:23"
+  }
+ ]
+}

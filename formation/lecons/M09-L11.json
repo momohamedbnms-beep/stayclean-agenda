@@ -1,0 +1,179 @@
+{
+ "id": "M09-L11",
+ "titre": "Lancer une Performance Max",
+ "video": "Scaling 3- PMAX - Pratique",
+ "duree": "18 min",
+ "date": "2026-12-20",
+ "idee": "PMax **feed only** (Shopping seul) tant que les ventes sont irrégulières, **full** à 10-15 k€/mois stables. Valeur de conversion, **15 jours à 15 €/jour** avant un ROAS cible.",
+ "bref": [
+  [
+   "🧩",
+   "PMax = produits isolés qui performent, jamais 10 produits au hasard."
+  ],
+  [
+   "🥖",
+   "Feed only : aucun composant → Google ne diffuse qu'en Shopping."
+  ],
+  [
+   "🏗️",
+   "Full : titres, descriptions, images, promo → tous les canaux Google."
+  ],
+  [
+   "⏱️",
+   "**15 jours à 15 €/jour** sans ROAS cible, puis ROAS cible."
+  ],
+  [
+   "🚫",
+   "Ne jamais modifier une PMax qui tourne : la **dupliquer** pour tester."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "15 j × 15 €",
+     "l": "démarrage d'une PMax",
+     "n": "Sans ROAS cible, puis ROAS cible (ex. 280 %)."
+    },
+    {
+     "v": "10-15 k€/mois",
+     "l": "CA stable pour passer en full",
+     "n": "Avec 4 ou 5 produits isolés à ROAS 3 à 4."
+    },
+    {
+     "v": "≈ 10 ventes/mois",
+     "l": "situation « dents de scie »",
+     "n": "→ feed only."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Créer",
+     "d": "Objectif ventes, Performance Max, Merchant Center, nom avec les produits et le ROAS visé."
+    },
+    {
+     "t": "Enchère",
+     "d": "Valeur de conversion ; pas de ROAS cible les 15 premiers jours."
+    },
+    {
+     "t": "Paramètres",
+     "d": "Pays, langue, départ le lendemain, exclure sa marque (liste branding)."
+    },
+    {
+     "t": "Groupe de fiches",
+     "d": "ID des produits gagnants, retirés des anciennes campagnes."
+    },
+    {
+     "t": "Composants",
+     "d": "Feed only : tout vider. Full : URL, titres, descriptions, images, promotion."
+    },
+    {
+     "t": "Optimisation des composants",
+     "d": "Tout décocher ; feed only : décocher les vidéos automatiques du compte."
+    },
+    {
+     "t": "Signaux d'audience",
+     "d": "Ajouter des thèmes de recherche de la niche (full)."
+    },
+    {
+     "t": "Suivi",
+     "d": "Groupe de fiches (produits) et performance des canaux."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Toucher la PMax trop tôt",
+     "d": "Pas pendant 15 jours, ensuite seulement budget et enchère."
+    },
+    {
+     "t": "Modifier la campagne d'origine",
+     "d": "Casse l'historique : dupliquer et comparer."
+    },
+    {
+     "t": "Trop de groupes de composants",
+     "d": "Le formateur préfère une PMax par groupe."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Feed only ou full avec 10 ventes par mois irrégulières ?",
+     "r": "Feed only. Full quand la boutique fait 10 à 15 k€/mois stables avec 4-5 produits isolés à ROAS 3-4."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L11-R01",
+   "t": "Feed only ou full selon la stabilité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Peu de données, ventes irrégulières (ex. 10/mois) : PMax feed only (aucun composant). Boutique stable vers 10-15 k€/mois avec 4-5 produits isolés à ROAS 3-4 : PMax full. Toujours tester.",
+   "ts": "00:00 · 01:30 · 03:00"
+  },
+  {
+   "id": "M09-L11-R02",
+   "t": "Démarrer une PMax : 15 jours à 15 €",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Enchère valeur de conversion, sans ROAS cible les 15 premiers jours, à environ 15 €/jour, puis fixer le ROAS cible d'après les produits isolés.",
+   "ts": "03:00 · 04:31",
+   "seuil": {
+    "op": "=",
+    "v": 15,
+    "u": "jours",
+    "sur": "démarrage sans ROAS cible",
+    "ctx": "PMax à 15 €/jour"
+   }
+  },
+  {
+   "id": "M09-L11-R03",
+   "t": "Ne pas toucher une PMax qui tourne",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "scaling"
+   ],
+   "r": "Pas de modification les 15 premiers jours, ensuite seulement le budget et l'enchère. Pour tester autre chose : dupliquer et comparer, car modifier casse l'historique.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L11-R04",
+   "t": "Réglages PMax",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Exclure sa marque, ignorer la génération de composants par l'IA, décocher l'optimisation des composants, mettre dans le groupe de fiches les ID des produits gagnants (retirés des anciennes campagnes). En feed only, vérifier que le groupe de composants est vide et décocher les vidéos automatiques.",
+   "ts": "04:31 · 06:02 · 09:04 · 10:36"
+  },
+  {
+   "id": "M09-L11-R05",
+   "t": "Lire produits et canaux de la PMax",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Suivre les produits dans le groupe de fiches (couper ceux qui ne performent plus) et le rapport performance des canaux. Si le Shopping surperforme (« annonces utilisant des données produits »), tester une PMax feed only en duplication.",
+   "ts": "13:37 · 15:07"
+  }
+ ]
+}

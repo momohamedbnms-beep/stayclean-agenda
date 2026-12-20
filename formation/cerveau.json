@@ -1,7 +1,7 @@
 {
- "v": 24,
+ "v": 32,
  "date": "2026-12-20",
- "build": "20261220010756",
+ "build": "20261220014224",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -307,6 +307,78 @@
    "i": 18,
    "date": "2026-12-20",
    "nb": 4
+  },
+  "M09-L01": {
+   "t": "L'état d'esprit avant les campagnes",
+   "video": "Le Mindset que vous devez absolument avoir (Ads)",
+   "duree": "5 min",
+   "m": 9,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M09-L04": {
+   "t": "Lancer la campagne Shopping Durability",
+   "video": "Lancement campagne Shopping Durability - Pratique",
+   "duree": "29 min",
+   "m": 9,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 10
+  },
+  "M09-L11": {
+   "t": "Lancer une Performance Max",
+   "video": "Scaling 3- PMAX - Pratique",
+   "duree": "18 min",
+   "m": 9,
+   "i": 11,
+   "date": "2026-12-20",
+   "nb": 5
+  },
+  "M09-L14": {
+   "t": "Pas rentable après des mois : le ROAS cible global",
+   "video": "Je ne suis pas rentable après des mois de data",
+   "duree": "12 min",
+   "m": 9,
+   "i": 14,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M09-L15": {
+   "t": "Trier les termes de recherche avec ChatGPT",
+   "video": "Optimiser vos termes de recherches comme un pro",
+   "duree": "7 min",
+   "m": 9,
+   "i": 15,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M09-L16": {
+   "t": "Passer de la perte à la rentabilité",
+   "video": "Passer de perte/break even à rentable",
+   "duree": "25 min",
+   "m": 9,
+   "i": 16,
+   "date": "2026-12-20",
+   "nb": 6
+  },
+  "M09-L18": {
+   "t": "Live : d'un ROAS autour de 1 à la rentabilité",
+   "video": "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
+   "duree": "72 min",
+   "m": 9,
+   "i": 18,
+   "date": "2026-12-20",
+   "nb": 15
+  },
+  "M09-L19": {
+   "t": "Live 2 : isoler, passer en ROAS cible, gratter la marge",
+   "video": "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)",
+   "duree": "79 min",
+   "m": 9,
+   "i": 19,
+   "date": "2026-12-20",
+   "nb": 16
   }
  },
  "missions": [
@@ -332,9 +404,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 15,
+   "nb": 16,
    "etat": "base",
-   "maj": 20
+   "maj": 32
   },
   {
    "id": "niche",
@@ -399,9 +471,9 @@
     "3 Stratégies",
     "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
    ],
-   "nb": 217,
+   "nb": 220,
    "etat": "pret",
-   "maj": 21
+   "maj": 32
   },
   {
    "id": "produits",
@@ -458,9 +530,9 @@
     "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
     "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 99,
+   "nb": 103,
    "etat": "pret",
-   "maj": 21
+   "maj": 32
   },
   {
    "id": "finance",
@@ -505,9 +577,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 40,
+   "nb": 45,
    "etat": "pret",
-   "maj": 21
+   "maj": 32
   },
   {
    "id": "comptes",
@@ -562,9 +634,9 @@
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 5,
+   "nb": 6,
    "etat": "avenir",
-   "maj": 22
+   "maj": 32
   },
   {
    "id": "boutique",
@@ -639,9 +711,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 29,
+   "nb": 36,
    "etat": "pret",
-   "maj": 24
+   "maj": 32
   },
   {
    "id": "offre",
@@ -708,9 +780,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 13,
+   "nb": 24,
    "etat": "partiel",
-   "maj": 22
+   "maj": 32
   },
   {
    "id": "miseenplace",
@@ -766,9 +838,9 @@
     "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 5,
+   "nb": 7,
    "etat": "avenir",
-   "maj": 17
+   "maj": 32
   },
   {
    "id": "shopping",
@@ -814,33 +886,25 @@
     "Boutique : ventes et panier moyen réels"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 8,
     "total": 19
    },
    "reste": [
-    "Le Mindset que vous devez absolument avoir (Ads)",
     "Déploiement du Plan d'action",
     "Lancement campagne Shopping Durability - Théorie",
-    "Lancement campagne Shopping Durability - Pratique",
     "Optimisation 1 (après 15j)",
     "Optimisation 2 (10j après Opti 1)",
     "Optimisation 3 (10j après Opti 2)",
     "Scaling 1 - Isolement des Winners",
     "Scaling 2 - ROAS Cible",
     "Scaling 3 - PMAX",
-    "Scaling 3- PMAX - Pratique",
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?",
-    "Je ne suis pas rentable après des mois de data",
-    "Optimiser vos termes de recherches comme un pro",
-    "Passer de perte/break even à rentable",
-    "CAS: Problème de Tracking des conversions",
-    "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
-    "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)"
+    "CAS: Problème de Tracking des conversions"
    ],
-   "nb": 17,
-   "etat": "partiel",
-   "maj": 24
+   "nb": 54,
+   "etat": "pret",
+   "maj": 32
   },
   {
    "id": "search",
@@ -891,9 +955,9 @@
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 3,
+   "nb": 6,
    "etat": "avenir",
-   "maj": 21
+   "maj": 31
   },
   {
    "id": "scaling",
@@ -959,9 +1023,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 32,
+   "nb": 45,
    "etat": "partiel",
-   "maj": 15
+   "maj": 32
   },
   {
    "id": "seo",
@@ -1013,9 +1077,9 @@
     "Optimisation des Images Produits",
     "Les Backlinks"
    ],
-   "nb": 11,
+   "nb": 12,
    "etat": "partiel",
-   "maj": 24
+   "maj": 32
   },
   {
    "id": "email",
@@ -1070,9 +1134,9 @@
     "Bilan",
     "Déléguer à une équipe"
    ],
-   "nb": 1,
+   "nb": 4,
    "etat": "avenir",
-   "maj": 3
+   "maj": 31
   },
   {
    "id": "meta",
@@ -1205,9 +1269,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 4,
-   "etat": "avenir",
-   "maj": 21
+   "nb": 9,
+   "etat": "partiel",
+   "maj": 31
   },
   {
    "id": "cadre",
@@ -1307,9 +1371,9 @@
     "Le secret des affirmations",
     "Clarifiez et atteignez vos objectifs ultimes"
    ],
-   "nb": 5,
+   "nb": 7,
    "etat": "hors",
-   "maj": 8
+   "maj": 31
   }
  ],
  "mesures": {
@@ -6568,6 +6632,916 @@
    "ts": "10:13 · 11:48",
    "l": "M05-L18",
    "v": 24
+  },
+  {
+   "id": "M09-L01-R01",
+   "t": "Pas rentable au début : c'est normal",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "perso"
+   ],
+   "r": "Prévoir plusieurs mois sans rentabilité (souvent 3 à 5, parfois 8 à 9), avec une perte de l'ordre de 300 à 500 € par mois qui doit diminuer chaque mois.",
+   "ts": "00:00 · 01:30 · 03:30",
+   "l": "M09-L01",
+   "v": 25
+  },
+  {
+   "id": "M09-L01-R02",
+   "t": "ROAS de départ : environ 0,5",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Au lancement, un ROAS d'environ 0,5 est l'attente normale. Un élève à 0 vente après 500 € a fait 700 € de CA à 700 € dépensés.",
+   "ts": "01:30",
+   "seuil": {
+    "op": "=",
+    "v": 0.5,
+    "u": "ROAS",
+    "sur": "ROAS attendu au lancement",
+    "ctx": "début de campagne"
+   },
+   "l": "M09-L01",
+   "v": 25
+  },
+  {
+   "id": "M09-L01-R03",
+   "t": "Agir sur la donnée récoltée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "offre",
+    "sav"
+   ],
+   "r": "Pendant que Google apprend, appeler les clients, comprendre l'avatar, contrer les objections, retravailler images et offre, couper les produits non rentables et se concentrer sur ce qui marche.",
+   "ts": "00:30 · 02:30",
+   "l": "M09-L01",
+   "v": 25
+  },
+  {
+   "id": "M09-L04-R01",
+   "t": "ROAS break-even par produit",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "finance",
+    "shopping"
+   ],
+   "r": "Calculer pour chaque produit le ROAS d'équilibre (coût produit + livraison, prix de vente) avec le tableau fourni sous la vidéo. Sous ce ROAS on perd de l'argent.",
+   "ts": "00:00 · 01:00",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R02",
+   "t": "Scaler en Shopping à 1,3 × le break-even",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "En Shopping, un produit devient intéressant à isoler et à scaler quand son ROAS dépasse environ 1,3 fois son ROAS break-even.",
+   "ts": "00:30",
+   "seuil": {
+    "op": ">=",
+    "v": 1.3,
+    "u": "× ROAS break-even",
+    "sur": "ROAS d'un produit pour l'isoler et le scaler",
+    "ctx": "Shopping"
+   },
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R03",
+   "t": "Shopping standard au lancement, pas PMax",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping"
+   ],
+   "r": "Lancer une campagne Shopping standard, en CPC manuel optimisé pour les conversions. Pas de Performance Max au lancement.",
+   "ts": "03:03 · 04:04",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R04",
+   "t": "Budget de lancement selon le catalogue",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "finance"
+   ],
+   "r": "Entre 30 et 60 € par jour : environ 30 € pour 30 à 50 produits, 40 € pour 100, 50 € pour 150, 60 € au-delà de 200. Panier très élevé : viser le haut de la fourchette (ex. 75 €). 40 €/jour est la bonne moyenne.",
+   "ts": "04:04 · 05:04",
+   "seuil": {
+    "op": "entre",
+    "v": 30,
+    "v2": 60,
+    "u": "€ par jour",
+    "sur": "budget de la campagne Shopping au lancement"
+   },
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R05",
+   "t": "Réglages de la campagne Shopping",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Priorité faible, réseau de recherche décoché, pays ciblé en « présence » uniquement, départ le lendemain sans date de fin, enchère du groupe vers 0,55 € (plafond, les vraies enchères sont par collection).",
+   "ts": "05:04 · 06:05",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R06",
+   "t": "Un CPC par collection (custom label 0)",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Subdiviser le groupe de produits par étiquette personnalisée 0 (les collections) et fixer un CPC par collection, un peu sous le CPC Semrush : en général entre 0,22 et 0,35 € (ex. 0,35 € → 0,30 € ; 0,25 € → 0,27 €). Ajustable de 10 à 20 % ensuite.",
+   "ts": "07:05 · 09:05 · 10:05",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R07",
+   "t": "Campagne branding dès le lancement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "shopping"
+   ],
+   "r": "Réseau de recherche, objectif taux d'impression haut de page 100 %, CPC vers 0,50 €, nom de marque en exact, 5 à 10 €/jour. Ajouter ensuite des groupes (avis, témoignages, qui sommes-nous) avec des annonces adaptées. Éviter un nom de marque qui est un nom de produit.",
+   "ts": "10:05 · 11:06 · 15:10",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R08",
+   "t": "Remarketing dynamique à 5 €/jour",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Campagne Display remarketing dynamique avec le flux Merchant Center, enchère valeur de conversion sans ROAS cible au départ, audience des visiteurs du site, ciblage optimisé désactivé, 5 €/jour.",
+   "ts": "18:19 · 20:20",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R09",
+   "t": "Peu de mots-clés exclus au départ",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure seulement 5 à 10 termes sûrs (AliExpress, arnaque, styles ou matières qu'on ne vend pas). Ne pas exclure Amazon ou Cdiscount : le formateur y a eu des ventes. Couper ensuite d'après les termes de recherche.",
+   "ts": "22:20 · 23:20",
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L04-R10",
+   "t": "Couper à 0,5 × le prix de vente",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure un produit ou un terme de recherche qui a dépensé environ 0,5 fois le prix de vente sans être rentable (sous le break-even). Pas avant : 7,85 € dépensés ne suffisent pas pour un produit à 40-50 €. Vérifier tous les 2 à 5 jours ; exclure le produit de la campagne sans le retirer du site.",
+   "ts": "24:20 · 26:20 · 28:21",
+   "seuil": {
+    "op": ">=",
+    "v": 0.5,
+    "u": "× prix de vente",
+    "sur": "dépense d'un produit ou terme non rentable avant de le couper"
+   },
+   "l": "M09-L04",
+   "v": 26
+  },
+  {
+   "id": "M09-L11-R01",
+   "t": "Feed only ou full selon la stabilité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Peu de données, ventes irrégulières (ex. 10/mois) : PMax feed only (aucun composant). Boutique stable vers 10-15 k€/mois avec 4-5 produits isolés à ROAS 3-4 : PMax full. Toujours tester.",
+   "ts": "00:00 · 01:30 · 03:00",
+   "l": "M09-L11",
+   "v": 29
+  },
+  {
+   "id": "M09-L11-R02",
+   "t": "Démarrer une PMax : 15 jours à 15 €",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Enchère valeur de conversion, sans ROAS cible les 15 premiers jours, à environ 15 €/jour, puis fixer le ROAS cible d'après les produits isolés.",
+   "ts": "03:00 · 04:31",
+   "seuil": {
+    "op": "=",
+    "v": 15,
+    "u": "jours",
+    "sur": "démarrage sans ROAS cible",
+    "ctx": "PMax à 15 €/jour"
+   },
+   "l": "M09-L11",
+   "v": 29
+  },
+  {
+   "id": "M09-L11-R03",
+   "t": "Ne pas toucher une PMax qui tourne",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "scaling"
+   ],
+   "r": "Pas de modification les 15 premiers jours, ensuite seulement le budget et l'enchère. Pour tester autre chose : dupliquer et comparer, car modifier casse l'historique.",
+   "ts": "note",
+   "l": "M09-L11",
+   "v": 29
+  },
+  {
+   "id": "M09-L11-R04",
+   "t": "Réglages PMax",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Exclure sa marque, ignorer la génération de composants par l'IA, décocher l'optimisation des composants, mettre dans le groupe de fiches les ID des produits gagnants (retirés des anciennes campagnes). En feed only, vérifier que le groupe de composants est vide et décocher les vidéos automatiques.",
+   "ts": "04:31 · 06:02 · 09:04 · 10:36",
+   "l": "M09-L11",
+   "v": 29
+  },
+  {
+   "id": "M09-L11-R05",
+   "t": "Lire produits et canaux de la PMax",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Suivre les produits dans le groupe de fiches (couper ceux qui ne performent plus) et le rapport performance des canaux. Si le Shopping surperforme (« annonces utilisant des données produits »), tester une PMax feed only en duplication.",
+   "ts": "13:37 · 15:07",
+   "l": "M09-L11",
+   "v": 29
+  },
+  {
+   "id": "M09-L14-R01",
+   "t": "ROAS cible global : seulement en cas extrême",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "À utiliser seulement après avoir appliqué les vidéos « niche qui ne marche pas » et « perte à rentable » et plusieurs mois de patience : ROAS global stable ou en baisse sur plusieurs mois, besoin urgent de rentabilité, ou produits qui s'effondrent à chaque isolement même après 2 mois.",
+   "ts": "00:01 · 01:32 · 03:04",
+   "l": "M09-L14",
+   "v": 27
+  },
+  {
+   "id": "M09-L14-R02",
+   "t": "ROAS en hausse : patienter ou continuer",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Si le ROAS global augmente chaque semaine : patienter quand le budget est limité, continuer la stratégie classique (isolement) quand il y a du budget.",
+   "ts": "03:04 · 04:34",
+   "l": "M09-L14",
+   "v": 27
+  },
+  {
+   "id": "M09-L14-R03",
+   "t": "Passer la campagne de test en ROAS cible 220 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Garder tous les produits dans une seule campagne, passer l'enchère en ROAS cible entre 180 et 220 % (départ 220 %, à baisser si elle ne dépense presque rien), budget vers 20 €/jour ; ensuite jouer seulement sur le ROAS et le budget. Option : campagne annexe pour les produits « zombies ».",
+   "ts": "06:04 · 09:05 · 10:39",
+   "seuil": {
+    "op": "entre",
+    "v": 180,
+    "v2": 220,
+    "u": "%",
+    "sur": "ROAS cible de la campagne unique"
+   },
+   "l": "M09-L14",
+   "v": 27
+  },
+  {
+   "id": "M09-L15-R01",
+   "t": "Cumuler les termes de recherche par mot",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exporter tous les termes de recherche et faire calculer par ChatGPT, pour un mot donné, la dépense, les conversions et le ROAS cumulés sur toutes les requêtes qui le contiennent. Demander aussi le top 10 des mots qui ont le plus dépensé au cumul.",
+   "ts": "00:00 · 01:30 · 06:01",
+   "l": "M09-L15",
+   "v": 28
+  },
+  {
+   "id": "M09-L15-R02",
+   "t": "Exclure un mot sous le break-even",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Un mot dont le ROAS cumulé est sous le ROAS break-even s'exclut (sur tout le compte au début). Un mot qui surperforme se renforce dans les titres, méta-titres et méta-descriptions.",
+   "ts": "03:01 · 04:31",
+   "l": "M09-L15",
+   "v": 28
+  },
+  {
+   "id": "M09-L15-R03",
+   "t": "Guillemets ou crochets",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "search"
+   ],
+   "r": "Exclusion entre guillemets : on n'apparaît plus dès que le mot est dans la requête. Entre crochets : seulement sur la requête exacte, pour garder les requêtes plus longues qui convertissent (cas d'un mot principal trop large).",
+   "ts": "04:31",
+   "l": "M09-L15",
+   "v": 28
+  },
+  {
+   "id": "M09-L16-R01",
+   "t": "Devenir expert de sa niche",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "sav",
+    "produits"
+   ],
+   "r": "Affiner l'avatar client en continu, commander ses produits, appeler ses clients, A/B tester, faire la veille (États-Unis puis concurrents français). C'est la raison n°1 du succès avec cette stratégie.",
+   "ts": "00:00 · 02:01 · 06:01",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L16-R02",
+   "t": "Images : objections et bénéfices dès la 2e",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "1re image sur fond blanc pour Shopping, puis des images utiles : bénéfices (pas de caractéristiques techniques) et objections contrées dès la 2e. Produit de mode : toutes les vues et le produit porté par l'avatar.",
+   "ts": "08:01 · 10:02 · 12:03",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L16-R03",
+   "t": "Beaucoup d'images, jamais 2 ou 3",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Les visiteurs regardent toutes les images. Avec seulement 2 ou 3 images, mieux vaut ne pas mettre le produit en avant. Shooting conseillé : iPhone + boîte lumineuse, retouche Canva ; éviter l'IA qui montre un produit qui n'existe pas.",
+   "ts": "08:01 · 10:02",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L16-R04",
+   "t": "Revoir l'offre seulement avec assez de données",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "ROAS 0,5 à 0,7 les 1 ou 2 premiers mois : normal, patienter. Optimiser offre et avatar quand la niche tourne depuis 2-3 mois (ex. 1 500 € de CA pour 2 000 € dépensés) ou en approchant ROAS 1. Exception : 500-600 € dépensés sans aucune vente au premier mois → revoir offre et avatar tout de suite.",
+   "ts": "14:05 · 16:05",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L16-R05",
+   "t": "Pas d'avis importés d'AliExpress",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "offre"
+   ],
+   "r": "Le formateur ne met pas d'avis AliExpress : démarrer sans avis et en récolter vite auprès des vrais clients.",
+   "ts": "16:05",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L16-R06",
+   "t": "Récolter les premiers avis au téléphone",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Appeler les premiers clients 7 jours après réception, noter leurs retours, puis proposer 10 € remboursés pour un avis vidéo ou 5 € pour un avis photo. Au début, les afficher en témoignages sur le site plutôt que produit par produit.",
+   "ts": "18:06",
+   "l": "M09-L16",
+   "v": 30
+  },
+  {
+   "id": "M09-L18-R01",
+   "t": "Phase ROAS proche de 1 : obligatoire",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "perso"
+   ],
+   "r": "Après le lancement et 1-2 mois de récolte, on arrive entre le 2e et le 4e mois vers un ROAS de 0,8 à 1,3 (proche du break-even). Passage obligé avant des ROAS de 2 à 2,5.",
+   "ts": "05:36",
+   "seuil": {
+    "op": "entre",
+    "v": 0.8,
+    "v2": 1.3,
+    "u": "ROAS",
+    "sur": "phase intermédiaire",
+    "ctx": "2e à 4e mois"
+   },
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R02",
+   "t": "Les 5 leviers pour devenir rentable",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "offre",
+    "email",
+    "produits"
+   ],
+   "r": "1 optimiser Google Ads ; 2 e-mails et SMS sur le trafic déjà acquis ; 3 page produit, conversion et offre ; 4 tester de nouveaux produits (saison, tendance) ; 5 ajuster budgets, ROAS cibles et CPC.",
+   "ts": "05:36 · 08:07 · 13:10",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R03",
+   "t": "Google Ads : 4 actions, rien d'autre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Gérer les CPC, gérer les budgets, couper ou isoler des produits, gérer les termes de recherche et mots-clés exclus. Budget limité : baisser le CPC peut donner plus de trafic pour le même budget.",
+   "ts": "08:07 · 30:00",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R04",
+   "t": "Branding jamais en requête large",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Mot-clé de marque en exact ; s'il ne dépense pas, passer en expression exacte. Jamais en requête large.",
+   "ts": "25:43",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R05",
+   "t": "E-mails et SMS obligatoires",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Mettre en place un flux de paniers abandonnés (1, 3, 7 jours) et les SMS de base, puis de temps en temps un flux de 2 e-mails pour une nouvelle offre. Pinterest et Meta : plus tard, en option.",
+   "ts": "08:07 · 43:16",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R06",
+   "t": "Créer une offre : 5 principes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Valeur (images, branding), rareté (quantité limitée réelle, par ex. sur le bonus), urgence (offre d'une semaine qui change), bonus (produit offert, 1 acheté = 1 offert), garantie. Pour trouver l'offre : concurrents en France puis à l'étranger, idées avec ChatGPT, puis A/B test.",
+   "ts": "10:37 · 50:48 · 53:19",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R07",
+   "t": "Produit visuel : storytelling et images",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Pour un produit où le visuel compte (sac), raconter une histoire vraie autour du produit (sans inventer d'équipe) et miser sur les images et l'autorité. Transformer une caractéristique en bénéfice (cuir → durabilité).",
+   "ts": "45:48 · 48:18",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R08",
+   "t": "Budgets : test réduit, isolement renforcé",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Quand des produits sont isolés, baisser la campagne de test (ex. 10 à 15 €/jour, environ 20 % du budget) et donner le reste aux campagnes d'isolement. Ajuster les ROAS cibles : plus haut si pas assez rentable, plus bas si le budget ne se dépense pas.",
+   "ts": "13:10 · 15:40",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R09",
+   "t": "ROAS cible : 15 conversions en 30 jours",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Passer une campagne en ROAS cible demande environ 15 conversions sur les 30 derniers jours ; avant, augmenter plutôt les CPC pour récolter la donnée.",
+   "ts": "30:00",
+   "seuil": {
+    "op": ">=",
+    "v": 15,
+    "u": "conversions",
+    "sur": "30 derniers jours avant ROAS cible"
+   },
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R10",
+   "t": "Dépense 2 fois le budget : monter le ROAS",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Google peut dépenser jusqu'à 2 fois le budget du jour et rééquilibre sur le mois. En ROAS cible, si ça dépense trop, augmenter le ROAS (ex. 180 → 210 %).",
+   "ts": "58:20",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R11",
+   "t": "Regarder le ROAS, pas le CPA",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "finance"
+   ],
+   "r": "Le CPA dépend du prix du produit : la mesure de base est le ROAS comparé au ROAS break-even, puis seulement CTR, CPC.",
+   "ts": "01:00:50",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R12",
+   "t": "Vérifier le suivi des conversions",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Sur 30 jours, comparer ventes et CA dans Google Ads et dans Shopify. Si Shopify affiche 4 ventes pour 600 € et Google 1 vente pour 200 €, le suivi est faux.",
+   "ts": "01:00:50",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R13",
+   "t": "Prix de départ à ×3,5",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "offre"
+   ],
+   "r": "Fixer le prix vers ×3,5 le coût pour rester à ×3 une fois les promos et offres appliquées.",
+   "ts": "01:00:50",
+   "seuil": {
+    "op": ">=",
+    "v": 3.5,
+    "u": "× coût",
+    "sur": "prix de vente avant promos"
+   },
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R14",
+   "t": "Avis : e-mail aux acheteurs avec grosse remise",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Envoyer à tous les acheteurs un e-mail qui propose un gros code promo (ex. −40 %) ou un remboursement partiel en échange d'un avis.",
+   "ts": "18:11",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L18-R15",
+   "t": "Q4 : lancer en août-septembre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "shopping"
+   ],
+   "r": "Pour être prêt pour le Q4, lancer la boutique en août-septembre ; la donnée se récolte plus vite en Q4.",
+   "ts": "01:00:50",
+   "l": "M09-L18",
+   "v": 31
+  },
+  {
+   "id": "M09-L19-R01",
+   "t": "Les 4 piliers de la rentabilité",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche",
+    "produits",
+    "boutique",
+    "shopping"
+   ],
+   "r": "Niche validée (critères du tableau), bons produits sourcés (ce que les gens cherchent vraiment), boutique qui convertit (pas « à peu près » : au moins 80 % parfaite) et trafic qualifié, porté d'abord par le flux produit. Si un pilier manque, pas de rentabilité.",
+   "ts": "03:16 · 06:16 · 09:16",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R02",
+   "t": "Sourcer ce que les gens cherchent",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "produits"
+   ],
+   "r": "Le bon produit compte autant que la niche : comprendre la demande via termes de recherche, ChatGPT, concurrents, meilleures ventes Amazon, Centre de transparence Google, grossistes chinois, TikTok. Une niche aux bons chiffres mais au sourcing impossible (marge faible, qualité) n'est pas bonne tant qu'on n'a pas de solution.",
+   "ts": "06:16 · 09:16",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R03",
+   "t": "Offre : au moins 3 des 5 principes",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Valeur (images, branding), bonus (ex. serviette offerte avec les sandales), garantie, rareté, urgence : en avoir au moins 3. Plus un vrai branding (couleurs, logo) et un copywriting qui raconte, pas une fiche technique.",
+   "ts": "12:16 · 15:16",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R04",
+   "t": "Le flux produit est le levier n°1 du trafic",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique",
+    "seo"
+   ],
+   "r": "Google scanne le site et le flux (méta-titre, méta-description, âge, sexe, couleur, taille, images) pour savoir à qui montrer l'annonce : la campagne se prépare dès la création du site.",
+   "ts": "15:16",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R05",
+   "t": "Ajuster les CPC au début, puis laisser",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Au début, +10 % aux produits qui ont peu de clics ou une vente, et un ajustement par lot (+10 %) pour ceux qui ont dépensé moins de 10 €. Toucher les CPC tous les 3 jours au plus au début, puis environ une fois par mois.",
+   "ts": "36:19 · 42:20 · 01:00:22",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R06",
+   "t": "Rôle de la campagne de test",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "En CPC manuel, on cherche à perdre le moins possible tout en dépensant assez pour vendre et atteindre vite le ROAS cible : c'est là qu'on gagne de l'argent ensuite.",
+   "ts": "45:20 · 01:03:22",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R07",
+   "t": "Quand isoler un produit",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Vers 150 clics, au moins 3 ventes et un ROAS supérieur à environ 1,3 fois son break-even : isoler. Au pire il stagne, au mieux il devient rentable vite.",
+   "ts": "01:03:22",
+   "seuil": {
+    "op": ">=",
+    "v": 150,
+    "u": "clics",
+    "sur": "données avant d'isoler un produit",
+    "ctx": "avec 3 ventes et ROAS ≥ 1,3 × break-even"
+   },
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R08",
+   "t": "Isoler : la procédure",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure le produit de la campagne de test, créer une campagne identique, l'ajouter par son ID en subdivision, reprendre son ancien CPC +10 à 20 % (il a plus de budget pour moins de produits). Normal que ça soit lent au début.",
+   "ts": "01:06:22",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R09",
+   "t": "Passer l'isolement en ROAS cible par expérience",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Après environ 15 jours et 15 conversions sur 30 jours, créer une expérience (test) en ROAS cible vers 220 %, revenir en arrière si ça ne prend pas. Sans les 15 conversions : augmenter budget et enchères pour y arriver plutôt qu'attendre.",
+   "ts": "48:21 · 51:21 · 01:09:23",
+   "seuil": {
+    "op": "=",
+    "v": 220,
+    "u": "%",
+    "sur": "ROAS cible de départ de la campagne isolée"
+   },
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R10",
+   "t": "ROAS cible : Google rééquilibre",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Dans une campagne isolée mêlant des produits entre 1,7 et 3 de ROAS, un ROAS cible de 250 % donne un équilibre : plus de dépense sur les forts, moins sur les faibles. Les produits qui « meurent » : les sortir dans une campagne à ROAS plus bas ou les remettre en test (souvent des produits de Q4).",
+   "ts": "39:19 · 48:21",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R11",
+   "t": "Termes de recherche : prudence avec les marques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Revoir les termes tous les 2-3 mois en cumulant par mot ; exclure en expression ce qui est sûr à 100 % (« crayon » pour des stylos). Les noms de marque peuvent très bien convertir : ne les exclure que si leur cumul n'est pas rentable.",
+   "ts": "42:20 · 54:21 · 57:21",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R12",
+   "t": "Boutique saisonnière",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "En haute saison : monter budgets, CPC ou ROAS pour gagner les enchères. En basse saison : ROAS cible élevé (ex. 300 %), budget large, et laisser Google gérer. Viser plusieurs niches pour lisser l'année.",
+   "ts": "42:20",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R13",
+   "t": "Panier moyen : 40 € minimum",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Panier moyen conseillé d'au moins 40 €, mieux 70 à 80 €. Sous 30 €, rentabiliser Google devient compliqué.",
+   "ts": "42:20 · 45:20",
+   "seuil": {
+    "op": ">=",
+    "v": 40,
+    "u": "€",
+    "sur": "panier moyen"
+   },
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R14",
+   "t": "Upsell au panier plutôt qu'après achat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "miseenplace"
+   ],
+   "r": "Les upsells après achat ont causé des ventes non suivies ; le formateur met ses upsells au panier, avant l'achat.",
+   "ts": "45:20",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R15",
+   "t": "Changer l'image d'un produit isolé qui stagne",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Un produit isolé qui reste vers 0,8 à 1,2 de ROAS malgré le ROAS cible : changer son image principale ; ça perturbe un peu mais ne fait pas perdre la donnée.",
+   "ts": "01:03:22",
+   "l": "M09-L19",
+   "v": 32
+  },
+  {
+   "id": "M09-L19-R16",
+   "t": "GMC perdu : réisoler les gagnants connus",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "comptes",
+    "shopping"
+   ],
+   "r": "Sur un nouveau Merchant Center, mettre directement les anciens gagnants dans une campagne d'isolement (ex. 10 €/jour) et le reste en test (ex. 20 €/jour).",
+   "ts": "01:09:23",
+   "l": "M09-L19",
+   "v": 32
   }
  ],
  "nuances": [
@@ -6923,6 +7897,17 @@
    ],
    "l": "M03-L25",
    "v": 21
+  },
+  {
+   "id": "M09-L18-N01",
+   "t": "Remarketing dynamique : dès le lancement ou plus tard ?",
+   "note": "La leçon de lancement (M09-L04-R08) crée un remarketing dynamique à 5 €/jour dès le départ. Dans ce live, Yass dit qu'il ne le recommande pas tout de suite : sans consentement cookies, la campagne ne dépense pas et la mise en place est compliquée. Les deux restent valables : à créer quand le consentement est en place.",
+   "ids": [
+    "M09-L04-R08",
+    "M09-L18-R02"
+   ],
+   "l": "M09-L18",
+   "v": 31
   }
  ],
  "versions": [
@@ -7558,6 +8543,163 @@
    "modif": [],
    "moins": [],
    "total": 342
+  },
+  {
+   "v": 25,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L01"
+   ],
+   "plus": [
+    "M09-L01-R01",
+    "M09-L01-R02",
+    "M09-L01-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 345
+  },
+  {
+   "v": 26,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L04"
+   ],
+   "plus": [
+    "M09-L04-R01",
+    "M09-L04-R02",
+    "M09-L04-R03",
+    "M09-L04-R04",
+    "M09-L04-R05",
+    "M09-L04-R06",
+    "M09-L04-R07",
+    "M09-L04-R08",
+    "M09-L04-R09",
+    "M09-L04-R10"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 355
+  },
+  {
+   "v": 27,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L14"
+   ],
+   "plus": [
+    "M09-L14-R01",
+    "M09-L14-R02",
+    "M09-L14-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 358
+  },
+  {
+   "v": 28,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L15"
+   ],
+   "plus": [
+    "M09-L15-R01",
+    "M09-L15-R02",
+    "M09-L15-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 361
+  },
+  {
+   "v": 29,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L11"
+   ],
+   "plus": [
+    "M09-L11-R01",
+    "M09-L11-R02",
+    "M09-L11-R03",
+    "M09-L11-R04",
+    "M09-L11-R05"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 366
+  },
+  {
+   "v": 30,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L16"
+   ],
+   "plus": [
+    "M09-L16-R01",
+    "M09-L16-R02",
+    "M09-L16-R03",
+    "M09-L16-R04",
+    "M09-L16-R05",
+    "M09-L16-R06"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 372
+  },
+  {
+   "v": 31,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L18"
+   ],
+   "plus": [
+    "M09-L18-R01",
+    "M09-L18-R02",
+    "M09-L18-R03",
+    "M09-L18-R04",
+    "M09-L18-R05",
+    "M09-L18-R06",
+    "M09-L18-R07",
+    "M09-L18-R08",
+    "M09-L18-R09",
+    "M09-L18-R10",
+    "M09-L18-R11",
+    "M09-L18-R12",
+    "M09-L18-R13",
+    "M09-L18-R14",
+    "M09-L18-R15"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 387
+  },
+  {
+   "v": 32,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L19"
+   ],
+   "plus": [
+    "M09-L19-R01",
+    "M09-L19-R02",
+    "M09-L19-R03",
+    "M09-L19-R04",
+    "M09-L19-R05",
+    "M09-L19-R06",
+    "M09-L19-R07",
+    "M09-L19-R08",
+    "M09-L19-R09",
+    "M09-L19-R10",
+    "M09-L19-R11",
+    "M09-L19-R12",
+    "M09-L19-R13",
+    "M09-L19-R14",
+    "M09-L19-R15",
+    "M09-L19-R16"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 403
   }
  ]
 }

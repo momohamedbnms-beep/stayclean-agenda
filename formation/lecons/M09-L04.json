@@ -1,0 +1,275 @@
+{
+ "id": "M09-L04",
+ "titre": "Lancer la campagne Shopping Durability",
+ "video": "Lancement campagne Shopping Durability - Pratique",
+ "duree": "29 min",
+ "date": "2026-12-20",
+ "idee": "Shopping **standard** en **CPC manuel optimisé**, **30 à 60 €/jour** selon le catalogue, un CPC **par collection**, plus une campagne **branding** et un **remarketing dynamique**.",
+ "bref": [
+  [
+   "🧮",
+   "Connaître son **ROAS break-even par produit** avant de lancer."
+  ],
+  [
+   "🛒",
+   "Shopping standard, CPC manuel optimisé, **une subdivision par custom label 0**."
+  ],
+  [
+   "💶",
+   "Budget : **40 €/jour** en moyenne (30 € à 30-50 produits, 60 € au-delà de 150-200)."
+  ],
+  [
+   "🎯",
+   "CPC par collection : en général **0,22 à 0,35 €**, un peu sous le CPC Semrush."
+  ],
+  [
+   "✂️",
+   "Couper produit ou terme ayant dépensé **0,5 × son prix** sans être rentable."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "30 à 60 €",
+     "l": "budget par jour au lancement",
+     "n": "50 produits 30 € · 100 → 40 € · 150+ → 50 € · 200+ → 60 €."
+    },
+    {
+     "v": "0,22-0,35 €",
+     "l": "CPC configurés par collection",
+     "n": "Ex. CPC Semrush 0,35 € → 0,30 € ; 0,25 € → 0,27 €."
+    },
+    {
+     "v": "0,5 × prix",
+     "l": "seuil pour couper un produit ou un terme",
+     "n": "Dépense sans rentabilité ; vérifier tous les 2 à 5 jours."
+    },
+    {
+     "v": "5 à 10 €",
+     "l": "budget/jour branding",
+     "n": "Remarketing dynamique : 5 €/jour."
+    },
+    {
+     "v": "1,3 × break-even",
+     "l": "ROAS pour isoler et scaler un produit en Shopping",
+     "n": "Voir le tableau de calcul sous la vidéo."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "ROAS break-even",
+     "d": "Tableau sous la vidéo : coût produit + livraison et prix de vente → ROAS d'équilibre par produit."
+    },
+    {
+     "t": "Colonnes",
+     "d": "Type, enchères, coût, impressions, clics, CPC moyen, CTR, conv., ROAS, valeur, coût/conv., taux de conv., part d'impr., part de clics, rebond."
+    },
+    {
+     "t": "Campagne Shopping",
+     "d": "Objectif ventes, Merchant Center, Shopping standard, nom (niche + site + CPC manuel), CPC manuel optimisé."
+    },
+    {
+     "t": "Réglages",
+     "d": "Priorité faible, réseau de recherche décoché, France en présence seulement, départ le lendemain, enchère du groupe ≈ 0,55 €."
+    },
+    {
+     "t": "Subdiviser",
+     "d": "Par étiquette personnalisée 0 (collections), puis un CPC par collection."
+    },
+    {
+     "t": "Branding",
+     "d": "Réseau de recherche, taux d'impression haut de page 100 %, CPC ≈ 0,50 €, nom de marque en exact, plusieurs groupes (avis, qui sommes-nous)."
+    },
+    {
+     "t": "Remarketing dynamique",
+     "d": "Display, flux Merchant Center, enchère valeur de conversion, audience des visiteurs, ciblage optimisé désactivé, 5 €/jour."
+    },
+    {
+     "t": "Mots-clés exclus",
+     "d": "5 à 10 évidents (AliExpress, arnaque, matière ou style qu'on ne vend pas). Pas Amazon ni Cdiscount."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Lancer en Performance Max",
+     "d": "Au lancement : Shopping standard."
+    },
+    {
+     "t": "Exclure Amazon ou Cdiscount",
+     "d": "Le formateur a eu des ventes sur ces requêtes."
+    },
+    {
+     "t": "Requête large en branding",
+     "d": "Le pire réglage : exact ou expression."
+    },
+    {
+     "t": "Couper trop tôt",
+     "d": "7,85 € dépensés ne suffisent pas pour couper un terme sur un produit à 40-50 €."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quel budget pour 80 produits ?",
+     "r": "Environ 40 € par jour (repère : 30 à 60 € selon le nombre de produits et le panier)."
+    },
+    {
+     "q": "Quand couper un produit ?",
+     "r": "Quand il a dépensé environ 0,5 fois son prix de vente sans être rentable (au-dessus de son ROAS break-even)."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Colonnes perso : un compte neuf sans dépenses n'a pas toutes les colonnes ; elles apparaissent après 5 à 10 € dépensés (texte sous la vidéo)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L04-R01",
+   "t": "ROAS break-even par produit",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "finance",
+    "shopping"
+   ],
+   "r": "Calculer pour chaque produit le ROAS d'équilibre (coût produit + livraison, prix de vente) avec le tableau fourni sous la vidéo. Sous ce ROAS on perd de l'argent.",
+   "ts": "00:00 · 01:00"
+  },
+  {
+   "id": "M09-L04-R02",
+   "t": "Scaler en Shopping à 1,3 × le break-even",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "En Shopping, un produit devient intéressant à isoler et à scaler quand son ROAS dépasse environ 1,3 fois son ROAS break-even.",
+   "ts": "00:30",
+   "seuil": {
+    "op": ">=",
+    "v": 1.3,
+    "u": "× ROAS break-even",
+    "sur": "ROAS d'un produit pour l'isoler et le scaler",
+    "ctx": "Shopping"
+   }
+  },
+  {
+   "id": "M09-L04-R03",
+   "t": "Shopping standard au lancement, pas PMax",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping"
+   ],
+   "r": "Lancer une campagne Shopping standard, en CPC manuel optimisé pour les conversions. Pas de Performance Max au lancement.",
+   "ts": "03:03 · 04:04"
+  },
+  {
+   "id": "M09-L04-R04",
+   "t": "Budget de lancement selon le catalogue",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "finance"
+   ],
+   "r": "Entre 30 et 60 € par jour : environ 30 € pour 30 à 50 produits, 40 € pour 100, 50 € pour 150, 60 € au-delà de 200. Panier très élevé : viser le haut de la fourchette (ex. 75 €). 40 €/jour est la bonne moyenne.",
+   "ts": "04:04 · 05:04",
+   "seuil": {
+    "op": "entre",
+    "v": 30,
+    "v2": 60,
+    "u": "€ par jour",
+    "sur": "budget de la campagne Shopping au lancement"
+   }
+  },
+  {
+   "id": "M09-L04-R05",
+   "t": "Réglages de la campagne Shopping",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Priorité faible, réseau de recherche décoché, pays ciblé en « présence » uniquement, départ le lendemain sans date de fin, enchère du groupe vers 0,55 € (plafond, les vraies enchères sont par collection).",
+   "ts": "05:04 · 06:05"
+  },
+  {
+   "id": "M09-L04-R06",
+   "t": "Un CPC par collection (custom label 0)",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Subdiviser le groupe de produits par étiquette personnalisée 0 (les collections) et fixer un CPC par collection, un peu sous le CPC Semrush : en général entre 0,22 et 0,35 € (ex. 0,35 € → 0,30 € ; 0,25 € → 0,27 €). Ajustable de 10 à 20 % ensuite.",
+   "ts": "07:05 · 09:05 · 10:05"
+  },
+  {
+   "id": "M09-L04-R07",
+   "t": "Campagne branding dès le lancement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "shopping"
+   ],
+   "r": "Réseau de recherche, objectif taux d'impression haut de page 100 %, CPC vers 0,50 €, nom de marque en exact, 5 à 10 €/jour. Ajouter ensuite des groupes (avis, témoignages, qui sommes-nous) avec des annonces adaptées. Éviter un nom de marque qui est un nom de produit.",
+   "ts": "10:05 · 11:06 · 15:10"
+  },
+  {
+   "id": "M09-L04-R08",
+   "t": "Remarketing dynamique à 5 €/jour",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Campagne Display remarketing dynamique avec le flux Merchant Center, enchère valeur de conversion sans ROAS cible au départ, audience des visiteurs du site, ciblage optimisé désactivé, 5 €/jour.",
+   "ts": "18:19 · 20:20"
+  },
+  {
+   "id": "M09-L04-R09",
+   "t": "Peu de mots-clés exclus au départ",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure seulement 5 à 10 termes sûrs (AliExpress, arnaque, styles ou matières qu'on ne vend pas). Ne pas exclure Amazon ou Cdiscount : le formateur y a eu des ventes. Couper ensuite d'après les termes de recherche.",
+   "ts": "22:20 · 23:20"
+  },
+  {
+   "id": "M09-L04-R10",
+   "t": "Couper à 0,5 × le prix de vente",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "shopping"
+   ],
+   "r": "Exclure un produit ou un terme de recherche qui a dépensé environ 0,5 fois le prix de vente sans être rentable (sous le break-even). Pas avant : 7,85 € dépensés ne suffisent pas pour un produit à 40-50 €. Vérifier tous les 2 à 5 jours ; exclure le produit de la campagne sans le retirer du site.",
+   "ts": "24:20 · 26:20 · 28:21",
+   "seuil": {
+    "op": ">=",
+    "v": 0.5,
+    "u": "× prix de vente",
+    "sur": "dépense d'un produit ou terme non rentable avant de le couper"
+   }
+  }
+ ]
+}

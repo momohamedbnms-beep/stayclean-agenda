@@ -1,0 +1,330 @@
+{
+ "id": "M09-L18",
+ "titre": "Live : d'un ROAS autour de 1 à la rentabilité",
+ "video": "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
+ "duree": "72 min",
+ "date": "2026-12-20",
+ "idee": "Passer par un ROAS proche du break-even est **obligatoire** (vers le 2e-4e mois). **5 leviers** : Google Ads, e-mails et SMS, page produit et offre, nouveaux produits, budgets.",
+ "bref": [
+  [
+   "🛤️",
+   "Étapes : lancer → récolter (1-2 mois) → ROAS **0,8 à 1,3** → ROAS 2 à 2,5."
+  ],
+  [
+   "🔧",
+   "Google Ads, 4 actions seulement : **CPC, budgets, couper/isoler, termes de recherche**."
+  ],
+  [
+   "📧",
+   "E-mails (paniers abandonnés J1, J3, J7) et SMS : **obligatoires**."
+  ],
+  [
+   "🎁",
+   "Offre = valeur, rareté, urgence, bonus, garantie ; idées : concurrents → ChatGPT → **A/B test**."
+  ],
+  [
+   "📊",
+   "Regarder le **ROAS face au break-even**, pas le CPA."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "0,8 à 1,3",
+     "l": "ROAS de la phase obligatoire",
+     "n": "Entre le 2e et le 4e mois selon niche, tendance, période."
+    },
+    {
+     "v": "15 conv.",
+     "l": "sur 30 jours pour passer en ROAS cible",
+     "n": "Augmenter les CPC pour y arriver."
+    },
+    {
+     "v": "× 2",
+     "l": "dépense quotidienne possible par Google",
+     "n": "Rééquilibrée sur le mois."
+    },
+    {
+     "v": "× 3,5",
+     "l": "prix de départ conseillé",
+     "n": "Pour rester à ×3 avec promos et offres."
+    },
+    {
+     "v": "+20 %",
+     "l": "CPC d'une collection qui ne dépense pas",
+     "n": "Avant sa saison (ex. voyage en été)."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "1 · Google Ads",
+     "d": "Termes de recherche, CPC, isoler ou couper, ROAS cible, PMax."
+    },
+    {
+     "t": "2 · Trafic déjà acquis",
+     "d": "Flux paniers abandonnés, SMS, e-mails d'offre ; Pinterest ou Meta plus tard, en option."
+    },
+    {
+     "t": "3 · Page produit et offre",
+     "d": "Avatar, objections et bénéfices, storytelling, images, avis, offre."
+    },
+    {
+     "t": "4 · Nouveaux produits",
+     "d": "Vague de test sur la saison ou la tendance (TikTok, Transparence, Amazon)."
+    },
+    {
+     "t": "5 · Budgets",
+     "d": "Baisser le test (10-15 €), donner le budget aux campagnes d'isolement."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Branding en requête large",
+     "d": "Google se positionne n'importe où : exact, puis expression si ça ne dépense pas."
+    },
+    {
+     "t": "Remarketing dynamique au départ",
+     "d": "Ne dépense pas sans consentement cookies ; pas recommandé tout de suite."
+    },
+    {
+     "t": "Surveiller le CPA",
+     "d": "Il dépend du prix : regarder le ROAS face au break-even."
+    },
+    {
+     "t": "Faux avis",
+     "d": "Les concurrents le font, pas Ecom Durability : récolter de vrais avis."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Ta campagne en ROAS cible dépense 2 fois son budget : que faire ?",
+     "r": "Augmenter le ROAS cible (ex. 180 → 210 %). Google peut dépenser jusqu'à 2 fois le budget du jour et rééquilibre sur le mois."
+    },
+    {
+     "q": "Comment vérifier le suivi des conversions ?",
+     "r": "Comparer sur 30 jours le nombre de ventes et le CA dans Google Ads et dans Shopify : ils doivent correspondre."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L18-R01",
+   "t": "Phase ROAS proche de 1 : obligatoire",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "perso"
+   ],
+   "r": "Après le lancement et 1-2 mois de récolte, on arrive entre le 2e et le 4e mois vers un ROAS de 0,8 à 1,3 (proche du break-even). Passage obligé avant des ROAS de 2 à 2,5.",
+   "ts": "05:36",
+   "seuil": {
+    "op": "entre",
+    "v": 0.8,
+    "v2": 1.3,
+    "u": "ROAS",
+    "sur": "phase intermédiaire",
+    "ctx": "2e à 4e mois"
+   }
+  },
+  {
+   "id": "M09-L18-R02",
+   "t": "Les 5 leviers pour devenir rentable",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "offre",
+    "email",
+    "produits"
+   ],
+   "r": "1 optimiser Google Ads ; 2 e-mails et SMS sur le trafic déjà acquis ; 3 page produit, conversion et offre ; 4 tester de nouveaux produits (saison, tendance) ; 5 ajuster budgets, ROAS cibles et CPC.",
+   "ts": "05:36 · 08:07 · 13:10"
+  },
+  {
+   "id": "M09-L18-R03",
+   "t": "Google Ads : 4 actions, rien d'autre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Gérer les CPC, gérer les budgets, couper ou isoler des produits, gérer les termes de recherche et mots-clés exclus. Budget limité : baisser le CPC peut donner plus de trafic pour le même budget.",
+   "ts": "08:07 · 30:00"
+  },
+  {
+   "id": "M09-L18-R04",
+   "t": "Branding jamais en requête large",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Mot-clé de marque en exact ; s'il ne dépense pas, passer en expression exacte. Jamais en requête large.",
+   "ts": "25:43"
+  },
+  {
+   "id": "M09-L18-R05",
+   "t": "E-mails et SMS obligatoires",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Mettre en place un flux de paniers abandonnés (1, 3, 7 jours) et les SMS de base, puis de temps en temps un flux de 2 e-mails pour une nouvelle offre. Pinterest et Meta : plus tard, en option.",
+   "ts": "08:07 · 43:16"
+  },
+  {
+   "id": "M09-L18-R06",
+   "t": "Créer une offre : 5 principes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Valeur (images, branding), rareté (quantité limitée réelle, par ex. sur le bonus), urgence (offre d'une semaine qui change), bonus (produit offert, 1 acheté = 1 offert), garantie. Pour trouver l'offre : concurrents en France puis à l'étranger, idées avec ChatGPT, puis A/B test.",
+   "ts": "10:37 · 50:48 · 53:19"
+  },
+  {
+   "id": "M09-L18-R07",
+   "t": "Produit visuel : storytelling et images",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Pour un produit où le visuel compte (sac), raconter une histoire vraie autour du produit (sans inventer d'équipe) et miser sur les images et l'autorité. Transformer une caractéristique en bénéfice (cuir → durabilité).",
+   "ts": "45:48 · 48:18"
+  },
+  {
+   "id": "M09-L18-R08",
+   "t": "Budgets : test réduit, isolement renforcé",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Quand des produits sont isolés, baisser la campagne de test (ex. 10 à 15 €/jour, environ 20 % du budget) et donner le reste aux campagnes d'isolement. Ajuster les ROAS cibles : plus haut si pas assez rentable, plus bas si le budget ne se dépense pas.",
+   "ts": "13:10 · 15:40"
+  },
+  {
+   "id": "M09-L18-R09",
+   "t": "ROAS cible : 15 conversions en 30 jours",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Passer une campagne en ROAS cible demande environ 15 conversions sur les 30 derniers jours ; avant, augmenter plutôt les CPC pour récolter la donnée.",
+   "ts": "30:00",
+   "seuil": {
+    "op": ">=",
+    "v": 15,
+    "u": "conversions",
+    "sur": "30 derniers jours avant ROAS cible"
+   }
+  },
+  {
+   "id": "M09-L18-R10",
+   "t": "Dépense 2 fois le budget : monter le ROAS",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Google peut dépenser jusqu'à 2 fois le budget du jour et rééquilibre sur le mois. En ROAS cible, si ça dépense trop, augmenter le ROAS (ex. 180 → 210 %).",
+   "ts": "58:20"
+  },
+  {
+   "id": "M09-L18-R11",
+   "t": "Regarder le ROAS, pas le CPA",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "finance"
+   ],
+   "r": "Le CPA dépend du prix du produit : la mesure de base est le ROAS comparé au ROAS break-even, puis seulement CTR, CPC.",
+   "ts": "01:00:50"
+  },
+  {
+   "id": "M09-L18-R12",
+   "t": "Vérifier le suivi des conversions",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Sur 30 jours, comparer ventes et CA dans Google Ads et dans Shopify. Si Shopify affiche 4 ventes pour 600 € et Google 1 vente pour 200 €, le suivi est faux.",
+   "ts": "01:00:50"
+  },
+  {
+   "id": "M09-L18-R13",
+   "t": "Prix de départ à ×3,5",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "finance",
+    "offre"
+   ],
+   "r": "Fixer le prix vers ×3,5 le coût pour rester à ×3 une fois les promos et offres appliquées.",
+   "ts": "01:00:50",
+   "seuil": {
+    "op": ">=",
+    "v": 3.5,
+    "u": "× coût",
+    "sur": "prix de vente avant promos"
+   }
+  },
+  {
+   "id": "M09-L18-R14",
+   "t": "Avis : e-mail aux acheteurs avec grosse remise",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Envoyer à tous les acheteurs un e-mail qui propose un gros code promo (ex. −40 %) ou un remboursement partiel en échange d'un avis.",
+   "ts": "18:11"
+  },
+  {
+   "id": "M09-L18-R15",
+   "t": "Q4 : lancer en août-septembre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "shopping"
+   ],
+   "r": "Pour être prêt pour le Q4, lancer la boutique en août-septembre ; la donnée se récolte plus vite en Q4.",
+   "ts": "01:00:50"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M09-L18-N01",
+   "t": "Remarketing dynamique : dès le lancement ou plus tard ?",
+   "note": "La leçon de lancement (M09-L04-R08) crée un remarketing dynamique à 5 €/jour dès le départ. Dans ce live, Yass dit qu'il ne le recommande pas tout de suite : sans consentement cookies, la campagne ne dépense pas et la mise en place est compliquée. Les deux restent valables : à créer quand le consentement est en place.",
+   "ids": [
+    "M09-L04-R08",
+    "M09-L18-R02"
+   ]
+  }
+ ]
+}

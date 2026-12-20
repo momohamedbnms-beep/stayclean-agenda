@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220010756",
+ "build": "20261220014224",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1335,6 +1335,54 @@
    "titre": "Méta titres, descriptions et balises en masse",
    "idee": "Exporter les produits en CSV, remplir **titres SEO, méta et balises** à partir des mots-clés recherchés, réimporter, puis créer des **collections automatiques** par balise.",
    "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L01": {
+   "titre": "L'état d'esprit avant les campagnes",
+   "idee": "Sur Google, on vend du basique : **pas rentable au début**, c'est normal. On vise un **ROAS d'environ 0,5** au départ et la rentabilité après **3 à 5 mois** de données.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L04": {
+   "titre": "Lancer la campagne Shopping Durability",
+   "idee": "Shopping **standard** en **CPC manuel optimisé**, **30 à 60 €/jour** selon le catalogue, un CPC **par collection**, plus une campagne **branding** et un **remarketing dynamique**.",
+   "min": 3,
+   "date": "2026-12-20"
+  },
+  "M09-L11": {
+   "titre": "Lancer une Performance Max",
+   "idee": "PMax **feed only** (Shopping seul) tant que les ventes sont irrégulières, **full** à 10-15 k€/mois stables. Valeur de conversion, **15 jours à 15 €/jour** avant un ROAS cible.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L14": {
+   "titre": "Pas rentable après des mois : le ROAS cible global",
+   "idee": "Cas extrême seulement : après des mois, ROAS global **stable ou en baisse** malgré tout le travail. On arrête d'isoler et on passe la campagne de test en **ROAS cible 180-220 %**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L15": {
+   "titre": "Trier les termes de recherche avec ChatGPT",
+   "idee": "Un mot qui coûte 5 € ici et là peut coûter **150 à 500 €** au cumul. Exporter les termes de recherche, faire **cumuler par mot** dans ChatGPT, puis exclure ce qui ne rapporte pas.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L16": {
+   "titre": "Passer de la perte à la rentabilité",
+   "idee": "La rentabilité ne vient pas en attendant : devenir **expert de sa niche**, travailler les **images** et l'**offre**, récolter de **vrais avis** dès les premières ventes.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L18": {
+   "titre": "Live : d'un ROAS autour de 1 à la rentabilité",
+   "idee": "Passer par un ROAS proche du break-even est **obligatoire** (vers le 2e-4e mois). **5 leviers** : Google Ads, e-mails et SMS, page produit et offre, nouveaux produits, budgets.",
+   "min": 3,
+   "date": "2026-12-20"
+  },
+  "M09-L19": {
+   "titre": "Live 2 : isoler, passer en ROAS cible, gratter la marge",
+   "idee": "Les **4 piliers** (niche, bons produits, boutique qui convertit, **flux**), puis la méthode : CPC, termes, coupes, **isolement** et **ROAS cible 220 %** par expérience.",
+   "min": 3,
    "date": "2026-12-20"
   }
  }

@@ -1,0 +1,184 @@
+{
+ "id": "M09-L16",
+ "titre": "Passer de la perte à la rentabilité",
+ "video": "Passer de perte/break even à rentable",
+ "duree": "25 min",
+ "date": "2026-12-20",
+ "idee": "La rentabilité ne vient pas en attendant : devenir **expert de sa niche**, travailler les **images** et l'**offre**, récolter de **vrais avis** dès les premières ventes.",
+ "bref": [
+  [
+   "🧠",
+   "Expert de la niche : avatar, produits commandés, **clients appelés**, A/B tests, veille."
+  ],
+  [
+   "🖼️",
+   "Images : 1re sur fond blanc, puis **objections et bénéfices dès la 2e**, beaucoup d'images."
+  ],
+  [
+   "🎁",
+   "Offre : se remettre en question, mais seulement après **2-3 mois** de données."
+  ],
+  [
+   "⭐",
+   "Pas d'avis AliExpress : appeler les premiers clients, **5 à 10 € remboursés** contre un avis."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "0,5-0,7",
+     "l": "ROAS normal le 1er ou 2e mois",
+     "n": "Patienter ; optimiser l'offre en approchant ROAS 1 vers 3-5 mois."
+    },
+    {
+     "v": "500-600 €",
+     "l": "dépensés sans vente au 1er mois",
+     "n": "Là, revoir l'offre et l'avatar."
+    },
+    {
+     "v": "10 € / 5 €",
+     "l": "remboursés contre un avis vidéo / photo",
+     "n": "Appel 7 jours après réception."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Avatar",
+     "d": "Partir de la base ChatGPT, puis l'affiner pendant des mois avec la vraie donnée."
+    },
+    {
+     "t": "Commander les produits",
+     "d": "Tester la promesse, les objections, faire un shooting (iPhone + boîte lumineuse)."
+    },
+    {
+     "t": "Appeler les clients",
+     "d": "Remercier, questions ouvertes, noter peurs, attentes, problème résolu."
+    },
+    {
+     "t": "A/B tester",
+     "d": "Pages, copywriting : la page « moins belle » peut mieux convertir."
+    },
+    {
+     "t": "Veille",
+     "d": "Voir comment le produit se vend aux États-Unis, puis chez les concurrents français."
+    },
+    {
+     "t": "Images",
+     "d": "Fond blanc pour Shopping, puis bénéfices et objections, toutes les vues, produit porté."
+    },
+    {
+     "t": "Avis",
+     "d": "Appel 7 jours après réception, avis vidéo ou photo contre 10 ou 5 € remboursés, en témoignages."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Mettre des avis AliExpress",
+     "d": "Pas les mêmes attentes qu'un client qui paie 25 € : le formateur ne le fait pas."
+    },
+    {
+     "t": "Changer l'offre au 3e jour",
+     "d": "Au début c'est une question de temps et de données."
+    },
+    {
+     "t": "Moins de 3 images",
+     "d": "Ne convertit pas : mieux vaut ne pas mettre le produit en avant."
+    },
+    {
+     "t": "Caractéristiques au lieu de bénéfices",
+     "d": "« 80 000 Pa » ne parle à personne : « aucun déchet laissé »."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Que mettre sur la 2e image produit d'un produit qui résout un problème ?",
+     "r": "Les bénéfices et les réponses aux objections, pas des caractéristiques techniques."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L16-R01",
+   "t": "Devenir expert de sa niche",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "sav",
+    "produits"
+   ],
+   "r": "Affiner l'avatar client en continu, commander ses produits, appeler ses clients, A/B tester, faire la veille (États-Unis puis concurrents français). C'est la raison n°1 du succès avec cette stratégie.",
+   "ts": "00:00 · 02:01 · 06:01"
+  },
+  {
+   "id": "M09-L16-R02",
+   "t": "Images : objections et bénéfices dès la 2e",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "1re image sur fond blanc pour Shopping, puis des images utiles : bénéfices (pas de caractéristiques techniques) et objections contrées dès la 2e. Produit de mode : toutes les vues et le produit porté par l'avatar.",
+   "ts": "08:01 · 10:02 · 12:03"
+  },
+  {
+   "id": "M09-L16-R03",
+   "t": "Beaucoup d'images, jamais 2 ou 3",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Les visiteurs regardent toutes les images. Avec seulement 2 ou 3 images, mieux vaut ne pas mettre le produit en avant. Shooting conseillé : iPhone + boîte lumineuse, retouche Canva ; éviter l'IA qui montre un produit qui n'existe pas.",
+   "ts": "08:01 · 10:02"
+  },
+  {
+   "id": "M09-L16-R04",
+   "t": "Revoir l'offre seulement avec assez de données",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "ROAS 0,5 à 0,7 les 1 ou 2 premiers mois : normal, patienter. Optimiser offre et avatar quand la niche tourne depuis 2-3 mois (ex. 1 500 € de CA pour 2 000 € dépensés) ou en approchant ROAS 1. Exception : 500-600 € dépensés sans aucune vente au premier mois → revoir offre et avatar tout de suite.",
+   "ts": "14:05 · 16:05"
+  },
+  {
+   "id": "M09-L16-R05",
+   "t": "Pas d'avis importés d'AliExpress",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "offre"
+   ],
+   "r": "Le formateur ne met pas d'avis AliExpress : démarrer sans avis et en récolter vite auprès des vrais clients.",
+   "ts": "16:05"
+  },
+  {
+   "id": "M09-L16-R06",
+   "t": "Récolter les premiers avis au téléphone",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Appeler les premiers clients 7 jours après réception, noter leurs retours, puis proposer 10 € remboursés pour un avis vidéo ou 5 € pour un avis photo. Au début, les afficher en témoignages sur le site plutôt que produit par produit.",
+   "ts": "18:06"
+  }
+ ]
+}
