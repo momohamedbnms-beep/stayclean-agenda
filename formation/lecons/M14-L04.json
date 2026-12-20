@@ -1,0 +1,70 @@
+{
+ "id": "M14-L04",
+ "titre": "Meta : mesurer la performance",
+ "video": "Mesurer la performance",
+ "duree": "15 min",
+ "date": "2026-12-20",
+ "idee": "Lire Meta comme un **tunnel** : d’abord le **montant dépensé** (20/80), puis **ROAS et CPA** ; si ce n’est pas rentable, **CPC** puis **CPM** pour trouver le goulot.",
+ "bref": [
+  [
+   "💸",
+   "Analyser d'abord ce qui a pris le plus de budget."
+  ],
+  [
+   "🥇",
+   "Or : dépense, ROAS, CPA. Argent : CPC, CPM. Bronze : CTR, CR, panier."
+  ],
+  [
+   "🔍",
+   "CPM mauvais = créas faibles ; CPC mauvais = pas assez envie de cliquer."
+  ],
+  [
+   "✅",
+   "ROAS et CPA bons : on ne touche à rien, on monte le budget."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Formules du CPA et du panier moyen mal dictées dans la vidéo : retenu la définition standard (CPA = dépense ÷ achats ; panier moyen = CA ÷ commandes)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L04-R01",
+   "t": "Hiérarchie des métriques Meta",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Regarder d'abord les campagnes, ensembles et créas qui ont pris le plus de budget (règle 20/80), puis ROAS et CPA ; s'ils sont bons, augmenter le budget sans rien toucher. Sinon descendre dans le tunnel : CPC, puis CPM, puis CTR, taux de conversion et panier moyen.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L04-R02",
+   "t": "Faire confiance à la répartition de Meta",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Si Meta dépense surtout sur une créa aux stats un peu moins bonnes qu'une autre très peu dépensée, c'est souvent qu'elle tient mieux à grand budget : ne pas juger une créa sur des stats à faible dépense.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L04-R03",
+   "t": "Diagnostiquer par le tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "CPM élevé : les créas ne retiennent pas, les améliorer. CPM correct mais CPC élevé : la publicité ne donne pas envie de cliquer, ajouter de l'interaction. Diffusion correcte mais peu de ventes : le problème est sur le site. Un CPM au-dessus de la moyenne reste acceptable si le CPC est bas.",
+   "ts": "note"
+  }
+ ]
+}

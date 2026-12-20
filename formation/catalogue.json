@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220032054",
+ "build": "20261220032241",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1976,6 +1976,12 @@
   "M14-L03": {
    "titre": "Comment marche Meta Ads",
    "idee": "Sur Meta, les gens **n'ont pas d'intention d'achat** : la pub doit capter en 2-3 s, garder l'attention, puis donner envie de cliquer. Meta vend des **impressions ciblées**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L04": {
+   "titre": "Meta : mesurer la performance",
+   "idee": "Lire Meta comme un **tunnel** : d’abord le **montant dépensé** (20/80), puis **ROAS et CPA** ; si ce n’est pas rentable, **CPC** puis **CPM** pour trouver le goulot.",
    "min": 2,
    "date": "2026-12-20"
   },

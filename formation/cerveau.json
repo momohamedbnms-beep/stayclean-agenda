@@ -1,7 +1,7 @@
 {
- "v": 145,
+ "v": 146,
  "date": "2026-12-20",
- "build": "20261220032054",
+ "build": "20261220032241",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -1271,6 +1271,15 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M14-L04": {
+   "t": "Meta : mesurer la performance",
+   "video": "Mesurer la performance",
+   "duree": "15 min",
+   "m": 14,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 3
+  },
   "M14-L09": {
    "t": "Veille créative : cibles, concepts, angles",
    "video": "CREA : Veille sur la cible, le contenu & les angles",
@@ -2097,13 +2106,12 @@
     "Trendtrack : annonces qui durent"
    ],
    "couv": {
-    "faites": 7,
+    "faites": 8,
     "total": 23
    },
    "reste": [
     "Présentation du module META Ads",
     "Les bases avant d'arriver sur META",
-    "Mesurer la performance",
     "Le gestionnaire",
     "Les campagnes",
     "Les Adsets",
@@ -2118,9 +2126,9 @@
     "Scaling : Les intérêts et les audiences",
     "Scaling : Le mindset"
    ],
-   "nb": 7,
+   "nb": 10,
    "etat": "pret",
-   "maj": 76
+   "maj": 146
   },
   {
    "id": "sav",
@@ -11365,6 +11373,45 @@
    "v": 70
   },
   {
+   "id": "M14-L04-R01",
+   "t": "Hiérarchie des métriques Meta",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Regarder d'abord les campagnes, ensembles et créas qui ont pris le plus de budget (règle 20/80), puis ROAS et CPA ; s'ils sont bons, augmenter le budget sans rien toucher. Sinon descendre dans le tunnel : CPC, puis CPM, puis CTR, taux de conversion et panier moyen.",
+   "ts": "note",
+   "l": "M14-L04",
+   "v": 146
+  },
+  {
+   "id": "M14-L04-R02",
+   "t": "Faire confiance à la répartition de Meta",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Si Meta dépense surtout sur une créa aux stats un peu moins bonnes qu'une autre très peu dépensée, c'est souvent qu'elle tient mieux à grand budget : ne pas juger une créa sur des stats à faible dépense.",
+   "ts": "note",
+   "l": "M14-L04",
+   "v": 146
+  },
+  {
+   "id": "M14-L04-R03",
+   "t": "Diagnostiquer par le tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "CPM élevé : les créas ne retiennent pas, les améliorer. CPM correct mais CPC élevé : la publicité ne donne pas envie de cliquer, ajouter de l'interaction. Diffusion correcte mais peu de ventes : le problème est sur le site. Un CPM au-dessus de la moyenne reste acceptable si le CPC est bas.",
+   "ts": "note",
+   "l": "M14-L04",
+   "v": 146
+  },
+  {
    "id": "M14-L09-R01",
    "t": "Veille créative structurée",
    "type": "methode",
@@ -14539,6 +14586,21 @@
    "modif": [],
    "moins": [],
    "total": 629
+  },
+  {
+   "v": 146,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L04"
+   ],
+   "plus": [
+    "M14-L04-R01",
+    "M14-L04-R02",
+    "M14-L04-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 632
   }
  ]
 }
