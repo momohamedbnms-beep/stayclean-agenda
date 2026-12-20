@@ -1,0 +1,73 @@
+{
+ "id": "M11-L08",
+ "titre": "Optimiser la campagne de marque",
+ "video": "Optimisation de la campagne Branding",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Campagne de marque = **défense** et message maîtrisé : **10 €/jour**, taux d'impression cible **90 %**, limite **0,50 €**, marque en exact et en expression.",
+ "bref": [
+  [
+   "🛡️",
+   "3 raisons : défendre la marque, nourrir l'algorithme, contrôler le message."
+  ],
+  [
+   "🎯",
+   "Taux d'impression cible **90 %** (95 % si concurrence), jamais 99-100 %."
+  ],
+  [
+   "💶",
+   "≈ 10 €/jour, limite d'enchère 0,50 €."
+  ],
+  [
+   "🗂️",
+   "Groupe marque [exact] + \"expression\" ; plus tard un groupe « avis »."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Viser 100 % d'impressions",
+     "d": "Les CPC explosent pour presque rien de plus."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "L'intervenant recommande son propre outil pour réduire les CPC de marque au-delà de 200 €/mois : c'est son produit."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L08-R01",
+   "t": "Réglages de la campagne de marque",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Budget vers 10 €/jour, enchère taux d'impression cible « n'importe où sur la page » à 90 % (95 % si la marque est disputée), limite 0,50 €, mot-clé de marque en exact et en expression ; annonce simple (site officiel, arguments, appel à l'action) ; plus tard un groupe « avis ».",
+   "ts": "00:00 · 02:32",
+   "seuil": {
+    "op": "=",
+    "v": 90,
+    "u": "%",
+    "sur": "taux d'impression cible de la campagne de marque"
+   }
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M11-L08-N01",
+   "t": "Branding : 100 % haut de page ou 90 % ?",
+   "note": "Au lancement, Yass règle la marque en taux d'impression haut de page 100 % avec CPC vers 0,50 € (M09-L04-R07). Charles, au stade scaling, conseille 90 % n'importe où sur la page et jamais 99-100 %, qui font exploser les CPC. Les deux gardent une limite vers 0,50 €.",
+   "ids": [
+    "M09-L04-R07",
+    "M11-L08-R01"
+   ]
+  }
+ ]
+}

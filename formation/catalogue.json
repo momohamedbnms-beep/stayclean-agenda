@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220014224",
+ "build": "20261220015052",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1319,6 +1319,12 @@
    "min": 6,
    "date": "2026-12-18"
   },
+  "M04-L01": {
+   "titre": "Warm up anti-ban du Merchant Center",
+   "idee": "Prime sur le reste du module. Avant le GMC, **chauffer** la boutique **4 à 6 semaines** : 15 produits soignés, pages légales, SEO, DSA ; puis GMC vide 1 semaine, flux, **72 h**, Shopping.",
+   "min": 3,
+   "date": "2026-12-20"
+  },
   "M05-L16": {
    "titre": "Configurer une fiche produit Shopify",
    "idee": "Une fiche prête pour Google : un **titre clair avec un nom de marque**, une description courte, des caractéristiques en métadonnées, une URL propre et **3 à 5 images** informatives.",
@@ -1334,6 +1340,30 @@
   "M05-L18": {
    "titre": "Méta titres, descriptions et balises en masse",
    "idee": "Exporter les produits en CSV, remplir **titres SEO, méta et balises** à partir des mots-clés recherchés, réimporter, puis créer des **collections automatiques** par balise.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L01": {
+   "titre": "Créer le compte Google Ads (admin + sous-compte)",
+   "idee": "Un **compte admin**, puis **24 h après** un **sous-compte par boutique**, même Gmail ancien, infos complètes, carte de crédit approvisionnée, puis **validation de l'annonceur**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L03": {
+   "titre": "Créer le Merchant Center et envoyer le flux",
+   "idee": "Merchant Center = **flux produit**. Nom de **marque**, adresse de la **société**, livraison et retours **identiques aux politiques**, **24 h** d'attente, puis **Simprosys** et custom labels.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L04": {
+   "titre": "Configurer la Search Console",
+   "idee": "Revendiquer le site (balise HTML), envoyer le **sitemap.xml**, puis **demander l'indexation** des pages légales, de l'accueil et d'une page produit, et vérifier **24 à 48 h** après.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L05": {
+   "titre": "Suivi des conversions : le confier",
+   "idee": "Le suivi des conversions est un métier : le confier à un spécialiste (environ **80-90 €** une fois) ou à une **application** (environ 20 €/mois). Bon suivi : **75 %** des ventes ou plus.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1383,6 +1413,66 @@
    "titre": "Live 2 : isoler, passer en ROAS cible, gratter la marge",
    "idee": "Les **4 piliers** (niche, bons produits, boutique qui convertit, **flux**), puis la méthode : CPC, termes, coupes, **isolement** et **ROAS cible 220 %** par expérience.",
    "min": 3,
+   "date": "2026-12-20"
+  },
+  "M11-L01": {
+   "titre": "Scaling : présentation de Charles",
+   "idee": "Le module scaling est donné par **Charles**, intervenant invité (3 ans de Google Ads, 30 M€ de CA générés pour ses clients) : Shopping, Performance Max, routines d'optimisation.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L02": {
+   "titre": "Structurer le compte pour scaler",
+   "idee": "Séparer **marque** et **générique**, **consolider** puis **segmenter**, nommer les campagnes avec une **convention**, scaler en PMax dédiée ou en **« labelizer »**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L03": {
+   "titre": "Shopping : image, titre, prix et A/B tests",
+   "idee": "En Shopping, 3 leviers : **image**, **titre**, **prix**. Titre = **mot-clé d'abord**, bénéfice, caractéristiques, marque à la fin. A/B test : une variable, **2 semaines**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L04": {
+   "titre": "Dupliquer le flux pour un A/B test",
+   "idee": "Télécharger le flux, le mettre dans Google Sheets, **ajouter une lettre aux identifiants**, changer **une** variable, réimporter comme nouvelle source et comparer dans la même campagne.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L05": {
+   "titre": "Promotions et avis dans le Merchant Center",
+   "idee": "Deux leviers du GMC pour le CTR : des **promotions réelles** (badges baisse de prix, promo, code) et les **étoiles d'avis** envoyées par une application d'avis compatible.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L06": {
+   "titre": "Créer une promotion dans le GMC",
+   "idee": "Ajouter le module **Promotions**, choisir pays, dates, type de remise, conditions (ex. **1re commande −10 %**), produits par identifiant, titre clair, puis attendre l'examen.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L07": {
+   "titre": "Scaler une campagne Search",
+   "idee": "Dans l'ordre : récupérer les **impressions perdues**, travailler **CTR** et **conversion**, passer en **smart bidding + requête large**, puis **remonter le tunnel**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L08": {
+   "titre": "Optimiser la campagne de marque",
+   "idee": "Campagne de marque = **défense** et message maîtrisé : **10 €/jour**, taux d'impression cible **90 %**, limite **0,50 €**, marque en exact et en expression.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L09": {
+   "titre": "Scripts, Ads Editor et ajustements",
+   "idee": "**Scripts** d'alerte (0 conversion, budget épuisé, produit rejeté), **Google Ads Editor** pour le travail en masse, **ajustements saisonniers** et **exclusions de données**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L10": {
+   "titre": "Fin du module scaling",
+   "idee": "Récapitulatif du module de Charles : scaling Shopping et Search, optimisations du GMC, A/B tests, astuces. Il propose ensuite son outil et la délégation de campagnes.",
+   "min": 2,
    "date": "2026-12-20"
   }
  }

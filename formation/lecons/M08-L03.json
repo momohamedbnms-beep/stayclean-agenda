@@ -1,0 +1,208 @@
+{
+ "id": "M08-L03",
+ "titre": "Créer le Merchant Center et envoyer le flux",
+ "video": "Création et Configuration du Compte Google Merchant Center et Importation produits - Pratique",
+ "duree": "24 min",
+ "date": "2026-12-20",
+ "idee": "Merchant Center = **flux produit**. Nom de **marque**, adresse de la **société**, livraison et retours **identiques aux politiques**, **24 h** d'attente, puis **Simprosys** et custom labels.",
+ "bref": [
+  [
+   "🏷️",
+   "Nom = la **marque** ; adresse = celle de la **société** (pays d'enregistrement)."
+  ],
+  [
+   "📦",
+   "Livraison et retours dans le GMC **identiques** aux politiques du site."
+  ],
+  [
+   "⏳",
+   "Attendre **24 h** après la création avant d'envoyer les produits."
+  ],
+  [
+   "🔄",
+   "Flux via **Simprosys** (pas l'app Google & YouTube), titre et description **SEO**."
+  ],
+  [
+   "🗂️",
+   "**Custom label 0** = collections, par règle sur les balises."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "8 à 13 j",
+     "l": "délai total d'exemple",
+     "n": "Traitement 2-4 j + acheminement 6-9 j, à adapter au fournisseur."
+    },
+    {
+     "v": "2,95 €",
+     "l": "frais de port fixes préférés du formateur",
+     "n": "Simple pour le GMC et bon pour la conversion, selon la niche."
+    },
+    {
+     "v": "5 €",
+     "l": "Simprosys jusqu'à 500 produits",
+     "n": "Abonnement mensuel."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Établissement",
+     "d": "Vente en ligne, pas de magasin ; ne pas connecter Shopify automatiquement."
+    },
+    {
+     "t": "Nom et pays",
+     "d": "Nom de la marque ; pays d'enregistrement de la société (mentionné dans les mentions légales)."
+    },
+    {
+     "t": "Revendiquer le site",
+     "d": "Balise HTML dans theme.liquid, juste avant la fermeture du head."
+    },
+    {
+     "t": "Pays de vente",
+     "d": "La France seule au début ; Suisse, Belgique, Luxembourg plus tard."
+    },
+    {
+     "t": "Livraison et retours",
+     "d": "Délais, tarif, conditions de retour identiques aux politiques."
+    },
+    {
+     "t": "24 h plus tard : Simprosys",
+     "d": "Même Gmail, titre et description SEO, première variante, première image, TVA incluse."
+    },
+    {
+     "t": "Custom labels",
+     "d": "Règles : balise = collection → étiquette 0 ; appliquer (pas en brouillon)."
+    },
+    {
+     "t": "Vérifier",
+     "d": "Attributs bien importés (couleur, sexe, âge, matière) ; désactiver « Trouvé par Google »."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Politiques différentes du GMC",
+     "d": "Google vérifie que retours et livraison correspondent exactement."
+    },
+    {
+     "t": "Produit non publié sur la boutique en ligne",
+     "d": "Il n'apparaît ni dans Simprosys ni dans le GMC."
+    },
+    {
+     "t": "Envoyer toutes les variantes d'un gros catalogue",
+     "d": "Multiplie les produits ; envoyer la première variante au-delà de 80-150 produits."
+    },
+    {
+     "t": "Ajout automatique « Trouvé par Google »",
+     "d": "À désactiver dans les sources de données."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Société à l'étranger qui vend en France : quel pays d'enregistrement dans le GMC ?",
+     "r": "Le pays de la société, en le disant clairement dans les mentions légales, avec idéalement une adresse de contact ou de retour en France."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L03-R01",
+   "t": "Nom de marque, adresse de société",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Dans le Merchant Center, nom = la marque e-commerce ; adresse et pays = ceux de la société. Société étrangère : le dire clairement dans les mentions légales et politiques, avec idéalement une adresse de contact ou de retour dans le pays de vente.",
+   "ts": "00:00 · 02:33"
+  },
+  {
+   "id": "M08-L03-R02",
+   "t": "Livraison et retours identiques aux politiques",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Délais, frais de port, conditions et délais de retour, frais de retour et délai de remboursement doivent être exactement les mêmes dans le Merchant Center et dans les politiques du site : Google vérifie.",
+   "ts": "05:03 · 07:35"
+  },
+  {
+   "id": "M08-L03-R03",
+   "t": "Attendre 24 h avant d'envoyer les produits",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Après la création du Merchant Center, attendre 24 h avec un site et des politiques impeccables avant de synchroniser les produits.",
+   "ts": "07:35",
+   "seuil": {
+    "op": ">=",
+    "v": 24,
+    "u": "heures",
+    "sur": "entre création du GMC et envoi des produits"
+   }
+  },
+  {
+   "id": "M08-L03-R04",
+   "t": "Flux via Simprosys",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Envoyer le flux avec Simprosys plutôt que l'application Google & YouTube : titre et description SEO, première variante si le catalogue dépasse environ 80 à 150 produits, première image (fond blanc), GTIN si disponible, TVA incluse.",
+   "ts": "05:03 · 10:07 · 12:38"
+  },
+  {
+   "id": "M08-L03-R05",
+   "t": "Custom label 0 par collection",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Dans Simprosys, créer des règles (balise du produit = collection, ou titre contient un mot) qui remplissent l'étiquette personnalisée 0 ; les appliquer (pas en brouillon). Plus tard : autres labels (marge, ROAS, prix).",
+   "ts": "12:38 · 15:09 · 17:42"
+  },
+  {
+   "id": "M08-L03-R06",
+   "t": "Frais de port fixes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "comptes"
+   ],
+   "r": "Le formateur préfère un tarif fixe (ex. 2,95 €) quelle que soit la commande : simple pour le Merchant Center et bon pour la conversion. Selon la niche, la livraison gratuite peut être meilleure.",
+   "ts": "05:03"
+  },
+  {
+   "id": "M08-L03-R07",
+   "t": "Vérifier le flux après import",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Vérifier que les attributs (couleur, sexe, âge, matière) sont bien importés, que le produit est publié sur la boutique en ligne et désactiver l'ajout automatique « Trouvé par Google ».",
+   "ts": "15:09"
+  }
+ ]
+}

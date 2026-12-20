@@ -1,0 +1,130 @@
+{
+ "id": "M11-L07",
+ "titre": "Scaler une campagne Search",
+ "video": "Optimisation de la campagne Search",
+ "duree": "9 min",
+ "date": "2026-12-20",
+ "idee": "Dans l'ordre : récupérer les **impressions perdues**, travailler **CTR** et **conversion**, passer en **smart bidding + requête large**, puis **remonter le tunnel**.",
+ "bref": [
+  [
+   "📉",
+   "Impressions perdues (budget) 20 % → budget +20 %, même rentabilité."
+  ],
+  [
+   "🎯",
+   "Taux de conversion +10 % = on peut payer le clic +10 %."
+  ],
+  [
+   "🤖",
+   "Plafond en CPC manuel → tester Maximiser la valeur + **requête large** + RSA."
+  ],
+  [
+   "⚠️",
+   "ROAS cible = une **contrainte** : le fixer **sous** le ROAS obtenu."
+  ],
+  [
+   "🔼",
+   "Remonter le tunnel : produit → solution → problème, avec des pages adaptées."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Impressions perdues",
+     "d": "Ajouter les colonnes « perdues (classement) » et « perdues (budget) » ; monter enchères, Quality Score ou budget."
+    },
+    {
+     "t": "CTR",
+     "d": "A/B tester titres et descriptions, titres épinglés plus accrocheurs."
+    },
+    {
+     "t": "Taux de conversion",
+     "d": "Travailler boutique et offre pour pouvoir payer les clics plus cher."
+    },
+    {
+     "t": "Smart bidding",
+     "d": "Quand le budget ne se dépense plus : A/B test contre Maximiser conversions ou valeur, avec requête large."
+    },
+    {
+     "t": "Haut du tunnel",
+     "d": "Ajouter des termes de recherche, puis mots-clés de solution et de problème vers des pages informatives."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L07-R01",
+   "t": "Récupérer les impressions perdues",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Impressions perdues à cause du budget : augmenter le budget d'autant (20 % perdues → +20 %). À cause du classement : monter les enchères ou le Quality Score (classement = CPC max × Quality Score).",
+   "ts": "00:00"
+  },
+  {
+   "id": "M11-L07-R02",
+   "t": "Taux de conversion = enchères plus hautes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "search",
+    "offre"
+   ],
+   "r": "Un taux de conversion 10 % meilleur permet de payer le clic 10 % plus cher pour la même rentabilité, donc d'être mieux placé et de capter plus de trafic.",
+   "ts": "02:30"
+  },
+  {
+   "id": "M11-L07-R03",
+   "t": "Requête large seulement avec smart bidding",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "En CPC manuel ou Maximiser les clics, pas de requête large. Quand la campagne ne dépense plus son budget, tester (A/B) Maximiser les conversions ou la valeur avec requête large et annonces responsives riches en variantes.",
+   "ts": "02:30"
+  },
+  {
+   "id": "M11-L07-R04",
+   "t": "ROAS cible : une contrainte, à fixer bas",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Selon l'intervenant, un ROAS cible trop haut rend la campagne frileuse et la tue à petit feu ; le fixer plus bas que le ROAS déjà obtenu (ex. 150 %) pour laisser de la marge, le résultat peut dépasser la cible.",
+   "ts": "05:00"
+  },
+  {
+   "id": "M11-L07-R05",
+   "t": "Remonter le tunnel d'achat",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Après les autres leviers : ajouter les bons termes de recherche en mots-clés, puis viser les recherches de solution (« crème anti-rides ») et de problème (« réduire les rides »), en envoyant vers des pages informatives (advertorial, top 10).",
+   "ts": "05:00 · 07:31"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M11-L07-N01",
+   "t": "ROAS cible : haut (Yass) ou bas (Charles) ?",
+   "note": "Yass démarre l'isolement en ROAS cible vers 220 % et le baisse si la campagne ne dépense pas (M09-L19-R09). Charles conseille de fixer la cible sous le ROAS obtenu pour ne pas brider l'algorithme. Point commun : une campagne qui ne dépense pas a une cible trop haute.",
+   "ids": [
+    "M09-L19-R09",
+    "M11-L07-R04"
+   ]
+  }
+ ]
+}

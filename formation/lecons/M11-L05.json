@@ -1,0 +1,83 @@
+{
+ "id": "M11-L05",
+ "titre": "Promotions et avis dans le Merchant Center",
+ "video": "Optimisation Google Merchant Center (Avis, promos..) - Théorie",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Deux leviers du GMC pour le CTR : des **promotions réelles** (badges baisse de prix, promo, code) et les **étoiles d'avis** envoyées par une application d'avis compatible.",
+ "bref": [
+  [
+   "🏷️",
+   "Prix barré : prix d'origine pratiqué **30 jours sur les 200 derniers**, remise ≥ **5 %**."
+  ],
+  [
+   "🎟️",
+   "Promotion GMC : la remise doit être visible pendant le parcours d'achat."
+  ],
+  [
+   "⭐",
+   "Étoiles : formulaire « note des produits », puis une **application d'avis compatible**."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "30 / 200 j",
+     "l": "prix d'origine pratiqué",
+     "n": "Au moins 30 jours sur les 200 derniers, pas forcément d'affilée."
+    },
+    {
+     "v": "≥ 5 %",
+     "l": "remise minimale pour le badge",
+     "n": "Une fausse promo permanente ne marche pas."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L05-R01",
+   "t": "Prix barré : règles Google",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "comptes"
+   ],
+   "r": "Pour le badge promotion, le prix d'origine doit avoir été pratiqué au moins 30 jours sur les 200 derniers, et la remise doit être d'au moins 5 %. Un prix barré permanent ne fonctionne pas.",
+   "ts": "00:00",
+   "seuil": {
+    "op": ">=",
+    "v": 5,
+    "u": "%",
+    "sur": "remise minimale pour un badge promotion"
+   }
+  },
+  {
+   "id": "M11-L05-R02",
+   "t": "Promotion Merchant Center",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "Créer une promotion dans le GMC (pourcentage, montant, cadeau, livraison offerte) sur un produit, une collection ou tout le site, avec dates ; la remise doit être visible pendant le parcours d'achat (code au paiement ou cadeau ajouté au panier).",
+   "ts": "02:30"
+  },
+  {
+   "id": "M11-L05-R03",
+   "t": "Étoiles d'avis via une application compatible",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "sav"
+   ],
+   "r": "Remplir le formulaire « note des produits » dans les modules complémentaires du GMC, puis l'activer ; utiliser une application d'avis Shopify listée par Google, qui envoie les avis automatiquement (à la main, ça échoue presque toujours).",
+   "ts": "02:30 · 05:02"
+  }
+ ]
+}

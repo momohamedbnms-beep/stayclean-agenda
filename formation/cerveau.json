@@ -1,7 +1,7 @@
 {
- "v": 32,
+ "v": 47,
  "date": "2026-12-20",
- "build": "20261220014224",
+ "build": "20261220015052",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -281,6 +281,15 @@
    "date": "2026-12-18",
    "nb": 19
   },
+  "M04-L01": {
+   "t": "Warm up anti-ban du Merchant Center",
+   "video": "🔥Warm Up 🚨 Les Bans GMC",
+   "duree": "34 min",
+   "m": 4,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 12
+  },
   "M05-L16": {
    "t": "Configurer une fiche produit Shopify",
    "video": "Page produit",
@@ -307,6 +316,42 @@
    "i": 18,
    "date": "2026-12-20",
    "nb": 4
+  },
+  "M08-L01": {
+   "t": "Créer le compte Google Ads (admin + sous-compte)",
+   "video": "Configuration Compte Google ADS",
+   "duree": "21 min",
+   "m": 8,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 7
+  },
+  "M08-L03": {
+   "t": "Créer le Merchant Center et envoyer le flux",
+   "video": "Création et Configuration du Compte Google Merchant Center et Importation produits - Pratique",
+   "duree": "24 min",
+   "m": 8,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 7
+  },
+  "M08-L04": {
+   "t": "Configurer la Search Console",
+   "video": "Configuration Search Console",
+   "duree": "5 min",
+   "m": 8,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M08-L05": {
+   "t": "Suivi des conversions : le confier",
+   "video": "Configuration du suivi de conversion | Tracking (Manuel)",
+   "duree": "3 min",
+   "m": 8,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M09-L01": {
    "t": "L'état d'esprit avant les campagnes",
@@ -379,6 +424,96 @@
    "i": 19,
    "date": "2026-12-20",
    "nb": 16
+  },
+  "M11-L01": {
+   "t": "Scaling : présentation de Charles",
+   "video": "Intro",
+   "duree": "1 min",
+   "m": 11,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M11-L02": {
+   "t": "Structurer le compte pour scaler",
+   "video": "Structurer et Organiser son compte pour le SCALING",
+   "duree": "21 min",
+   "m": 11,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 6
+  },
+  "M11-L03": {
+   "t": "Shopping : image, titre, prix et A/B tests",
+   "video": "Scaler ses annonces Shopping avec l’A/B tests - Théorie",
+   "duree": "11 min",
+   "m": 11,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M11-L04": {
+   "t": "Dupliquer le flux pour un A/B test",
+   "video": "Scaler ses annonces Shopping avec l’A/B tests - Pratique",
+   "duree": "6 min",
+   "m": 11,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M11-L05": {
+   "t": "Promotions et avis dans le Merchant Center",
+   "video": "Optimisation Google Merchant Center (Avis, promos..) - Théorie",
+   "duree": "6 min",
+   "m": 11,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M11-L06": {
+   "t": "Créer une promotion dans le GMC",
+   "video": "Optimisation Google Merchant Center (Avis, promos..) - Pratique",
+   "duree": "5 min",
+   "m": 11,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M11-L07": {
+   "t": "Scaler une campagne Search",
+   "video": "Optimisation de la campagne Search",
+   "duree": "9 min",
+   "m": 11,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 5
+  },
+  "M11-L08": {
+   "t": "Optimiser la campagne de marque",
+   "video": "Optimisation de la campagne Branding",
+   "duree": "7 min",
+   "m": 11,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M11-L09": {
+   "t": "Scripts, Ads Editor et ajustements",
+   "video": "Hack & Tips pour le Scaling",
+   "duree": "8 min",
+   "m": 11,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M11-L10": {
+   "t": "Fin du module scaling",
+   "video": "Outro",
+   "duree": "1 min",
+   "m": 11,
+   "i": 10,
+   "date": "2026-12-20",
+   "nb": 1
   }
  },
  "missions": [
@@ -577,9 +712,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 45,
+   "nb": 47,
    "etat": "pret",
-   "maj": 32
+   "maj": 34
   },
   {
    "id": "comptes",
@@ -624,19 +759,18 @@
     "Règles officielles de Google Merchant Center et de Google Ads"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 1,
     "total": 5
    },
    "reste": [
-    "Warm Up · Les Bans GMC",
     "Evitez les bans de Google Ads et du Merchant Center",
     "Evitez les bans de Google Ads et du Merchant Center - Maj",
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 6,
-   "etat": "avenir",
-   "maj": 32
+   "nb": 31,
+   "etat": "pret",
+   "maj": 41
   },
   {
    "id": "boutique",
@@ -711,9 +845,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 36,
+   "nb": 46,
    "etat": "pret",
-   "maj": 32
+   "maj": 43
   },
   {
    "id": "offre",
@@ -780,9 +914,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 24,
+   "nb": 31,
    "etat": "partiel",
-   "maj": 32
+   "maj": 45
   },
   {
    "id": "miseenplace",
@@ -826,21 +960,17 @@
     "Shopify : application Google et pixels"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 4,
     "total": 7
    },
    "reste": [
-    "Configuration Compte Google ADS",
     "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
-    "Création et Configuration du Compte Google Merchant Center et Importation produits - Pratique",
-    "Configuration Search Console",
-    "Configuration du suivi de conversion | Tracking (Manuel)",
     "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 7,
-   "etat": "avenir",
-   "maj": 32
+   "nb": 10,
+   "etat": "pret",
+   "maj": 47
   },
   {
    "id": "shopping",
@@ -902,9 +1032,9 @@
     "Pourquoi ma niche n'a pas fonctionné?",
     "CAS: Problème de Tracking des conversions"
    ],
-   "nb": 54,
+   "nb": 66,
    "etat": "pret",
-   "maj": 32
+   "maj": 47
   },
   {
    "id": "search",
@@ -955,9 +1085,9 @@
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 6,
-   "etat": "avenir",
-   "maj": 31
+   "nb": 14,
+   "etat": "partiel",
+   "maj": 46
   },
   {
    "id": "scaling",
@@ -1004,28 +1134,18 @@
     "Centre de transparence des annonces Google : concurrents par pays"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 10,
     "total": 14
    },
    "reste": [
-    "Intro",
-    "Structurer et Organiser son compte pour le SCALING",
-    "Scaler ses annonces Shopping avec l’A/B tests - Théorie",
-    "Scaler ses annonces Shopping avec l’A/B tests - Pratique",
-    "Optimisation Google Merchant Center (Avis, promos..) - Théorie",
-    "Optimisation Google Merchant Center (Avis, promos..) - Pratique",
-    "Optimisation de la campagne Search",
-    "Optimisation de la campagne Branding",
-    "Hack & Tips pour le Scaling",
-    "Outro",
     "Masterclass: Google Feed",
     "Scale sa boutique à l'étranger",
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 45,
-   "etat": "partiel",
-   "maj": 32
+   "nb": 62,
+   "etat": "pret",
+   "maj": 47
   },
   {
    "id": "seo",
@@ -1077,9 +1197,9 @@
     "Optimisation des Images Produits",
     "Les Backlinks"
    ],
-   "nb": 12,
+   "nb": 14,
    "etat": "partiel",
-   "maj": 32
+   "maj": 37
   },
   {
    "id": "email",
@@ -1269,9 +1389,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 9,
+   "nb": 11,
    "etat": "partiel",
-   "maj": 31
+   "maj": 41
   },
   {
    "id": "cadre",
@@ -1371,9 +1491,9 @@
     "Le secret des affirmations",
     "Clarifiez et atteignez vos objectifs ultimes"
    ],
-   "nb": 7,
+   "nb": 8,
    "etat": "hors",
-   "maj": 31
+   "maj": 37
   }
  ],
  "mesures": {
@@ -6431,6 +6551,194 @@
    "v": 21
   },
   {
+   "id": "M04-L01-R01",
+   "t": "Cette vidéo prime sur le module anti-ban",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Les règles changent : si une autre vidéo du module dit le contraire, suivre celle-ci et le document de réglementation tenu à jour sous la vidéo (ex. badges de paiement dans le footer : maintenant recommandés).",
+   "ts": "00:00 · 03:01",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R02",
+   "t": "Warm up obligatoire avant le GMC",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Ne pas créer une boutique et lancer la pub aussitôt (profil d'arnaqueur). Chauffer la boutique 4 à 6 semaines : produits, visiteurs, premières ventes, Instagram, avant d'envoyer le flux.",
+   "ts": "00:00 · 06:02 · 09:02",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R03",
+   "t": "Semaines 1-2 : le setup",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Module anti-ban et checklists ; boutique ; pages légales réécrites avec ses informations ; page contact (téléphone, adresse, horaires) ; page à propos (gérant, société, SIRET, adresse, puis histoire de la marque) ; footer ; Search Console ; domaine et e-mail pro Google Workspace ; 15 meilleurs produits.",
+   "ts": "09:02 · 12:03",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R04",
+   "t": "15 produits : 300 mots uniques, images retravaillées",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "boutique"
+   ],
+   "r": "Les 15 meilleurs produits avec fiche complète d'au moins 300 mots uniques et méta optimisées. 1re image : produit sur fond blanc (image fournisseur détourée et au minimum modifiée) ; autres images retravaillées (IA à partir de la vraie photo) ou shooting.",
+   "ts": "12:03",
+   "seuil": {
+    "op": ">=",
+    "v": 300,
+    "u": "mots uniques",
+    "sur": "texte d'une fiche produit au warm up"
+   },
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R05",
+   "t": "Semaines 2-3 : SEO léger et Instagram",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "5 à 10 articles de blog (un par collection, liens vers les fiches, rédigés puis humanisés), quelques backlinks de niche (optionnel), Instagram pro avec 3-4 posts par semaine, croissance naturelle, sans faux abonnés.",
+   "ts": "12:03 · 15:03",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R06",
+   "t": "Semaines 3-4 : Google Ads et DSA",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "search"
+   ],
+   "r": "GA4 en installation manuelle (pas l'app Google & YouTube), compte Google Ads complet avec validation de l'annonceur, suivi des conversions, campagne DSA à 20 €/jour pendant 10 jours (viser au moins 30 visites par jour, augmenter les CPC si elle ne dépense pas) et branding à 5 €/jour.",
+   "ts": "15:03 · 18:04",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R07",
+   "t": "GMC vide une semaine, puis 15 produits",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Créer et configurer le Merchant Center en désactivant l'import automatique de produits, attendre une semaine sans flux, puis envoyer les 15 produits via Simprosys et vérifier leurs catégories.",
+   "ts": "21:05",
+   "seuil": {
+    "op": ">=",
+    "v": 7,
+    "u": "jours",
+    "sur": "GMC configuré sans flux"
+   },
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R08",
+   "t": "100 % approuvés, puis 72 h",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "shopping"
+   ],
+   "r": "Attendre que tous les produits soient en vert (pas « stock limité »), puis 72 heures, avant la première campagne Shopping. Ensuite ajouter 10 produits par semaine dans la campagne de test.",
+   "ts": "21:05",
+   "seuil": {
+    "op": ">=",
+    "v": 72,
+    "u": "heures",
+    "sur": "après approbation totale avant la 1re campagne Shopping"
+   },
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R09",
+   "t": "Promos et avis : réels et progressifs",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "comptes",
+    "sav"
+   ],
+   "r": "Promotions et avis autorisés s'ils sont réels et vérifiables, ajoutés petit à petit (une promo sur 1-2 produits, un avis tous les quelques jours), et pas avant environ 1 000 € dépensés. Les concurrents « éclatés » qui passent ont souvent des années de dépense.",
+   "ts": "24:06",
+   "seuil": {
+    "op": ">=",
+    "v": 1000,
+    "u": "€ dépensés",
+    "sur": "avant d'ajouter promos et avis"
+   },
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R10",
+   "t": "Premier ou deuxième blocage",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "1er blocage : souvent un contrôle. Vérifier tout le site, ajouter PayPal et la validation de l'annonceur dans le GMC, relire le document « Ma GMC », puis 72 h après faire la demande manuelle. 2e blocage : mêmes vérifications, demande par e-mail.",
+   "ts": "27:06",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R11",
+   "t": "Les blocages font partie du business",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso",
+    "comptes"
+   ],
+   "r": "Un blocage n'est pas une fatalité (un élève est resté bloqué 2 mois et demi avant de réussir). Partir du principe qu'il peut arriver même si tout est parfait, rester carré et patient.",
+   "ts": "03:01 · 06:02 · 33:07",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
+   "id": "M04-L01-R12",
+   "t": "Reprise « incognito » : à ne pas suivre",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "En cas de blocage définitif, la leçon décrit une reprise avec proxy, nouvelle marque, nouvelle société et nouveaux comptes. Cela revient à contourner une suspension, ce que les règles Google interdisent ; la règle du projet interdit aussi un 2e compte. Non retenu.",
+   "ts": "27:06 · 30:07",
+   "l": "M04-L01",
+   "v": 37
+  },
+  {
    "id": "M05-L16-R01",
    "t": "Titre produit : clair, sans référence, avec une marque",
    "type": "methode",
@@ -6632,6 +6940,252 @@
    "ts": "10:13 · 11:48",
    "l": "M05-L18",
    "v": 24
+  },
+  {
+   "id": "M08-L01-R01",
+   "t": "Anti-ban avant la création des comptes",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Regarder tout le module anti-ban et le document de réglementation tenu à jour avant de créer les comptes Google.",
+   "ts": "00:00",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R02",
+   "t": "Un seul Gmail, ancien",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Utiliser la même adresse Gmail pour l'admin, les sous-comptes, le Merchant Center, Analytics et la Search Console ; de préférence une adresse ancienne, pas créée pour l'occasion.",
+   "ts": "00:00 · 02:02",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R03",
+   "t": "Admin, puis sous-compte 24 h après",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Créer le compte administrateur, attendre 24 h, créer le sous-compte qui diffusera, l'associer à l'admin, puis faire la validation de l'annonceur 24 h après, avant le Merchant Center.",
+   "ts": "06:03 · 08:03 · 18:05",
+   "seuil": {
+    "op": ">=",
+    "v": 24,
+    "u": "heures",
+    "sur": "entre compte admin et sous-compte"
+   },
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R04",
+   "t": "1 sous-compte = 1 boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Un sous-compte par boutique pour ne pas mélanger les données ; un sous-compte par pays si on vise d'autres pays (fuseau horaire correct).",
+   "ts": "04:03",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R05",
+   "t": "Tout renseigner, honnêtement",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Remplir toutes les informations, même facultatives : entreprise, SIRET, adresse, contacts, fuseau horaire, description de l'entreprise. « Particulier » en micro-entreprise, sinon « Organisation ».",
+   "ts": "09:00 · 12:03",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R06",
+   "t": "Carte de crédit approvisionnée",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "finance"
+   ],
+   "r": "Ajouter de préférence une carte de crédit, sur un compte où l'argent est disponible : un prélèvement refusé peut bloquer le compte.",
+   "ts": "12:03",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L01-R07",
+   "t": "Offre de crédit Google adaptée au budget",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "comptes",
+    "finance"
+   ],
+   "r": "Choisir l'offre de bienvenue atteignable en 60 jours avec 15 à 20 €/jour (environ 1 000 € sur 2 mois). Les offres varient selon les pays et les périodes.",
+   "ts": "08:03",
+   "l": "M08-L01",
+   "v": 34
+  },
+  {
+   "id": "M08-L03-R01",
+   "t": "Nom de marque, adresse de société",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Dans le Merchant Center, nom = la marque e-commerce ; adresse et pays = ceux de la société. Société étrangère : le dire clairement dans les mentions légales et politiques, avec idéalement une adresse de contact ou de retour dans le pays de vente.",
+   "ts": "00:00 · 02:33",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R02",
+   "t": "Livraison et retours identiques aux politiques",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Délais, frais de port, conditions et délais de retour, frais de retour et délai de remboursement doivent être exactement les mêmes dans le Merchant Center et dans les politiques du site : Google vérifie.",
+   "ts": "05:03 · 07:35",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R03",
+   "t": "Attendre 24 h avant d'envoyer les produits",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Après la création du Merchant Center, attendre 24 h avec un site et des politiques impeccables avant de synchroniser les produits.",
+   "ts": "07:35",
+   "seuil": {
+    "op": ">=",
+    "v": 24,
+    "u": "heures",
+    "sur": "entre création du GMC et envoi des produits"
+   },
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R04",
+   "t": "Flux via Simprosys",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Envoyer le flux avec Simprosys plutôt que l'application Google & YouTube : titre et description SEO, première variante si le catalogue dépasse environ 80 à 150 produits, première image (fond blanc), GTIN si disponible, TVA incluse.",
+   "ts": "05:03 · 10:07 · 12:38",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R05",
+   "t": "Custom label 0 par collection",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Dans Simprosys, créer des règles (balise du produit = collection, ou titre contient un mot) qui remplissent l'étiquette personnalisée 0 ; les appliquer (pas en brouillon). Plus tard : autres labels (marge, ROAS, prix).",
+   "ts": "12:38 · 15:09 · 17:42",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R06",
+   "t": "Frais de port fixes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "offre",
+    "comptes"
+   ],
+   "r": "Le formateur préfère un tarif fixe (ex. 2,95 €) quelle que soit la commande : simple pour le Merchant Center et bon pour la conversion. Selon la niche, la livraison gratuite peut être meilleure.",
+   "ts": "05:03",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L03-R07",
+   "t": "Vérifier le flux après import",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Vérifier que les attributs (couleur, sexe, âge, matière) sont bien importés, que le produit est publié sur la boutique en ligne et désactiver l'ajout automatique « Trouvé par Google ».",
+   "ts": "15:09",
+   "l": "M08-L03",
+   "v": 36
+  },
+  {
+   "id": "M08-L04-R01",
+   "t": "Google doit lire les pages légales",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "seo"
+   ],
+   "r": "Après la revendication et le sitemap, inspecter chaque page légale, l'accueil et une page produit, demander l'indexation, puis faire un test en ligne 24 à 48 h après pour vérifier que Google y a accès.",
+   "ts": "02:02 · 04:03",
+   "l": "M08-L04",
+   "v": 33
+  },
+  {
+   "id": "M08-L05-R01",
+   "t": "Ne pas installer le suivi soi-même",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Le formateur déconseille l'installation manuelle (doublons, jusqu'à 80 % de pertes vécues) : faire installer par un spécialiste (environ 80-90 € une fois) ou utiliser une application automatique (environ 20 €/mois).",
+   "ts": "00:00 · 02:00",
+   "l": "M08-L05",
+   "v": 35
+  },
+  {
+   "id": "M08-L05-R02",
+   "t": "Un bon suivi capte 75 % des ventes",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Un suivi correct remonte environ 75 % des ventes ou plus. En dessous de 70-75 %, faire corriger ou passer à une autre solution.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 75,
+    "u": "%",
+    "sur": "ventes remontées dans Google Ads"
+   },
+   "l": "M08-L05",
+   "v": 35
   },
   {
    "id": "M09-L01-R01",
@@ -7542,6 +8096,393 @@
    "ts": "01:09:23",
    "l": "M09-L19",
    "v": 32
+  },
+  {
+   "id": "M11-L01-R01",
+   "t": "Module scaling : intervenant invité",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Les leçons M11 sont de Charles, intervenant invité. En cas d'écart avec Yass, signaler la source des deux avis.",
+   "ts": "00:00",
+   "l": "M11-L01",
+   "v": 38
+  },
+  {
+   "id": "M11-L02-R01",
+   "t": "Marque et générique séparés",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "search"
+   ],
+   "r": "Toujours mettre les mots-clés de marque et les génériques dans des campagnes différentes : intentions, CPC et ROAS différents ; la marque gonfle la moyenne et cache un générique en perte (ex. 10 k€ → 900 k€ en marque, 100 k€ → 70 k€ en générique).",
+   "ts": "02:30 · 05:03",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L02-R02",
+   "t": "Consolider d'abord, segmenter ensuite",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Au départ, regrouper (une campagne Search avec tous les mots-clés, une campagne Shopping avec tous les produits) pour que l'algorithme apprenne vite. Segmenter quand un produit ou mot-clé a assez de données, ou quand les marges imposent des ROAS différents.",
+   "ts": "07:33",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L02-R03",
+   "t": "Convention de nommage des campagnes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Nommer chaque campagne : langue-pays · type de réseau · Brand ou NB (non-brand) · thème (ex. « FR Search NB manteau »), et s'y tenir.",
+   "ts": "07:33 · 10:04",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L02-R04",
+   "t": "Scaler un produit star en PMax sans flux",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Garder la campagne Shopping qui marche et créer une PMax dédiée au produit, sans flux, avec textes, images et vidéos pour aller en Search, Display et YouTube. Signaux : meilleurs termes de recherche, liste clients, intérêts, URL concurrents ; dupliquer le groupe de composants sans signaux pour laisser Google explorer.",
+   "ts": "10:04 · 12:34",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L02-R05",
+   "t": "Gros catalogue : le labelizer",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Classer les produits sur 30 jours selon un palier de clics et de ROAS : stars, vampires (volume, ROAS faible), outsiders (ROAS, peu de volume), invisibles. Une campagne par catégorie : budget maximal aux stars, faible aux vampires, dédié aux outsiders et invisibles. Reclassement automatique.",
+   "ts": "12:34 · 15:05 · 17:35",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L02-R06",
+   "t": "Custom labels utiles",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "boutique"
+   ],
+   "r": "Étiquettes possibles : collection, performance, marge (faible, moyenne, haute), couleur, modèle (toutes tailles), promotion temporaire, gamme de prix.",
+   "ts": "17:35 · 20:06",
+   "l": "M11-L02",
+   "v": 39
+  },
+  {
+   "id": "M11-L03-R01",
+   "t": "Titre Shopping : mot-clé d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Google choisit les recherches surtout d'après le titre et n'en affiche qu'environ 70 caractères : mot-clé principal → bénéfice ou fonctionnalité → caractéristiques (couleur, taille, dimensions) → marque à la fin (marque inconnue). Sur un produit très concurrentiel, l'offre peut venir en premier (ex. « 1 acheté = 1 offert »).",
+   "ts": "00:00 · 02:30",
+   "l": "M11-L03",
+   "v": 43
+  },
+  {
+   "id": "M11-L03-R02",
+   "t": "Une image qui se démarque",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Éviter la même photo fournisseur que tous les concurrents : produit porté, produit brut en studio ou photo lifestyle, pour plus de valeur perçue.",
+   "ts": "00:00",
+   "l": "M11-L03",
+   "v": 43
+  },
+  {
+   "id": "M11-L03-R03",
+   "t": "Shopping est un comparateur de prix",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "offre"
+   ],
+   "r": "Être 1 à 2 € sous les concurrents (si la marge le permet) ou en promotion donne plus d'impressions, une meilleure position et des CPC plus bas.",
+   "ts": "02:30 · 05:00",
+   "l": "M11-L03",
+   "v": 43
+  },
+  {
+   "id": "M11-L03-R04",
+   "t": "A/B test : une variable, 2 semaines",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Ne changer qu'une chose (titre, image ou description) et laisser tourner au moins 2 semaines avant de conclure. Méthodes : flux dupliqué avec de nouveaux identifiants, ou avant/après avec une étiquette personnalisée sur les produits testés.",
+   "ts": "05:00 · 07:30 · 10:00",
+   "seuil": {
+    "op": ">=",
+    "v": 14,
+    "u": "jours",
+    "sur": "durée minimale d'un A/B test Shopping"
+   },
+   "l": "M11-L03",
+   "v": 43
+  },
+  {
+   "id": "M11-L04-R01",
+   "t": "Procédure de flux dupliqué",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Télécharger les produits du GMC, ouvrir dans Google Sheets, créer des identifiants nouveaux (ID + lettre, collés en valeurs), faire une seule modification, ajouter la feuille comme nouvelle source de produits, étiqueter les copies « test » et les mettre face aux originaux.",
+   "ts": "00:00 · 02:32 · 05:02",
+   "l": "M11-L04",
+   "v": 40
+  },
+  {
+   "id": "M11-L05-R01",
+   "t": "Prix barré : règles Google",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "comptes"
+   ],
+   "r": "Pour le badge promotion, le prix d'origine doit avoir été pratiqué au moins 30 jours sur les 200 derniers, et la remise doit être d'au moins 5 %. Un prix barré permanent ne fonctionne pas.",
+   "ts": "00:00",
+   "seuil": {
+    "op": ">=",
+    "v": 5,
+    "u": "%",
+    "sur": "remise minimale pour un badge promotion"
+   },
+   "l": "M11-L05",
+   "v": 41
+  },
+  {
+   "id": "M11-L05-R02",
+   "t": "Promotion Merchant Center",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "Créer une promotion dans le GMC (pourcentage, montant, cadeau, livraison offerte) sur un produit, une collection ou tout le site, avec dates ; la remise doit être visible pendant le parcours d'achat (code au paiement ou cadeau ajouté au panier).",
+   "ts": "02:30",
+   "l": "M11-L05",
+   "v": 41
+  },
+  {
+   "id": "M11-L05-R03",
+   "t": "Étoiles d'avis via une application compatible",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "sav"
+   ],
+   "r": "Remplir le formulaire « note des produits » dans les modules complémentaires du GMC, puis l'activer ; utiliser une application d'avis Shopify listée par Google, qui envoie les avis automatiquement (à la main, ça échoue presque toujours).",
+   "ts": "02:30 · 05:02",
+   "l": "M11-L05",
+   "v": 41
+  },
+  {
+   "id": "M11-L06-R01",
+   "t": "Créer une promotion GMC pas à pas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "Ajouter le module Promotions, choisir pays et langue, dates, type de remise et conditions (minimum d'achat, 1re commande, abonnement), cibler tous les produits ou une liste d'identifiants, donner un titre clair pour le client, puis valider.",
+   "ts": "00:00 · 02:30",
+   "l": "M11-L06",
+   "v": 42
+  },
+  {
+   "id": "M11-L07-R01",
+   "t": "Récupérer les impressions perdues",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Impressions perdues à cause du budget : augmenter le budget d'autant (20 % perdues → +20 %). À cause du classement : monter les enchères ou le Quality Score (classement = CPC max × Quality Score).",
+   "ts": "00:00",
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L07-R02",
+   "t": "Taux de conversion = enchères plus hautes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "search",
+    "offre"
+   ],
+   "r": "Un taux de conversion 10 % meilleur permet de payer le clic 10 % plus cher pour la même rentabilité, donc d'être mieux placé et de capter plus de trafic.",
+   "ts": "02:30",
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L07-R03",
+   "t": "Requête large seulement avec smart bidding",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "En CPC manuel ou Maximiser les clics, pas de requête large. Quand la campagne ne dépense plus son budget, tester (A/B) Maximiser les conversions ou la valeur avec requête large et annonces responsives riches en variantes.",
+   "ts": "02:30",
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L07-R04",
+   "t": "ROAS cible : une contrainte, à fixer bas",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Selon l'intervenant, un ROAS cible trop haut rend la campagne frileuse et la tue à petit feu ; le fixer plus bas que le ROAS déjà obtenu (ex. 150 %) pour laisser de la marge, le résultat peut dépasser la cible.",
+   "ts": "05:00",
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L07-R05",
+   "t": "Remonter le tunnel d'achat",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Après les autres leviers : ajouter les bons termes de recherche en mots-clés, puis viser les recherches de solution (« crème anti-rides ») et de problème (« réduire les rides »), en envoyant vers des pages informatives (advertorial, top 10).",
+   "ts": "05:00 · 07:31",
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L08-R01",
+   "t": "Réglages de la campagne de marque",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Budget vers 10 €/jour, enchère taux d'impression cible « n'importe où sur la page » à 90 % (95 % si la marque est disputée), limite 0,50 €, mot-clé de marque en exact et en expression ; annonce simple (site officiel, arguments, appel à l'action) ; plus tard un groupe « avis ».",
+   "ts": "00:00 · 02:32",
+   "seuil": {
+    "op": "=",
+    "v": 90,
+    "u": "%",
+    "sur": "taux d'impression cible de la campagne de marque"
+   },
+   "l": "M11-L08",
+   "v": 46
+  },
+  {
+   "id": "M11-L09-R01",
+   "t": "Scripts d'alerte Google Ads",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Installer des scripts (Outils → Actions groupées → Scripts) : e-mail si 0 conversion la veille, si le budget du jour est épuisé, si un produit est rejeté dans le Merchant Center, et suivi du Quality Score dans le temps.",
+   "ts": "00:00",
+   "l": "M11-L09",
+   "v": 47
+  },
+  {
+   "id": "M11-L09-R02",
+   "t": "Ajustement saisonnier",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Avant un pic connu (Black Friday), créer un ajustement saisonnier qui annonce la hausse du taux de conversion attendue : Google enchérit plus haut pour la même rentabilité.",
+   "ts": "05:00",
+   "l": "M11-L09",
+   "v": 47
+  },
+  {
+   "id": "M11-L09-R03",
+   "t": "Exclusion de données en cas de panne",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "miseenplace"
+   ],
+   "r": "Si le suivi, le paiement ou le Merchant Center a été en panne quelques jours, exclure ces dates pour que l'algorithme ne réduise pas ses enchères à tort.",
+   "ts": "05:00",
+   "l": "M11-L09",
+   "v": 47
+  },
+  {
+   "id": "M11-L09-R04",
+   "t": "Google Ads Editor pour les modifications en masse",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Logiciel de Google pour modifier hors ligne et en masse (textes, URL, budgets, duplications), puis tout publier d'un coup.",
+   "ts": "02:30 · 05:00",
+   "l": "M11-L09",
+   "v": 47
+  },
+  {
+   "id": "M11-L10-R01",
+   "t": "Offres de l'intervenant : optionnelles",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Outil et délégation proposés par l'intervenant : optionnels, ce ne sont pas des étapes de la méthode.",
+   "ts": "00:00",
+   "l": "M11-L10",
+   "v": 44
   }
  ],
  "nuances": [
@@ -7908,6 +8849,28 @@
    ],
    "l": "M09-L18",
    "v": 31
+  },
+  {
+   "id": "M11-L07-N01",
+   "t": "ROAS cible : haut (Yass) ou bas (Charles) ?",
+   "note": "Yass démarre l'isolement en ROAS cible vers 220 % et le baisse si la campagne ne dépense pas (M09-L19-R09). Charles conseille de fixer la cible sous le ROAS obtenu pour ne pas brider l'algorithme. Point commun : une campagne qui ne dépense pas a une cible trop haute.",
+   "ids": [
+    "M09-L19-R09",
+    "M11-L07-R04"
+   ],
+   "l": "M11-L07",
+   "v": 45
+  },
+  {
+   "id": "M11-L08-N01",
+   "t": "Branding : 100 % haut de page ou 90 % ?",
+   "note": "Au lancement, Yass règle la marque en taux d'impression haut de page 100 % avec CPC vers 0,50 € (M09-L04-R07). Charles, au stade scaling, conseille 90 % n'importe où sur la page et jamais 99-100 %, qui font exploser les CPC. Les deux gardent une limite vers 0,50 €.",
+   "ids": [
+    "M09-L04-R07",
+    "M11-L08-R01"
+   ],
+   "l": "M11-L08",
+   "v": 46
   }
  ],
  "versions": [
@@ -8700,6 +9663,242 @@
    "modif": [],
    "moins": [],
    "total": 403
+  },
+  {
+   "v": 33,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L04"
+   ],
+   "plus": [
+    "M08-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 404
+  },
+  {
+   "v": 34,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L01"
+   ],
+   "plus": [
+    "M08-L01-R01",
+    "M08-L01-R02",
+    "M08-L01-R03",
+    "M08-L01-R04",
+    "M08-L01-R05",
+    "M08-L01-R06",
+    "M08-L01-R07"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 411
+  },
+  {
+   "v": 35,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L05"
+   ],
+   "plus": [
+    "M08-L05-R01",
+    "M08-L05-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 413
+  },
+  {
+   "v": 36,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L03"
+   ],
+   "plus": [
+    "M08-L03-R01",
+    "M08-L03-R02",
+    "M08-L03-R03",
+    "M08-L03-R04",
+    "M08-L03-R05",
+    "M08-L03-R06",
+    "M08-L03-R07"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 420
+  },
+  {
+   "v": 37,
+   "date": "2026-12-20",
+   "lecons": [
+    "M04-L01"
+   ],
+   "plus": [
+    "M04-L01-R01",
+    "M04-L01-R02",
+    "M04-L01-R03",
+    "M04-L01-R04",
+    "M04-L01-R05",
+    "M04-L01-R06",
+    "M04-L01-R07",
+    "M04-L01-R08",
+    "M04-L01-R09",
+    "M04-L01-R10",
+    "M04-L01-R11",
+    "M04-L01-R12"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 432
+  },
+  {
+   "v": 38,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L01"
+   ],
+   "plus": [
+    "M11-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 433
+  },
+  {
+   "v": 39,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L02"
+   ],
+   "plus": [
+    "M11-L02-R01",
+    "M11-L02-R02",
+    "M11-L02-R03",
+    "M11-L02-R04",
+    "M11-L02-R05",
+    "M11-L02-R06"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 439
+  },
+  {
+   "v": 40,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L04"
+   ],
+   "plus": [
+    "M11-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 440
+  },
+  {
+   "v": 41,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L05"
+   ],
+   "plus": [
+    "M11-L05-R01",
+    "M11-L05-R02",
+    "M11-L05-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 443
+  },
+  {
+   "v": 42,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L06"
+   ],
+   "plus": [
+    "M11-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 444
+  },
+  {
+   "v": 43,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L03"
+   ],
+   "plus": [
+    "M11-L03-R01",
+    "M11-L03-R02",
+    "M11-L03-R03",
+    "M11-L03-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 448
+  },
+  {
+   "v": 44,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L10"
+   ],
+   "plus": [
+    "M11-L10-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 449
+  },
+  {
+   "v": 45,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L07"
+   ],
+   "plus": [
+    "M11-L07-R01",
+    "M11-L07-R02",
+    "M11-L07-R03",
+    "M11-L07-R04",
+    "M11-L07-R05"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 454
+  },
+  {
+   "v": 46,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L08"
+   ],
+   "plus": [
+    "M11-L08-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 455
+  },
+  {
+   "v": 47,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L09"
+   ],
+   "plus": [
+    "M11-L09-R01",
+    "M11-L09-R02",
+    "M11-L09-R03",
+    "M11-L09-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 459
   }
  ]
 }

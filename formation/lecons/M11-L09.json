@@ -1,0 +1,82 @@
+{
+ "id": "M11-L09",
+ "titre": "Scripts, Ads Editor et ajustements",
+ "video": "Hack & Tips pour le Scaling",
+ "duree": "8 min",
+ "date": "2026-12-20",
+ "idee": "**Scripts** d'alerte (0 conversion, budget épuisé, produit rejeté), **Google Ads Editor** pour le travail en masse, **ajustements saisonniers** et **exclusions de données**.",
+ "bref": [
+  [
+   "🚨",
+   "Scripts d'alerte : 0 conversion, budget épuisé, produit rejeté."
+  ],
+  [
+   "🧰",
+   "Google Ads Editor : modifications en masse hors ligne."
+  ],
+  [
+   "📈",
+   "Ajustement saisonnier : prévenir Google d'une hausse du taux de conversion (Black Friday)."
+  ],
+  [
+   "🙈",
+   "Exclusion de données : faire ignorer les jours de suivi ou de site cassé."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Les scripts sont fournis sous la vidéo ; à installer dans Outils → Actions groupées → Scripts."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L09-R01",
+   "t": "Scripts d'alerte Google Ads",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Installer des scripts (Outils → Actions groupées → Scripts) : e-mail si 0 conversion la veille, si le budget du jour est épuisé, si un produit est rejeté dans le Merchant Center, et suivi du Quality Score dans le temps.",
+   "ts": "00:00"
+  },
+  {
+   "id": "M11-L09-R02",
+   "t": "Ajustement saisonnier",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Avant un pic connu (Black Friday), créer un ajustement saisonnier qui annonce la hausse du taux de conversion attendue : Google enchérit plus haut pour la même rentabilité.",
+   "ts": "05:00"
+  },
+  {
+   "id": "M11-L09-R03",
+   "t": "Exclusion de données en cas de panne",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "miseenplace"
+   ],
+   "r": "Si le suivi, le paiement ou le Merchant Center a été en panne quelques jours, exclure ces dates pour que l'algorithme ne réduise pas ses enchères à tort.",
+   "ts": "05:00"
+  },
+  {
+   "id": "M11-L09-R04",
+   "t": "Google Ads Editor pour les modifications en masse",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Logiciel de Google pour modifier hors ligne et en masse (textes, URL, budgets, duplications), puis tout publier d'un coup.",
+   "ts": "02:30 · 05:00"
+  }
+ ]
+}

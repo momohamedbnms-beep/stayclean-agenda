@@ -1,0 +1,36 @@
+{
+ "id": "M11-L10",
+ "titre": "Fin du module scaling",
+ "video": "Outro",
+ "duree": "1 min",
+ "date": "2026-12-20",
+ "idee": "Récapitulatif du module de Charles : scaling Shopping et Search, optimisations du GMC, A/B tests, astuces. Il propose ensuite son outil et la délégation de campagnes.",
+ "bref": [
+  [
+   "🔁",
+   "Récap : scaling, GMC, A/B tests, astuces."
+  ],
+  [
+   "💼",
+   "Fin commerciale : outil et services de l'intervenant."
+  ],
+  [
+   "❓",
+   "Contact de l'intervenant sous la vidéo."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M11-L10-R01",
+   "t": "Offres de l'intervenant : optionnelles",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Outil et délégation proposés par l'intervenant : optionnels, ce ne sont pas des étapes de la méthode.",
+   "ts": "00:00"
+  }
+ ]
+}

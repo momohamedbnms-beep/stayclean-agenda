@@ -1,0 +1,162 @@
+{
+ "id": "M11-L02",
+ "titre": "Structurer le compte pour scaler",
+ "video": "Structurer et Organiser son compte pour le SCALING",
+ "duree": "21 min",
+ "date": "2026-12-20",
+ "idee": "Séparer **marque** et **générique**, **consolider** puis **segmenter**, nommer les campagnes avec une **convention**, scaler en PMax dédiée ou en **« labelizer »**.",
+ "bref": [
+  [
+   "🏷️",
+   "Marque et générique dans des campagnes **séparées** : sinon la marque masque les pertes."
+  ],
+  [
+   "🧺",
+   "Au début **consolider** (une campagne), ensuite **segmenter** ce qui a de la donnée."
+  ],
+  [
+   "🔤",
+   "Nom : langue-pays · réseau · brand/NB · thème (ex. FR Search NB manteau)."
+  ],
+  [
+   "⭐",
+   "Labelizer : 10 % des produits font 80-90 % du CA ; ~50 % du budget part en « vampires »."
+  ],
+  [
+   "🧩",
+   "Custom labels : collection, performance, marge, couleur, modèle, promo, prix."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "10 %",
+     "l": "des produits font 80-90 % du CA",
+     "n": "Observé sur les comptes de l'intervenant."
+    },
+    {
+     "v": "≈ 50 %",
+     "l": "du budget sur des produits peu rentables",
+     "n": "Les « vampires »."
+    },
+    {
+     "v": "> 50 %",
+     "l": "des produits jamais affichés",
+     "n": "Les « invisibles »."
+    }
+   ]
+  },
+  {
+   "k": "versus",
+   "items": [
+    [
+     "Campagne de marque : défensive, CPC bas, ROAS très haut, peu de CA en plus",
+     "Campagne générique : offensive, CPC plus haut, ROAS plus bas, vrai CA d'acquisition"
+    ],
+    [
+     "Consolider : tout regrouper pour apprendre vite (début)",
+     "Segmenter : budget et enchère dédiés (avec assez de données, ou marges très différentes)"
+    ]
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "PMax mono-produit",
+     "d": "Produit star : PMax sans flux avec textes, images, vidéos ; garder la campagne Shopping qui marche."
+    },
+    {
+     "t": "Signaux",
+     "d": "Meilleurs termes de recherche, liste clients, intérêts, URL concurrents ; dupliquer le groupe sans signaux."
+    },
+    {
+     "t": "Labelizer",
+     "d": "Paliers de clics et de ROAS sur 30 jours → 4 étiquettes → une campagne par étiquette."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi séparer marque et générique ?",
+     "r": "La marque a un ROAS très haut qui cache les pertes du générique dans une moyenne ; et elle ramène surtout des clients qui seraient venus de toute façon."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L02-R01",
+   "t": "Marque et générique séparés",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "search"
+   ],
+   "r": "Toujours mettre les mots-clés de marque et les génériques dans des campagnes différentes : intentions, CPC et ROAS différents ; la marque gonfle la moyenne et cache un générique en perte (ex. 10 k€ → 900 k€ en marque, 100 k€ → 70 k€ en générique).",
+   "ts": "02:30 · 05:03"
+  },
+  {
+   "id": "M11-L02-R02",
+   "t": "Consolider d'abord, segmenter ensuite",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Au départ, regrouper (une campagne Search avec tous les mots-clés, une campagne Shopping avec tous les produits) pour que l'algorithme apprenne vite. Segmenter quand un produit ou mot-clé a assez de données, ou quand les marges imposent des ROAS différents.",
+   "ts": "07:33"
+  },
+  {
+   "id": "M11-L02-R03",
+   "t": "Convention de nommage des campagnes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Nommer chaque campagne : langue-pays · type de réseau · Brand ou NB (non-brand) · thème (ex. « FR Search NB manteau »), et s'y tenir.",
+   "ts": "07:33 · 10:04"
+  },
+  {
+   "id": "M11-L02-R04",
+   "t": "Scaler un produit star en PMax sans flux",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Garder la campagne Shopping qui marche et créer une PMax dédiée au produit, sans flux, avec textes, images et vidéos pour aller en Search, Display et YouTube. Signaux : meilleurs termes de recherche, liste clients, intérêts, URL concurrents ; dupliquer le groupe de composants sans signaux pour laisser Google explorer.",
+   "ts": "10:04 · 12:34"
+  },
+  {
+   "id": "M11-L02-R05",
+   "t": "Gros catalogue : le labelizer",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Classer les produits sur 30 jours selon un palier de clics et de ROAS : stars, vampires (volume, ROAS faible), outsiders (ROAS, peu de volume), invisibles. Une campagne par catégorie : budget maximal aux stars, faible aux vampires, dédié aux outsiders et invisibles. Reclassement automatique.",
+   "ts": "12:34 · 15:05 · 17:35"
+  },
+  {
+   "id": "M11-L02-R06",
+   "t": "Custom labels utiles",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "boutique"
+   ],
+   "r": "Étiquettes possibles : collection, performance, marge (faible, moyenne, haute), couleur, modèle (toutes tailles), promotion temporaire, gamme de prix.",
+   "ts": "17:35 · 20:06"
+  }
+ ]
+}

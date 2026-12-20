@@ -1,0 +1,178 @@
+{
+ "id": "M08-L01",
+ "titre": "Créer le compte Google Ads (admin + sous-compte)",
+ "video": "Configuration Compte Google ADS",
+ "duree": "21 min",
+ "date": "2026-12-20",
+ "idee": "Un **compte admin**, puis **24 h après** un **sous-compte par boutique**, même Gmail ancien, infos complètes, carte de crédit approvisionnée, puis **validation de l'annonceur**.",
+ "bref": [
+  [
+   "🛡️",
+   "Regarder le **module anti-ban avant** : c'est une obligation."
+  ],
+  [
+   "📧",
+   "Même Gmail **ancien** pour tout (Ads, GMC, Analytics, Search Console)."
+  ],
+  [
+   "⏳",
+   "Compte admin, puis **sous-compte 24 h après**, puis validation de l'annonceur."
+  ],
+  [
+   "💳",
+   "Carte de **crédit** avec de l'argent : un prélèvement refusé peut bloquer le compte."
+  ],
+  [
+   "🏪",
+   "**1 sous-compte = 1 boutique** (et un par pays si besoin)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Compte admin",
+     "d": "Nom de l'entreprise, photo, « gérer les comptes d'autres personnes », pays, fuseau horaire, devise."
+    },
+    {
+     "t": "Remplir l'admin",
+     "d": "Contact protection des données, représentant UE, validation en 2 étapes."
+    },
+    {
+     "t": "24 h après : sous-compte",
+     "d": "Offre crédit adaptée (~15-20 €/jour), même Gmail, ignorer la création de campagne."
+    },
+    {
+     "t": "Facturation",
+     "d": "Profil de paiement au nom légal, numéro fiscal (SIRET), carte de crédit."
+    },
+    {
+     "t": "Paramètres",
+     "d": "Pas d'agence, paiement direct, notifications facturation, validation, sécurité, refus d'annonces."
+    },
+    {
+     "t": "Associer",
+     "d": "Depuis l'admin, inviter l'ID du sous-compte, accepter dans le sous-compte."
+    },
+    {
+     "t": "Validation de l'annonceur",
+     "d": "24 h après la création, avant le Merchant Center."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Nouveau Gmail créé pour l'occasion",
+     "d": "Comptes neufs + pub en masse sur un site de dropshipping = alerte."
+    },
+    {
+     "t": "Carte vide ou carte de débit",
+     "d": "Préférer une carte de crédit approvisionnée."
+    },
+    {
+     "t": "Accepter le conseiller Google",
+     "d": "Pas compétent pour cette stratégie, selon le formateur."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Combien de boutiques par sous-compte Google Ads ?",
+     "r": "Une seule : 1 sous-compte = 1 boutique, pour ne pas mélanger les données."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L01-R01",
+   "t": "Anti-ban avant la création des comptes",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Regarder tout le module anti-ban et le document de réglementation tenu à jour avant de créer les comptes Google.",
+   "ts": "00:00"
+  },
+  {
+   "id": "M08-L01-R02",
+   "t": "Un seul Gmail, ancien",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Utiliser la même adresse Gmail pour l'admin, les sous-comptes, le Merchant Center, Analytics et la Search Console ; de préférence une adresse ancienne, pas créée pour l'occasion.",
+   "ts": "00:00 · 02:02"
+  },
+  {
+   "id": "M08-L01-R03",
+   "t": "Admin, puis sous-compte 24 h après",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Créer le compte administrateur, attendre 24 h, créer le sous-compte qui diffusera, l'associer à l'admin, puis faire la validation de l'annonceur 24 h après, avant le Merchant Center.",
+   "ts": "06:03 · 08:03 · 18:05",
+   "seuil": {
+    "op": ">=",
+    "v": 24,
+    "u": "heures",
+    "sur": "entre compte admin et sous-compte"
+   }
+  },
+  {
+   "id": "M08-L01-R04",
+   "t": "1 sous-compte = 1 boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Un sous-compte par boutique pour ne pas mélanger les données ; un sous-compte par pays si on vise d'autres pays (fuseau horaire correct).",
+   "ts": "04:03"
+  },
+  {
+   "id": "M08-L01-R05",
+   "t": "Tout renseigner, honnêtement",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Remplir toutes les informations, même facultatives : entreprise, SIRET, adresse, contacts, fuseau horaire, description de l'entreprise. « Particulier » en micro-entreprise, sinon « Organisation ».",
+   "ts": "09:00 · 12:03"
+  },
+  {
+   "id": "M08-L01-R06",
+   "t": "Carte de crédit approvisionnée",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "finance"
+   ],
+   "r": "Ajouter de préférence une carte de crédit, sur un compte où l'argent est disponible : un prélèvement refusé peut bloquer le compte.",
+   "ts": "12:03"
+  },
+  {
+   "id": "M08-L01-R07",
+   "t": "Offre de crédit Google adaptée au budget",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "comptes",
+    "finance"
+   ],
+   "r": "Choisir l'offre de bienvenue atteignable en 60 jours avec 15 à 20 €/jour (environ 1 000 € sur 2 mois). Les offres varient selon les pays et les périodes.",
+   "ts": "08:03"
+  }
+ ]
+}

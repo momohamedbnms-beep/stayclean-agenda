@@ -1,0 +1,302 @@
+{
+ "id": "M04-L01",
+ "titre": "Warm up anti-ban du Merchant Center",
+ "video": "🔥Warm Up 🚨 Les Bans GMC",
+ "duree": "34 min",
+ "date": "2026-12-20",
+ "idee": "Prime sur le reste du module. Avant le GMC, **chauffer** la boutique **4 à 6 semaines** : 15 produits soignés, pages légales, SEO, DSA ; puis GMC vide 1 semaine, flux, **72 h**, Shopping.",
+ "bref": [
+  [
+   "🔥",
+   "Ne plus lancer « à la 2015 » : boutique neuve + pub tout de suite = profil d'arnaqueur."
+  ],
+  [
+   "🗓️",
+   "S1-2 setup · S2-3 SEO et Instagram · S3-4 Google Ads + DSA · S4-5 GMC · S6 +10 produits/semaine."
+  ],
+  [
+   "✅",
+   "Tout en vert dans le GMC, puis **72 h**, puis la 1re campagne Shopping."
+  ],
+  [
+   "🐢",
+   "Promos et avis : **vrais**, ajoutés petit à petit, après **1 000 € dépensés**."
+  ],
+  [
+   "🧘",
+   "Un blocage fait partie du business : rester carré et patient."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "15",
+     "l": "produits au départ",
+     "n": "Fiches complètes, au moins 300 mots uniques."
+    },
+    {
+     "v": "20 €/j × 10 j",
+     "l": "campagne DSA de warm up",
+     "n": "Viser au moins 30 visites par jour."
+    },
+    {
+     "v": "1 semaine",
+     "l": "GMC configuré mais vide",
+     "n": "Puis envoi des 15 produits par Simprosys."
+    },
+    {
+     "v": "72 h",
+     "l": "après 100 % de produits approuvés",
+     "n": "Avant la 1re campagne Shopping."
+    },
+    {
+     "v": "10/semaine",
+     "l": "produits ajoutés ensuite",
+     "n": "À partir de la semaine 6."
+    },
+    {
+     "v": "1 000 €",
+     "l": "dépensés avant promos et avis",
+     "n": "Ajoutés ensuite progressivement, réels."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Semaines 1-2 · setup",
+     "d": "Anti-ban et checklists, boutique, pages légales réécrites, contact, à propos, footer, Search Console, domaine et e-mail pro, 15 produits."
+    },
+    {
+     "t": "Semaines 2-3 · autorité",
+     "d": "5 à 10 articles de blog (un par collection), quelques backlinks, Instagram pro avec 3-4 posts par semaine."
+    },
+    {
+     "t": "Semaines 3-4 · Google Ads",
+     "d": "GA4 en installation manuelle, compte Google Ads complet, suivi des conversions, DSA 20 €/jour 10 jours, branding 5 €/jour."
+    },
+    {
+     "t": "Semaines 4-5 · Merchant Center",
+     "d": "Créer et configurer, désactiver l'import automatique, attendre 1 semaine vide, envoyer les 15 produits, vérifier les catégories."
+    },
+    {
+     "t": "Lancement",
+     "d": "100 % approuvés (pas « stock limité »), attendre 72 h, campagne Shopping ; baisser la DSA si elle n'est pas rentable."
+    },
+    {
+     "t": "Semaine 6+",
+     "d": "Ajouter 10 produits par semaine dans la campagne de test."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Pages légales identiques à celles des autres élèves",
+     "d": "Les réécrire et les remplir avec ses vraies informations."
+    },
+    {
+     "t": "Installer l'application Google & YouTube",
+     "d": "Elle envoie les produits au GMC trop tôt : installation manuelle."
+    },
+    {
+     "t": "Faux avis, fausses promos, marketing agressif",
+     "d": "Même après 200 € dépensés : progressif et vérifiable."
+    },
+    {
+     "t": "Redirection oubliée dans une politique",
+     "d": "70 à 80 % des blocages viennent d'un détail réel sur le site."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Combien de produits pour le warm up, et comment ?",
+     "r": "15, les meilleurs, avec des fiches complètes d'au moins 300 mots uniques, une 1re image sur fond blanc et des images retravaillées."
+    },
+    {
+     "q": "Que faire dès que tous les produits sont approuvés dans le GMC ?",
+     "r": "Attendre 72 heures avant de lancer la première campagne Shopping."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "La reprise « incognito » après blocage définitif (proxy, nouvelle société) revient à contourner une suspension Google, interdit par Google et par la règle du projet : non retenue."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M04-L01-R01",
+   "t": "Cette vidéo prime sur le module anti-ban",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Les règles changent : si une autre vidéo du module dit le contraire, suivre celle-ci et le document de réglementation tenu à jour sous la vidéo (ex. badges de paiement dans le footer : maintenant recommandés).",
+   "ts": "00:00 · 03:01"
+  },
+  {
+   "id": "M04-L01-R02",
+   "t": "Warm up obligatoire avant le GMC",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique"
+   ],
+   "r": "Ne pas créer une boutique et lancer la pub aussitôt (profil d'arnaqueur). Chauffer la boutique 4 à 6 semaines : produits, visiteurs, premières ventes, Instagram, avant d'envoyer le flux.",
+   "ts": "00:00 · 06:02 · 09:02"
+  },
+  {
+   "id": "M04-L01-R03",
+   "t": "Semaines 1-2 : le setup",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Module anti-ban et checklists ; boutique ; pages légales réécrites avec ses informations ; page contact (téléphone, adresse, horaires) ; page à propos (gérant, société, SIRET, adresse, puis histoire de la marque) ; footer ; Search Console ; domaine et e-mail pro Google Workspace ; 15 meilleurs produits.",
+   "ts": "09:02 · 12:03"
+  },
+  {
+   "id": "M04-L01-R04",
+   "t": "15 produits : 300 mots uniques, images retravaillées",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "boutique"
+   ],
+   "r": "Les 15 meilleurs produits avec fiche complète d'au moins 300 mots uniques et méta optimisées. 1re image : produit sur fond blanc (image fournisseur détourée et au minimum modifiée) ; autres images retravaillées (IA à partir de la vraie photo) ou shooting.",
+   "ts": "12:03",
+   "seuil": {
+    "op": ">=",
+    "v": 300,
+    "u": "mots uniques",
+    "sur": "texte d'une fiche produit au warm up"
+   }
+  },
+  {
+   "id": "M04-L01-R05",
+   "t": "Semaines 2-3 : SEO léger et Instagram",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "5 à 10 articles de blog (un par collection, liens vers les fiches, rédigés puis humanisés), quelques backlinks de niche (optionnel), Instagram pro avec 3-4 posts par semaine, croissance naturelle, sans faux abonnés.",
+   "ts": "12:03 · 15:03"
+  },
+  {
+   "id": "M04-L01-R06",
+   "t": "Semaines 3-4 : Google Ads et DSA",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "search"
+   ],
+   "r": "GA4 en installation manuelle (pas l'app Google & YouTube), compte Google Ads complet avec validation de l'annonceur, suivi des conversions, campagne DSA à 20 €/jour pendant 10 jours (viser au moins 30 visites par jour, augmenter les CPC si elle ne dépense pas) et branding à 5 €/jour.",
+   "ts": "15:03 · 18:04"
+  },
+  {
+   "id": "M04-L01-R07",
+   "t": "GMC vide une semaine, puis 15 produits",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Créer et configurer le Merchant Center en désactivant l'import automatique de produits, attendre une semaine sans flux, puis envoyer les 15 produits via Simprosys et vérifier leurs catégories.",
+   "ts": "21:05",
+   "seuil": {
+    "op": ">=",
+    "v": 7,
+    "u": "jours",
+    "sur": "GMC configuré sans flux"
+   }
+  },
+  {
+   "id": "M04-L01-R08",
+   "t": "100 % approuvés, puis 72 h",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "shopping"
+   ],
+   "r": "Attendre que tous les produits soient en vert (pas « stock limité »), puis 72 heures, avant la première campagne Shopping. Ensuite ajouter 10 produits par semaine dans la campagne de test.",
+   "ts": "21:05",
+   "seuil": {
+    "op": ">=",
+    "v": 72,
+    "u": "heures",
+    "sur": "après approbation totale avant la 1re campagne Shopping"
+   }
+  },
+  {
+   "id": "M04-L01-R09",
+   "t": "Promos et avis : réels et progressifs",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "comptes",
+    "sav"
+   ],
+   "r": "Promotions et avis autorisés s'ils sont réels et vérifiables, ajoutés petit à petit (une promo sur 1-2 produits, un avis tous les quelques jours), et pas avant environ 1 000 € dépensés. Les concurrents « éclatés » qui passent ont souvent des années de dépense.",
+   "ts": "24:06",
+   "seuil": {
+    "op": ">=",
+    "v": 1000,
+    "u": "€ dépensés",
+    "sur": "avant d'ajouter promos et avis"
+   }
+  },
+  {
+   "id": "M04-L01-R10",
+   "t": "Premier ou deuxième blocage",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "1er blocage : souvent un contrôle. Vérifier tout le site, ajouter PayPal et la validation de l'annonceur dans le GMC, relire le document « Ma GMC », puis 72 h après faire la demande manuelle. 2e blocage : mêmes vérifications, demande par e-mail.",
+   "ts": "27:06"
+  },
+  {
+   "id": "M04-L01-R11",
+   "t": "Les blocages font partie du business",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso",
+    "comptes"
+   ],
+   "r": "Un blocage n'est pas une fatalité (un élève est resté bloqué 2 mois et demi avant de réussir). Partir du principe qu'il peut arriver même si tout est parfait, rester carré et patient.",
+   "ts": "03:01 · 06:02 · 33:07"
+  },
+  {
+   "id": "M04-L01-R12",
+   "t": "Reprise « incognito » : à ne pas suivre",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "En cas de blocage définitif, la leçon décrit une reprise avec proxy, nouvelle marque, nouvelle société et nouveaux comptes. Cela revient à contourner une suspension, ce que les règles Google interdisent ; la règle du projet interdit aussi un 2e compte. Non retenu.",
+   "ts": "27:06 · 30:07"
+  }
+ ]
+}

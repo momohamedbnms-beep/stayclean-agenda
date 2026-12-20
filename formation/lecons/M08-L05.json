@@ -1,0 +1,78 @@
+{
+ "id": "M08-L05",
+ "titre": "Suivi des conversions : le confier",
+ "video": "Configuration du suivi de conversion | Tracking (Manuel)",
+ "duree": "3 min",
+ "date": "2026-12-20",
+ "idee": "Le suivi des conversions est un métier : le confier à un spécialiste (environ **80-90 €** une fois) ou à une **application** (environ 20 €/mois). Bon suivi : **75 %** des ventes ou plus.",
+ "bref": [
+  [
+   "📈",
+   "La donnée est le nerf de la guerre : sans suivi, Google n'apprend rien."
+  ],
+  [
+   "🧑‍🔧",
+   "Option conseillée : un installateur (environ 80-90 €, une fois)."
+  ],
+  [
+   "📱",
+   "Option 2 : application automatique (environ 20 €/mois)."
+  ],
+  [
+   "🎯",
+   "Bon suivi : **75 % des ventes ou plus** remontées."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "≥ 75 %",
+     "l": "des ventes suivies",
+     "n": "Sous 70-75 % : faire corriger ou changer de solution."
+    },
+    {
+     "v": "80-90 €",
+     "l": "installation par un spécialiste",
+     "n": "Une fois, plus une mise à jour par an."
+    },
+    {
+     "v": "≈ 20 €/mois",
+     "l": "application de suivi",
+     "n": "Vidéo suivante."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L05-R01",
+   "t": "Ne pas installer le suivi soi-même",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Le formateur déconseille l'installation manuelle (doublons, jusqu'à 80 % de pertes vécues) : faire installer par un spécialiste (environ 80-90 € une fois) ou utiliser une application automatique (environ 20 €/mois).",
+   "ts": "00:00 · 02:00"
+  },
+  {
+   "id": "M08-L05-R02",
+   "t": "Un bon suivi capte 75 % des ventes",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Un suivi correct remonte environ 75 % des ventes ou plus. En dessous de 70-75 %, faire corriger ou passer à une autre solution.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 75,
+    "u": "%",
+    "sur": "ventes remontées dans Google Ads"
+   }
+  }
+ ]
+}

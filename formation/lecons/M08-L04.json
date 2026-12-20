@@ -1,0 +1,67 @@
+{
+ "id": "M08-L04",
+ "titre": "Configurer la Search Console",
+ "video": "Configuration Search Console",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Revendiquer le site (balise HTML), envoyer le **sitemap.xml**, puis **demander l'indexation** des pages légales, de l'accueil et d'une page produit, et vérifier **24 à 48 h** après.",
+ "bref": [
+  [
+   "🔑",
+   "Préfixe de l'URL, balise HTML collée dans theme.liquid avant la fin du head."
+  ],
+  [
+   "🗺️",
+   "Sitemap : l'URL du site suivie de sitemap.xml."
+  ],
+  [
+   "⚖️",
+   "Inspecter **toutes les pages légales**, l'accueil et une page produit."
+  ],
+  [
+   "⏳",
+   "Demander l'indexation, revenir **24 à 48 h** après pour un test en ligne."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Revendiquer",
+     "d": "Préfixe de l'URL → balise HTML → theme.liquid, juste avant la fermeture du head → valider."
+    },
+    {
+     "t": "Sitemap",
+     "d": "Ajouter sitemap.xml à l'URL proposée et envoyer."
+    },
+    {
+     "t": "Inspecter",
+     "d": "Mentions légales, CGV, livraison, remboursement, accueil, une page produit."
+    },
+    {
+     "t": "Indexation",
+     "d": "Demander l'indexation de chaque page non indexée."
+    },
+    {
+     "t": "Contrôler",
+     "d": "24 à 48 h après : test en ligne pour vérifier que Google lit les pages."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L04-R01",
+   "t": "Google doit lire les pages légales",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "seo"
+   ],
+   "r": "Après la revendication et le sitemap, inspecter chaque page légale, l'accueil et une page produit, demander l'indexation, puis faire un test en ligne 24 à 48 h après pour vérifier que Google y a accès.",
+   "ts": "02:02 · 04:03"
+  }
+ ]
+}

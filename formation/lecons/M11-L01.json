@@ -1,0 +1,43 @@
+{
+ "id": "M11-L01",
+ "titre": "Scaling : présentation de Charles",
+ "video": "Intro",
+ "duree": "1 min",
+ "date": "2026-12-20",
+ "idee": "Le module scaling est donné par **Charles**, intervenant invité (3 ans de Google Ads, 30 M€ de CA générés pour ses clients) : Shopping, Performance Max, routines d'optimisation.",
+ "bref": [
+  [
+   "👤",
+   "Intervenant invité : **Charles**, pas Yass."
+  ],
+  [
+   "🎯",
+   "Objet : faire passer un compte de 10 k€ à 50 k€ par mois."
+  ],
+  [
+   "⚠️",
+   "Il présente aussi son propre outil (AdSpell) : c'est son produit."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Les liens sous les vidéos de ce module renvoient à l'outil et aux services de l'intervenant."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L01-R01",
+   "t": "Module scaling : intervenant invité",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "r": "Les leçons M11 sont de Charles, intervenant invité. En cas d'écart avec Yass, signaler la source des deux avis.",
+   "ts": "00:00"
+  }
+ ]
+}

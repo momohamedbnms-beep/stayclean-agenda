@@ -1,0 +1,47 @@
+{
+ "id": "M11-L04",
+ "titre": "Dupliquer le flux pour un A/B test",
+ "video": "Scaler ses annonces Shopping avec l’A/B tests - Pratique",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Télécharger le flux, le mettre dans Google Sheets, **ajouter une lettre aux identifiants**, changer **une** variable, réimporter comme nouvelle source et comparer dans la même campagne.",
+ "bref": [
+  [
+   "📥",
+   "Produits → télécharger → Google Sheets."
+  ],
+  [
+   "🆔",
+   "Colonne ID = ID + « t », collée en valeurs."
+  ],
+  [
+   "✏️",
+   "Une seule modification (titre, image principale…)."
+  ],
+  [
+   "🔁",
+   "Nouvelle source « feuille Google », synchro auto, étiquette « test »."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "L'intervenant dit « tromper un peu le système » : des produits en double peuvent poser problème dans le Merchant Center ; à tester sur un petit échantillon."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L04-R01",
+   "t": "Procédure de flux dupliqué",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Télécharger les produits du GMC, ouvrir dans Google Sheets, créer des identifiants nouveaux (ID + lettre, collés en valeurs), faire une seule modification, ajouter la feuille comme nouvelle source de produits, étiqueter les copies « test » et les mettre face aux originaux.",
+   "ts": "00:00 · 02:32 · 05:02"
+  }
+ ]
+}

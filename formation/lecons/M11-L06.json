@@ -1,0 +1,41 @@
+{
+ "id": "M11-L06",
+ "titre": "Créer une promotion dans le GMC",
+ "video": "Optimisation Google Merchant Center (Avis, promos..) - Pratique",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Ajouter le module **Promotions**, choisir pays, dates, type de remise, conditions (ex. **1re commande −10 %**), produits par identifiant, titre clair, puis attendre l'examen.",
+ "bref": [
+  [
+   "➕",
+   "Modules complémentaires → Promotions."
+  ],
+  [
+   "🗓️",
+   "Pays, langue, dates de début et de fin."
+  ],
+  [
+   "🎁",
+   "Type : %, montant, livraison offerte, cadeau ; conditions possibles."
+  ],
+  [
+   "🆔",
+   "Produits ciblés par identifiant (liste copiée du flux)."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M11-L06-R01",
+   "t": "Créer une promotion GMC pas à pas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "shopping"
+   ],
+   "r": "Ajouter le module Promotions, choisir pays et langue, dates, type de remise et conditions (minimum d'achat, 1re commande, abonnement), cibler tous les produits ou une liste d'identifiants, donner un titre clair pour le client, puis valider.",
+   "ts": "00:00 · 02:30"
+  }
+ ]
+}

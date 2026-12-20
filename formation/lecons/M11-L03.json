@@ -1,0 +1,129 @@
+{
+ "id": "M11-L03",
+ "titre": "Shopping : image, titre, prix et A/B tests",
+ "video": "Scaler ses annonces Shopping avec l’A/B tests - Théorie",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "En Shopping, 3 leviers : **image**, **titre**, **prix**. Titre = **mot-clé d'abord**, bénéfice, caractéristiques, marque à la fin. A/B test : une variable, **2 semaines**.",
+ "bref": [
+  [
+   "🖼️",
+   "Image qui se démarque de la photo fournisseur : portée, brute ou lifestyle."
+  ],
+  [
+   "🔤",
+   "Titre : **mot-clé** → bénéfice → caractéristiques → marque (≈ 70 caractères visibles)."
+  ],
+  [
+   "💶",
+   "1 à 2 € sous les concurrents = plus de visibilité, CPC plus bas."
+  ],
+  [
+   "🧪",
+   "A/B test : **une seule variable**, au moins **2 semaines**."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "≈ 70",
+     "l": "caractères du titre visibles",
+     "n": "Sur 150 possibles."
+    },
+    {
+     "v": "2 semaines",
+     "l": "minimum avant de juger un test",
+     "n": "Les nouveaux produits n'ont pas d'historique."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Dupliquer le flux",
+     "d": "Télécharger le flux du GMC, le coller dans Google Sheets, ajouter une lettre aux identifiants."
+    },
+    {
+     "t": "Modifier une variable",
+     "d": "Titres, ou images (image 2 en principale), ou description ; ou par règles de flux."
+    },
+    {
+     "t": "Réimporter",
+     "d": "Nouvelle source Google Sheets ; mettre les copies dans les mêmes campagnes."
+    },
+    {
+     "t": "Ou avant/après",
+     "d": "Modifier par règle de flux, étiqueter les produits, comparer CTR, CPC, ROAS après 2 à 4 semaines."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Où placer la marque dans un titre Shopping quand on n'est pas connu ?",
+     "r": "À la fin : le mot-clé principal vient en premier, puis un bénéfice et les caractéristiques."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L03-R01",
+   "t": "Titre Shopping : mot-clé d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Google choisit les recherches surtout d'après le titre et n'en affiche qu'environ 70 caractères : mot-clé principal → bénéfice ou fonctionnalité → caractéristiques (couleur, taille, dimensions) → marque à la fin (marque inconnue). Sur un produit très concurrentiel, l'offre peut venir en premier (ex. « 1 acheté = 1 offert »).",
+   "ts": "00:00 · 02:30"
+  },
+  {
+   "id": "M11-L03-R02",
+   "t": "Une image qui se démarque",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Éviter la même photo fournisseur que tous les concurrents : produit porté, produit brut en studio ou photo lifestyle, pour plus de valeur perçue.",
+   "ts": "00:00"
+  },
+  {
+   "id": "M11-L03-R03",
+   "t": "Shopping est un comparateur de prix",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "offre"
+   ],
+   "r": "Être 1 à 2 € sous les concurrents (si la marge le permet) ou en promotion donne plus d'impressions, une meilleure position et des CPC plus bas.",
+   "ts": "02:30 · 05:00"
+  },
+  {
+   "id": "M11-L03-R04",
+   "t": "A/B test : une variable, 2 semaines",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Ne changer qu'une chose (titre, image ou description) et laisser tourner au moins 2 semaines avant de conclure. Méthodes : flux dupliqué avec de nouveaux identifiants, ou avant/après avec une étiquette personnalisée sur les produits testés.",
+   "ts": "05:00 · 07:30 · 10:00",
+   "seuil": {
+    "op": ">=",
+    "v": 14,
+    "u": "jours",
+    "sur": "durée minimale d'un A/B test Shopping"
+   }
+  }
+ ]
+}
