@@ -1,0 +1,47 @@
+{
+ "id": "M05-L11",
+ "titre": "Créer une section Shopify avec l'IA",
+ "video": "Utiliser Claude Code pour créer vos sections de 0",
+ "duree": "21 min",
+ "date": "2026-12-20",
+ "idee": "Reproduire une section : captures **PC + mobile**, fichier du **thème** en contexte, fichier **Liquid avec réglages** modifiables, puis harmoniser avec la charte.",
+ "bref": [
+  [
+   "📸",
+   "Captures PC et mobile (outil Inspecter) de la section modèle."
+  ],
+  [
+   "🗂️",
+   "Fournir le zip du thème pour respecter le style."
+  ],
+  [
+   "⚙️",
+   "Exiger des réglages (settings) pour modifier sans code."
+  ],
+  [
+   "🎨",
+   "Vérifier que la section ne « fait pas IA » à côté du thème."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "L'intervenant précise qu'il ne pousse pas à mettre de faux avis : la section avis doit afficher de vrais avis."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L11-R01",
+   "t": "Section IA : contexte + réglages + mobile",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Pour créer une section : captures PC et mobile du modèle, fichier du thème en contexte, demande d'un fichier Liquid avec réglages modifiables dans l'éditeur. Coller dans un nouveau fichier de section, corriger les erreurs avec l'IA, vérifier le rendu mobile et l'harmonie avec la charte.",
+   "ts": "00:00 · 05:00 · 10:01 · 15:02"
+  }
+ ]
+}

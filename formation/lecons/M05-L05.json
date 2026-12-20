@@ -1,0 +1,36 @@
+{
+ "id": "M05-L05",
+ "titre": "Créer son compte Shopify",
+ "video": "Création de compte Shopify",
+ "duree": "2 min",
+ "date": "2026-12-20",
+ "idee": "Création du compte Shopify en quelques minutes ; offre d'essai annoncée sous la vidéo (3 jours puis 1 €/mois pendant 3 mois, à vérifier au moment de l'inscription).",
+ "bref": [
+  [
+   "🆕",
+   "Inscription par e-mail, questionnaire facultatif."
+  ],
+  [
+   "💶",
+   "Offre d'essai variable : vérifier sur la page."
+  ],
+  [
+   "➡️",
+   "Ensuite : configuration du back-office."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L05-R01",
+   "t": "Créer le compte Shopify",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Créer le compte Shopify depuis le site officiel ; l'offre d'essai change selon les périodes, la vérifier au moment de l'inscription.",
+   "ts": "00:00"
+  }
+ ]
+}

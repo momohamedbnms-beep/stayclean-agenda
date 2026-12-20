@@ -1,0 +1,63 @@
+{
+ "id": "M05-L03",
+ "titre": "Construire son avatar client",
+ "video": "Avatar Client",
+ "duree": "44 min",
+ "date": "2026-12-20",
+ "idee": "Pas de site sans **avatar précis** : âge, situation, revenus, valeurs, douleurs, connaissance du produit. Partir d'**avis clients exportés** analysés par IA, puis lister **30 objections**.",
+ "bref": [
+  [
+   "🎯",
+   "Viser tout le monde = ne toucher personne ; un avatar précis convertit mieux."
+  ],
+  [
+   "📥",
+   "Exporter des avis Amazon de concurrents et les faire analyser."
+  ],
+  [
+   "🧠",
+   "Valeurs, douleurs, freins, niveau de connaissance du produit."
+  ],
+  [
+   "❓",
+   "30 objections, classées primaires / secondaires, puis réponses."
+  ],
+  [
+   "🔄",
+   "L'avatar évolue avec les retours clients."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle de la fin de la vidéo (réponses aux objections) ; l'exemple suivi est un robot aspirateur."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L03-R01",
+   "t": "Avatar client à partir de vrais avis",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Avant de construire le site : exporter des avis clients de concurrents, les faire analyser pour décrire l'avatar (âge, situation, revenus, valeurs, douleurs, freins, ce qu'il sait déjà), trier ce qui est utile, puis lister au moins 30 objections classées primaires et secondaires et y répondre sur le site.",
+   "ts": "00:00 · 05:01 · 10:01 · 15:02 · 30:05"
+  },
+  {
+   "id": "M05-L03-R02",
+   "t": "Ton et design dictés par l'avatar",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Le design, les couleurs, le tutoiement ou vouvoiement et les arguments découlent de l'avatar. Un acheteur déjà informé a besoin d'être rassuré (preuves, garanties, SAV) et d'un déclencheur, pas d'explications de base.",
+   "ts": "05:01 · 25:05"
+  }
+ ]
+}

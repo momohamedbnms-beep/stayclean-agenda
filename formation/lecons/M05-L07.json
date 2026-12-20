@@ -1,0 +1,36 @@
+{
+ "id": "M05-L07",
+ "titre": "Choisir son thème Shopify",
+ "video": "Présentation des thèmes Shopify",
+ "duree": "15 min",
+ "date": "2026-12-20",
+ "idee": "Un thème cher ne fait pas vendre. **Horizon** (gratuit) suffit grâce aux sections et blocs imbriqués ; l'équipe utilise souvent **Impulse** (payant). Prendre un thème validé par Shopify.",
+ "bref": [
+  [
+   "🆓",
+   "Horizon : gratuit, flexible (sections → blocs → sous-blocs)."
+  ],
+  [
+   "💳",
+   "Payant : animations, avis vidéo, upsells intégrés."
+  ],
+  [
+   "✅",
+   "Thèmes du Theme Store : fiables et mis à jour."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L07-R01",
+   "t": "Thème : fiable avant d'être cher",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Choisir un thème du Theme Store officiel (Horizon gratuit suffit ; l'équipe utilise souvent Impulse). Un thème payant apporte animations et fonctions, pas des ventes en soi.",
+   "ts": "00:00 · 05:00 · 10:00"
+  }
+ ]
+}

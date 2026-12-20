@@ -1,0 +1,59 @@
+{
+ "id": "M05-L08",
+ "titre": "Configurer le back-office Shopify",
+ "video": "Backend",
+ "duree": "41 min",
+ "date": "2026-12-20",
+ "idee": "Paramètres Shopify **réels** (nom, adresse, téléphone, société) : **Google y a accès**. Forfait Basic suffit, accès par compte employé, pages légales remplies.",
+ "bref": [
+  [
+   "🏢",
+   "Coordonnées et société réelles : rien de factice."
+  ],
+  [
+   "💶",
+   "Devise et format du prix au format français."
+  ],
+  [
+   "👥",
+   "Donner accès par compte employé, jamais ses identifiants."
+  ],
+  [
+   "📜",
+   "Politiques et mentions légales complètes et adaptées."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle d'une longue démonstration pas à pas."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L08-R01",
+   "t": "Back-office : données vraies partout",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Renseigner dans Shopify le vrai nom, la vraie société, l'adresse et le téléphone : Google y a accès et un faux renseignement peut bloquer Merchant Center. Remplir toutes les politiques et mentions légales avec les vraies informations (identifiant d'entreprise compris).",
+   "ts": "00:00 · 05:00"
+  },
+  {
+   "id": "M05-L08-R02",
+   "t": "Accès par compte collaborateur",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Donner accès à un prestataire ou un support via un compte employé ou collaborateur avec des droits limités, jamais en partageant e-mail et mot de passe.",
+   "ts": "05:00"
+  }
+ ]
+}

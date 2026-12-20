@@ -1,0 +1,37 @@
+{
+ "id": "M05-L12",
+ "titre": "Fiches produits avec Claude + Shopify",
+ "video": "Créer une Fiche produit avec Claude Code",
+ "duree": "8 min",
+ "date": "2026-12-20",
+ "idee": "Relier Claude à Shopify (connecteur) pour créer ou modifier produits, prix, SEO, blog. Tout **relire** (balises en trop, textes) et vérifier qu'on travaille sur **la bonne boutique**.",
+ "bref": [
+  [
+   "🔌",
+   "Connecteur Shopify : catalogue, commandes, stock, codes promo."
+  ],
+  [
+   "📝",
+   "Produit créé en brouillon : relire titre, description, balises."
+  ],
+  [
+   "⚠️",
+   "Vérifier la boutique ciblée avant d'agir."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L12-R01",
+   "t": "IA reliée à Shopify : relire avant de publier",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Un assistant IA relié à Shopify peut créer et modifier fiches, prix et articles, mais vérifier d'abord qu'il agit sur la bonne boutique et relire chaque sortie (textes, balises, prix) avant publication.",
+   "ts": "00:00 · 05:01"
+  }
+ ]
+}

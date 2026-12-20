@@ -1,7 +1,7 @@
 {
- "v": 85,
+ "v": 101,
  "date": "2026-12-20",
- "build": "20261220015739",
+ "build": "20261220020013",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -398,6 +398,132 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M05-L01": {
+   "t": "État d'esprit pour créer la boutique",
+   "video": "Le Mindset que vous devez absolument avoir (Boutique)",
+   "duree": "2 min",
+   "m": 5,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L02": {
+   "t": "Pourquoi Shopify",
+   "video": "Présentation Shopify",
+   "duree": "6 min",
+   "m": 5,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L03": {
+   "t": "Construire son avatar client",
+   "video": "Avatar Client",
+   "duree": "44 min",
+   "m": 5,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M05-L04": {
+   "t": "L'IA pour textes, images et branding",
+   "video": "L'important de l'IA",
+   "duree": "20 min",
+   "m": 5,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M05-L05": {
+   "t": "Créer son compte Shopify",
+   "video": "Création de compte Shopify",
+   "duree": "2 min",
+   "m": 5,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L06": {
+   "t": "Branding : logo, couleurs, typographies",
+   "video": "Branding",
+   "duree": "43 min",
+   "m": 5,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L07": {
+   "t": "Choisir son thème Shopify",
+   "video": "Présentation des thèmes Shopify",
+   "duree": "15 min",
+   "m": 5,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L08": {
+   "t": "Configurer le back-office Shopify",
+   "video": "Backend",
+   "duree": "41 min",
+   "m": 5,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M05-L09": {
+   "t": "Les applications de base",
+   "video": "Applications",
+   "duree": "5 min",
+   "m": 5,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L10": {
+   "t": "L'IA de Shopify (Sidekick)",
+   "video": "IA x Shopify",
+   "duree": "7 min",
+   "m": 5,
+   "i": 10,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L11": {
+   "t": "Créer une section Shopify avec l'IA",
+   "video": "Utiliser Claude Code pour créer vos sections de 0",
+   "duree": "21 min",
+   "m": 5,
+   "i": 11,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L12": {
+   "t": "Fiches produits avec Claude + Shopify",
+   "video": "Créer une Fiche produit avec Claude Code",
+   "duree": "8 min",
+   "m": 5,
+   "i": 12,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L13": {
+   "t": "Modifier le thème avec Claude",
+   "video": "Front End avec Claude code",
+   "duree": "10 min",
+   "m": 5,
+   "i": 13,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M05-L14": {
+   "t": "Live : charte graphique et fiche produit avec l'IA",
+   "video": "Créer une Boutique de 0 avec l'IA Claude (LIVE 2H)",
+   "duree": "1 h 59",
+   "m": 5,
+   "i": 14,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M05-L16": {
    "t": "Configurer une fiche produit Shopify",
    "video": "Page produit",
@@ -424,6 +550,24 @@
    "i": 18,
    "date": "2026-12-20",
    "nb": 4
+  },
+  "M05-L19": {
+   "t": "Live : analyse des boutiques d'élèves",
+   "video": "Coaching groupé - Analyse et Optimisation Shops élèves en LIVE",
+   "duree": "1 h 04",
+   "m": 5,
+   "i": 19,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M05-L20": {
+   "t": "Live : analyse d'une boutique qui cartonne",
+   "video": "Coaching groupé - Analyse d'une boutique qui cartonne en LIVE",
+   "duree": "1 h 10",
+   "m": 5,
+   "i": 20,
+   "date": "2026-12-20",
+   "nb": 3
   },
   "M07-L04": {
    "t": "Bundles et upsells (démo d'application)",
@@ -996,9 +1140,9 @@
     "Durability - Sourcer des produits WINNERS",
     "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 108,
+   "nb": 114,
    "etat": "pret",
-   "maj": 85
+   "maj": 101
   },
   {
    "id": "finance",
@@ -1098,9 +1242,9 @@
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 35,
+   "nb": 38,
    "etat": "pret",
-   "maj": 84
+   "maj": 98
   },
   {
    "id": "boutique",
@@ -1151,33 +1295,17 @@
     "Le site vu sur téléphone"
    ],
    "couv": {
-    "faites": 3,
+    "faites": 19,
     "total": 22
    },
    "reste": [
-    "Le Mindset que vous devez absolument avoir (Boutique)",
-    "Présentation Shopify",
-    "Avatar Client",
-    "L'important de l'IA",
-    "Création de compte Shopify",
-    "Branding",
-    "Présentation des thèmes Shopify",
-    "Backend",
-    "Applications",
-    "IA x Shopify",
-    "Utiliser Claude Code pour créer vos sections de 0",
-    "Créer une Fiche produit avec Claude Code",
-    "Frond End avec Claude code",
-    "Créer une Boutique de 0 avec l'IA Claude (LIVE 2H)",
     "Front End",
-    "Coaching groupé - Analyse et Optimisation Shops élèves en LIVE (rediff live)",
-    "Coaching groupé - Analyse d'une boutique qui cartonne en LIVE (rediff live)",
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 53,
+   "nb": 73,
    "etat": "pret",
-   "maj": 85
+   "maj": 101
   },
   {
    "id": "offre",
@@ -1243,9 +1371,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 34,
+   "nb": 35,
    "etat": "pret",
-   "maj": 85
+   "maj": 96
   },
   {
    "id": "miseenplace",
@@ -1297,9 +1425,9 @@
     "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 11,
+   "nb": 12,
    "etat": "pret",
-   "maj": 82
+   "maj": 88
   },
   {
    "id": "shopping",
@@ -1360,9 +1488,9 @@
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 74,
+   "nb": 76,
    "etat": "pret",
-   "maj": 83
+   "maj": 101
   },
   {
    "id": "search",
@@ -1469,9 +1597,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 70,
+   "nb": 71,
    "etat": "pret",
-   "maj": 75
+   "maj": 100
   },
   {
    "id": "seo",
@@ -1693,9 +1821,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 23,
+   "nb": 24,
    "etat": "pret",
-   "maj": 64
+   "maj": 101
   },
   {
    "id": "cadre",
@@ -1747,9 +1875,9 @@
     "SAS SASU",
     "Conclusion"
    ],
-   "nb": 4,
+   "nb": 5,
    "etat": "pret",
-   "maj": 81
+   "maj": 99
   },
   {
    "id": "perso",
@@ -7305,6 +7433,249 @@
    "v": 84
   },
   {
+   "id": "M05-L01-R01",
+   "t": "Boutique soignée dès le départ",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Une fois la niche validée, construire une boutique soignée (branding, structure claire, éléments de confiance, fiches travaillées) en prenant le temps nécessaire, sans tomber dans la vitesse à tout prix ni s'éterniser.",
+   "ts": "00:00",
+   "l": "M05-L01",
+   "v": 86
+  },
+  {
+   "id": "M05-L02-R01",
+   "t": "Module anti-ban prioritaire",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "En cas de différence entre ce module boutique et le module anti-ban, suivre le module anti-ban. Avancer étape par étape : sortir une V1, puis optimiser.",
+   "ts": "00:00 · 05:02",
+   "l": "M05-L02",
+   "v": 89
+  },
+  {
+   "id": "M05-L03-R01",
+   "t": "Avatar client à partir de vrais avis",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Avant de construire le site : exporter des avis clients de concurrents, les faire analyser pour décrire l'avatar (âge, situation, revenus, valeurs, douleurs, freins, ce qu'il sait déjà), trier ce qui est utile, puis lister au moins 30 objections classées primaires et secondaires et y répondre sur le site.",
+   "ts": "00:00 · 05:01 · 10:01 · 15:02 · 30:05",
+   "l": "M05-L03",
+   "v": 96
+  },
+  {
+   "id": "M05-L03-R02",
+   "t": "Ton et design dictés par l'avatar",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Le design, les couleurs, le tutoiement ou vouvoiement et les arguments découlent de l'avatar. Un acheteur déjà informé a besoin d'être rassuré (preuves, garanties, SAV) et d'un déclencheur, pas d'explications de base.",
+   "ts": "05:01 · 25:05",
+   "l": "M05-L03",
+   "v": 96
+  },
+  {
+   "id": "M05-L04-R01",
+   "t": "Image principale : pas d'IA",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "produits",
+    "comptes"
+   ],
+   "r": "La première image d'un produit (celle envoyée à Google) ne doit pas être générée par IA ; les images IA peuvent servir en positions 2 et suivantes et pour les bannières.",
+   "ts": "05:00",
+   "l": "M05-L04",
+   "v": 93
+  },
+  {
+   "id": "M05-L04-R02",
+   "t": "Textes et branding IA : une base à adapter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Utiliser l'IA pour un premier jet des pages (accueil, qui sommes-nous, FAQ, contact) et du branding (nom, palette, typographie), puis corriger les faits (livraison, prix), vérifier le nom de domaine et l'absence de marque similaire, et bannir les superlatifs (« le meilleur du monde », « révolutionnaire »).",
+   "ts": "00:00 · 10:01 · 15:03",
+   "l": "M05-L04",
+   "v": 93
+  },
+  {
+   "id": "M05-L05-R01",
+   "t": "Créer le compte Shopify",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Créer le compte Shopify depuis le site officiel ; l'offre d'essai change selon les périodes, la vérifier au moment de l'inscription.",
+   "ts": "00:00",
+   "l": "M05-L05",
+   "v": 87
+  },
+  {
+   "id": "M05-L06-R01",
+   "t": "Charte simple et cohérente",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Définir la charte avant le site : logo sobre, 2 à 3 couleurs (principale, secondaire, une pour boutons et accents), 2 polices (titres, textes), fond clair, même style de boutons et d'images partout, en accord avec la niche et le prix.",
+   "ts": "00:00 · 05:00",
+   "l": "M05-L06",
+   "v": 97
+  },
+  {
+   "id": "M05-L07-R01",
+   "t": "Thème : fiable avant d'être cher",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Choisir un thème du Theme Store officiel (Horizon gratuit suffit ; l'équipe utilise souvent Impulse). Un thème payant apporte animations et fonctions, pas des ventes en soi.",
+   "ts": "00:00 · 05:00 · 10:00",
+   "l": "M05-L07",
+   "v": 94
+  },
+  {
+   "id": "M05-L08-R01",
+   "t": "Back-office : données vraies partout",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Renseigner dans Shopify le vrai nom, la vraie société, l'adresse et le téléphone : Google y a accès et un faux renseignement peut bloquer Merchant Center. Remplir toutes les politiques et mentions légales avec les vraies informations (identifiant d'entreprise compris).",
+   "ts": "00:00 · 05:00",
+   "l": "M05-L08",
+   "v": 98
+  },
+  {
+   "id": "M05-L08-R02",
+   "t": "Accès par compte collaborateur",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Donner accès à un prestataire ou un support via un compte employé ou collaborateur avec des droits limités, jamais en partageant e-mail et mot de passe.",
+   "ts": "05:00",
+   "l": "M05-L08",
+   "v": 98
+  },
+  {
+   "id": "M05-L09-R01",
+   "t": "Applis indispensables au lancement",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "miseenplace"
+   ],
+   "r": "Au lancement : une appli d'import fournisseur (synchronise produits et stock) et une appli de flux Google Shopping. Ajouter un suivi de commande. Bundles et e-mailing viennent en phase d'optimisation.",
+   "ts": "00:00 · 05:02",
+   "l": "M05-L09",
+   "v": 88
+  },
+  {
+   "id": "M05-L10-R01",
+   "t": "Sidekick pour la gestion, Claude pour les textes",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Utiliser l'IA intégrée de Shopify pour les tâches de gestion (titres, collections, codes promo, analyses de ventes, sections simples) et une IA plus forte comme Claude pour le copywriting des fiches et des arguments.",
+   "ts": "00:00 · 05:00",
+   "l": "M05-L10",
+   "v": 90
+  },
+  {
+   "id": "M05-L11-R01",
+   "t": "Section IA : contexte + réglages + mobile",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Pour créer une section : captures PC et mobile du modèle, fichier du thème en contexte, demande d'un fichier Liquid avec réglages modifiables dans l'éditeur. Coller dans un nouveau fichier de section, corriger les erreurs avec l'IA, vérifier le rendu mobile et l'harmonie avec la charte.",
+   "ts": "00:00 · 05:00 · 10:01 · 15:02",
+   "l": "M05-L11",
+   "v": 95
+  },
+  {
+   "id": "M05-L12-R01",
+   "t": "IA reliée à Shopify : relire avant de publier",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Un assistant IA relié à Shopify peut créer et modifier fiches, prix et articles, mais vérifier d'abord qu'il agit sur la bonne boutique et relire chaque sortie (textes, balises, prix) avant publication.",
+   "ts": "00:00 · 05:01",
+   "l": "M05-L12",
+   "v": 91
+  },
+  {
+   "id": "M05-L13-R01",
+   "t": "Thème modifié par IA : guider et contrôler",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "L'IA peut écrire des sections et une page d'accueil dans le thème. Lui donner un modèle et des consignes précises (structure, espacements, mobile), travailler de préférence sur un thème non publié et vérifier le rendu avant de publier.",
+   "ts": "00:00 · 05:00",
+   "l": "M05-L13",
+   "v": 92
+  },
+  {
+   "id": "M05-L14-R01",
+   "t": "Fiche produit : objections d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Avant d'écrire la fiche, donner à l'IA le brief de marque, le produit et des avis concurrents pour lister les principales objections (environ 8) et l'information qui lève chacune ; rayer celles qui ne s'appliquent pas, puis rédiger titre, bénéfices, réassurance, description, caractéristiques et FAQ dans cet ordre.",
+   "ts": "01:00:35",
+   "l": "M05-L14",
+   "v": 99
+  },
+  {
+   "id": "M05-L14-R02",
+   "t": "L'IA propose, l'humain décide",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "cadre"
+   ],
+   "r": "Utiliser l'IA pour produire des options rapidement, mais choisir soi-même, vérifier les faits et la conformité, et écarter ce qui sort de la marque.",
+   "ts": "05:27",
+   "l": "M05-L14",
+   "v": 99
+  },
+  {
    "id": "M05-L16-R01",
    "t": "Titre produit : clair, sans référence, avec une marque",
    "type": "methode",
@@ -7506,6 +7877,75 @@
    "ts": "10:13 · 11:48",
    "l": "M05-L18",
    "v": 24
+  },
+  {
+   "id": "M05-L19-R01",
+   "t": "Images : vendre dès les premières",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Les images sont le premier levier de conversion : produit sous plusieurs angles et en usage, puis bénéfices et réponses aux objections dès les premières images, car beaucoup de visiteurs ne descendent pas plus bas. Même fond pour toutes les images d'une collection.",
+   "ts": "15:29",
+   "l": "M05-L19",
+   "v": 100
+  },
+  {
+   "id": "M05-L19-R02",
+   "t": "Période creuse : baisser, ne pas tout casser",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "En période creuse, baisser un peu budgets et CPC (quitte à dépenser quelques euros par jour), ne pas déplacer les produits isolés, et en profiter pour optimiser offre, fiches, images et objections ; remonter progressivement quand la saison revient.",
+   "ts": "00:00 · 05:28",
+   "l": "M05-L19",
+   "v": 100
+  },
+  {
+   "id": "M05-L20-R01",
+   "t": "Humaniser la boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Donner une âme à la boutique : univers et ton cohérents avec la niche, personnes qui utilisent le produit sur les images (photos fournisseur, puis shooting quand la niche marche), vidéo courte d'usage.",
+   "ts": "05:55 · 15:56",
+   "l": "M05-L20",
+   "v": 101
+  },
+  {
+   "id": "M05-L20-R02",
+   "t": "Témoignages globaux au démarrage",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Au début, demander des témoignages sur l'expérience globale aux premiers clients et les afficher dans un bloc sur toutes les fiches de la micro-niche ; passer ensuite aux avis par produit via e-mail. Toute contrepartie doit être signalée.",
+   "ts": "25:57",
+   "l": "M05-L20",
+   "v": 101
+  },
+  {
+   "id": "M05-L20-R03",
+   "t": "ROAS cible qui dépense peu en période creuse",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Avec un ROAS cible, Google dépense moins quand il n'arrive pas à atteindre l'objectif (période creuse) : c'est normal, ne pas toucher, il repart de lui-même ; regarder sur la dernière semaine avant de conclure.",
+   "ts": "56:07",
+   "l": "M05-L20",
+   "v": 101
   },
   {
    "id": "M07-L04-R01",
@@ -11675,6 +12115,221 @@
    "modif": [],
    "moins": [],
    "total": 525
+  },
+  {
+   "v": 86,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L01"
+   ],
+   "plus": [
+    "M05-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 526
+  },
+  {
+   "v": 87,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L05"
+   ],
+   "plus": [
+    "M05-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 527
+  },
+  {
+   "v": 88,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L09"
+   ],
+   "plus": [
+    "M05-L09-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 528
+  },
+  {
+   "v": 89,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L02"
+   ],
+   "plus": [
+    "M05-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 529
+  },
+  {
+   "v": 90,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L10"
+   ],
+   "plus": [
+    "M05-L10-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 530
+  },
+  {
+   "v": 91,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L12"
+   ],
+   "plus": [
+    "M05-L12-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 531
+  },
+  {
+   "v": 92,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L13"
+   ],
+   "plus": [
+    "M05-L13-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 532
+  },
+  {
+   "v": 93,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L04"
+   ],
+   "plus": [
+    "M05-L04-R01",
+    "M05-L04-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 534
+  },
+  {
+   "v": 94,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L07"
+   ],
+   "plus": [
+    "M05-L07-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 535
+  },
+  {
+   "v": 95,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L11"
+   ],
+   "plus": [
+    "M05-L11-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 536
+  },
+  {
+   "v": 96,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L03"
+   ],
+   "plus": [
+    "M05-L03-R01",
+    "M05-L03-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 538
+  },
+  {
+   "v": 97,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L06"
+   ],
+   "plus": [
+    "M05-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 539
+  },
+  {
+   "v": 98,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L08"
+   ],
+   "plus": [
+    "M05-L08-R01",
+    "M05-L08-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 541
+  },
+  {
+   "v": 99,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L14"
+   ],
+   "plus": [
+    "M05-L14-R01",
+    "M05-L14-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 543
+  },
+  {
+   "v": 100,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L19"
+   ],
+   "plus": [
+    "M05-L19-R01",
+    "M05-L19-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 545
+  },
+  {
+   "v": 101,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L20"
+   ],
+   "plus": [
+    "M05-L20-R01",
+    "M05-L20-R02",
+    "M05-L20-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 548
   }
  ]
 }

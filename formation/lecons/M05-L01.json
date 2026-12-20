@@ -1,0 +1,36 @@
+{
+ "id": "M05-L01",
+ "titre": "État d'esprit pour créer la boutique",
+ "video": "Le Mindset que vous devez absolument avoir (Boutique)",
+ "duree": "2 min",
+ "date": "2026-12-20",
+ "idee": "La niche est validée : construire la boutique **comme si elle allait marcher**. Prendre le temps d'un branding propre et de vraies fiches produits, sans y passer deux mois.",
+ "bref": [
+  [
+   "🏗️",
+   "Branding, squelette du site, confiance, fiches soignées."
+  ],
+  [
+   "⏳",
+   "Pas de course comme sur Meta, mais pas deux mois non plus."
+  ],
+  [
+   "✅",
+   "On maximise les chances d'une niche déjà validée."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L01-R01",
+   "t": "Boutique soignée dès le départ",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Une fois la niche validée, construire une boutique soignée (branding, structure claire, éléments de confiance, fiches travaillées) en prenant le temps nécessaire, sans tomber dans la vitesse à tout prix ni s'éterniser.",
+   "ts": "00:00"
+  }
+ ]
+}

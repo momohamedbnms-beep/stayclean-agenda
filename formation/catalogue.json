@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220015739",
+ "build": "20261220020013",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1397,6 +1397,90 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M05-L01": {
+   "titre": "État d'esprit pour créer la boutique",
+   "idee": "La niche est validée : construire la boutique **comme si elle allait marcher**. Prendre le temps d'un branding propre et de vraies fiches produits, sans y passer deux mois.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L02": {
+   "titre": "Pourquoi Shopify",
+   "idee": "Intervenant **Nathan** (boutiques Shopify). Shopify : rapide, thèmes mobiles (~80 % du trafic), maintenance gérée. Conseil : **une vidéo = une action**, V1 puis optimiser.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L03": {
+   "titre": "Construire son avatar client",
+   "idee": "Pas de site sans **avatar précis** : âge, situation, revenus, valeurs, douleurs, connaissance du produit. Partir d'**avis clients exportés** analysés par IA, puis lister **30 objections**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L04": {
+   "titre": "L'IA pour textes, images et branding",
+   "idee": "IA pour **textes**, **images** (bannière, photos) et **branding** (nom, couleurs), toujours à adapter. **Image principale du produit : jamais générée par IA** (Merchant Center).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L05": {
+   "titre": "Créer son compte Shopify",
+   "idee": "Création du compte Shopify en quelques minutes ; offre d'essai annoncée sous la vidéo (3 jours puis 1 €/mois pendant 3 mois, à vérifier au moment de l'inscription).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L06": {
+   "titre": "Branding : logo, couleurs, typographies",
+   "idee": "Le branding crée la **confiance** et la valeur perçue. Rester **simple** : logo sobre, **2-3 couleurs** (principale, secondaire, boutons), **2 polices**, fond clair, style identique partout.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L07": {
+   "titre": "Choisir son thème Shopify",
+   "idee": "Un thème cher ne fait pas vendre. **Horizon** (gratuit) suffit grâce aux sections et blocs imbriqués ; l'équipe utilise souvent **Impulse** (payant). Prendre un thème validé par Shopify.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L08": {
+   "titre": "Configurer le back-office Shopify",
+   "idee": "Paramètres Shopify **réels** (nom, adresse, téléphone, société) : **Google y a accès**. Forfait Basic suffit, accès par compte employé, pages légales remplies.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L09": {
+   "titre": "Les applications de base",
+   "idee": "Applis conseillées : **import fournisseur** (synchronise le stock) et **flux Google Shopping** = indispensables ; **suivi de commande** très utile ; **bundles** et **Klaviyo** plus tard.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L10": {
+   "titre": "L'IA de Shopify (Sidekick)",
+   "idee": "Sidekick (IA intégrée à Shopify) : modifier produits, collections, promos, analyser les ventes, générer une section. Pour le **copywriting**, l'intervenant préfère **Claude**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L11": {
+   "titre": "Créer une section Shopify avec l'IA",
+   "idee": "Reproduire une section : captures **PC + mobile**, fichier du **thème** en contexte, fichier **Liquid avec réglages** modifiables, puis harmoniser avec la charte.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L12": {
+   "titre": "Fiches produits avec Claude + Shopify",
+   "idee": "Relier Claude à Shopify (connecteur) pour créer ou modifier produits, prix, SEO, blog. Tout **relire** (balises en trop, textes) et vérifier qu'on travaille sur **la bonne boutique**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L13": {
+   "titre": "Modifier le thème avec Claude",
+   "idee": "Avec l'outil en ligne de commande de Shopify, Claude peut **créer des sections** et **une page d'accueil** dans le thème. Donner du contexte et vérifier le rendu.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L14": {
+   "titre": "Live : charte graphique et fiche produit avec l'IA",
+   "idee": "Live 2 h : charte (logo, palette, polices, **favicon**, **brand kit**) avec Canva IA, puis fiche produit avec l'IA à partir des **objections** et d'avis concurrents, triés par un humain.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M05-L16": {
    "titre": "Configurer une fiche produit Shopify",
    "idee": "Une fiche prête pour Google : un **titre clair avec un nom de marque**, une description courte, des caractéristiques en métadonnées, une URL propre et **3 à 5 images** informatives.",
@@ -1412,6 +1496,18 @@
   "M05-L18": {
    "titre": "Méta titres, descriptions et balises en masse",
    "idee": "Exporter les produits en CSV, remplir **titres SEO, méta et balises** à partir des mots-clés recherchés, réimporter, puis créer des **collections automatiques** par balise.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L19": {
+   "titre": "Live : analyse des boutiques d'élèves",
+   "idee": "Corrections récurrentes : **images = levier n°1** (bénéfices dès les premières), même fond par collection, FAQ par collection, délais **traitement + livraison** séparés.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L20": {
+   "titre": "Live : analyse d'une boutique qui cartonne",
+   "idee": "Souvent absent : **l'âme de la boutique** (univers, humains avec le produit). Images avec personnes, **≤ 5 variantes** si le style compte, **témoignages** dès le début.",
    "min": 2,
    "date": "2026-12-20"
   },

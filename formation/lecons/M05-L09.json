@@ -1,0 +1,48 @@
+{
+ "id": "M05-L09",
+ "titre": "Les applications de base",
+ "video": "Applications",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Applis conseillées : **import fournisseur** (synchronise le stock) et **flux Google Shopping** = indispensables ; **suivi de commande** très utile ; **bundles** et **Klaviyo** plus tard.",
+ "bref": [
+  [
+   "📦",
+   "Import fournisseur : gain de temps + stock synchronisé."
+  ],
+  [
+   "🛒",
+   "Flux Shopping : obligatoire pour Google."
+  ],
+  [
+   "📍",
+   "Page de suivi de commande."
+  ],
+  [
+   "🎁",
+   "Bundles et e-mails : phase d'optimisation."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Noms d'applications mal reconnus dans la transcription : se fier à la vidéo."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L09-R01",
+   "t": "Applis indispensables au lancement",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "miseenplace"
+   ],
+   "r": "Au lancement : une appli d'import fournisseur (synchronise produits et stock) et une appli de flux Google Shopping. Ajouter un suivi de commande. Bundles et e-mailing viennent en phase d'optimisation.",
+   "ts": "00:00 · 05:02"
+  }
+ ]
+}

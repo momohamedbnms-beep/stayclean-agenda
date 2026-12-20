@@ -1,0 +1,53 @@
+{
+ "id": "M05-L04",
+ "titre": "L'IA pour textes, images et branding",
+ "video": "L'important de l'IA",
+ "duree": "20 min",
+ "date": "2026-12-20",
+ "idee": "IA pour **textes**, **images** (bannière, photos) et **branding** (nom, couleurs), toujours à adapter. **Image principale du produit : jamais générée par IA** (Merchant Center).",
+ "bref": [
+  [
+   "✍️",
+   "Textes accueil, qui sommes-nous, FAQ, contact : base à corriger."
+  ],
+  [
+   "🖼️",
+   "Images IA en positions 2 et suivantes seulement."
+  ],
+  [
+   "🎨",
+   "Nom de marque : vérifier domaine et marques existantes."
+  ],
+  [
+   "🚫",
+   "Pas de « meilleur du monde », « révolutionnaire »."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L04-R01",
+   "t": "Image principale : pas d'IA",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "produits",
+    "comptes"
+   ],
+   "r": "La première image d'un produit (celle envoyée à Google) ne doit pas être générée par IA ; les images IA peuvent servir en positions 2 et suivantes et pour les bannières.",
+   "ts": "05:00"
+  },
+  {
+   "id": "M05-L04-R02",
+   "t": "Textes et branding IA : une base à adapter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Utiliser l'IA pour un premier jet des pages (accueil, qui sommes-nous, FAQ, contact) et du branding (nom, palette, typographie), puis corriger les faits (livraison, prix), vérifier le nom de domaine et l'absence de marque similaire, et bannir les superlatifs (« le meilleur du monde », « révolutionnaire »).",
+   "ts": "00:00 · 10:01 · 15:03"
+  }
+ ]
+}

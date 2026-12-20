@@ -1,0 +1,61 @@
+{
+ "id": "M05-L19",
+ "titre": "Live : analyse des boutiques d'élèves",
+ "video": "Coaching groupé - Analyse et Optimisation Shops élèves en LIVE",
+ "duree": "1 h 04",
+ "date": "2026-12-20",
+ "idee": "Corrections récurrentes : **images = levier n°1** (bénéfices dès les premières), même fond par collection, FAQ par collection, délais **traitement + livraison** séparés.",
+ "bref": [
+  [
+   "🖼️",
+   "Bénéfices et objections dans les 3-4 premières images."
+  ],
+  [
+   "🎨",
+   "Même fond sur toutes les images d'une collection."
+  ],
+  [
+   "🚚",
+   "« Traitement 2-4 j + livraison 6-10 j » rassure plus qu'un bloc."
+  ],
+  [
+   "📉",
+   "Période creuse : baisser budget et CPC, optimiser la boutique."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle d'un live d'1 h (passages échantillonnés).",
+    "Récompenser un témoignage (remise ou remboursement) doit être signalé à côté de l'avis (règles UE sur les avis) ; Lampe et Maison : pas de faux avis."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L19-R01",
+   "t": "Images : vendre dès les premières",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Les images sont le premier levier de conversion : produit sous plusieurs angles et en usage, puis bénéfices et réponses aux objections dès les premières images, car beaucoup de visiteurs ne descendent pas plus bas. Même fond pour toutes les images d'une collection.",
+   "ts": "15:29"
+  },
+  {
+   "id": "M05-L19-R02",
+   "t": "Période creuse : baisser, ne pas tout casser",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "En période creuse, baisser un peu budgets et CPC (quitte à dépenser quelques euros par jour), ne pas déplacer les produits isolés, et en profiter pour optimiser offre, fiches, images et objections ; remonter progressivement quand la saison revient.",
+   "ts": "00:00 · 05:28"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "M05-L02",
+ "titre": "Pourquoi Shopify",
+ "video": "Présentation Shopify",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Intervenant **Nathan** (boutiques Shopify). Shopify : rapide, thèmes mobiles (~80 % du trafic), maintenance gérée. Conseil : **une vidéo = une action**, V1 puis optimiser.",
+ "bref": [
+  [
+   "👤",
+   "Intervenant invité : Nathan ; le module anti-ban prime sur celui-ci."
+  ],
+  [
+   "📱",
+   "~80 % du trafic vient du mobile."
+  ],
+  [
+   "🎯",
+   "Une vidéo = une action concrète ; V1 d'abord, optimiser ensuite."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Liens d'affiliation et offre de service de l'intervenant sous la vidéo."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L02-R01",
+   "t": "Module anti-ban prioritaire",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "En cas de différence entre ce module boutique et le module anti-ban, suivre le module anti-ban. Avancer étape par étape : sortir une V1, puis optimiser.",
+   "ts": "00:00 · 05:02"
+  }
+ ]
+}

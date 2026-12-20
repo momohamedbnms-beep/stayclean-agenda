@@ -1,0 +1,47 @@
+{
+ "id": "M05-L06",
+ "titre": "Branding : logo, couleurs, typographies",
+ "video": "Branding",
+ "duree": "43 min",
+ "date": "2026-12-20",
+ "idee": "Le branding crée la **confiance** et la valeur perçue. Rester **simple** : logo sobre, **2-3 couleurs** (principale, secondaire, boutons), **2 polices**, fond clair, style identique partout.",
+ "bref": [
+  [
+   "🎨",
+   "2-3 couleurs max ; une couleur réservée aux boutons et accents."
+  ],
+  [
+   "🔤",
+   "2 polices : titres et textes."
+  ],
+  [
+   "⬜",
+   "Fond blanc ou très clair."
+  ],
+  [
+   "🧩",
+   "Boutons et images au même style sur tout le site."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle (démonstration Canva non détaillée)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L06-R01",
+   "t": "Charte simple et cohérente",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Définir la charte avant le site : logo sobre, 2 à 3 couleurs (principale, secondaire, une pour boutons et accents), 2 polices (titres, textes), fond clair, même style de boutons et d'images partout, en accord avec la niche et le prix.",
+   "ts": "00:00 · 05:00"
+  }
+ ]
+}

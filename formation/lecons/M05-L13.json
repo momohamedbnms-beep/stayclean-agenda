@@ -1,0 +1,36 @@
+{
+ "id": "M05-L13",
+ "titre": "Modifier le thème avec Claude",
+ "video": "Front End avec Claude code",
+ "duree": "10 min",
+ "date": "2026-12-20",
+ "idee": "Avec l'outil en ligne de commande de Shopify, Claude peut **créer des sections** et **une page d'accueil** dans le thème. Donner du contexte et vérifier le rendu.",
+ "bref": [
+  [
+   "🧱",
+   "Sections sur mesure (ex. avis en slider) ajoutées au thème."
+  ],
+  [
+   "🏠",
+   "Page d'accueil générée : bonne base, à retoucher."
+  ],
+  [
+   "🗣️",
+   "Mieux guidé = meilleur résultat (modèle, marges)."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L13-R01",
+   "t": "Thème modifié par IA : guider et contrôler",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "L'IA peut écrire des sections et une page d'accueil dans le thème. Lui donner un modèle et des consignes précises (structure, espacements, mobile), travailler de préférence sur un thème non publié et vérifier le rendu avant de publier.",
+   "ts": "00:00 · 05:00"
+  }
+ ]
+}

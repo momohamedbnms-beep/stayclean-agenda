@@ -1,0 +1,76 @@
+{
+ "id": "M05-L20",
+ "titre": "Live : analyse d'une boutique qui cartonne",
+ "video": "Coaching groupé - Analyse d'une boutique qui cartonne en LIVE",
+ "duree": "1 h 10",
+ "date": "2026-12-20",
+ "idee": "Souvent absent : **l'âme de la boutique** (univers, humains avec le produit). Images avec personnes, **≤ 5 variantes** si le style compte, **témoignages** dès le début.",
+ "bref": [
+  [
+   "❤️",
+   "Univers et ton adaptés à la niche (sobre si produit du quotidien)."
+  ],
+  [
+   "🧑",
+   "Montrer des humains avec le produit (photos fournisseur, IA en secondaire, shooting)."
+  ],
+  [
+   "🎨",
+   "Jusqu'à 5 coloris si la couleur fait partie du choix."
+  ],
+  [
+   "💬",
+   "Témoignages globaux sur toutes les fiches au début."
+  ],
+  [
+   "🎯",
+   "ROAS cible : dépense moins en période creuse, c'est normal."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle d'un live d'1 h 10 (passages échantillonnés).",
+    "Récompenser un témoignage (remise ou remboursement) doit être signalé à côté de l'avis (règles UE sur les avis) ; Lampe et Maison : pas de faux avis."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L20-R01",
+   "t": "Humaniser la boutique",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Donner une âme à la boutique : univers et ton cohérents avec la niche, personnes qui utilisent le produit sur les images (photos fournisseur, puis shooting quand la niche marche), vidéo courte d'usage.",
+   "ts": "05:55 · 15:56"
+  },
+  {
+   "id": "M05-L20-R02",
+   "t": "Témoignages globaux au démarrage",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Au début, demander des témoignages sur l'expérience globale aux premiers clients et les afficher dans un bloc sur toutes les fiches de la micro-niche ; passer ensuite aux avis par produit via e-mail. Toute contrepartie doit être signalée.",
+   "ts": "25:57"
+  },
+  {
+   "id": "M05-L20-R03",
+   "t": "ROAS cible qui dépense peu en période creuse",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping"
+   ],
+   "r": "Avec un ROAS cible, Google dépense moins quand il n'arrive pas à atteindre l'objectif (période creuse) : c'est normal, ne pas toucher, il repart de lui-même ; regarder sur la dernière semaine avant de conclure.",
+   "ts": "56:07"
+  }
+ ]
+}

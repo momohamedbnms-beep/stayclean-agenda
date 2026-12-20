@@ -1,0 +1,36 @@
+{
+ "id": "M05-L10",
+ "titre": "L'IA de Shopify (Sidekick)",
+ "video": "IA x Shopify",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Sidekick (IA intégrée à Shopify) : modifier produits, collections, promos, analyser les ventes, générer une section. Pour le **copywriting**, l'intervenant préfère **Claude**.",
+ "bref": [
+  [
+   "🤖",
+   "Sidekick : édition rapide et questions sur les ventes ou le stock."
+  ],
+  [
+   "✍️",
+   "Textes de vente : Claude jugé meilleur."
+  ],
+  [
+   "🧩",
+   "Code d'une section collé dans une section « Liquide personnalisé »."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M05-L10-R01",
+   "t": "Sidekick pour la gestion, Claude pour les textes",
+   "type": "outil",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Utiliser l'IA intégrée de Shopify pour les tâches de gestion (titres, collections, codes promo, analyses de ventes, sections simples) et une IA plus forte comme Claude pour le copywriting des fiches et des arguments.",
+   "ts": "00:00 · 05:00"
+  }
+ ]
+}

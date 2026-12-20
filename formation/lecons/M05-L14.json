@@ -1,0 +1,60 @@
+{
+ "id": "M05-L14",
+ "titre": "Live : charte graphique et fiche produit avec l'IA",
+ "video": "Créer une Boutique de 0 avec l'IA Claude (LIVE 2H)",
+ "duree": "1 h 59",
+ "date": "2026-12-20",
+ "idee": "Live 2 h : charte (logo, palette, polices, **favicon**, **brand kit**) avec Canva IA, puis fiche produit avec l'IA à partir des **objections** et d'avis concurrents, triés par un humain.",
+ "bref": [
+  [
+   "🎨",
+   "Logo sur fond clair et foncé, favicon, brand kit d'une page."
+  ],
+  [
+   "❓",
+   "Écrire la fiche après avoir listé les objections réelles."
+  ],
+  [
+   "✂️",
+   "Rayer les objections qui ne s'appliquent pas à ta boutique."
+  ],
+  [
+   "🖼️",
+   "Images bénéfices (flèches, icônes) éditables avec l'IA."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle d'un live de 2 h (passages échantillonnés)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L14-R01",
+   "t": "Fiche produit : objections d'abord",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "boutique"
+   ],
+   "r": "Avant d'écrire la fiche, donner à l'IA le brief de marque, le produit et des avis concurrents pour lister les principales objections (environ 8) et l'information qui lève chacune ; rayer celles qui ne s'appliquent pas, puis rédiger titre, bénéfices, réassurance, description, caractéristiques et FAQ dans cet ordre.",
+   "ts": "01:00:35"
+  },
+  {
+   "id": "M05-L14-R02",
+   "t": "L'IA propose, l'humain décide",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "cadre"
+   ],
+   "r": "Utiliser l'IA pour produire des options rapidement, mais choisir soi-même, vérifier les faits et la conformité, et écarter ce qui sort de la marque.",
+   "ts": "05:27"
+  }
+ ]
+}
