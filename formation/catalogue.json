@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220024336",
+ "build": "20261220025106",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1613,9 +1613,27 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M06-L02": {
+   "titre": "Fonds de photos produit avec l'IA",
+   "idee": "Remplacer les fonds AliExpress par des **mises en scène IA** pour créer un univers. Compte neuf : **fond blanc** au début, tester les autres fonds ensuite.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M07-L01": {
    "titre": "Créer une offre irrésistible",
    "idee": "5 piliers : **valeur** (branding, preuves, histoire), **bonus** (compléments offerts en pack), **urgence**, **rareté**, **garantie** forte. Combinés avec subtilité, jamais empilés.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M07-L02": {
+   "titre": "Gagner la confiance du client",
+   "idee": "Se différencier par un **univers**, vendre les **bénéfices**, montrer de vraies preuves (avis, photos, **témoignages**), parler en **« nous »** comme une vraie entreprise.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M07-L03": {
+   "titre": "Convertir sans afficher −80 %",
+   "idee": "Pas de grosse remise toute l'année : **univers** reconnaissable, **valeur perçue** (version, packaging), **créer le besoin**. Les fortes remises, c'est pour le Black Friday.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1631,9 +1649,21 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M07-L06": {
+   "titre": "Vendre le même produit que tout le monde",
+   "idee": "Un produit vendu partout peut encore marcher avec **un autre angle** (usage, cible, kit) ou un **autre prix**. Trouver « le trou » laissé par les concurrents.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M08-L01": {
    "titre": "Créer le compte Google Ads (admin + sous-compte)",
    "idee": "Un **compte admin**, puis **24 h après** un **sous-compte par boutique**, même Gmail ancien, infos complètes, carte de crédit approvisionnée, puis **validation de l'annonceur**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L02": {
+   "titre": "Merchant Center : préparer et importer les produits",
+   "idee": "Avant l'import : images conformes, **titres et descriptions optimisés**, maximum d'attributs, **custom label 0 = collection**. GTIN si possible ; « personnalisé » seulement si vrai.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1658,6 +1688,12 @@
   "M08-L06": {
    "titre": "Suivi des conversions automatique (2025)",
    "idee": "Suivi des conversions via une **appli dédiée** (NABU dans la vidéo) qui se met à jour seule. Suivre achat, panier et paiement, mais **optimiser la campagne sur l'achat uniquement**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M08-L07": {
+   "titre": "Configurer Google Analytics",
+   "idee": "Créer Google Analytics 4 **dès le début** (sinon pas d'historique), le relier à Shopify via l'appli Google & YouTube, puis l'associer à **Google Ads** et au **Merchant Center**.",
    "min": 2,
    "date": "2026-12-20"
   },

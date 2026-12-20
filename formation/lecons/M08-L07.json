@@ -1,0 +1,43 @@
+{
+ "id": "M08-L07",
+ "titre": "Configurer Google Analytics",
+ "video": "Configuration Google Analytics",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Créer Google Analytics 4 **dès le début** (sinon pas d'historique), le relier à Shopify via l'appli Google & YouTube, puis l'associer à **Google Ads** et au **Merchant Center**.",
+ "bref": [
+  [
+   "📈",
+   "GA4 dès le lancement : les données ne sont pas rétroactives."
+  ],
+  [
+   "🔗",
+   "Shopify ↔ GA4 via l'appli Google & YouTube."
+  ],
+  [
+   "🧩",
+   "Associer GA4 à Google Ads et Merchant Center."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L07-R01",
+   "t": "GA4 dès le lancement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Installer Google Analytics 4 dès l'ouverture de la boutique (il ne récupère pas l'historique), le connecter à Shopify, puis l'associer à Google Ads et au Merchant Center et vérifier les confirmations.",
+   "ts": "note"
+  }
+ ]
+}

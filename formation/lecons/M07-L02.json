@@ -1,0 +1,49 @@
+{
+ "id": "M07-L02",
+ "titre": "Gagner la confiance du client",
+ "video": "Gagner la confiance du client pour vendre",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Se différencier par un **univers**, vendre les **bénéfices**, montrer de vraies preuves (avis, photos, **témoignages**), parler en **« nous »** comme une vraie entreprise.",
+ "bref": [
+  [
+   "🌍",
+   "Univers indispensable pour les niches de passionnés et les produits chers."
+  ],
+  [
+   "⭐",
+   "Avis et photos de vrais clients ; témoignages en récit."
+  ],
+  [
+   "🏢",
+   "Écrire « nous », SAV sérieux, produit de qualité."
+  ],
+  [
+   "⚠️",
+   "Avis importés, histoires et équipe inventées : non."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Importer des avis d'autres plateformes, réécrire un avis en histoire ou s'inventer une équipe : exclus par les règles du projet (pas de faux avis, vérité partout)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L02-R01",
+   "t": "Confiance : univers, bénéfices, preuves réelles",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Construire un univers propre à la niche, vendre les bénéfices plutôt que les caractéristiques, afficher de vraies preuves (avis, photos de clients, témoignages authentiques), parler en « nous » avec un SAV sérieux. Ne jamais inventer d'avis, d'histoire de client ni d'équipe.",
+   "ts": "note"
+  }
+ ]
+}

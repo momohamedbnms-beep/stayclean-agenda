@@ -1,0 +1,49 @@
+{
+ "id": "M07-L03",
+ "titre": "Convertir sans afficher −80 %",
+ "video": "Convertir sans devoir afficher -80%",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Pas de grosse remise toute l'année : **univers** reconnaissable, **valeur perçue** (version, packaging), **créer le besoin**. Les fortes remises, c'est pour le Black Friday.",
+ "bref": [
+  [
+   "🎨",
+   "Branding = couleurs et design cohérents, pas seulement un logo."
+  ],
+  [
+   "🏷️",
+   "Nommer sa version (ex. « P10 ») sans mentir."
+  ],
+  [
+   "📦",
+   "Packaging brandé pour les petits produits."
+  ],
+  [
+   "🔥",
+   "Passionnés : proposer les dernières tendances de la niche."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Ne pas annoncer « breveté » ni une caractéristique non prouvée ; envoyer un produit différent de la fiche (sans logo) doit être annoncé au client."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L03-R01",
+   "t": "Valeur perçue plutôt que grosse remise",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Vendre au prix normal toute l'année en augmentant la valeur perçue : univers et code couleur reconnaissables, nom de version ou de technologie (sans faux brevet), packaging brandé si pertinent, images qui montrent la qualité. Réserver les fortes remises aux vrais temps forts (Black Friday).",
+   "ts": "note"
+  }
+ ]
+}

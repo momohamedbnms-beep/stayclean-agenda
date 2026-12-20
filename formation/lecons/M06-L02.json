@@ -1,0 +1,50 @@
+{
+ "id": "M06-L02",
+ "titre": "Fonds de photos produit avec l'IA",
+ "video": "Créer son branding en 2min avec les IA",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Remplacer les fonds AliExpress par des **mises en scène IA** pour créer un univers. Compte neuf : **fond blanc** au début, tester les autres fonds ensuite.",
+ "bref": [
+  [
+   "🖼️",
+   "Fond détouré + scène décrite = photo de marque."
+  ],
+  [
+   "⬜",
+   "Shopping demande en principe un fond blanc : prudence au début."
+  ],
+  [
+   "💶",
+   "Outils payants (~15-50 $/mois)."
+  ],
+  [
+   "⚠️",
+   "Rogner le logo d'un outil ou multiplier les comptes : non."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Le formateur suggère de rogner le filigrane d'un outil payant et de créer plusieurs comptes pour contourner la limite : à ne pas suivre.",
+    "Image principale : pas d'image générée par IA (M05-L04-R01)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M06-L02-R01",
+   "t": "Fonds IA en secondaire, fond blanc au départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Utiliser un outil de studio photo IA pour détourer le produit et créer des mises en scène cohérentes avec l'univers ; sur un compte neuf, garder l'image principale sur fond blanc et réservée à une vraie photo, puis tester d'autres fonds une fois le compte établi.",
+   "ts": "note"
+  }
+ ]
+}

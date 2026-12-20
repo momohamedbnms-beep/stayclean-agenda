@@ -1,7 +1,7 @@
 {
- "v": 128,
+ "v": 134,
  "date": "2026-12-20",
- "build": "20261220024336",
+ "build": "20261220025106",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -722,6 +722,15 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M06-L02": {
+   "t": "Fonds de photos produit avec l'IA",
+   "video": "Créer son branding en 2min avec les IA",
+   "duree": "7 min",
+   "m": 6,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M07-L01": {
    "t": "Créer une offre irrésistible",
    "video": "Créer une Offre Irrésistible",
@@ -730,6 +739,24 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 4
+  },
+  "M07-L02": {
+   "t": "Gagner la confiance du client",
+   "video": "Gagner la confiance du client pour vendre",
+   "duree": "13 min",
+   "m": 7,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M07-L03": {
+   "t": "Convertir sans afficher −80 %",
+   "video": "Convertir sans devoir afficher -80%",
+   "duree": "11 min",
+   "m": 7,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M07-L04": {
    "t": "Bundles et upsells (démo d'application)",
@@ -749,6 +776,15 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M07-L06": {
+   "t": "Vendre le même produit que tout le monde",
+   "video": "Vendre le même produit que tout le monde et Chiffrer",
+   "duree": "6 min",
+   "m": 7,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M08-L01": {
    "t": "Créer le compte Google Ads (admin + sous-compte)",
    "video": "Configuration Compte Google ADS",
@@ -757,6 +793,15 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 7
+  },
+  "M08-L02": {
+   "t": "Merchant Center : préparer et importer les produits",
+   "video": "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
+   "duree": "6 min",
+   "m": 8,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M08-L03": {
    "t": "Créer le Merchant Center et envoyer le flux",
@@ -791,6 +836,15 @@
    "duree": "6 min",
    "m": 8,
    "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M08-L07": {
+   "t": "Configurer Google Analytics",
+   "video": "Configuration Google Analytics",
+   "duree": "6 min",
+   "m": 8,
+   "i": 7,
    "date": "2026-12-20",
    "nb": 1
   },
@@ -1322,9 +1376,9 @@
     "total": 18
    },
    "reste": [],
-   "nb": 231,
+   "nb": 232,
    "etat": "pret",
-   "maj": 124
+   "maj": 132
   },
   {
    "id": "produits",
@@ -1377,9 +1431,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 117,
+   "nb": 119,
    "etat": "pret",
-   "maj": 123
+   "maj": 132
   },
   {
    "id": "finance",
@@ -1475,9 +1529,9 @@
     "total": 5
    },
    "reste": [],
-   "nb": 43,
+   "nb": 44,
    "etat": "pret",
-   "maj": 127
+   "maj": 134
   },
   {
    "id": "boutique",
@@ -1528,16 +1582,15 @@
     "Le site vu sur téléphone"
    ],
    "couv": {
-    "faites": 20,
+    "faites": 21,
     "total": 22
    },
    "reste": [
-    "Front End",
-    "Créer son branding en 2min avec les IA"
+    "Front End"
    ],
-   "nb": 76,
+   "nb": 79,
    "etat": "pret",
-   "maj": 125
+   "maj": 131
   },
   {
    "id": "offre",
@@ -1586,13 +1639,10 @@
     "Trendtrack : offres et annonces des concurrents"
    ],
    "couv": {
-    "faites": 3,
+    "faites": 6,
     "total": 13
    },
    "reste": [
-    "Gagner la confiance du client pour vendre",
-    "Convertir sans devoir afficher -80%",
-    "Vendre le même produit que tout le monde et Chiffrer",
     "Introduction au CRO",
     "Phase 1 : Bugs et incohérences",
     "Phase 2 : Quick wins",
@@ -1601,9 +1651,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 43,
+   "nb": 46,
    "etat": "pret",
-   "maj": 125
+   "maj": 132
   },
   {
    "id": "miseenplace",
@@ -1647,16 +1697,13 @@
     "Shopify : application Google et pixels"
    ],
    "couv": {
-    "faites": 5,
+    "faites": 7,
     "total": 7
    },
-   "reste": [
-    "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
-    "Configuration Google Analytics"
-   ],
-   "nb": 13,
+   "reste": [],
+   "nb": 15,
    "etat": "pret",
-   "maj": 106
+   "maj": 134
   },
   {
    "id": "shopping",
@@ -8429,6 +8476,20 @@
    "v": 128
   },
   {
+   "id": "M06-L02-R01",
+   "t": "Fonds IA en secondaire, fond blanc au départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "produits"
+   ],
+   "r": "Utiliser un outil de studio photo IA pour détourer le produit et créer des mises en scène cohérentes avec l'univers ; sur un compte neuf, garder l'image principale sur fond blanc et réservée à une vraie photo, puis tester d'autres fonds une fois le compte établi.",
+   "ts": "note",
+   "l": "M06-L02",
+   "v": 129
+  },
+  {
    "id": "M07-L01-R01",
    "t": "Les 5 piliers de l'offre",
    "type": "methode",
@@ -8483,6 +8544,34 @@
    "v": 102
   },
   {
+   "id": "M07-L02-R01",
+   "t": "Confiance : univers, bénéfices, preuves réelles",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Construire un univers propre à la niche, vendre les bénéfices plutôt que les caractéristiques, afficher de vraies preuves (avis, photos de clients, témoignages authentiques), parler en « nous » avec un SAV sérieux. Ne jamais inventer d'avis, d'histoire de client ni d'équipe.",
+   "ts": "note",
+   "l": "M07-L02",
+   "v": 130
+  },
+  {
+   "id": "M07-L03-R01",
+   "t": "Valeur perçue plutôt que grosse remise",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "boutique"
+   ],
+   "r": "Vendre au prix normal toute l'année en augmentant la valeur perçue : univers et code couleur reconnaissables, nom de version ou de technologie (sans faux brevet), packaging brandé si pertinent, images qui montrent la qualité. Réserver les fortes remises aux vrais temps forts (Black Friday).",
+   "ts": "note",
+   "l": "M07-L03",
+   "v": 131
+  },
+  {
    "id": "M07-L04-R01",
    "t": "Monter le panier moyen avec des bundles",
    "type": "methode",
@@ -8509,6 +8598,21 @@
    "ts": "note",
    "l": "M07-L05",
    "v": 105
+  },
+  {
+   "id": "M07-L06-R01",
+   "t": "Changer l'angle marketing",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "produits",
+    "niche"
+   ],
+   "r": "Face à un produit déjà concurrencé, chercher l'angle libre : un usage ou une cible précise (avec un kit complémentaire si utile) ou un positionnement prix différent, et y adapter toute la page. L'usage annoncé doit être réel.",
+   "ts": "note",
+   "l": "M07-L06",
+   "v": 132
   },
   {
    "id": "M08-L01-R01",
@@ -8608,6 +8712,20 @@
    "ts": "08:03",
    "l": "M08-L01",
    "v": 34
+  },
+  {
+   "id": "M08-L02-R01",
+   "t": "GTIN réel, pas de faux « personnalisé »",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "comptes"
+   ],
+   "r": "Renseigner le GTIN quand il existe (import fournisseur, demande au fournisseur, base de codes-barres). Déclarer un produit comme personnalisé sans GTIN seulement si c'est vrai : le formateur reconnaît que c'est sinon un mensonge à Google, même si certains le font.",
+   "ts": "note",
+   "l": "M08-L02",
+   "v": 134
   },
   {
    "id": "M08-L03-R01",
@@ -8769,6 +8887,19 @@
    "ts": "note",
    "l": "M08-L06",
    "v": 106
+  },
+  {
+   "id": "M08-L07-R01",
+   "t": "GA4 dès le lancement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "miseenplace"
+   ],
+   "r": "Installer Google Analytics 4 dès l'ouverture de la boutique (il ne récupère pas l'historique), le connecter à Shopify, puis l'associer à Google Ads et au Merchant Center et vérifier les confirmations.",
+   "ts": "note",
+   "l": "M08-L07",
+   "v": 133
   },
   {
    "id": "M09-L01-R01",
@@ -13495,6 +13626,84 @@
    "modif": [],
    "moins": [],
    "total": 586
+  },
+  {
+   "v": 129,
+   "date": "2026-12-20",
+   "lecons": [
+    "M06-L02"
+   ],
+   "plus": [
+    "M06-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 587
+  },
+  {
+   "v": 130,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L02"
+   ],
+   "plus": [
+    "M07-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 588
+  },
+  {
+   "v": 131,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L03"
+   ],
+   "plus": [
+    "M07-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 589
+  },
+  {
+   "v": 132,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L06"
+   ],
+   "plus": [
+    "M07-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 590
+  },
+  {
+   "v": 133,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L07"
+   ],
+   "plus": [
+    "M08-L07-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 591
+  },
+  {
+   "v": 134,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L02"
+   ],
+   "plus": [
+    "M08-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 592
   }
  ]
 }

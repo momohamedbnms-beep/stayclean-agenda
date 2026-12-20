@@ -1,0 +1,48 @@
+{
+ "id": "M08-L02",
+ "titre": "Merchant Center : préparer et importer les produits",
+ "video": "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Avant l'import : images conformes, **titres et descriptions optimisés**, maximum d'attributs, **custom label 0 = collection**. GTIN si possible ; « personnalisé » seulement si vrai.",
+ "bref": [
+  [
+   "🖼️",
+   "Images conformes et de qualité (meilleur CTR)."
+  ],
+  [
+   "🏷️",
+   "Custom label 0 = collection, pour un CPC par collection."
+  ],
+  [
+   "🔢",
+   "GTIN : import fournisseur, demande au fournisseur, base de codes-barres."
+  ],
+  [
+   "⚠️",
+   "Déclarer « personnalisé » sans que ce soit vrai = mensonge à Google."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L02-R01",
+   "t": "GTIN réel, pas de faux « personnalisé »",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "miseenplace",
+    "comptes"
+   ],
+   "r": "Renseigner le GTIN quand il existe (import fournisseur, demande au fournisseur, base de codes-barres). Déclarer un produit comme personnalisé sans GTIN seulement si c'est vrai : le formateur reconnaît que c'est sinon un mensonge à Google, même si certains le font.",
+   "ts": "note"
+  }
+ ]
+}

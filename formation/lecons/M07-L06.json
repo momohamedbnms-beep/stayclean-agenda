@@ -1,0 +1,50 @@
+{
+ "id": "M07-L06",
+ "titre": "Vendre le même produit que tout le monde",
+ "video": "Vendre le même produit que tout le monde et Chiffrer",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Un produit vendu partout peut encore marcher avec **un autre angle** (usage, cible, kit) ou un **autre prix**. Trouver « le trou » laissé par les concurrents.",
+ "bref": [
+  [
+   "🎧",
+   "Exemple : un casque « pensé pour les podcasts »."
+  ],
+  [
+   "✂️",
+   "Tondeuse + miroir 3 faces = kit pour se couper seul."
+  ],
+  [
+   "💶",
+   "Ou se placer moins cher que des concurrents haut de gamme."
+  ],
+  [
+   "🔎",
+   "Google aide à toucher précisément cette cible."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "« Pensé pour » doit rester vrai (le produit répond réellement à l'usage annoncé)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L06-R01",
+   "t": "Changer l'angle marketing",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "produits",
+    "niche"
+   ],
+   "r": "Face à un produit déjà concurrencé, chercher l'angle libre : un usage ou une cible précise (avec un kit complémentaire si utile) ou un positionnement prix différent, et y adapter toute la page. L'usage annoncé doit être réel.",
+   "ts": "note"
+  }
+ ]
+}
