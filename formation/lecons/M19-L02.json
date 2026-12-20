@@ -1,0 +1,62 @@
+{
+ "id": "M19-L02",
+ "titre": "Réussir son Black Friday",
+ "video": "Réussir son Black Friday",
+ "duree": "22 min",
+ "date": "2026-12-20",
+ "idee": "Préparer le Black Friday **1 à 3 mois avant** et valider le produit sur sa courbe **de l'an passé**. Boutique existante : promo, composant d'annonce, e-mails, reciblage.",
+ "bref": [
+  [
+   "📅",
+   "Préparer 2 à 3 mois avant ; ventes en hausse dès octobre."
+  ],
+  [
+   "📈",
+   "Valider un produit sur la courbe du Q4 précédent."
+  ],
+  [
+   "🏷️",
+   "Promo souvent −30 à −50 %, ou cadeaux plutôt que −70 %."
+  ],
+  [
+   "📣",
+   "Composant promo, titre n°2, e-mails, reciblage."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Prix barré : uniquement par rapport au prix le plus bas réellement pratiqué sur les 30 derniers jours (règle de l'UE et du projet)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M19-L02-R01",
+   "t": "Valider un produit Q4 sur l'an passé",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Pour le Black Friday, regarder dans Google Trends et le Keyword Planner la courbe du même produit au Q4 précédent : un produit qui a explosé l'an dernier a de fortes chances de recommencer.",
+   "ts": "note"
+  },
+  {
+   "id": "M19-L02-R02",
+   "t": "Leviers Black Friday d'une boutique existante",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "search",
+    "email"
+   ],
+   "r": "Se concentrer sur la boutique qui vend déjà : vraie promotion (ou cadeaux, livraison offerte), composant promotion et offre en 2e titre des annonces, e-mails à la liste, reciblage des visiteurs.",
+   "ts": "note"
+  }
+ ]
+}

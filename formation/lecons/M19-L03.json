@@ -1,0 +1,44 @@
+{
+ "id": "M19-L03",
+ "titre": "L'IA pour écrire ses annonces",
+ "video": "Exploitez le Pouvoir de l'IA pour Optimiser vos Campagnes",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Donner à l'IA des **annonces qui marchent** ou les **arguments du site** pour générer titres et descriptions Search, puis ne garder que les promesses **vraies**.",
+ "bref": [
+  [
+   "🤖",
+   "Nourrir l'IA d'exemples ou de ses propres arguments."
+  ],
+  [
+   "✅",
+   "Trier : ne garder que ce qui est vrai."
+  ],
+  [
+   "🩺",
+   "« Recommandé par des pros » seulement si c'est réel et prouvé."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M19-L03-R01",
+   "t": "Annonces générées par l'IA, vérifiées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "shopping"
+   ],
+   "r": "Faire proposer des titres et descriptions à l'IA à partir des arguments réels du site, puis écarter toute promesse non prouvée (recommandation de professionnels, délais, garanties) : chaque mention doit être vraie et identique au site.",
+   "ts": "note"
+  }
+ ]
+}

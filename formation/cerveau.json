@@ -1,7 +1,7 @@
 {
- "v": 180,
+ "v": 182,
  "date": "2026-12-20",
- "build": "20261220080721",
+ "build": "20261220081335",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -1702,6 +1702,24 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 4
+  },
+  "M19-L02": {
+   "t": "Réussir son Black Friday",
+   "video": "Réussir son Black Friday",
+   "duree": "22 min",
+   "m": 19,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M19-L03": {
+   "t": "L'IA pour écrire ses annonces",
+   "video": "Exploitez le Pouvoir de l'IA pour Optimiser vos Campagnes",
+   "duree": "14 min",
+   "m": 19,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
   }
  },
  "missions": [
@@ -1790,9 +1808,9 @@
     "total": 18
    },
    "reste": [],
-   "nb": 237,
+   "nb": 238,
    "etat": "pret",
-   "maj": 149
+   "maj": 181
   },
   {
    "id": "produits",
@@ -1845,9 +1863,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 127,
+   "nb": 128,
    "etat": "pret",
-   "maj": 153
+   "maj": 181
   },
   {
    "id": "finance",
@@ -2057,9 +2075,9 @@
     "total": 13
    },
    "reste": [],
-   "nb": 55,
+   "nb": 56,
    "etat": "pret",
-   "maj": 172
+   "maj": 181
   },
   {
    "id": "miseenplace",
@@ -2159,9 +2177,9 @@
     "total": 19
    },
    "reste": [],
-   "nb": 94,
+   "nb": 95,
    "etat": "pret",
-   "maj": 175
+   "maj": 182
   },
   {
    "id": "search",
@@ -2205,9 +2223,9 @@
     "total": 6
    },
    "reste": [],
-   "nb": 39,
+   "nb": 41,
    "etat": "pret",
-   "maj": 145
+   "maj": 182
   },
   {
    "id": "scaling",
@@ -2352,9 +2370,9 @@
     "total": 9
    },
    "reste": [],
-   "nb": 23,
+   "nb": 24,
    "etat": "pret",
-   "maj": 178
+   "maj": 181
   },
   {
    "id": "meta",
@@ -12848,6 +12866,49 @@
    "ts": "10:24 · 15:24",
    "l": "M19-L01",
    "v": 103
+  },
+  {
+   "id": "M19-L02-R01",
+   "t": "Valider un produit Q4 sur l'an passé",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Pour le Black Friday, regarder dans Google Trends et le Keyword Planner la courbe du même produit au Q4 précédent : un produit qui a explosé l'an dernier a de fortes chances de recommencer.",
+   "ts": "note",
+   "l": "M19-L02",
+   "v": 181
+  },
+  {
+   "id": "M19-L02-R02",
+   "t": "Leviers Black Friday d'une boutique existante",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "search",
+    "email"
+   ],
+   "r": "Se concentrer sur la boutique qui vend déjà : vraie promotion (ou cadeaux, livraison offerte), composant promotion et offre en 2e titre des annonces, e-mails à la liste, reciblage des visiteurs.",
+   "ts": "note",
+   "l": "M19-L02",
+   "v": 181
+  },
+  {
+   "id": "M19-L03-R01",
+   "t": "Annonces générées par l'IA, vérifiées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "shopping"
+   ],
+   "r": "Faire proposer des titres et descriptions à l'IA à partir des arguments réels du site, puis écarter toute promesse non prouvée (recommandation de professionnels, délais, garanties) : chaque mention doit être vraie et identique au site.",
+   "ts": "note",
+   "l": "M19-L03",
+   "v": 182
   }
  ],
  "nuances": [
@@ -16202,6 +16263,33 @@
    "modif": [],
    "moins": [],
    "total": 692
+  },
+  {
+   "v": 181,
+   "date": "2026-12-20",
+   "lecons": [
+    "M19-L02"
+   ],
+   "plus": [
+    "M19-L02-R01",
+    "M19-L02-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 694
+  },
+  {
+   "v": 182,
+   "date": "2026-12-20",
+   "lecons": [
+    "M19-L03"
+   ],
+   "plus": [
+    "M19-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 695
   }
  ]
 }

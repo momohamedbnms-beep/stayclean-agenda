@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220080721",
+ "build": "20261220081335",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -2264,6 +2264,18 @@
   "M19-L01": {
    "titre": "Réussir son Black Friday (Q4) : 5 leviers",
    "idee": "Q4 = beaucoup de données vite. Leviers : **best-sellers** poussés, **offre Black Friday** justifiée, **budgets** montés vite, **enchères** ajustées par paliers, **structure**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M19-L02": {
+   "titre": "Réussir son Black Friday",
+   "idee": "Préparer le Black Friday **1 à 3 mois avant** et valider le produit sur sa courbe **de l'an passé**. Boutique existante : promo, composant d'annonce, e-mails, reciblage.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M19-L03": {
+   "titre": "L'IA pour écrire ses annonces",
+   "idee": "Donner à l'IA des **annonces qui marchent** ou les **arguments du site** pour générer titres et descriptions Search, puis ne garder que les promesses **vraies**.",
    "min": 2,
    "date": "2026-12-20"
   }
