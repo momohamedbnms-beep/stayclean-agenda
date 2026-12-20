@@ -1,0 +1,56 @@
+{
+ "id": "M02-L02",
+ "titre": "Créer sa micro-entreprise en France",
+ "video": "Créer son entreprise en 5 minutes - Guillaume",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Démo d'un service en ligne pour créer une **micro-entreprise française** : activité « vente en ligne », domiciliation, ACRE, compte pro. Ne concerne pas l'entreprise belge de Mohamed.",
+ "bref": [
+  [
+   "🇫🇷",
+   "Spécifique à la France : une seule micro-entreprise par personne."
+  ],
+  [
+   "📍",
+   "Domiciliation : protège l'adresse perso (publiée sinon)."
+  ],
+  [
+   "🏦",
+   "Compte pro séparé conseillé (obligatoire au-delà d'un seuil)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Vidéo partenaire d'un prestataire payant ; pour Lampe et Maison, le vendeur est une entreprise belge (règles différentes).",
+    "Seuils et aides cités (ACRE, compte pro à 10 000 €) à vérifier sur les sites officiels, ils changent."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L02-R01",
+   "t": "Séparer finances perso et pro",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre"
+   ],
+   "r": "Utiliser un compte bancaire dédié à l'activité, même quand la loi ne l'impose pas encore, pour suivre recettes et dépenses sans mélange.",
+   "ts": "note"
+  },
+  {
+   "id": "M02-L02-R02",
+   "t": "Déclarer la bonne activité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre"
+   ],
+   "r": "Choisir précisément l'activité déclarée (vente en ligne, produits neufs) pour éviter un problème avec l'administration en cas de contrôle.",
+   "ts": "note"
+  }
+ ]
+}

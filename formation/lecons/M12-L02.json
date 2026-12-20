@@ -1,0 +1,89 @@
+{
+ "id": "M12-L02",
+ "titre": "SEO : choisir les mots-clés",
+ "video": "Les Mots clés en SEO",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Viser des mots-clés **réellement recherchés** : moins de ~800/mois pour une fiche produit, plus pour une collection. Pas de **pages zombies**, pas de **cannibalisation**, pas de marques.",
+ "bref": [
+  [
+   "📏",
+   "< 800 recherches/mois : fiche produit ; au-dessus : collection."
+  ],
+  [
+   "🧟",
+   "Page sans mot-clé recherché = page zombie qui gaspille la force du site."
+  ],
+  [
+   "⚔️",
+   "Deux pages sur le même sens : en garder une (la plus cherchée)."
+  ],
+  [
+   "™️",
+   "Jamais de mot-clé de marque ou de licence."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Les notions de « jus » et de « pages zombies » sont le vocabulaire de l'intervenant, pas des termes officiels de Google."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L02-R01",
+   "t": "Fiche produit ou collection selon le volume",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<",
+    "v": 800,
+    "u": "recherches/mois",
+    "sur": "mot-clé visé par une fiche produit (au-dessus : collection)"
+   },
+   "r": "En général, un mot-clé de moins de ~800 recherches par mois se vise avec une fiche produit, au-dessus avec une collection. La longue traîne rapporte d'abord, les gros mots-clés de collection ensuite.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L02-R02",
+   "t": "Chaque page vise un mot-clé recherché",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "produits"
+   ],
+   "r": "Ne créer des pages que sur des requêtes qui existent (au moins quelques dizaines de recherches par mois) ; avec du Google Ads en plus, rester sous ~15–20 % de pages sans requête. 20 à 50 produits bien ciblés valent mieux que des centaines.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L02-R03",
+   "t": "Éviter la cannibalisation",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Ne pas créer deux pages sur des requêtes de même sens (variantes d'écriture, « pro » / « professionnel ») : garder la plus recherchée. En cas de doute, comparer les résultats Google des deux requêtes.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L02-R04",
+   "t": "Pas de mots-clés de marque",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "seo",
+    "niche"
+   ],
+   "r": "Ne pas viser de requêtes contenant une marque ou une licence (risque juridique), même sans vendre le produit de la marque.",
+   "ts": "note"
+  }
+ ]
+}

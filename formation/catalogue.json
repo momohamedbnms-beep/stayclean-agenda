@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220032241",
+ "build": "20261220071442",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1265,6 +1265,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M02-L02": {
+   "titre": "Créer sa micro-entreprise en France",
+   "idee": "Démo d'un service en ligne pour créer une **micro-entreprise française** : activité « vente en ligne », domiciliation, ACRE, compte pro. Ne concerne pas l'entreprise belge de Mohamed.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M02-L03": {
    "titre": "Prérequis juridiques avant de vendre",
    "idee": "Cabinet comptable invité : **immatriculé avant la 1re vente**, CGV, mentions légales, cookies, et **pas de faux minuteur, faux stock ni faux prix barré**. Déposer sa marque.",
@@ -1913,9 +1919,39 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M12-L01": {
+   "titre": "SEO : pourquoi s'y mettre",
+   "idee": "Le SEO apporte un trafic **gratuit et durable**, peu de dropshippers spécialisés s'y placent, et il se combine bien avec Google Ads. Un site qui vit du SEO se revend plus cher.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M12-L02": {
+   "titre": "SEO : choisir les mots-clés",
+   "idee": "Viser des mots-clés **réellement recherchés** : moins de ~800/mois pour une fiche produit, plus pour une collection. Pas de **pages zombies**, pas de **cannibalisation**, pas de marques.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M12-L03": {
+   "titre": "SEO : la fiche produit",
+   "idee": "Fiche produit d'au moins **150 mots**, écrite **pour vendre** avant Google : H2, texte, H3, texte, caractéristiques, puis **2 liens internes** (produit proche, collection ou accueil).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M12-L04": {
    "titre": "SEO : optimiser les descriptions de collection",
    "idee": "Collection SEO : **400 à 800 mots**, **4 H2** minimum, sémantique de la niche, **réécrite à la main**, texte **sous les produits**, **2 liens internes max**, filtres.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M12-L05": {
+   "titre": "SEO : optimiser les images",
+   "idee": "Google Images apporte un trafic qui convertit bien. Pour chaque image : **texte alternatif**, **nom de fichier** descriptif, **compression** WebP sans perte visible.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M12-L06": {
+   "titre": "SEO : les backlinks",
+   "idee": "Pour passer du top 10 au top 3, il faut des **liens externes dofollow**, idéalement **de la même thématique**, venus de sites variés, avec des **ancres diversifiées** et un rythme naturel.",
    "min": 2,
    "date": "2026-12-20"
   },

@@ -1,7 +1,7 @@
 {
- "v": 146,
+ "v": 152,
  "date": "2026-12-20",
- "build": "20261220032241",
+ "build": "20261220071442",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -199,6 +199,15 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M02-L02": {
+   "t": "Créer sa micro-entreprise en France",
+   "video": "Créer son entreprise en 5 minutes - Guillaume",
+   "duree": "14 min",
+   "m": 2,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M02-L03": {
    "t": "Prérequis juridiques avant de vendre",
@@ -1172,6 +1181,33 @@
    "date": "2026-12-20",
    "nb": 9
   },
+  "M12-L01": {
+   "t": "SEO : pourquoi s'y mettre",
+   "video": "Introduction",
+   "duree": "6 min",
+   "m": 12,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M12-L02": {
+   "t": "SEO : choisir les mots-clés",
+   "video": "Les Mots clés en SEO",
+   "duree": "12 min",
+   "m": 12,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M12-L03": {
+   "t": "SEO : la fiche produit",
+   "video": "Optimisation des Fiches Produits",
+   "duree": "14 min",
+   "m": 12,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 3
+  },
   "M12-L04": {
    "t": "SEO : optimiser les descriptions de collection",
    "video": "Optimisation des Collections",
@@ -1180,6 +1216,24 @@
    "i": 4,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M12-L05": {
+   "t": "SEO : optimiser les images",
+   "video": "Optimisation des Images Produits",
+   "duree": "8 min",
+   "m": 12,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M12-L06": {
+   "t": "SEO : les backlinks",
+   "video": "Les Backlinks",
+   "duree": "12 min",
+   "m": 12,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 3
   },
   "M13-L01": {
    "t": "E-mailing : présentation du module",
@@ -1484,9 +1538,9 @@
     "total": 18
    },
    "reste": [],
-   "nb": 236,
+   "nb": 237,
    "etat": "pret",
-   "maj": 142
+   "maj": 149
   },
   {
    "id": "produits",
@@ -1539,9 +1593,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 125,
+   "nb": 126,
    "etat": "pret",
-   "maj": 144
+   "maj": 149
   },
   {
    "id": "finance",
@@ -1696,9 +1750,9 @@
    "reste": [
     "Front End"
    ],
-   "nb": 82,
+   "nb": 84,
    "etat": "pret",
-   "maj": 144
+   "maj": 152
   },
   {
    "id": "offre",
@@ -2006,19 +2060,13 @@
     "Shopify : titres et descriptions des pages"
    ],
    "couv": {
-    "faites": 1,
+    "faites": 6,
     "total": 6
    },
-   "reste": [
-    "Introduction",
-    "Les Mots clés en SEO",
-    "Optimisation des Fiches Produits",
-    "Optimisation des Images Produits",
-    "Les Backlinks"
-   ],
-   "nb": 15,
+   "reste": [],
+   "nb": 27,
    "etat": "pret",
-   "maj": 112
+   "maj": 152
   },
   {
    "id": "email",
@@ -2227,15 +2275,13 @@
     "Sites officiels des administrations concernées"
    ],
    "couv": {
-    "faites": 9,
+    "faites": 10,
     "total": 10
    },
-   "reste": [
-    "Créer son entreprise en 5 minutes - Guillaume"
-   ],
-   "nb": 15,
+   "reste": [],
+   "nb": 17,
    "etat": "pret",
-   "maj": 128
+   "maj": 147
   },
   {
    "id": "perso",
@@ -2557,6 +2603,32 @@
    "ts": "note",
    "l": "M02-L01",
    "v": 115
+  },
+  {
+   "id": "M02-L02-R01",
+   "t": "Séparer finances perso et pro",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre"
+   ],
+   "r": "Utiliser un compte bancaire dédié à l'activité, même quand la loi ne l'impose pas encore, pour suivre recettes et dépenses sans mélange.",
+   "ts": "note",
+   "l": "M02-L02",
+   "v": 147
+  },
+  {
+   "id": "M02-L02-R02",
+   "t": "Déclarer la bonne activité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre"
+   ],
+   "r": "Choisir précisément l'activité déclarée (vente en ligne, produits neufs) pour éviter un problème avec l'administration en cas de contrôle.",
+   "ts": "note",
+   "l": "M02-L02",
+   "v": 147
   },
   {
    "id": "M02-L03-R01",
@@ -11123,6 +11195,119 @@
    "v": 48
   },
   {
+   "id": "M12-L01-R01",
+   "t": "Optimiser le SEO du site qui fait de l'Ads",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Soigner le SEO (mots-clés, fiches, collections, images, liens) sur le site déjà lancé en Google Ads : trafic gratuit en plus, à construire dès le départ.",
+   "ts": "note",
+   "l": "M12-L01",
+   "v": 148
+  },
+  {
+   "id": "M12-L02-R01",
+   "t": "Fiche produit ou collection selon le volume",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<",
+    "v": 800,
+    "u": "recherches/mois",
+    "sur": "mot-clé visé par une fiche produit (au-dessus : collection)"
+   },
+   "r": "En général, un mot-clé de moins de ~800 recherches par mois se vise avec une fiche produit, au-dessus avec une collection. La longue traîne rapporte d'abord, les gros mots-clés de collection ensuite.",
+   "ts": "note",
+   "l": "M12-L02",
+   "v": 149
+  },
+  {
+   "id": "M12-L02-R02",
+   "t": "Chaque page vise un mot-clé recherché",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "produits"
+   ],
+   "r": "Ne créer des pages que sur des requêtes qui existent (au moins quelques dizaines de recherches par mois) ; avec du Google Ads en plus, rester sous ~15–20 % de pages sans requête. 20 à 50 produits bien ciblés valent mieux que des centaines.",
+   "ts": "note",
+   "l": "M12-L02",
+   "v": 149
+  },
+  {
+   "id": "M12-L02-R03",
+   "t": "Éviter la cannibalisation",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Ne pas créer deux pages sur des requêtes de même sens (variantes d'écriture, « pro » / « professionnel ») : garder la plus recherchée. En cas de doute, comparer les résultats Google des deux requêtes.",
+   "ts": "note",
+   "l": "M12-L02",
+   "v": 149
+  },
+  {
+   "id": "M12-L02-R04",
+   "t": "Pas de mots-clés de marque",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "seo",
+    "niche"
+   ],
+   "r": "Ne pas viser de requêtes contenant une marque ou une licence (risque juridique), même sans vendre le produit de la marque.",
+   "ts": "note",
+   "l": "M12-L02",
+   "v": 149
+  },
+  {
+   "id": "M12-L03-R01",
+   "t": "Structure d'une fiche produit",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Au moins 150 mots orientés achat : un H2, ~80 mots, un H3, ~80 mots, les caractéristiques, un court texte final avec liens internes. Pas de bourrage de mots-clés.",
+   "ts": "note",
+   "l": "M12-L03",
+   "v": 150
+  },
+  {
+   "id": "M12-L03-R02",
+   "t": "Maillage interne des fiches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Terminer chaque fiche par un lien vers une fiche proche et un vers sa collection (ou l'accueil), deux liens au maximum, pour faire circuler l'autorité.",
+   "ts": "note",
+   "l": "M12-L03",
+   "v": 150
+  },
+  {
+   "id": "M12-L03-R03",
+   "t": "Texte IA relu par un humain",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "L'IA peut rédiger le brouillon, mais relire et réécrire à la main pour un texte naturel et exact ; éviter les mots creux typiques des textes générés.",
+   "ts": "note",
+   "l": "M12-L03",
+   "v": 150
+  },
+  {
    "id": "M12-L04-R01",
    "t": "Description de collection SEO",
    "type": "methode",
@@ -11142,6 +11327,71 @@
    },
    "l": "M12-L04",
    "v": 112
+  },
+  {
+   "id": "M12-L05-R01",
+   "t": "Optimiser chaque image",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Donner à chaque image un texte alternatif et un nom de fichier qui décrivent le produit, et la compresser (WebP) sans dégrader la qualité ; une appli peut le faire pour tout le catalogue.",
+   "ts": "note",
+   "l": "M12-L05",
+   "v": 152
+  },
+  {
+   "id": "M12-L06-R01",
+   "t": "Ancres diversifiées",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<=",
+    "v": 10,
+    "u": "%",
+    "sur": "liens entrants avec ancre exacte (mot-clé visé)"
+   },
+   "r": "Garder au plus ~10 % d'ancres exactes, ~15–20 % de semi-ancres, le reste en URL, nom de marque ou formule générique ; réserver l'ancre exacte aux liens les plus forts.",
+   "ts": "note",
+   "l": "M12-L06",
+   "v": 151
+  },
+  {
+   "id": "M12-L06-R02",
+   "t": "Rythme des nouveaux liens",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<=",
+    "v": 15,
+    "u": "domaines/mois",
+    "sur": "nouveaux domaines référents dofollow au début du site"
+   },
+   "r": "Sur un site jeune, ne pas dépasser environ 15 nouveaux sites qui font un lien par mois, et répartir les liens entre accueil, collections et fiches produits (environ un tiers chacun).",
+   "ts": "note",
+   "l": "M12-L06",
+   "v": 151
+  },
+  {
+   "id": "M12-L06-R03",
+   "t": "Privilégier les liens thématiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Chercher des liens de sites de la même thématique (déco, maison, éclairage) et de types variés ; un lien nofollow ne transmet pas d'autorité.",
+   "ts": "note",
+   "l": "M12-L06",
+   "v": 151
   },
   {
    "id": "M13-L01-R01",
@@ -12199,6 +12449,16 @@
    ],
    "l": "M11-L11",
    "v": 48
+  },
+  {
+   "id": "M12-L06-N01",
+   "t": "Pas d'achat de liens",
+   "note": "La vidéo pousse l'achat de liens via une plateforme partenaire. Google classe les liens payés qui transmettent de l'autorité comme du spam de liens : pour Lampe et Maison, uniquement des liens obtenus (partenariats, presse, contenus utiles), jamais achetés.",
+   "ids": [
+    "M12-L06-R03"
+   ],
+   "l": "M12-L06",
+   "v": 151
   },
   {
    "id": "M17-L05-N01",
@@ -14601,6 +14861,92 @@
    "modif": [],
    "moins": [],
    "total": 632
+  },
+  {
+   "v": 147,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L02"
+   ],
+   "plus": [
+    "M02-L02-R01",
+    "M02-L02-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 634
+  },
+  {
+   "v": 148,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L01"
+   ],
+   "plus": [
+    "M12-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 635
+  },
+  {
+   "v": 149,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L02"
+   ],
+   "plus": [
+    "M12-L02-R01",
+    "M12-L02-R02",
+    "M12-L02-R03",
+    "M12-L02-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 639
+  },
+  {
+   "v": 150,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L03"
+   ],
+   "plus": [
+    "M12-L03-R01",
+    "M12-L03-R02",
+    "M12-L03-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 642
+  },
+  {
+   "v": 151,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L06"
+   ],
+   "plus": [
+    "M12-L06-R01",
+    "M12-L06-R02",
+    "M12-L06-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 645
+  },
+  {
+   "v": 152,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L05"
+   ],
+   "plus": [
+    "M12-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 646
   }
  ]
 }

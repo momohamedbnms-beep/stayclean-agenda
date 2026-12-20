@@ -1,0 +1,93 @@
+{
+ "id": "M12-L06",
+ "titre": "SEO : les backlinks",
+ "video": "Les Backlinks",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Pour passer du top 10 au top 3, il faut des **liens externes dofollow**, idéalement **de la même thématique**, venus de sites variés, avec des **ancres diversifiées** et un rythme naturel.",
+ "bref": [
+  [
+   "🔗",
+   "Ce qui compte : le nombre de sites (domaines référents)."
+  ],
+  [
+   "🎯",
+   "Liens thématiques > liens généralistes."
+  ],
+  [
+   "⚓",
+   "Ancre exacte ≤ 10 % ; le reste URL, marque ou générique."
+  ],
+  [
+   "🐢",
+   "Au début, 15 nouveaux domaines par mois au plus."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "La vidéo recommande d'acheter des liens (plateforme et code promo de l'intervenant). Les liens payés qui transmettent de l'autorité sont interdits par Google : non retenu.",
+    "Liens posés sur des forums sans rapport : à éviter (spam)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L06-R01",
+   "t": "Ancres diversifiées",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<=",
+    "v": 10,
+    "u": "%",
+    "sur": "liens entrants avec ancre exacte (mot-clé visé)"
+   },
+   "r": "Garder au plus ~10 % d'ancres exactes, ~15–20 % de semi-ancres, le reste en URL, nom de marque ou formule générique ; réserver l'ancre exacte aux liens les plus forts.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L06-R02",
+   "t": "Rythme des nouveaux liens",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "seo"
+   ],
+   "seuil": {
+    "op": "<=",
+    "v": 15,
+    "u": "domaines/mois",
+    "sur": "nouveaux domaines référents dofollow au début du site"
+   },
+   "r": "Sur un site jeune, ne pas dépasser environ 15 nouveaux sites qui font un lien par mois, et répartir les liens entre accueil, collections et fiches produits (environ un tiers chacun).",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L06-R03",
+   "t": "Privilégier les liens thématiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Chercher des liens de sites de la même thématique (déco, maison, éclairage) et de types variés ; un lien nofollow ne transmet pas d'autorité.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M12-L06-N01",
+   "t": "Pas d'achat de liens",
+   "note": "La vidéo pousse l'achat de liens via une plateforme partenaire. Google classe les liens payés qui transmettent de l'autorité comme du spam de liens : pour Lampe et Maison, uniquement des liens obtenus (partenariats, presse, contenus utiles), jamais achetés.",
+   "ids": [
+    "M12-L06-R03"
+   ]
+  }
+ ]
+}

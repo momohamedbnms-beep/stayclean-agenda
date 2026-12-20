@@ -1,0 +1,49 @@
+{
+ "id": "M12-L01",
+ "titre": "SEO : pourquoi s'y mettre",
+ "video": "Introduction",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Le SEO apporte un trafic **gratuit et durable**, peu de dropshippers spécialisés s'y placent, et il se combine bien avec Google Ads. Un site qui vit du SEO se revend plus cher.",
+ "bref": [
+  [
+   "🌱",
+   "Trafic gratuit qui grandit avec le temps."
+  ],
+  [
+   "🎯",
+   "Beaucoup de niches sans site spécialisé bien placé."
+  ],
+  [
+   "🤝",
+   "Ads + SEO sur le même site : se renforcent selon l'intervenant."
+  ],
+  [
+   "🖼️",
+   "Google Images, sous-estimé."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Intervenant invité (spécialiste SEO dropshipping) ; chiffres de revenus et multiple de revente (×15) non vérifiables.",
+    "L'idée que le trafic Ads « fait monter » le SEO est l'avis de l'intervenant, pas une règle publiée par Google."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L01-R01",
+   "t": "Optimiser le SEO du site qui fait de l'Ads",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Soigner le SEO (mots-clés, fiches, collections, images, liens) sur le site déjà lancé en Google Ads : trafic gratuit en plus, à construire dès le départ.",
+   "ts": "note"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "M12-L05",
+ "titre": "SEO : optimiser les images",
+ "video": "Optimisation des Images Produits",
+ "duree": "8 min",
+ "date": "2026-12-20",
+ "idee": "Google Images apporte un trafic qui convertit bien. Pour chaque image : **texte alternatif**, **nom de fichier** descriptif, **compression** WebP sans perte visible.",
+ "bref": [
+  [
+   "🖼️",
+   "Google Images : 15 à 30 % du trafic SEO selon l'intervenant."
+  ],
+  [
+   "🏷️",
+   "Alt texte + nom de fichier avec le nom du produit."
+  ],
+  [
+   "🗜️",
+   "Image légère, format WebP."
+  ],
+  [
+   "⚠️",
+   "Retoucher les pixels pour « tromper » Google : non retenu."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "L'intervenant conseille de modifier légèrement les pixels des photos fournisseur pour que Google les croie uniques : non retenu (contournement). Pour Lampe et Maison : vraies photos et visuels faits pour la boutique."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L05-R01",
+   "t": "Optimiser chaque image",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Donner à chaque image un texte alternatif et un nom de fichier qui décrivent le produit, et la compresser (WebP) sans dégrader la qualité ; une appli peut le faire pour tout le catalogue.",
+   "ts": "note"
+  }
+ ]
+}

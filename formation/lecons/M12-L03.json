@@ -1,0 +1,71 @@
+{
+ "id": "M12-L03",
+ "titre": "SEO : la fiche produit",
+ "video": "Optimisation des Fiches Produits",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Fiche produit d'au moins **150 mots**, écrite **pour vendre** avant Google : H2, texte, H3, texte, caractéristiques, puis **2 liens internes** (produit proche, collection ou accueil).",
+ "bref": [
+  [
+   "📝",
+   "150 mots minimum, pas 500–600."
+  ],
+  [
+   "🧱",
+   "H2 → ~80 mots → H3 → ~80 mots → caractéristiques."
+  ],
+  [
+   "🔗",
+   "Lien vers une fiche proche + une collection, 2 maximum."
+  ],
+  [
+   "🤖",
+   "IA pour le brouillon, relecture humaine obligatoire."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "La vidéo conseille un outil de paraphrase pour « cacher » le texte IA. Google juge l'utilité du contenu : pour Lampe et Maison, relecture humaine et infos vraies, sans maquillage."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L03-R01",
+   "t": "Structure d'une fiche produit",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Au moins 150 mots orientés achat : un H2, ~80 mots, un H3, ~80 mots, les caractéristiques, un court texte final avec liens internes. Pas de bourrage de mots-clés.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L03-R02",
+   "t": "Maillage interne des fiches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Terminer chaque fiche par un lien vers une fiche proche et un vers sa collection (ou l'accueil), deux liens au maximum, pour faire circuler l'autorité.",
+   "ts": "note"
+  },
+  {
+   "id": "M12-L03-R03",
+   "t": "Texte IA relu par un humain",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "L'IA peut rédiger le brouillon, mais relire et réécrire à la main pour un texte naturel et exact ; éviter les mots creux typiques des textes générés.",
+   "ts": "note"
+  }
+ ]
+}
