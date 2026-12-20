@@ -1,0 +1,60 @@
+{
+ "id": "M14-L06",
+ "titre": "Meta : les campagnes",
+ "video": "Les campagnes",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Objectif **Ventes**, campagne **manuelle**, budget par ensemble (**ABO**). Une campagne de **test** de créas, une de **scaling** ; jamais supprimer une campagne lancée.",
+ "bref": [
+  [
+   "🛒",
+   "Objectif Ventes uniquement."
+  ],
+  [
+   "🎛️",
+   "ABO au début : on gère le budget par ensemble."
+  ],
+  [
+   "🧪",
+   "Campagne test + campagne scaling ; reciblage plus tard."
+  ],
+  [
+   "🏷️",
+   "Noms parlants : type, ABO/CBO, marque ; pas de numéros."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "L'intervenant dit une fois « CBO » au lieu de « ABO » : la recommandation de la vidéo est bien l'ABO au début.",
+    "Limite de dépense d'un compte neuf citée de mémoire (~46,50 €/jour) : à vérifier dans le compte."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L06-R01",
+   "t": "Structure de campagnes Meta",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Campagne Ventes manuelle en ABO : une campagne de test où l'on teste des créas en continu, puis une campagne de scaling où l'on reprend les créas gagnantes avec plus de budget ; le reciblage vient plus tard.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L06-R02",
+   "t": "Ne pas supprimer une campagne lancée",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Ne jamais supprimer ni recréer une campagne qui a déjà dépensé : on repartirait de zéro en apprentissage. Ajouter, couper ou ajuster à l'intérieur (ensembles, publicités, budgets).",
+   "ts": "note"
+  }
+ ]
+}

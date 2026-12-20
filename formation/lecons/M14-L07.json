@@ -1,0 +1,65 @@
+{
+ "id": "M14-L07",
+ "titre": "Meta : les ensembles de publicités",
+ "video": "Les Adsets",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Ensemble de test à **50 €/jour**, optimisé conversions, lancé à minuit le lendemain. Ciblage **large** ou **intérêts** de 0,5 à 3 millions de personnes.",
+ "bref": [
+  [
+   "💶",
+   "50 €/jour par ensemble de test."
+  ],
+  [
+   "🕛",
+   "Lancer à minuit le lendemain."
+  ],
+  [
+   "🎯",
+   "Intérêt : entre ~500 000 et ~3 millions de personnes."
+  ],
+  [
+   "🏷️",
+   "Nommer l'ensemble par son ciblage (ex. Large 18-65+)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L07-R01",
+   "t": "Réglages d'un ensemble de test",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Objectif conversions avec le pixel, budget 50 €/jour par ensemble, début le lendemain à minuit, pas de date de fin, âge 18-65+, tous les genres ; un ensemble large et d'autres par intérêts, nommés selon leur ciblage.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L07-R02",
+   "t": "Taille d'une audience par intérêts",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "meta"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 500000,
+    "v2": 3000000,
+    "u": "personnes",
+    "sur": "taille estimée d'une audience par intérêts"
+   },
+   "r": "Choisir des intérêts cohérents avec la niche dont l'audience estimée est entre ~500 000 et ~3 millions de personnes : en dessous trop étroit, au-dessus trop concurrentiel.",
+   "ts": "note"
+  }
+ ]
+}

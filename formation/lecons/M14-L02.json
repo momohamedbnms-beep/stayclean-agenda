@@ -1,0 +1,67 @@
+{
+ "id": "M14-L02",
+ "titre": "Meta : les bases et le seuil de rentabilité",
+ "video": "Les bases avant d'arriver sur META",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Créer dans l'ordre **portefeuille business**, **page** et **compte publicitaire** (guides officiels de Meta), puis calculer son **CPA et son ROAS de rentabilité** avant toute dépense.",
+ "bref": [
+  [
+   "🏢",
+   "Un portefeuille business peut avoir plusieurs comptes pub, pas l'inverse."
+  ],
+  [
+   "🪪",
+   "Infos perso dans le portefeuille ; infos de la marque sur la page et le compte pub."
+  ],
+  [
+   "🧮",
+   "CPA de rentabilité = marge brute ; ROAS = prix ÷ marge brute."
+  ],
+  [
+   "📈",
+   "Marge brute visée : ~70 %."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Suivre les guides d'aide de Meta plutôt qu'une démo : l'interface change souvent."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L02-R01",
+   "t": "Calculer CPA et ROAS de rentabilité",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "meta",
+    "finance"
+   ],
+   "r": "Avant de lancer : marge brute = prix − (produit + emballage + livraison + frais de paiement). CPA de rentabilité = cette marge ; ROAS de rentabilité = prix ÷ marge (ex. 50 € avec 38 € de marge → CPA 38 €, ROAS 1,31).",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L02-R02",
+   "t": "Marge brute visée",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 70,
+    "u": "%",
+    "sur": "marge brute par commande avant publicité"
+   },
+   "r": "Viser environ 70 % de marge brute (avant pub) pour avoir de la place sur Meta.",
+   "ts": "note"
+  }
+ ]
+}

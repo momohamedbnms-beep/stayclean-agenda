@@ -1,0 +1,44 @@
+{
+ "id": "M14-L01",
+ "titre": "Meta Ads : présentation du module",
+ "video": "Présentation du module META Ads",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "Module invité sur Meta Ads en 15 étapes, des bases au scaling. Conseil : tout regarder une fois sans agir, puis revoir vidéo par vidéo en exécutant.",
+ "bref": [
+  [
+   "📚",
+   "15 étapes, des bases jusqu'au scaling."
+  ],
+  [
+   "🔁",
+   "Regarder une fois sans agir, puis revoir vidéo par vidéo en appliquant."
+  ],
+  [
+   "🤝",
+   "Meta complète Google pour grandir."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Chiffres de l'intervenant (CA, élèves, dépenses) non vérifiables."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L01-R01",
+   "t": "Méthode d'apprentissage du module Meta",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "meta"
+   ],
+   "r": "Visionner le module Meta une première fois en entier sans rien lancer, puis le reprendre vidéo par vidéo en appliquant chaque étape.",
+   "ts": "note"
+  }
+ ]
+}

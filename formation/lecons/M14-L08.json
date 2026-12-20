@@ -1,0 +1,48 @@
+{
+ "id": "M14-L08",
+ "titre": "Meta : la créa, clé du succès",
+ "video": "CREA : Les bases",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Sur Meta, on **scale avec les créas** : en produire beaucoup, pensées pour la **cible** (douleurs, désirs, objections). Aucun produit n'est saturé, seuls les **angles**.",
+ "bref": [
+  [
+   "🎬",
+   "La créa fait le succès ; une marque qui grandit produit en continu."
+  ],
+  [
+   "🧠",
+   "Plaire à la cible, pas à soi."
+  ],
+  [
+   "📱",
+   "Un smartphone suffit."
+  ],
+  [
+   "🔄",
+   "Chercher des angles marketing nouveaux."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L08-R01",
+   "t": "Volume de créas et connaissance de la cible",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "offre"
+   ],
+   "r": "Produire et tester des créas en continu, chacune bâtie sur la cible (mots, douleurs, désirs, frustrations, objections) ; un produit déjà vu peut marcher avec un angle marketing nouveau.",
+   "ts": "note"
+  }
+ ]
+}

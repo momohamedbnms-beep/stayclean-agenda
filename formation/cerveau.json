@@ -1,7 +1,7 @@
 {
- "v": 152,
+ "v": 159,
  "date": "2026-12-20",
- "build": "20261220071442",
+ "build": "20261220072556",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -1316,6 +1316,24 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M14-L01": {
+   "t": "Meta Ads : présentation du module",
+   "video": "Présentation du module META Ads",
+   "duree": "4 min",
+   "m": 14,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L02": {
+   "t": "Meta : les bases et le seuil de rentabilité",
+   "video": "Les bases avant d'arriver sur META",
+   "duree": "7 min",
+   "m": 14,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M14-L03": {
    "t": "Comment marche Meta Ads",
    "video": "Fonctionnement de META",
@@ -1334,6 +1352,42 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M14-L05": {
+   "t": "Meta : paramétrer le gestionnaire",
+   "video": "Le gestionnaire",
+   "duree": "12 min",
+   "m": 14,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M14-L06": {
+   "t": "Meta : les campagnes",
+   "video": "Les campagnes",
+   "duree": "11 min",
+   "m": 14,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M14-L07": {
+   "t": "Meta : les ensembles de publicités",
+   "video": "Les Adsets",
+   "duree": "7 min",
+   "m": 14,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M14-L08": {
+   "t": "Meta : la créa, clé du succès",
+   "video": "CREA : Les bases",
+   "duree": "6 min",
+   "m": 14,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M14-L09": {
    "t": "Veille créative : cibles, concepts, angles",
    "video": "CREA : Veille sur la cible, le contenu & les angles",
@@ -1342,6 +1396,15 @@
    "i": 9,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M14-L10": {
+   "t": "Meta : structure d'une créa et quoi tourner",
+   "video": "CREA : La structure d'une créa et quoi faire",
+   "duree": "18 min",
+   "m": 14,
+   "i": 10,
+   "date": "2026-12-20",
+   "nb": 3
   },
   "M14-L12": {
    "t": "Brief et créateurs UGC",
@@ -1593,9 +1656,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 126,
+   "nb": 127,
    "etat": "pret",
-   "maj": 149
+   "maj": 153
   },
   {
    "id": "finance",
@@ -1640,9 +1703,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 55,
+   "nb": 57,
    "etat": "pret",
-   "maj": 122
+   "maj": 153
   },
   {
    "id": "comptes",
@@ -1813,9 +1876,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 47,
+   "nb": 49,
    "etat": "pret",
-   "maj": 144
+   "maj": 159
   },
   {
    "id": "miseenplace",
@@ -1863,9 +1926,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 15,
+   "nb": 16,
    "etat": "pret",
-   "maj": 134
+   "maj": 155
   },
   {
    "id": "shopping",
@@ -2154,17 +2217,10 @@
     "Trendtrack : annonces qui durent"
    ],
    "couv": {
-    "faites": 8,
+    "faites": 15,
     "total": 23
    },
    "reste": [
-    "Présentation du module META Ads",
-    "Les bases avant d'arriver sur META",
-    "Le gestionnaire",
-    "Les campagnes",
-    "Les Adsets",
-    "CREA : Les bases",
-    "CREA : La structure d'une créa et quoi faire",
     "CREA : Ecrire son script",
     "CREA : Le copy",
     "Stratégie de lancement",
@@ -2174,9 +2230,9 @@
     "Scaling : Les intérêts et les audiences",
     "Scaling : Le mindset"
    ],
-   "nb": 10,
+   "nb": 22,
    "etat": "pret",
-   "maj": 146
+   "maj": 159
   },
   {
    "id": "sav",
@@ -11610,6 +11666,53 @@
    "v": 66
   },
   {
+   "id": "M14-L01-R01",
+   "t": "Méthode d'apprentissage du module Meta",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "meta"
+   ],
+   "r": "Visionner le module Meta une première fois en entier sans rien lancer, puis le reprendre vidéo par vidéo en appliquant chaque étape.",
+   "ts": "note",
+   "l": "M14-L01",
+   "v": 154
+  },
+  {
+   "id": "M14-L02-R01",
+   "t": "Calculer CPA et ROAS de rentabilité",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "meta",
+    "finance"
+   ],
+   "r": "Avant de lancer : marge brute = prix − (produit + emballage + livraison + frais de paiement). CPA de rentabilité = cette marge ; ROAS de rentabilité = prix ÷ marge (ex. 50 € avec 38 € de marge → CPA 38 €, ROAS 1,31).",
+   "ts": "note",
+   "l": "M14-L02",
+   "v": 153
+  },
+  {
+   "id": "M14-L02-R02",
+   "t": "Marge brute visée",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "finance",
+    "produits"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 70,
+    "u": "%",
+    "sur": "marge brute par commande avant publicité"
+   },
+   "r": "Viser environ 70 % de marge brute (avant pub) pour avoir de la place sur Meta.",
+   "ts": "note",
+   "l": "M14-L02",
+   "v": 153
+  },
+  {
    "id": "M14-L03-R01",
    "t": "Meta : créer l'intention d'achat",
    "type": "regle",
@@ -11662,6 +11765,106 @@
    "v": 146
   },
   {
+   "id": "M14-L05-R01",
+   "t": "Colonnes Meta dans l'ordre du tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Créer une vue de colonnes : montant dépensé, achats, ROAS, coût par achat, valeur des achats, impressions, CPM, couverture, revenu pour 1 000 impressions, répétition, taux d'arrêt du scroll, clics sur le lien, CPC, CTR, revenu par clic, coût par vue de page et par ajout au panier.",
+   "ts": "note",
+   "l": "M14-L05",
+   "v": 155
+  },
+  {
+   "id": "M14-L05-R02",
+   "t": "Vérifier le suivi avec Shopify",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "miseenplace"
+   ],
+   "r": "Comparer les achats et le CA remontés par Meta avec ceux de Shopify : un écart signale un problème de suivi. Lire le taux d'arrêt du scroll par publicité vidéo, jamais en moyenne sur la campagne.",
+   "ts": "note",
+   "l": "M14-L05",
+   "v": 155
+  },
+  {
+   "id": "M14-L06-R01",
+   "t": "Structure de campagnes Meta",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Campagne Ventes manuelle en ABO : une campagne de test où l'on teste des créas en continu, puis une campagne de scaling où l'on reprend les créas gagnantes avec plus de budget ; le reciblage vient plus tard.",
+   "ts": "note",
+   "l": "M14-L06",
+   "v": 156
+  },
+  {
+   "id": "M14-L06-R02",
+   "t": "Ne pas supprimer une campagne lancée",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Ne jamais supprimer ni recréer une campagne qui a déjà dépensé : on repartirait de zéro en apprentissage. Ajouter, couper ou ajuster à l'intérieur (ensembles, publicités, budgets).",
+   "ts": "note",
+   "l": "M14-L06",
+   "v": 156
+  },
+  {
+   "id": "M14-L07-R01",
+   "t": "Réglages d'un ensemble de test",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Objectif conversions avec le pixel, budget 50 €/jour par ensemble, début le lendemain à minuit, pas de date de fin, âge 18-65+, tous les genres ; un ensemble large et d'autres par intérêts, nommés selon leur ciblage.",
+   "ts": "note",
+   "l": "M14-L07",
+   "v": 157
+  },
+  {
+   "id": "M14-L07-R02",
+   "t": "Taille d'une audience par intérêts",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "meta"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 500000,
+    "v2": 3000000,
+    "u": "personnes",
+    "sur": "taille estimée d'une audience par intérêts"
+   },
+   "r": "Choisir des intérêts cohérents avec la niche dont l'audience estimée est entre ~500 000 et ~3 millions de personnes : en dessous trop étroit, au-dessus trop concurrentiel.",
+   "ts": "note",
+   "l": "M14-L07",
+   "v": 157
+  },
+  {
+   "id": "M14-L08-R01",
+   "t": "Volume de créas et connaissance de la cible",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "offre"
+   ],
+   "r": "Produire et tester des créas en continu, chacune bâtie sur la cible (mots, douleurs, désirs, frustrations, objections) ; un produit déjà vu peut marcher avec un angle marketing nouveau.",
+   "ts": "note",
+   "l": "M14-L08",
+   "v": 158
+  },
+  {
    "id": "M14-L09-R01",
    "t": "Veille créative structurée",
    "type": "methode",
@@ -11673,6 +11876,46 @@
    "ts": "00:00 · 04:00 · 12:06 · 16:07",
    "l": "M14-L09",
    "v": 71
+  },
+  {
+   "id": "M14-L10-R01",
+   "t": "Structure d'une créa vidéo",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Hook (~3 s), problème, solution (ensemble ≈ un tiers de la vidéo), preuve sociale, objections (la plus longue partie), bénéfices, appel à l'action (2–3 s). Objectif : donner envie d'aller sur le site, la vente se fait sur la page. Soigner la miniature.",
+   "ts": "note",
+   "l": "M14-L10",
+   "v": 159
+  },
+  {
+   "id": "M14-L10-R02",
+   "t": "Une créa, un angle",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "offre"
+   ],
+   "r": "Ne mettre qu'un angle marketing par créa ; un angle se décline en plusieurs créas (format, émotion, persona, hook).",
+   "ts": "note",
+   "l": "M14-L10",
+   "v": 159
+  },
+  {
+   "id": "M14-L10-R03",
+   "t": "Lot de créas du premier jour",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Partir de ~3 formats qui marchent déjà dans la niche (avant/après, comparaison, fond vert…) et les décliner avec chacun de ses angles : environ 5 à 10 créas au lancement, puis itérer sur ce qui marche.",
+   "ts": "note",
+   "l": "M14-L10",
+   "v": 159
   },
   {
    "id": "M14-L12-R01",
@@ -14947,6 +15190,103 @@
    "modif": [],
    "moins": [],
    "total": 646
+  },
+  {
+   "v": 153,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L02"
+   ],
+   "plus": [
+    "M14-L02-R01",
+    "M14-L02-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 648
+  },
+  {
+   "v": 154,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L01"
+   ],
+   "plus": [
+    "M14-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 649
+  },
+  {
+   "v": 155,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L05"
+   ],
+   "plus": [
+    "M14-L05-R01",
+    "M14-L05-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 651
+  },
+  {
+   "v": 156,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L06"
+   ],
+   "plus": [
+    "M14-L06-R01",
+    "M14-L06-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 653
+  },
+  {
+   "v": 157,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L07"
+   ],
+   "plus": [
+    "M14-L07-R01",
+    "M14-L07-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 655
+  },
+  {
+   "v": 158,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L08"
+   ],
+   "plus": [
+    "M14-L08-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 656
+  },
+  {
+   "v": 159,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L10"
+   ],
+   "plus": [
+    "M14-L10-R01",
+    "M14-L10-R02",
+    "M14-L10-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 659
   }
  ]
 }

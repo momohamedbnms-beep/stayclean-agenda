@@ -1,0 +1,59 @@
+{
+ "id": "M14-L05",
+ "titre": "Meta : paramétrer le gestionnaire",
+ "video": "Le gestionnaire",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Colonnes rangées comme le **tunnel** : dépense, achats, ROAS, CPA, CA, puis CPM, couverture, répétition, **arrêt du scroll**, clics, CPC, CTR, vues de page, paniers.",
+ "bref": [
+  [
+   "🗂️",
+   "Rentabilité visible d'un coup d'œil sans faire défiler."
+  ],
+  [
+   "🛑",
+   "Taux d'arrêt du scroll = lectures 3 s ÷ impressions (par vidéo)."
+  ],
+  [
+   "➗",
+   "Indicateurs créés : revenu pour 1 000 impressions, revenu par clic."
+  ],
+  [
+   "🔄",
+   "Comparer les achats avec Shopify pour vérifier le suivi."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L05-R01",
+   "t": "Colonnes Meta dans l'ordre du tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Créer une vue de colonnes : montant dépensé, achats, ROAS, coût par achat, valeur des achats, impressions, CPM, couverture, revenu pour 1 000 impressions, répétition, taux d'arrêt du scroll, clics sur le lien, CPC, CTR, revenu par clic, coût par vue de page et par ajout au panier.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L05-R02",
+   "t": "Vérifier le suivi avec Shopify",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "miseenplace"
+   ],
+   "r": "Comparer les achats et le CA remontés par Meta avec ceux de Shopify : un écart signale un problème de suivi. Lire le taux d'arrêt du scroll par publicité vidéo, jamais en moyenne sur la campagne.",
+   "ts": "note"
+  }
+ ]
+}
