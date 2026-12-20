@@ -1,0 +1,47 @@
+{
+ "id": "M15-L06",
+ "titre": "CRO : penser comme le client",
+ "video": "Conclusion : Une vision client-centric",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Observer les visiteurs (Clarity : défilement, clics), refaire le parcours, définir le **client idéal**, miser sur la **solution** plus que la douleur ; décider sur **données**.",
+ "bref": [
+  [
+   "🔥",
+   "Clarity : cartes de clics et de défilement."
+  ],
+  [
+   "🧍",
+   "Client idéal défini, puis comparé aux vrais acheteurs."
+  ],
+  [
+   "💡",
+   "Solution > douleur."
+  ],
+  [
+   "🔁",
+   "Analyser → tester → optimiser → documenter."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L06-R01",
+   "t": "Observer les visiteurs",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Installer un outil d'analyse du comportement (ex. Microsoft Clarity, gratuit) pour voir défilement, clics et clics de colère sur mobile et ordinateur ; changer le site sur données, pas sur intuition.",
+   "ts": "note"
+  }
+ ]
+}

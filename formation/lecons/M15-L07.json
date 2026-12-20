@@ -1,0 +1,44 @@
+{
+ "id": "M15-L07",
+ "titre": "CRO : offres de l'intervenant",
+ "video": "Optimisations avancées",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Présentation des prestations payantes de l'intervenant (audit vidéo du site, recommandations, analyse des stats). Contenu commercial, sans nouvelle méthode.",
+ "bref": [
+  [
+   "🧾",
+   "Audit : bugs, quick wins, valeur, offre, prix."
+  ],
+  [
+   "📊",
+   "Version avancée : stats Shopify et pistes de tests."
+  ],
+  [
+   "💶",
+   "Service payant d'un tiers : rien sans accord."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Offre payante d'un tiers : aucune souscription sans accord de Mohamed."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L07-R01",
+   "t": "Ce que couvre un audit CRO",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Un audit CRO complet couvre : parcours entier et bugs, quick wins, proposition de valeur, offre, prix, objections probables, statistiques Shopify et liste de tests à mener.",
+   "ts": "note"
+  }
+ ]
+}

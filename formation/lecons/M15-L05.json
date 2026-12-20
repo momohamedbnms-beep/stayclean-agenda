@@ -1,0 +1,49 @@
+{
+ "id": "M15-L05",
+ "titre": "CRO phase 4 : selon le profil de boutique",
+ "video": "Phase 4 : 2 Profils de boutique",
+ "duree": "8 min",
+ "date": "2026-12-20",
+ "idee": "Boutique **établie** : tester d'abord le **prix**. Boutique **qui démarre** : le **message** et l'**offre**. S'inspirer sans **copier**. Sans outil : 2 semaines avant / après.",
+ "bref": [
+  [
+   "🏛️",
+   "Établie (≥ ~1 000 ventes/mois) : prix d'abord."
+  ],
+  [
+   "🌱",
+   "Émergente : message et offre d'abord."
+  ],
+  [
+   "🚫",
+   "Copier un concurrent : il n'a peut-être rien testé."
+  ],
+  [
+   "📅",
+   "Sans outil : 2 semaines avant / 2 semaines après."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Outils A/B cités payants (environ 59 à 499 $/mois) : pas de dépense sans accord de Mohamed."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L05-R01",
+   "t": "Quoi tester selon la maturité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Une boutique qui démarre teste d'abord sa façon de présenter le produit et son offre (ex. « le 3e offert » contre des paliers en %) ; une boutique établie teste d'abord son prix. Sans outil A/B, comparer la conversion sur 2 semaines avant et 2 semaines après.",
+   "ts": "note"
+  }
+ ]
+}

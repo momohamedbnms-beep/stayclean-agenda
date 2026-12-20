@@ -1,0 +1,47 @@
+{
+ "id": "M15-L02",
+ "titre": "CRO phase 1 : bugs et incohérences",
+ "video": "Phase 1 : Bugs et incohérences",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "D'abord tester **tout le tunnel** : zéro page 404, zéro mauvaise redirection, zéro **incohérence** de prix ou de livraison ; site rapide sur mobile **et** ordinateur.",
+ "bref": [
+  [
+   "🔧",
+   "Aucun lien cassé, aucune pub vers une mauvaise page."
+  ],
+  [
+   "🧮",
+   "Mêmes chiffres partout (livraison, remises)."
+  ],
+  [
+   "👶",
+   "Offre compréhensible par un enfant de 12 ans."
+  ],
+  [
+   "🔁",
+   "Refaire le parcours complet chaque semaine."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L02-R01",
+   "t": "Contrôle hebdomadaire du tunnel",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique"
+   ],
+   "r": "Au moins une fois par semaine, refaire tout le parcours d'achat sur mobile et ordinateur : liens, boutons, codes et remises automatiques, cohérence des prix, de la livraison et des délais entre bandeau, fiches, pages et paiement.",
+   "ts": "note"
+  }
+ ]
+}

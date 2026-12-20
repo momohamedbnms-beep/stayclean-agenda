@@ -1,0 +1,61 @@
+{
+ "id": "M15-L01",
+ "titre": "CRO : les bases",
+ "video": "Introduction au CRO",
+ "duree": "8 min",
+ "date": "2026-12-20",
+ "idee": "Le CRO = **plus de ventes à trafic égal**. Les **fondations** (valeur perçue, bénéfices, visuels, persona) passent avant les gadgets ; lire la conversion **par source**.",
+ "bref": [
+  [
+   "🎯",
+   "Convertir plus sans dépenser plus en pub."
+  ],
+  [
+   "🧱",
+   "Fondations avant fonctionnalités."
+  ],
+  [
+   "📊",
+   "Taux de conversion par canal (Google, Meta…)."
+  ],
+  [
+   "🗂️",
+   "Classer les objections clients et y répondre sur le site."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Résultats chiffrés de clients de l'intervenant non vérifiables."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L01-R01",
+   "t": "Fondations avant fonctionnalités",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Travailler d'abord la proposition de valeur, les bénéfices, la qualité des visuels et la connaissance du client idéal ; les ajouts (ventes croisées, widgets) n'aident que si le site vend déjà.",
+   "ts": "note"
+  },
+  {
+   "id": "M15-L01-R02",
+   "t": "Registre des objections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "sav"
+   ],
+   "r": "Relever et compter les objections qui reviennent (e-mails, chat, commentaires de pubs), puis répondre aux plus fréquentes directement sur le site et mesurer l'effet sur la conversion, canal par canal.",
+   "ts": "note"
+  }
+ ]
+}

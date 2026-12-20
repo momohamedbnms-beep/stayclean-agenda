@@ -1,0 +1,59 @@
+{
+ "id": "M15-L04",
+ "titre": "CRO phase 3 : les tests A/B",
+ "video": "Phase 3 : A/B Testing",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Tester **une variable à la fois** (50/50), juger conversion, panier et revenu par visiteur. Priorité : **prix**, **angle**, **offre**, puis **visuels**. Tout noter dans un **livre blanc**.",
+ "bref": [
+  [
+   "⚖️",
+   "Une seule variable par test, trafic coupé en deux."
+  ],
+  [
+   "🥇",
+   "Ordre : prix > angle > offre > visuels."
+  ],
+  [
+   "📓",
+   "Noter versions, but, résultat, conclusion."
+  ],
+  [
+   "❌",
+   "Un échec évite d'installer une mauvaise idée."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L04-R01",
+   "t": "Prioriser les tests A/B",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Tester une variable à la fois sur la moitié du trafic, par ordre d'impact : prix (et livraison), angle marketing, forme de l'offre, puis visuels (la première image d'abord). Juger sur le taux de conversion, le panier moyen et le revenu par visiteur.",
+   "ts": "note"
+  },
+  {
+   "id": "M15-L04-R02",
+   "t": "Livre blanc des tests",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Documenter chaque test (captures des deux versions, objectif, résultats, conclusion, hypothèses suivantes) dans un document que n'importe qui peut comprendre.",
+   "ts": "note"
+  }
+ ]
+}

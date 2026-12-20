@@ -1,0 +1,60 @@
+{
+ "id": "M14-L23",
+ "titre": "Meta : l'état d'esprit",
+ "video": "Scaling : Le mindset",
+ "duree": "15 min",
+ "date": "2026-12-20",
+ "idee": "Décider sur les **données** et avec du recul, pas sous l'émotion ; se former chaque jour ; **noter ses résultats** saison par saison pour investir au bon moment ; préparer le Q4 à l'avance.",
+ "bref": [
+  [
+   "🧊",
+   "Pas de décision sous le coup de l'émotion en 48 h."
+  ],
+  [
+   "📓",
+   "Noter chaque saison ce qui a marché pour ne pas répéter les erreurs."
+  ],
+  [
+   "🎄",
+   "Arriver au Q4 avec créas, budget et objectif prêts."
+  ],
+  [
+   "🧠",
+   "Compétence → décisions → actions → argent."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Conseil de travailler 15 h par jour pendant un « momentum » : avis de l'intervenant, à adapter."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L23-R01",
+   "t": "Tenir un journal de saisonnalité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "scaling"
+   ],
+   "r": "Noter mois par mois résultats, dépenses et créas qui ont marché, pour l'année suivante investir moins dans les mois faibles et davantage avant et pendant les mois forts (Q4).",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L23-R02",
+   "t": "Ne pas couper sous l'émotion",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Ne pas couper une créa ou une campagne après deux jours de pertes : attendre assez de données, et regarder l'effet sur l'ensemble (une créa moyenne peut aider les autres à performer).",
+   "ts": "note"
+  }
+ ]
+}

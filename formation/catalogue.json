@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220073850",
+ "build": "20261220075307",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -2129,9 +2129,63 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M14-L21": {
+   "titre": "Meta : audiences et similaires",
+   "idee": "Créer **dès le premier euro** les audiences visiteurs 30 j et acheteurs 30 j, et leurs **similaires 1 %** sur le pays de vente. Utiles plus tard (reciblage, exclusions), pas au lancement.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M14-L22": {
    "titre": "Retargeting Meta (optionnel au début)",
    "idee": "Plus tard, avec des créas stables : un ad set « **ajout au panier 7 jours** », ~**10 €/jour**, 3 à 5 pubs de **réassurance** (avis, garantie, livraison, comparaison).",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L23": {
+   "titre": "Meta : l'état d'esprit",
+   "idee": "Décider sur les **données** et avec du recul, pas sous l'émotion ; se former chaque jour ; **noter ses résultats** saison par saison pour investir au bon moment ; préparer le Q4 à l'avance.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L01": {
+   "titre": "CRO : les bases",
+   "idee": "Le CRO = **plus de ventes à trafic égal**. Les **fondations** (valeur perçue, bénéfices, visuels, persona) passent avant les gadgets ; lire la conversion **par source**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L02": {
+   "titre": "CRO phase 1 : bugs et incohérences",
+   "idee": "D'abord tester **tout le tunnel** : zéro page 404, zéro mauvaise redirection, zéro **incohérence** de prix ou de livraison ; site rapide sur mobile **et** ordinateur.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L03": {
+   "titre": "CRO phase 2 : les quick wins",
+   "idee": "Sans test : valeur en **une phrase**, **visuels de qualité**, frais de port et paiements visibles, **4 piliers** (avis, labels, garantie, autorité) et offres **simples**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L04": {
+   "titre": "CRO phase 3 : les tests A/B",
+   "idee": "Tester **une variable à la fois** (50/50), juger conversion, panier et revenu par visiteur. Priorité : **prix**, **angle**, **offre**, puis **visuels**. Tout noter dans un **livre blanc**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L05": {
+   "titre": "CRO phase 4 : selon le profil de boutique",
+   "idee": "Boutique **établie** : tester d'abord le **prix**. Boutique **qui démarre** : le **message** et l'**offre**. S'inspirer sans **copier**. Sans outil : 2 semaines avant / après.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L06": {
+   "titre": "CRO : penser comme le client",
+   "idee": "Observer les visiteurs (Clarity : défilement, clics), refaire le parcours, définir le **client idéal**, miser sur la **solution** plus que la douleur ; décider sur **données**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M15-L07": {
+   "titre": "CRO : offres de l'intervenant",
+   "idee": "Présentation des prestations payantes de l'intervenant (audit vidéo du site, recommandations, analyse des stats). Contenu commercial, sans nouvelle méthode.",
    "min": 2,
    "date": "2026-12-20"
   },

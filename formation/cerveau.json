@@ -1,7 +1,7 @@
 {
- "v": 165,
+ "v": 174,
  "date": "2026-12-20",
- "build": "20261220073850",
+ "build": "20261220075307",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -1496,12 +1496,93 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M14-L21": {
+   "t": "Meta : audiences et similaires",
+   "video": "Scaling : Les intérêts et les audiences",
+   "duree": "6 min",
+   "m": 14,
+   "i": 21,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M14-L22": {
    "t": "Retargeting Meta (optionnel au début)",
    "video": "Scaling : Le Retargeting",
    "duree": "14 min",
    "m": 14,
    "i": 22,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L23": {
+   "t": "Meta : l'état d'esprit",
+   "video": "Scaling : Le mindset",
+   "duree": "15 min",
+   "m": 14,
+   "i": 23,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M15-L01": {
+   "t": "CRO : les bases",
+   "video": "Introduction au CRO",
+   "duree": "8 min",
+   "m": 15,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M15-L02": {
+   "t": "CRO phase 1 : bugs et incohérences",
+   "video": "Phase 1 : Bugs et incohérences",
+   "duree": "5 min",
+   "m": 15,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M15-L03": {
+   "t": "CRO phase 2 : les quick wins",
+   "video": "Phase 2 : Quick wins",
+   "duree": "5 min",
+   "m": 15,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M15-L04": {
+   "t": "CRO phase 3 : les tests A/B",
+   "video": "Phase 3 : A/B Testing",
+   "duree": "12 min",
+   "m": 15,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M15-L05": {
+   "t": "CRO phase 4 : selon le profil de boutique",
+   "video": "Phase 4 : 2 Profils de boutique",
+   "duree": "8 min",
+   "m": 15,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M15-L06": {
+   "t": "CRO : penser comme le client",
+   "video": "Conclusion : Une vision client-centric",
+   "duree": "7 min",
+   "m": 15,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M15-L07": {
+   "t": "CRO : offres de l'intervenant",
+   "video": "Optimisations avancées",
+   "duree": "6 min",
+   "m": 15,
+   "i": 7,
    "date": "2026-12-20",
    "nb": 1
   },
@@ -1867,9 +1948,9 @@
    "reste": [
     "Front End"
    ],
-   "nb": 86,
+   "nb": 95,
    "etat": "pret",
-   "maj": 165
+   "maj": 174
   },
   {
    "id": "offre",
@@ -1918,21 +1999,13 @@
     "Trendtrack : offres et annonces des concurrents"
    ],
    "couv": {
-    "faites": 6,
+    "faites": 13,
     "total": 13
    },
-   "reste": [
-    "Introduction au CRO",
-    "Phase 1 : Bugs et incohérences",
-    "Phase 2 : Quick wins",
-    "Phase 3 : A/B Testing",
-    "Phase 4 : 2 Profils de boutique",
-    "Conclusion : Une vision client-centric",
-    "Optimisations avancées"
-   ],
-   "nb": 50,
+   "reste": [],
+   "nb": 55,
    "etat": "pret",
-   "maj": 160
+   "maj": 172
   },
   {
    "id": "miseenplace",
@@ -1980,9 +2053,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 16,
+   "nb": 17,
    "etat": "pret",
-   "maj": 155
+   "maj": 166
   },
   {
    "id": "shopping",
@@ -2134,9 +2207,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 94,
+   "nb": 95,
    "etat": "pret",
-   "maj": 165
+   "maj": 167
   },
   {
    "id": "seo",
@@ -2271,16 +2344,13 @@
     "Trendtrack : annonces qui durent"
    ],
    "couv": {
-    "faites": 21,
+    "faites": 23,
     "total": 23
    },
-   "reste": [
-    "Scaling : Les intérêts et les audiences",
-    "Scaling : Le mindset"
-   ],
-   "nb": 33,
+   "reste": [],
+   "nb": 36,
    "etat": "pret",
-   "maj": 165
+   "maj": 167
   },
   {
    "id": "sav",
@@ -2337,9 +2407,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 24,
+   "nb": 25,
    "etat": "pret",
-   "maj": 101
+   "maj": 168
   },
   {
    "id": "cadre",
@@ -12174,6 +12244,20 @@
    "v": 165
   },
   {
+   "id": "M14-L21-R01",
+   "t": "Audiences à créer dès le départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "miseenplace"
+   ],
+   "r": "Avant la première dépense, créer les audiences personnalisées « visiteurs 30 jours » et « acheteurs 30 jours », puis leurs audiences similaires à 1 % du pays de vente ; les durées plus longues et les 2 % viendront avec plus de trafic.",
+   "ts": "note",
+   "l": "M14-L21",
+   "v": 166
+  },
+  {
    "id": "M14-L22-R01",
    "t": "Retargeting bas de tunnel",
    "type": "methode",
@@ -12185,6 +12269,168 @@
    "ts": "00:00 · 05:00 · 10:00",
    "l": "M14-L22",
    "v": 76
+  },
+  {
+   "id": "M14-L23-R01",
+   "t": "Tenir un journal de saisonnalité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "scaling"
+   ],
+   "r": "Noter mois par mois résultats, dépenses et créas qui ont marché, pour l'année suivante investir moins dans les mois faibles et davantage avant et pendant les mois forts (Q4).",
+   "ts": "note",
+   "l": "M14-L23",
+   "v": 167
+  },
+  {
+   "id": "M14-L23-R02",
+   "t": "Ne pas couper sous l'émotion",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Ne pas couper une créa ou une campagne après deux jours de pertes : attendre assez de données, et regarder l'effet sur l'ensemble (une créa moyenne peut aider les autres à performer).",
+   "ts": "note",
+   "l": "M14-L23",
+   "v": 167
+  },
+  {
+   "id": "M15-L01-R01",
+   "t": "Fondations avant fonctionnalités",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Travailler d'abord la proposition de valeur, les bénéfices, la qualité des visuels et la connaissance du client idéal ; les ajouts (ventes croisées, widgets) n'aident que si le site vend déjà.",
+   "ts": "note",
+   "l": "M15-L01",
+   "v": 168
+  },
+  {
+   "id": "M15-L01-R02",
+   "t": "Registre des objections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "sav"
+   ],
+   "r": "Relever et compter les objections qui reviennent (e-mails, chat, commentaires de pubs), puis répondre aux plus fréquentes directement sur le site et mesurer l'effet sur la conversion, canal par canal.",
+   "ts": "note",
+   "l": "M15-L01",
+   "v": 168
+  },
+  {
+   "id": "M15-L02-R01",
+   "t": "Contrôle hebdomadaire du tunnel",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "boutique"
+   ],
+   "r": "Au moins une fois par semaine, refaire tout le parcours d'achat sur mobile et ordinateur : liens, boutons, codes et remises automatiques, cohérence des prix, de la livraison et des délais entre bandeau, fiches, pages et paiement.",
+   "ts": "note",
+   "l": "M15-L02",
+   "v": 169
+  },
+  {
+   "id": "M15-L03-R01",
+   "t": "Bonnes pratiques sans test",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Appliquer sans test A/B : proposition de valeur claire en une phrase, visuels de qualité, frais de port et moyens de paiement visibles dès la fiche, preuve sociale, labels, garantie et autorité réelles.",
+   "ts": "note",
+   "l": "M15-L03",
+   "v": 170
+  },
+  {
+   "id": "M15-L03-R02",
+   "t": "Offres simples à comprendre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Formuler les offres pour qu'elles se comprennent sans calcul (afficher le prix final du lot plutôt qu'un pourcentage à recalculer) et augmenter la valeur perçue par les bénéfices et la présentation.",
+   "ts": "note",
+   "l": "M15-L03",
+   "v": 170
+  },
+  {
+   "id": "M15-L04-R01",
+   "t": "Prioriser les tests A/B",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Tester une variable à la fois sur la moitié du trafic, par ordre d'impact : prix (et livraison), angle marketing, forme de l'offre, puis visuels (la première image d'abord). Juger sur le taux de conversion, le panier moyen et le revenu par visiteur.",
+   "ts": "note",
+   "l": "M15-L04",
+   "v": 171
+  },
+  {
+   "id": "M15-L04-R02",
+   "t": "Livre blanc des tests",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Documenter chaque test (captures des deux versions, objectif, résultats, conclusion, hypothèses suivantes) dans un document que n'importe qui peut comprendre.",
+   "ts": "note",
+   "l": "M15-L04",
+   "v": 171
+  },
+  {
+   "id": "M15-L05-R01",
+   "t": "Quoi tester selon la maturité",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Une boutique qui démarre teste d'abord sa façon de présenter le produit et son offre (ex. « le 3e offert » contre des paliers en %) ; une boutique établie teste d'abord son prix. Sans outil A/B, comparer la conversion sur 2 semaines avant et 2 semaines après.",
+   "ts": "note",
+   "l": "M15-L05",
+   "v": 172
+  },
+  {
+   "id": "M15-L06-R01",
+   "t": "Observer les visiteurs",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Installer un outil d'analyse du comportement (ex. Microsoft Clarity, gratuit) pour voir défilement, clics et clics de colère sur mobile et ordinateur ; changer le site sur données, pas sur intuition.",
+   "ts": "note",
+   "l": "M15-L06",
+   "v": 173
+  },
+  {
+   "id": "M15-L07-R01",
+   "t": "Ce que couvre un audit CRO",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Un audit CRO complet couvre : parcours entier et bugs, quick wins, proposition de valeur, offre, prix, objections probables, statistiques Shopify et liste de tests à mener.",
+   "ts": "note",
+   "l": "M15-L07",
+   "v": 174
   },
   {
    "id": "M16-L01-R01",
@@ -15572,6 +15818,127 @@
    "modif": [],
    "moins": [],
    "total": 670
+  },
+  {
+   "v": 166,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L21"
+   ],
+   "plus": [
+    "M14-L21-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 671
+  },
+  {
+   "v": 167,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L23"
+   ],
+   "plus": [
+    "M14-L23-R01",
+    "M14-L23-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 673
+  },
+  {
+   "v": 168,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L01"
+   ],
+   "plus": [
+    "M15-L01-R01",
+    "M15-L01-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 675
+  },
+  {
+   "v": 169,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L02"
+   ],
+   "plus": [
+    "M15-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 676
+  },
+  {
+   "v": 170,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L03"
+   ],
+   "plus": [
+    "M15-L03-R01",
+    "M15-L03-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 678
+  },
+  {
+   "v": 171,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L04"
+   ],
+   "plus": [
+    "M15-L04-R01",
+    "M15-L04-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 680
+  },
+  {
+   "v": 172,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L05"
+   ],
+   "plus": [
+    "M15-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 681
+  },
+  {
+   "v": 173,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L06"
+   ],
+   "plus": [
+    "M15-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 682
+  },
+  {
+   "v": 174,
+   "date": "2026-12-20",
+   "lecons": [
+    "M15-L07"
+   ],
+   "plus": [
+    "M15-L07-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 683
   }
  ]
 }

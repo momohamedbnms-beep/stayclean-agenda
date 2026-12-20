@@ -1,0 +1,60 @@
+{
+ "id": "M15-L03",
+ "titre": "CRO phase 2 : les quick wins",
+ "video": "Phase 2 : Quick wins",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Sans test : valeur en **une phrase**, **visuels de qualité**, frais de port et paiements visibles, **4 piliers** (avis, labels, garantie, autorité) et offres **simples**.",
+ "bref": [
+  [
+   "💬",
+   "Une phrase : ce que vous faites et pourquoi vous."
+  ],
+  [
+   "📸",
+   "Photos travaillées, produit en usage."
+  ],
+  [
+   "🛡️",
+   "Avis, labels, garantie, mentions presse — s'ils sont vrais."
+  ],
+  [
+   "🎁",
+   "Offre simple (« le 3e offert ») plutôt qu'un calcul."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Labels, garanties et mentions presse : uniquement ceux qu'on a vraiment (règle du projet)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M15-L03-R01",
+   "t": "Bonnes pratiques sans test",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Appliquer sans test A/B : proposition de valeur claire en une phrase, visuels de qualité, frais de port et moyens de paiement visibles dès la fiche, preuve sociale, labels, garantie et autorité réelles.",
+   "ts": "note"
+  },
+  {
+   "id": "M15-L03-R02",
+   "t": "Offres simples à comprendre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Formuler les offres pour qu'elles se comprennent sans calcul (afficher le prix final du lot plutôt qu'un pourcentage à recalculer) et augmenter la valeur perçue par les bénéfices et la présentation.",
+   "ts": "note"
+  }
+ ]
+}

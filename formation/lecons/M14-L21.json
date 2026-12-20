@@ -1,0 +1,44 @@
+{
+ "id": "M14-L21",
+ "titre": "Meta : audiences et similaires",
+ "video": "Scaling : Les intérêts et les audiences",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Créer **dès le premier euro** les audiences visiteurs 30 j et acheteurs 30 j, et leurs **similaires 1 %** sur le pays de vente. Utiles plus tard (reciblage, exclusions), pas au lancement.",
+ "bref": [
+  [
+   "👥",
+   "Visiteurs 30 j, acheteurs 30 j : à créer tout de suite pour qu'elles se remplissent."
+  ],
+  [
+   "🪞",
+   "Similaires 1 % de chacune, sur le pays visé."
+  ],
+  [
+   "⏭️",
+   "Pas utilisées au lancement ; utiles au reciblage et au scaling."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L21-R01",
+   "t": "Audiences à créer dès le départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "miseenplace"
+   ],
+   "r": "Avant la première dépense, créer les audiences personnalisées « visiteurs 30 jours » et « acheteurs 30 jours », puis leurs audiences similaires à 1 % du pays de vente ; les durées plus longues et les 2 % viendront avec plus de trafic.",
+   "ts": "note"
+  }
+ ]
+}
