@@ -1,0 +1,46 @@
+{
+ "id": "M18-L04",
+ "titre": "Téléphonie : astuces et appel post-achat",
+ "video": "Les astuces gagnantes",
+ "duree": "9 min",
+ "date": "2026-12-20",
+ "idee": "Formulaires de prospects sur Meta, **contact après réception** du colis pour demander un avis et offrir un code pour le prochain achat, ou déléguer à une agence. Idée utile **par e-mail**.",
+ "bref": [
+  [
+   "📬",
+   "Après réception : demander un retour et un avis."
+  ],
+  [
+   "🎁",
+   "Code pour la prochaine commande, durée limitée réelle."
+  ],
+  [
+   "⚠️",
+   "Version téléphone non retenue pour Mohamed."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Mohamed ne veut pas d'appels clients : module noté pour référence, non appliqué à Lampe et Maison (contact@, FAQ, e-mails).",
+    "Appeler un client sans son accord préalable est encadré (RGPD, règles de prospection en France et en Belgique) : à vérifier avant toute utilisation."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M18-L04-R01",
+   "t": "Contact après réception",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Quelques jours après la livraison, contacter le client (par e-mail pour Lampe et Maison) : demander comment s'est passé l'achat, corriger les problèmes, inviter les clients satisfaits à laisser un avis et proposer une offre pour la prochaine commande.",
+   "ts": "note"
+  }
+ ]
+}

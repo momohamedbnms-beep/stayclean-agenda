@@ -1,0 +1,61 @@
+{
+ "id": "M16-L03",
+ "titre": "Passer en marque",
+ "video": "Le Passage en Marque",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Boutique stable : **multiplier les boutiques** ou **bâtir une marque**, selon le produit (qualité, besoin, rachat, bouche-à-oreille). Marque : vrais shootings, packaging, identité.",
+ "bref": [
+  [
+   "🔀",
+   "Parc de boutiques ou marque : selon le potentiel du produit."
+  ],
+  [
+   "🔁",
+   "Marque si le client rachète ou en parle (LTV)."
+  ],
+  [
+   "📸",
+   "Shooting pro avec un cahier des charges précis."
+  ],
+  [
+   "📦",
+   "Packaging à ses couleurs + carte de remerciement."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Chiffres de CA cités par l'intervenant non vérifiables."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M16-L03-R01",
+   "t": "Marque ou parc de boutiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "cadre"
+   ],
+   "r": "Construire une marque si le produit est de qualité, répond à un vrai besoin, se rachète ou se recommande (LTV élevée) et qu'il reste une place face aux marques existantes ; sinon dupliquer la méthode sur d'autres boutiques.",
+   "ts": "note"
+  },
+  {
+   "id": "M16-L03-R02",
+   "t": "Cahier des charges du shooting",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "meta"
+   ],
+   "r": "Avant de contacter des agences photo et vidéo, rédiger un cahier des charges (angle, client idéal, scènes, ambiances) et comparer plusieurs devis ; ces visuels servent au site, à Shopping et aux pubs.",
+   "ts": "note"
+  }
+ ]
+}

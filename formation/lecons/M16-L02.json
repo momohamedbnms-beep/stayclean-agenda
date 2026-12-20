@@ -1,0 +1,84 @@
+{
+ "id": "M16-L02",
+ "titre": "Scaler la boutique elle-même",
+ "video": "Scaling de votre Boutique",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "En phase de scaling : aide à l'achat (chat, téléphone en high ticket), **avis vérifiés** demandés par e-mail, tests de la page produit **après** les tests Google, blog et SEO pour durer.",
+ "bref": [
+  [
+   "💬",
+   "Chat (bot ou humain) ; téléphone pour le high ticket."
+  ],
+  [
+   "⭐",
+   "Avis vérifiés + e-mail automatique après réception."
+  ],
+  [
+   "🧪",
+   "Tester la page produit seulement quand Google est stable."
+  ],
+  [
+   "📝",
+   "Pages de blog et FAQ longues contre les objections."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Pour les blogs, la vidéo propose de faire réécrire par l'IA des articles de concurrents : non retenu, contenus propres uniquement."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M16-L02-R01",
+   "t": "Ne pas mêler tests site et tests Google",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "scaling"
+   ],
+   "r": "Ne pas lancer de tests A/B sur la page produit pendant les tests et optimisations Google Ads : on ne saurait plus ce qui fait varier les résultats. Tester la page (texte, images, ventes additionnelles, angle) une fois le compte stabilisé, chaque test au moins une semaine.",
+   "ts": "note"
+  },
+  {
+   "id": "M16-L02-R02",
+   "t": "Collecter des avis vérifiés",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "sav",
+    "shopping"
+   ],
+   "r": "Utiliser une plateforme d'avis reconnue et partenaire de Google, envoyer automatiquement une demande d'avis quelques jours après la réception du colis, et afficher les étoiles dans Google Shopping.",
+   "ts": "note"
+  },
+  {
+   "id": "M16-L02-R03",
+   "t": "Blog contre les objections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Ajouter des articles de blog et une FAQ détaillée qui répondent aux questions des acheteurs : trafic SEO en plus et objections levées avant l'achat.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M16-L02-N01",
+   "t": "Téléphone : pas pour Lampe et Maison",
+   "note": "La vidéo conseille un numéro de téléphone pour conclure les ventes. Mohamed ne veut pas d'appels : chat avec réponses préparées, FAQ et contact@lampeetmaison.com.",
+   "ids": [
+    "M16-L02-R03"
+   ]
+  }
+ ]
+}

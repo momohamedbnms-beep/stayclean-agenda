@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220075307",
+ "build": "20261220080721",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -2195,6 +2195,18 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M16-L02": {
+   "titre": "Scaler la boutique elle-même",
+   "idee": "En phase de scaling : aide à l'achat (chat, téléphone en high ticket), **avis vérifiés** demandés par e-mail, tests de la page produit **après** les tests Google, blog et SEO pour durer.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M16-L03": {
+   "titre": "Passer en marque",
+   "idee": "Boutique stable : **multiplier les boutiques** ou **bâtir une marque**, selon le produit (qualité, besoin, rachat, bouche-à-oreille). Marque : vrais shootings, packaging, identité.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M17-L01": {
    "titre": "Les bases du SAV en dropshipping",
    "idee": "Le SAV fidélise et différencie : **politiques claires**, e-mail dédié, formulaire et chat, **2-3 indicateurs**, réponses prêtes aux problèmes typiques du dropshipping.",
@@ -2222,6 +2234,30 @@
   "M17-L05": {
    "titre": "Récolter et gérer les avis",
    "idee": "Demander l'avis **7-10 jours après la livraison**, récompense **non conditionnée** à une bonne note ; avis négatif : réponse sous **24-48 h**, réglé en privé.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M18-L01": {
+   "titre": "Téléphonie e-commerce : la méthode",
+   "idee": "Module invité sur le téléphone : appeler les **paniers abandonnés**, afficher un **numéro**, appeler après l'achat. Les appels révèlent les vraies objections et le vrai client.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M18-L02": {
+   "titre": "Appeler les paniers abandonnés",
+   "idee": "Export des paiements abandonnés, tableau de suivi, logiciel d'appel, script poli et à l'écoute, rappels. Méthode notée pour référence, **non appliquée** à Lampe et Maison.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M18-L03": {
+   "titre": "Recevoir des appels sur sa boutique",
+   "idee": "Standard vocal avec menu (1 : commander, 2 : service après-vente), horaires, répondeur, numéro local affiché. Noté pour référence, **non appliqué** à Lampe et Maison.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M18-L04": {
+   "titre": "Téléphonie : astuces et appel post-achat",
+   "idee": "Formulaires de prospects sur Meta, **contact après réception** du colis pour demander un avis et offrir un code pour le prochain achat, ou déléguer à une agence. Idée utile **par e-mail**.",
    "min": 2,
    "date": "2026-12-20"
   },

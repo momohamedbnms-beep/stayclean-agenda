@@ -1,0 +1,46 @@
+{
+ "id": "M18-L01",
+ "titre": "Téléphonie e-commerce : la méthode",
+ "video": "Introduction",
+ "duree": "19 min",
+ "date": "2026-12-20",
+ "idee": "Module invité sur le téléphone : appeler les **paniers abandonnés**, afficher un **numéro**, appeler après l'achat. Les appels révèlent les vraies objections et le vrai client.",
+ "bref": [
+  [
+   "📞",
+   "Appels sortants (paniers) et entrants (numéro affiché)."
+  ],
+  [
+   "🔍",
+   "Les appels révèlent objections et profil réel des clients."
+  ],
+  [
+   "⚠️",
+   "Non retenu pour Mohamed (pas d'appels)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Mohamed ne veut pas d'appels clients : module noté pour référence, non appliqué à Lampe et Maison (contact@, FAQ, e-mails).",
+    "Chiffres (+15 % de CA, +58 % de LTV) annoncés par une agence qui vend ce service."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M18-L01-R01",
+   "t": "Les objections réelles des abandons",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "boutique",
+    "sav"
+   ],
+   "r": "Un panier abandonné ne tient pas qu'au prix : peur de l'arnaque, sérieux de la société, délais, compatibilité. Y répondre visiblement sur le site et dans les relances e-mail, pas seulement avec un code promo.",
+   "ts": "note"
+  }
+ ]
+}

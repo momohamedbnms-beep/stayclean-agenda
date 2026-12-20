@@ -1,7 +1,7 @@
 {
- "v": 174,
+ "v": 180,
  "date": "2026-12-20",
- "build": "20261220075307",
+ "build": "20261220080721",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -1595,6 +1595,24 @@
    "date": "2026-12-20",
    "nb": 2
   },
+  "M16-L02": {
+   "t": "Scaler la boutique elle-même",
+   "video": "Scaling de votre Boutique",
+   "duree": "13 min",
+   "m": 16,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M16-L03": {
+   "t": "Passer en marque",
+   "video": "Le Passage en Marque",
+   "duree": "14 min",
+   "m": 16,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M17-L01": {
    "t": "Les bases du SAV en dropshipping",
    "video": "Fondamentaux du SAV en E-commerce",
@@ -1639,6 +1657,42 @@
    "i": 5,
    "date": "2026-12-20",
    "nb": 2
+  },
+  "M18-L01": {
+   "t": "Téléphonie e-commerce : la méthode",
+   "video": "Introduction",
+   "duree": "19 min",
+   "m": 18,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M18-L02": {
+   "t": "Appeler les paniers abandonnés",
+   "video": "Appels des paniers abandonnés",
+   "duree": "17 min",
+   "m": 18,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M18-L03": {
+   "t": "Recevoir des appels sur sa boutique",
+   "video": "Recevoir des appels sur son E-commerce",
+   "duree": "17 min",
+   "m": 18,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M18-L04": {
+   "t": "Téléphonie : astuces et appel post-achat",
+   "video": "Les astuces gagnantes",
+   "duree": "9 min",
+   "m": 18,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M19-L01": {
    "t": "Réussir son Black Friday (Q4) : 5 leviers",
@@ -1948,9 +2002,9 @@
    "reste": [
     "Front End"
    ],
-   "nb": 95,
+   "nb": 101,
    "etat": "pret",
-   "maj": 174
+   "maj": 180
   },
   {
    "id": "offre",
@@ -2105,9 +2159,9 @@
     "total": 19
    },
    "reste": [],
-   "nb": 93,
+   "nb": 94,
    "etat": "pret",
-   "maj": 139
+   "maj": 175
   },
   {
    "id": "search",
@@ -2200,16 +2254,13 @@
     "Centre de transparence des annonces Google : concurrents par pays"
    ],
    "couv": {
-    "faites": 12,
+    "faites": 14,
     "total": 14
    },
-   "reste": [
-    "Scaling de votre Boutique",
-    "Le Passage en Marque"
-   ],
-   "nb": 95,
+   "reste": [],
+   "nb": 97,
    "etat": "pret",
-   "maj": 167
+   "maj": 176
   },
   {
    "id": "seo",
@@ -2254,9 +2305,9 @@
     "total": 6
    },
    "reste": [],
-   "nb": 27,
+   "nb": 28,
    "etat": "pret",
-   "maj": 152
+   "maj": 175
   },
   {
    "id": "email",
@@ -2301,9 +2352,9 @@
     "total": 9
    },
    "reste": [],
-   "nb": 22,
+   "nb": 23,
    "etat": "pret",
-   "maj": 69
+   "maj": 178
   },
   {
    "id": "meta",
@@ -2348,9 +2399,9 @@
     "total": 23
    },
    "reste": [],
-   "nb": 36,
+   "nb": 37,
    "etat": "pret",
-   "maj": 167
+   "maj": 176
   },
   {
    "id": "sav",
@@ -2398,18 +2449,13 @@
     "Les plateformes d'avis"
    ],
    "couv": {
-    "faites": 5,
+    "faites": 9,
     "total": 9
    },
-   "reste": [
-    "Introduction",
-    "Appels des paniers abandonnés",
-    "Recevoir des appels sur son E-commerce",
-    "Les astuces gagnantes"
-   ],
-   "nb": 25,
+   "reste": [],
+   "nb": 30,
    "etat": "pret",
-   "maj": 168
+   "maj": 180
   },
   {
    "id": "cadre",
@@ -2453,9 +2499,9 @@
     "total": 10
    },
    "reste": [],
-   "nb": 18,
+   "nb": 19,
    "etat": "pret",
-   "maj": 163
+   "maj": 176
   },
   {
    "id": "perso",
@@ -12466,6 +12512,77 @@
    "v": 60
   },
   {
+   "id": "M16-L02-R01",
+   "t": "Ne pas mêler tests site et tests Google",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "scaling"
+   ],
+   "r": "Ne pas lancer de tests A/B sur la page produit pendant les tests et optimisations Google Ads : on ne saurait plus ce qui fait varier les résultats. Tester la page (texte, images, ventes additionnelles, angle) une fois le compte stabilisé, chaque test au moins une semaine.",
+   "ts": "note",
+   "l": "M16-L02",
+   "v": 175
+  },
+  {
+   "id": "M16-L02-R02",
+   "t": "Collecter des avis vérifiés",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "sav",
+    "shopping"
+   ],
+   "r": "Utiliser une plateforme d'avis reconnue et partenaire de Google, envoyer automatiquement une demande d'avis quelques jours après la réception du colis, et afficher les étoiles dans Google Shopping.",
+   "ts": "note",
+   "l": "M16-L02",
+   "v": 175
+  },
+  {
+   "id": "M16-L02-R03",
+   "t": "Blog contre les objections",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Ajouter des articles de blog et une FAQ détaillée qui répondent aux questions des acheteurs : trafic SEO en plus et objections levées avant l'achat.",
+   "ts": "note",
+   "l": "M16-L02",
+   "v": 175
+  },
+  {
+   "id": "M16-L03-R01",
+   "t": "Marque ou parc de boutiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "cadre"
+   ],
+   "r": "Construire une marque si le produit est de qualité, répond à un vrai besoin, se rachète ou se recommande (LTV élevée) et qu'il reste une place face aux marques existantes ; sinon dupliquer la méthode sur d'autres boutiques.",
+   "ts": "note",
+   "l": "M16-L03",
+   "v": 176
+  },
+  {
+   "id": "M16-L03-R02",
+   "t": "Cahier des charges du shooting",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "meta"
+   ],
+   "r": "Avant de contacter des agences photo et vidéo, rédiger un cahier des charges (angle, client idéal, scènes, ambiances) et comparer plusieurs devis ; ces visuels servent au site, à Shopping et aux pubs.",
+   "ts": "note",
+   "l": "M16-L03",
+   "v": 176
+  },
+  {
    "id": "M17-L01-R01",
    "t": "Les bases du SAV à poser dès le départ",
    "type": "methode",
@@ -12614,6 +12731,61 @@
    "ts": "06:02",
    "l": "M17-L05",
    "v": 53
+  },
+  {
+   "id": "M18-L01-R01",
+   "t": "Les objections réelles des abandons",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "boutique",
+    "sav"
+   ],
+   "r": "Un panier abandonné ne tient pas qu'au prix : peur de l'arnaque, sérieux de la société, délais, compatibilité. Y répondre visiblement sur le site et dans les relances e-mail, pas seulement avec un code promo.",
+   "ts": "note",
+   "l": "M18-L01",
+   "v": 179
+  },
+  {
+   "id": "M18-L02-R01",
+   "t": "Lire les paiements abandonnés",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Exporter régulièrement les paiements abandonnés de Shopify pour repérer les produits, montants et étapes où les clients s'arrêtent, et adapter site et relances e-mail.",
+   "ts": "note",
+   "l": "M18-L02",
+   "v": 180
+  },
+  {
+   "id": "M18-L03-R01",
+   "t": "Trier les demandes entrantes",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "sav"
+   ],
+   "r": "Quel que soit le canal (téléphone, chat, e-mail), séparer d'emblée les questions avant achat des demandes d'après-vente (suivi, retours) pour répondre en priorité à ceux qui vont commander.",
+   "ts": "note",
+   "l": "M18-L03",
+   "v": 177
+  },
+  {
+   "id": "M18-L04-R01",
+   "t": "Contact après réception",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Quelques jours après la livraison, contacter le client (par e-mail pour Lampe et Maison) : demander comment s'est passé l'achat, corriger les problèmes, inviter les clients satisfaits à laisser un avis et proposer une offre pour la prochaine commande.",
+   "ts": "note",
+   "l": "M18-L04",
+   "v": 178
   },
   {
    "id": "M19-L01-R01",
@@ -13150,6 +13322,16 @@
    ],
    "l": "M12-L06",
    "v": 151
+  },
+  {
+   "id": "M16-L02-N01",
+   "t": "Téléphone : pas pour Lampe et Maison",
+   "note": "La vidéo conseille un numéro de téléphone pour conclure les ventes. Mohamed ne veut pas d'appels : chat avec réponses préparées, FAQ et contact@lampeetmaison.com.",
+   "ids": [
+    "M16-L02-R03"
+   ],
+   "l": "M16-L02",
+   "v": 175
   },
   {
    "id": "M17-L05-N01",
@@ -15939,6 +16121,87 @@
    "modif": [],
    "moins": [],
    "total": 683
+  },
+  {
+   "v": 175,
+   "date": "2026-12-20",
+   "lecons": [
+    "M16-L02"
+   ],
+   "plus": [
+    "M16-L02-R01",
+    "M16-L02-R02",
+    "M16-L02-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 686
+  },
+  {
+   "v": 176,
+   "date": "2026-12-20",
+   "lecons": [
+    "M16-L03"
+   ],
+   "plus": [
+    "M16-L03-R01",
+    "M16-L03-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 688
+  },
+  {
+   "v": 177,
+   "date": "2026-12-20",
+   "lecons": [
+    "M18-L03"
+   ],
+   "plus": [
+    "M18-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 689
+  },
+  {
+   "v": 178,
+   "date": "2026-12-20",
+   "lecons": [
+    "M18-L04"
+   ],
+   "plus": [
+    "M18-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 690
+  },
+  {
+   "v": 179,
+   "date": "2026-12-20",
+   "lecons": [
+    "M18-L01"
+   ],
+   "plus": [
+    "M18-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 691
+  },
+  {
+   "v": 180,
+   "date": "2026-12-20",
+   "lecons": [
+    "M18-L02"
+   ],
+   "plus": [
+    "M18-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 692
   }
  ]
 }

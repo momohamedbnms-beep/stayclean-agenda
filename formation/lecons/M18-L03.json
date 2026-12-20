@@ -1,0 +1,44 @@
+{
+ "id": "M18-L03",
+ "titre": "Recevoir des appels sur sa boutique",
+ "video": "Recevoir des appels sur son E-commerce",
+ "duree": "17 min",
+ "date": "2026-12-20",
+ "idee": "Standard vocal avec menu (1 : commander, 2 : service après-vente), horaires, répondeur, numéro local affiché. Noté pour référence, **non appliqué** à Lampe et Maison.",
+ "bref": [
+  [
+   "☎️",
+   "Menu vocal pour séparer ventes et après-vente."
+  ],
+  [
+   "🕘",
+   "Horaires et répondeur."
+  ],
+  [
+   "⚠️",
+   "Non retenu pour Mohamed (pas d'appels)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Mohamed ne veut pas d'appels clients : module noté pour référence, non appliqué à Lampe et Maison (contact@, FAQ, e-mails)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M18-L03-R01",
+   "t": "Trier les demandes entrantes",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "sav"
+   ],
+   "r": "Quel que soit le canal (téléphone, chat, e-mail), séparer d'emblée les questions avant achat des demandes d'après-vente (suivi, retours) pour répondre en priorité à ceux qui vont commander.",
+   "ts": "note"
+  }
+ ]
+}

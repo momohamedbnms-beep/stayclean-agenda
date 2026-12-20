@@ -1,0 +1,46 @@
+{
+ "id": "M18-L02",
+ "titre": "Appeler les paniers abandonnés",
+ "video": "Appels des paniers abandonnés",
+ "duree": "17 min",
+ "date": "2026-12-20",
+ "idee": "Export des paiements abandonnés, tableau de suivi, logiciel d'appel, script poli et à l'écoute, rappels. Méthode notée pour référence, **non appliquée** à Lampe et Maison.",
+ "bref": [
+  [
+   "📤",
+   "Exporter les paiements abandonnés de Shopify."
+  ],
+  [
+   "📋",
+   "Tableau : client, produit, montant, statut, rappel."
+  ],
+  [
+   "⚠️",
+   "Encadré par la loi ; non retenu pour Mohamed."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Mohamed ne veut pas d'appels clients : module noté pour référence, non appliqué à Lampe et Maison (contact@, FAQ, e-mails).",
+    "Appeler un client sans son accord préalable est encadré (RGPD, règles de prospection en France et en Belgique) : à vérifier avant toute utilisation."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M18-L02-R01",
+   "t": "Lire les paiements abandonnés",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Exporter régulièrement les paiements abandonnés de Shopify pour repérer les produits, montants et étapes où les clients s'arrêtent, et adapter site et relances e-mail.",
+   "ts": "note"
+  }
+ ]
+}
