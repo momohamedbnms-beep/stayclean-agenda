@@ -1,0 +1,94 @@
+{
+ "id": "M13-L06",
+ "titre": "Segmenter et optimiser ses e-mails",
+ "video": "Segmentation et optimisation",
+ "duree": "16 min",
+ "date": "2026-12-20",
+ "idee": "N'envoyer qu'aux **abonnés engagés** : meilleure délivrabilité, Klaviyo moins cher. Viser **≥ 33 % d'ouverture**, rebonds **< 1 %**, et A/B tester l'objet.",
+ "bref": [
+  [
+   "🎯",
+   "Segment engagé : ouvert un e-mail ou visité le site récemment, sans achat récent."
+  ],
+  [
+   "📬",
+   "Repères : ouverture ≥ 33 %, rebonds < 1 %, plaintes < 0,1 %."
+  ],
+  [
+   "🧪",
+   "A/B test d'objet : 10 % de la liste pendant ~4 h, puis le gagnant au reste."
+  ],
+  [
+   "💰",
+   "Moins de contacts = abonnement Klaviyo moins cher (ex. 1 000 → 550 $/mois)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "≥ 33 %",
+     "l": "taux d'ouverture visé",
+     "n": "Pour la délivrabilité."
+    },
+    {
+     "v": "< 1 %",
+     "l": "taux de rebond",
+     "n": "Avec désinscriptions faibles et plaintes < 0,1 %."
+    },
+    {
+     "v": "10 % · 4 h",
+     "l": "A/B test d'objet en campagne",
+     "n": "Puis envoi du gagnant aux 90 % restants."
+    },
+    {
+     "v": "100-200",
+     "l": "personnes avant de juger un test de flow",
+     "n": "Conseil de l'intervenant."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M13-L06-R01",
+   "t": "Envoyer aux engagés seulement",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Créer un segment « engagés » : a ouvert un e-mail (ex. 45-60 derniers jours) ou a visité le site récemment, sans commande très récente, joignable, sans rebond. Les campagnes vont à ce segment, pas à toute la base.",
+   "ts": "00:00 · 06:41"
+  },
+  {
+   "id": "M13-L06-R02",
+   "t": "Seuils de délivrabilité",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Viser un taux d'ouverture d'au moins 33 %, un taux de rebond sous 1 % et très peu de plaintes, pour rester en boîte principale sur la durée.",
+   "ts": "03:21",
+   "seuil": {
+    "op": ">=",
+    "v": 33,
+    "u": "%",
+    "sur": "taux d'ouverture des e-mails"
+   }
+  },
+  {
+   "id": "M13-L06-R03",
+   "t": "A/B tester objet et e-mails",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Flows : branche aléatoire 50/50, juger après 100 à 200 personnes. Campagnes : envoyer 2 objets à 10 % de la liste pendant environ 4 h, puis le meilleur au reste. Une variable à la fois, puis réitérer.",
+   "ts": "06:41 · 10:01 · 13:21"
+  }
+ ]
+}

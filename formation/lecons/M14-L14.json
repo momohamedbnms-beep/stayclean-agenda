@@ -1,0 +1,37 @@
+{
+ "id": "M14-L14",
+ "titre": "Se former en continu sur la créa",
+ "video": "CREA : Suivre les bons créateurs",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Conseil de méthode : **30 à 45 min par jour** à suivre des experts créa (surtout américains, sur X) et noter ce qu'on veut appliquer.",
+ "bref": [
+  [
+   "📚",
+   "30-45 min de veille quotidienne, avec prise de notes."
+  ],
+  [
+   "🇺🇸",
+   "Sources surtout anglophones, sur X."
+  ],
+  [
+   "📝",
+   "Noter les idées à tester."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M14-L14-R01",
+   "t": "Veille quotidienne sur la créa",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "meta",
+    "perso"
+   ],
+   "r": "Bloquer 30 à 45 minutes par jour pour suivre des spécialistes de la publicité créative (surtout anglophones, sur X) et noter les idées à tester.",
+   "ts": "00:00"
+  }
+ ]
+}

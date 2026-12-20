@@ -1,0 +1,40 @@
+{
+ "id": "M14-L03",
+ "titre": "Comment marche Meta Ads",
+ "video": "Fonctionnement de META",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Sur Meta, les gens **n'ont pas d'intention d'achat** : la pub doit capter en 2-3 s, garder l'attention, puis donner envie de cliquer. Meta vend des **impressions ciblées**.",
+ "bref": [
+  [
+   "👤",
+   "Intervenant invité : Sofian (Meta Ads)."
+  ],
+  [
+   "🎯",
+   "Google = intention ; Meta = il faut la créer."
+  ],
+  [
+   "⏱️",
+   "Accroche 2-3 s, corps, appel à l'action à la fin."
+  ],
+  [
+   "🔁",
+   "Cash → impressions → clics → site → ventes → cash."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M14-L03-R01",
+   "t": "Meta : créer l'intention d'achat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Contrairement à Google, l'utilisateur Meta ne cherche pas à acheter : la vidéo doit accrocher dans les 2-3 premières secondes, garder l'attention, puis pousser au clic à la fin. Une mauvaise créa reçoit peu d'impressions pour le même budget.",
+   "ts": "00:00 · 04:01"
+  }
+ ]
+}

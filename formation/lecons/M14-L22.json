@@ -1,0 +1,40 @@
+{
+ "id": "M14-L22",
+ "titre": "Retargeting Meta (optionnel au début)",
+ "video": "Scaling : Le Retargeting",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Plus tard, avec des créas stables : un ad set « **ajout au panier 7 jours** », ~**10 €/jour**, 3 à 5 pubs de **réassurance** (avis, garantie, livraison, comparaison).",
+ "bref": [
+  [
+   "⏳",
+   "Pas au début : après la campagne d'acquisition et la CBO."
+  ],
+  [
+   "🎯",
+   "Audience : ajouts au panier des 7 derniers jours."
+  ],
+  [
+   "💶",
+   "Exemple : ~10 €/jour, 3-5 pubs."
+  ],
+  [
+   "⭐",
+   "Pubs bas de tunnel : avis, garantie, livraison offerte, comparaison."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M14-L22-R01",
+   "t": "Retargeting bas de tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Une fois des créas stables, créer une campagne de retargeting : audience ajout au panier sur 7 jours (exclure les autres), environ 10 €/jour, 3 à 5 pubs de réassurance (avis clients, garantie, livraison offerte, comparaison). Le funnel complet vient à un palier supérieur.",
+   "ts": "00:00 · 05:00 · 10:00"
+  }
+ ]
+}

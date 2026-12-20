@@ -1,0 +1,36 @@
+{
+ "id": "M13-L08",
+ "titre": "Bilan : le cercle vertueux des e-mails",
+ "video": "Bilan",
+ "duree": "3 min",
+ "date": "2026-12-20",
+ "idee": "Le trafic produit des ventes et des **contacts** ; les **flows** monétisent automatiquement les actions, les **newsletters** (1 à 2 par semaine) vendent en direct et relancent des paniers.",
+ "bref": [
+  [
+   "🔄",
+   "Trafic → ventes + contacts → flows + newsletters → ventes."
+  ],
+  [
+   "✅",
+   "Mission : flows essentiels, puis 1-2 newsletters par semaine au segment engagé."
+  ],
+  [
+   "📈",
+   "Analyser, tester, réitérer."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M13-L08-R01",
+   "t": "Plan e-mail : flows puis 1-2 newsletters par semaine",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Mettre d'abord en place les flows essentiels, puis envoyer 1 à 2 newsletters par semaine au segment engagé, analyser, tester, réitérer.",
+   "ts": "00:00"
+  }
+ ]
+}

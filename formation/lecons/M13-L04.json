@@ -1,0 +1,113 @@
+{
+ "id": "M13-L04",
+ "titre": "Les flows indispensables",
+ "video": "Les flows emails",
+ "duree": "23 min",
+ "date": "2026-12-20",
+ "idee": "Flows : **panier abandonné** (4 e-mails), **remerciement** (3-4), **bienvenue** via une pop-up différée, **produit vu**, **site visité**, et **relance J+30-60**.",
+ "bref": [
+  [
+   "🛒",
+   "Panier abandonné : 20 min, 7 h, 20 h, 1 jour ; code promo au 3e, urgence au 4e."
+  ],
+  [
+   "🙏",
+   "Remerciement : merci + offre du jour, valeurs, suivi du colis, conseils d'entretien."
+  ],
+  [
+   "🪟",
+   "Pop-up : après 30-35 s et du défilement, e-mail seul ; 5 à 12 % d'inscrits."
+  ],
+  [
+   "👀",
+   "Produit vu et site visité : 2-3 e-mails maximum."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "4 e-mails",
+     "l": "délais du flow panier abandonné",
+     "n": "Vers 20 min, 7 h, 20 h, puis 1 jour."
+    },
+    {
+     "v": "5 à 12 %",
+     "l": "taux d'inscription d'une pop-up",
+     "n": "Un client passé de 1,7 % à 8 %."
+    },
+    {
+     "v": "30-35 s",
+     "l": "avant d'afficher la pop-up",
+     "n": "Avec défilement ou intention de sortie."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Pop-up dès l'arrivée",
+     "d": "Friction, et code promo donné à des gens qui auraient acheté sans."
+    },
+    {
+     "t": "Double opt-in",
+     "d": "Liste de bienvenue en simple opt-in pour ne pas perdre d'inscrits."
+    },
+    {
+     "t": "Séquences de 20 e-mails",
+     "d": "Les 1er et 2e e-mails font l'essentiel du revenu."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M13-L04-R01",
+   "t": "Flow panier abandonné",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Déclencheur : début de paiement ; exclure ceux qui achètent et ceux déjà entrés récemment. E-mails vers 20 min (produit et bénéfices), 7 h (avis, réassurance), 20 h (code promo), 1 jour (urgence), avec le bloc dynamique du produit abandonné.",
+   "ts": "00:00 · 03:21"
+  },
+  {
+   "id": "M13-L04-R02",
+   "t": "Flow de remerciement après achat",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email",
+    "sav"
+   ],
+   "r": "Juste après l'achat : remerciement + offre valable le jour même ; puis valeurs de la marque ; puis suivi du colis (« commande en route ») ; puis conseils d'utilisation. Rassure pendant une livraison de 10 à 15 jours.",
+   "ts": "03:21 · 06:41"
+  },
+  {
+   "id": "M13-L04-R03",
+   "t": "Pop-up et flow de bienvenue",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email",
+    "offre"
+   ],
+   "r": "Pop-up qui échange un avantage contre l'e-mail seul, affichée seulement après 30-35 s, du défilement ou une intention de sortie ; liste en simple opt-in ; flow : code promo immédiat, relance avec un autre objet si non ouvert après 5 h, puis « bienvenue au club ».",
+   "ts": "06:41 · 10:01 · 13:23"
+  },
+  {
+   "id": "M13-L04-R04",
+   "t": "Flows produit vu, site visité, relance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Produit vu sans achat : 2-3 e-mails sur ce produit (best-seller, stock limité si c'est vrai). Site visité : mission de la marque puis problème/solution. Relance J+30 à J+60 : autres best-sellers puis offre flash de 24 h.",
+   "ts": "16:46 · 20:07"
+  }
+ ]
+}

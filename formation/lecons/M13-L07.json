@@ -1,0 +1,51 @@
+{
+ "id": "M13-L07",
+ "titre": "Erreurs à éviter et structure d'un e-mail",
+ "video": "Erreurs et conseils pratiques",
+ "duree": "9 min",
+ "date": "2026-12-20",
+ "idee": "Erreurs : pas de newsletter, trop de promos, pas de segmentation, désinscription cachée, e-mails bâclés. Structure **AIDA**, **un seul message** par e-mail.",
+ "bref": [
+  [
+   "🚫",
+   "Pas de newsletter (sauf base < 500-1 000) ou spam de promos : deux erreurs."
+  ],
+  [
+   "🔗",
+   "Lien de désinscription visible : obligatoire et sain."
+  ],
+  [
+   "🕘",
+   "Envoyer plutôt en début de semaine, le matin."
+  ],
+  [
+   "🧩",
+   "AIDA : un e-mail = un message = une destination des boutons."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M13-L07-R01",
+   "t": "Les erreurs d'e-mailing",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Ne pas envoyer de newsletters (manque à gagner, sauf base sous 500-1 000 contacts), spammer de promos, ne pas segmenter, cacher le lien de désinscription (interdit), envoyer des e-mails peu soignés qui ont l'air d'arnaques.",
+   "ts": "00:00"
+  },
+  {
+   "id": "M13-L07-R02",
+   "t": "Structure AIDA d'un e-mail",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Objet (attention), pré-texte et première image avec l'offre et un bouton (intérêt), texte et produits (désir), boutons (action). Un e-mail = un message = tous les boutons vers le même endroit. Charte de la marque respectée. Envoi conseillé en début de semaine, le matin.",
+   "ts": "03:23 · 06:44"
+  }
+ ]
+}

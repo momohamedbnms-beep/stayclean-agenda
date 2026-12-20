@@ -1,0 +1,41 @@
+{
+ "id": "M14-L19",
+ "titre": "Analyse : quand ça marche bien",
+ "video": "Analyse : Ca marche bien, quoi faire ?",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "ROAS ≈ **2× le seuil de rentabilité** : mêmes corrections, puis **budget ×2** la semaine suivante. Si ça s'effondre en montant, la créa n'était pas solide.",
+ "bref": [
+  [
+   "📈",
+   "Repère : ROAS ≈ 2× le seuil de rentabilité (ex. ≥ 2,3-2,5)."
+  ],
+  [
+   "✖️2",
+   "Budget doublé chaque semaine tant que ça tient."
+  ],
+  [
+   "🗓️",
+   "Après 1,5-2 semaines solides : passer la créa en campagne CBO."
+  ],
+  [
+   "📅",
+   "Q4 : accélérer tôt, freiner au creux, remettre fort avant les fêtes."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M14-L19-R01",
+   "t": "Ça marche bien : doubler le budget",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "scaling"
+   ],
+   "r": "Quand le ROAS atteint environ 2 fois le seuil de rentabilité, faire les mêmes corrections que pour « bof » puis doubler le budget la semaine suivante. Une créa qui s'effondre quand le budget monte n'était pas bonne. Après 1,5 à 2 semaines stables, la déplacer dans une campagne CBO de scaling.",
+   "ts": "00:00 · 05:00"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "M13-L02",
+ "titre": "Flows et campagnes : les deux types d'e-mails",
+ "video": "Introduction PART 2",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "**Flows** = e-mails automatiques déclenchés par une action (panier abandonné, achat…) ; **campagnes** = newsletters envoyées à la main, **au moins une par semaine**, pas que de la promo.",
+ "bref": [
+  [
+   "⚙️",
+   "Flow : déclencheur → délais → e-mails, filtres pour sortir ceux qui achètent."
+  ],
+  [
+   "📰",
+   "Campagne : à un segment, au moins une fois par semaine."
+  ],
+  [
+   "🎁",
+   "Varier : vente, valeur, demande d'avis ; pas promo sur promo."
+  ],
+  [
+   "✉️",
+   "Objet : environ 42-44 caractères maximum."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M13-L02-R01",
+   "t": "Flows : automatiques sur une action",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Un flow part d'un déclencheur (panier abandonné, inscription, achat), envoie des e-mails après des délais et filtre ceux qui achètent entre-temps. Selon l'intervenant, ils peuvent représenter une grosse part du CA e-mail.",
+   "ts": "00:00 · 03:00"
+  },
+  {
+   "id": "M13-L02-R02",
+   "t": "Newsletter chaque semaine, pas que de la promo",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Envoyer au moins une campagne par semaine à un segment, en alternant vente, contenu utile et demandes d'avis ; trop de promos dégradent les statistiques et font fuir.",
+   "ts": "06:01 · 09:02"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "M14-L12",
+ "titre": "Brief et créateurs UGC",
+ "video": "CREA : Ecrire un bon brief et trouver des créateurs",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Le brief = le script. Créateur UGC **qui ressemble à la cible**, **plusieurs scripts** (un par angle) et **15 à 20 petits plans** en bonus pour une banque de contenu.",
+ "bref": [
+  [
+   "🎭",
+   "Créateur cohérent avec l'avatar client (âge, genre)."
+  ],
+  [
+   "🎬",
+   "Plusieurs scripts par créateur, un par angle."
+  ],
+  [
+   "📦",
+   "15-20 courts plans en bonus pour remonter ses propres vidéos."
+  ],
+  [
+   "🚫",
+   "Ne jamais reprendre les plans des vidéos d'autres marques."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M14-L12-R01",
+   "t": "UGC : créateur cohérent et banque de plans",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Envoyer le script comme brief, choisir un créateur qui ressemble au client cible, commander plusieurs scripts (un par angle) et demander 15 à 20 plans courts en plus. Comparer plusieurs créateurs. Ne pas réutiliser les vidéos d'autres marques.",
+   "ts": "00:00 · 04:01"
+  }
+ ]
+}

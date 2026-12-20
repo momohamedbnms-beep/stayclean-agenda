@@ -1,7 +1,7 @@
 {
- "v": 60,
+ "v": 76,
  "date": "2026-12-20",
- "build": "20261220015356",
+ "build": "20261220015555",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -569,6 +569,150 @@
    "date": "2026-12-20",
    "nb": 9
   },
+  "M13-L01": {
+   "t": "E-mailing : présentation du module",
+   "video": "Introduction PART 1",
+   "duree": "4 min",
+   "m": 13,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M13-L02": {
+   "t": "Flows et campagnes : les deux types d'e-mails",
+   "video": "Introduction PART 2",
+   "duree": "13 min",
+   "m": 13,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M13-L03": {
+   "t": "Les différents types d'e-mails",
+   "video": "Les différents types de mails",
+   "duree": "13 min",
+   "m": 13,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M13-L04": {
+   "t": "Les flows indispensables",
+   "video": "Les flows emails",
+   "duree": "23 min",
+   "m": 13,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M13-L05": {
+   "t": "Les trois types de newsletters",
+   "video": "Campagne Newsletter",
+   "duree": "7 min",
+   "m": 13,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M13-L06": {
+   "t": "Segmenter et optimiser ses e-mails",
+   "video": "Segmentation et optimisation",
+   "duree": "16 min",
+   "m": 13,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M13-L07": {
+   "t": "Erreurs à éviter et structure d'un e-mail",
+   "video": "Erreurs et conseils pratiques",
+   "duree": "9 min",
+   "m": 13,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M13-L08": {
+   "t": "Bilan : le cercle vertueux des e-mails",
+   "video": "Bilan",
+   "duree": "3 min",
+   "m": 13,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M13-L09": {
+   "t": "Déléguer l'e-mailing (offre de l'intervenant)",
+   "video": "Déléguer à une équipe",
+   "duree": "3 min",
+   "m": 13,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L03": {
+   "t": "Comment marche Meta Ads",
+   "video": "Fonctionnement de META",
+   "duree": "7 min",
+   "m": 14,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L09": {
+   "t": "Veille créative : cibles, concepts, angles",
+   "video": "CREA : Veille sur la cible, le contenu & les angles",
+   "duree": "17 min",
+   "m": 14,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L12": {
+   "t": "Brief et créateurs UGC",
+   "video": "CREA : Ecrire un bon brief et trouver des créateurs",
+   "duree": "7 min",
+   "m": 14,
+   "i": 12,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L14": {
+   "t": "Se former en continu sur la créa",
+   "video": "CREA : Suivre les bons créateurs",
+   "duree": "5 min",
+   "m": 14,
+   "i": 14,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L18": {
+   "t": "Analyse : quand ça marche bof",
+   "video": "Analyse : Ca marche bof, quoi faire ?",
+   "duree": "11 min",
+   "m": 14,
+   "i": 18,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L19": {
+   "t": "Analyse : quand ça marche bien",
+   "video": "Analyse : Ca marche bien, quoi faire ?",
+   "duree": "11 min",
+   "m": 14,
+   "i": 19,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M14-L22": {
+   "t": "Retargeting Meta (optionnel au début)",
+   "video": "Scaling : Le Retargeting",
+   "duree": "14 min",
+   "m": 14,
+   "i": 22,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M16-L01": {
    "t": "Dupliquer sa boutique à l'étranger",
    "video": "Scale sa boutique à l'étranger",
@@ -1021,9 +1165,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 32,
+   "nb": 33,
    "etat": "pret",
-   "maj": 59
+   "maj": 64
   },
   {
    "id": "miseenplace",
@@ -1248,9 +1392,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 69,
+   "nb": 70,
    "etat": "pret",
-   "maj": 60
+   "maj": 75
   },
   {
    "id": "seo",
@@ -1345,23 +1489,13 @@
     "Shopify : clients et commandes"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 9,
     "total": 9
    },
-   "reste": [
-    "Introduction PART 1",
-    "Introduction PART 2",
-    "Les différents types de mails",
-    "Les flows emails",
-    "Campagne Newsletter",
-    "Segmentation et optimisation",
-    "Erreurs et conseils pratiques",
-    "Bilan",
-    "Déléguer à une équipe"
-   ],
-   "nb": 6,
-   "etat": "avenir",
-   "maj": 53
+   "reste": [],
+   "nb": 22,
+   "etat": "pret",
+   "maj": 69
   },
   {
    "id": "meta",
@@ -1402,37 +1536,30 @@
     "Trendtrack : annonces qui durent"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 7,
     "total": 23
    },
    "reste": [
     "Présentation du module META Ads",
     "Les bases avant d'arriver sur META",
-    "Fonctionnement de META",
     "Mesurer la performance",
     "Le gestionnaire",
     "Les campagnes",
     "Les Adsets",
     "CREA : Les bases",
-    "CREA : Veille sur la cible, le contenu & les angles",
     "CREA : La structure d'une créa et quoi faire",
     "CREA : Ecrire son script",
-    "CREA : Ecrire un bon brief et trouver des créateurs",
     "CREA : Le copy",
-    "CREA : Suivre les bons créateurs",
     "Stratégie de lancement",
     "C'est quoi ton objectif ?",
     "Analyse : Ca marche pas, quoi faire ?",
-    "Analyse : Ca marche bof, quoi faire ?",
-    "Analyse : Ca marche bien, quoi faire ?",
     "Scaling : Comment scaler ?",
     "Scaling : Les intérêts et les audiences",
-    "Scaling : Le Retargeting",
     "Scaling : Le mindset"
    ],
-   "nb": 0,
-   "etat": "avenir",
-   "maj": 0
+   "nb": 7,
+   "etat": "pret",
+   "maj": 76
   },
   {
    "id": "sav",
@@ -1489,9 +1616,9 @@
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 22,
+   "nb": 23,
    "etat": "pret",
-   "maj": 53
+   "maj": 64
   },
   {
    "id": "cadre",
@@ -1587,9 +1714,9 @@
     "Le secret des affirmations",
     "Clarifiez et atteignez vos objectifs ultimes"
    ],
-   "nb": 11,
+   "nb": 12,
    "etat": "hors",
-   "maj": 58
+   "maj": 73
   }
  ],
  "mesures": {
@@ -8808,6 +8935,315 @@
    "v": 48
   },
   {
+   "id": "M13-L01-R01",
+   "t": "Module e-mailing : intervenant invité",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "email"
+   ],
+   "r": "Les leçons M13 sont de Romain (e-mailing, Klaviyo). Chiffres annoncés : e-mails = souvent 30 à 50 % du CA chez ses clients.",
+   "ts": "00:01",
+   "l": "M13-L01",
+   "v": 63
+  },
+  {
+   "id": "M13-L02-R01",
+   "t": "Flows : automatiques sur une action",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Un flow part d'un déclencheur (panier abandonné, inscription, achat), envoie des e-mails après des délais et filtre ceux qui achètent entre-temps. Selon l'intervenant, ils peuvent représenter une grosse part du CA e-mail.",
+   "ts": "00:00 · 03:00",
+   "l": "M13-L02",
+   "v": 61
+  },
+  {
+   "id": "M13-L02-R02",
+   "t": "Newsletter chaque semaine, pas que de la promo",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Envoyer au moins une campagne par semaine à un segment, en alternant vente, contenu utile et demandes d'avis ; trop de promos dégradent les statistiques et font fuir.",
+   "ts": "06:01 · 09:02",
+   "l": "M13-L02",
+   "v": 61
+  },
+  {
+   "id": "M13-L03-R01",
+   "t": "Racheter : flow J+30 pour les consommables",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Pour un produit consommé en un mois, un flow déclenché par l'achat relance le client vers J+30, avec une condition qui l'exclut s'il a déjà racheté.",
+   "ts": "03:00",
+   "l": "M13-L03",
+   "v": 62
+  },
+  {
+   "id": "M13-L04-R01",
+   "t": "Flow panier abandonné",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Déclencheur : début de paiement ; exclure ceux qui achètent et ceux déjà entrés récemment. E-mails vers 20 min (produit et bénéfices), 7 h (avis, réassurance), 20 h (code promo), 1 jour (urgence), avec le bloc dynamique du produit abandonné.",
+   "ts": "00:00 · 03:21",
+   "l": "M13-L04",
+   "v": 64
+  },
+  {
+   "id": "M13-L04-R02",
+   "t": "Flow de remerciement après achat",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email",
+    "sav"
+   ],
+   "r": "Juste après l'achat : remerciement + offre valable le jour même ; puis valeurs de la marque ; puis suivi du colis (« commande en route ») ; puis conseils d'utilisation. Rassure pendant une livraison de 10 à 15 jours.",
+   "ts": "03:21 · 06:41",
+   "l": "M13-L04",
+   "v": 64
+  },
+  {
+   "id": "M13-L04-R03",
+   "t": "Pop-up et flow de bienvenue",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email",
+    "offre"
+   ],
+   "r": "Pop-up qui échange un avantage contre l'e-mail seul, affichée seulement après 30-35 s, du défilement ou une intention de sortie ; liste en simple opt-in ; flow : code promo immédiat, relance avec un autre objet si non ouvert après 5 h, puis « bienvenue au club ».",
+   "ts": "06:41 · 10:01 · 13:23",
+   "l": "M13-L04",
+   "v": 64
+  },
+  {
+   "id": "M13-L04-R04",
+   "t": "Flows produit vu, site visité, relance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Produit vu sans achat : 2-3 e-mails sur ce produit (best-seller, stock limité si c'est vrai). Site visité : mission de la marque puis problème/solution. Relance J+30 à J+60 : autres best-sellers puis offre flash de 24 h.",
+   "ts": "16:46 · 20:07",
+   "l": "M13-L04",
+   "v": 64
+  },
+  {
+   "id": "M13-L05-R01",
+   "t": "Alterner vente, contenu et engagement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Mélanger campagnes de vente, campagnes de contenu liées à la niche (qui renvoient vers les produits) et campagnes d'engagement (questionnaire avec cadeau, concours, liste VIP) qui font cliquer et améliorent la délivrabilité.",
+   "ts": "00:00 · 03:21",
+   "l": "M13-L05",
+   "v": 67
+  },
+  {
+   "id": "M13-L06-R01",
+   "t": "Envoyer aux engagés seulement",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "email"
+   ],
+   "r": "Créer un segment « engagés » : a ouvert un e-mail (ex. 45-60 derniers jours) ou a visité le site récemment, sans commande très récente, joignable, sans rebond. Les campagnes vont à ce segment, pas à toute la base.",
+   "ts": "00:00 · 06:41",
+   "l": "M13-L06",
+   "v": 68
+  },
+  {
+   "id": "M13-L06-R02",
+   "t": "Seuils de délivrabilité",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Viser un taux d'ouverture d'au moins 33 %, un taux de rebond sous 1 % et très peu de plaintes, pour rester en boîte principale sur la durée.",
+   "ts": "03:21",
+   "seuil": {
+    "op": ">=",
+    "v": 33,
+    "u": "%",
+    "sur": "taux d'ouverture des e-mails"
+   },
+   "l": "M13-L06",
+   "v": 68
+  },
+  {
+   "id": "M13-L06-R03",
+   "t": "A/B tester objet et e-mails",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Flows : branche aléatoire 50/50, juger après 100 à 200 personnes. Campagnes : envoyer 2 objets à 10 % de la liste pendant environ 4 h, puis le meilleur au reste. Une variable à la fois, puis réitérer.",
+   "ts": "06:41 · 10:01 · 13:21",
+   "l": "M13-L06",
+   "v": 68
+  },
+  {
+   "id": "M13-L07-R01",
+   "t": "Les erreurs d'e-mailing",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Ne pas envoyer de newsletters (manque à gagner, sauf base sous 500-1 000 contacts), spammer de promos, ne pas segmenter, cacher le lien de désinscription (interdit), envoyer des e-mails peu soignés qui ont l'air d'arnaques.",
+   "ts": "00:00",
+   "l": "M13-L07",
+   "v": 69
+  },
+  {
+   "id": "M13-L07-R02",
+   "t": "Structure AIDA d'un e-mail",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Objet (attention), pré-texte et première image avec l'offre et un bouton (intérêt), texte et produits (désir), boutons (action). Un e-mail = un message = tous les boutons vers le même endroit. Charte de la marque respectée. Envoi conseillé en début de semaine, le matin.",
+   "ts": "03:23 · 06:44",
+   "l": "M13-L07",
+   "v": 69
+  },
+  {
+   "id": "M13-L08-R01",
+   "t": "Plan e-mail : flows puis 1-2 newsletters par semaine",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Mettre d'abord en place les flows essentiels, puis envoyer 1 à 2 newsletters par semaine au segment engagé, analyser, tester, réitérer.",
+   "ts": "00:00",
+   "l": "M13-L08",
+   "v": 65
+  },
+  {
+   "id": "M13-L09-R01",
+   "t": "Déléguer l'e-mailing : optionnel",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "email"
+   ],
+   "r": "L'intervenant propose son agence pour gérer les e-mails contre un abonnement mensuel. C'est une offre commerciale, pas une étape de la méthode.",
+   "ts": "00:00",
+   "l": "M13-L09",
+   "v": 66
+  },
+  {
+   "id": "M14-L03-R01",
+   "t": "Meta : créer l'intention d'achat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Contrairement à Google, l'utilisateur Meta ne cherche pas à acheter : la vidéo doit accrocher dans les 2-3 premières secondes, garder l'attention, puis pousser au clic à la fin. Une mauvaise créa reçoit peu d'impressions pour le même budget.",
+   "ts": "00:00 · 04:01",
+   "l": "M14-L03",
+   "v": 70
+  },
+  {
+   "id": "M14-L09-R01",
+   "t": "Veille créative structurée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Chercher en anglais sur TikTok (organique) et dans les bibliothèques de pubs, y compris hors de sa niche ; noter pour chaque vidéo concept, angle, émotion, persona, accroche, montage. Une créa qui tourne depuis plusieurs semaines est probablement rentable. S'arrêter quand les mêmes schémas reviennent.",
+   "ts": "00:00 · 04:00 · 12:06 · 16:07",
+   "l": "M14-L09",
+   "v": 71
+  },
+  {
+   "id": "M14-L12-R01",
+   "t": "UGC : créateur cohérent et banque de plans",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Envoyer le script comme brief, choisir un créateur qui ressemble au client cible, commander plusieurs scripts (un par angle) et demander 15 à 20 plans courts en plus. Comparer plusieurs créateurs. Ne pas réutiliser les vidéos d'autres marques.",
+   "ts": "00:00 · 04:01",
+   "l": "M14-L12",
+   "v": 72
+  },
+  {
+   "id": "M14-L14-R01",
+   "t": "Veille quotidienne sur la créa",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "meta",
+    "perso"
+   ],
+   "r": "Bloquer 30 à 45 minutes par jour pour suivre des spécialistes de la publicité créative (surtout anglophones, sur X) et noter les idées à tester.",
+   "ts": "00:00",
+   "l": "M14-L14",
+   "v": 73
+  },
+  {
+   "id": "M14-L18-R01",
+   "t": "Ça marche bof : corriger sans augmenter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Trier les pubs par dépense, couper celles sans ventes ou sous le seuil, comprendre pourquoi (accroche, script, copy), garder et améliorer les gagnantes (accroche, appel à l'action plus fort). Si l'ajout au panier est bon, soigner le checkout et lancer un flow panier abandonné. Relancer au même budget.",
+   "ts": "00:00 · 05:01 · 10:01",
+   "l": "M14-L18",
+   "v": 74
+  },
+  {
+   "id": "M14-L19-R01",
+   "t": "Ça marche bien : doubler le budget",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "scaling"
+   ],
+   "r": "Quand le ROAS atteint environ 2 fois le seuil de rentabilité, faire les mêmes corrections que pour « bof » puis doubler le budget la semaine suivante. Une créa qui s'effondre quand le budget monte n'était pas bonne. Après 1,5 à 2 semaines stables, la déplacer dans une campagne CBO de scaling.",
+   "ts": "00:00 · 05:00",
+   "l": "M14-L19",
+   "v": 75
+  },
+  {
+   "id": "M14-L22-R01",
+   "t": "Retargeting bas de tunnel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Une fois des créas stables, créer une campagne de retargeting : audience ajout au panier sur 7 jours (exclure les autres), environ 10 €/jour, 3 à 5 pubs de réassurance (avis clients, garantie, livraison offerte, comparaison). Le funnel complet vient à un palier supérieur.",
+   "ts": "00:00 · 05:00 · 10:00",
+   "l": "M14-L22",
+   "v": 76
+  },
+  {
    "id": "M16-L01-R01",
    "t": "Stabiliser avant de scaler à l'étranger",
    "type": "seuil",
@@ -10625,6 +11061,221 @@
    "modif": [],
    "moins": [],
    "total": 488
+  },
+  {
+   "v": 61,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L02"
+   ],
+   "plus": [
+    "M13-L02-R01",
+    "M13-L02-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 490
+  },
+  {
+   "v": 62,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L03"
+   ],
+   "plus": [
+    "M13-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 491
+  },
+  {
+   "v": 63,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L01"
+   ],
+   "plus": [
+    "M13-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 492
+  },
+  {
+   "v": 64,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L04"
+   ],
+   "plus": [
+    "M13-L04-R01",
+    "M13-L04-R02",
+    "M13-L04-R03",
+    "M13-L04-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 496
+  },
+  {
+   "v": 65,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L08"
+   ],
+   "plus": [
+    "M13-L08-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 497
+  },
+  {
+   "v": 66,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L09"
+   ],
+   "plus": [
+    "M13-L09-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 498
+  },
+  {
+   "v": 67,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L05"
+   ],
+   "plus": [
+    "M13-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 499
+  },
+  {
+   "v": 68,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L06"
+   ],
+   "plus": [
+    "M13-L06-R01",
+    "M13-L06-R02",
+    "M13-L06-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 502
+  },
+  {
+   "v": 69,
+   "date": "2026-12-20",
+   "lecons": [
+    "M13-L07"
+   ],
+   "plus": [
+    "M13-L07-R01",
+    "M13-L07-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 504
+  },
+  {
+   "v": 70,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L03"
+   ],
+   "plus": [
+    "M14-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 505
+  },
+  {
+   "v": 71,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L09"
+   ],
+   "plus": [
+    "M14-L09-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 506
+  },
+  {
+   "v": 72,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L12"
+   ],
+   "plus": [
+    "M14-L12-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 507
+  },
+  {
+   "v": 73,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L14"
+   ],
+   "plus": [
+    "M14-L14-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 508
+  },
+  {
+   "v": 74,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L18"
+   ],
+   "plus": [
+    "M14-L18-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 509
+  },
+  {
+   "v": 75,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L19"
+   ],
+   "plus": [
+    "M14-L19-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 510
+  },
+  {
+   "v": 76,
+   "date": "2026-12-20",
+   "lecons": [
+    "M14-L22"
+   ],
+   "plus": [
+    "M14-L22-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 511
   }
  ]
 }

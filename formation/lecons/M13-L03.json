@@ -1,0 +1,43 @@
+{
+ "id": "M13-L03",
+ "titre": "Les différents types d'e-mails",
+ "video": "Les différents types de mails",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Même contenu que la partie 2 : flows automatiques (avant et après achat) et campagnes manuelles, avec la création d'un flow et d'une campagne dans Klaviyo.",
+ "bref": [
+  [
+   "⚙️",
+   "Flows avant achat (panier, bienvenue) et après achat (remerciement, livraison)."
+  ],
+  [
+   "📰",
+   "Campagnes manuelles vers des segments."
+  ],
+  [
+   "🧰",
+   "Démo Klaviyo : modèles de flows, déclencheurs, conditions."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "La transcription reprend presque mot pour mot la partie 2 de l'introduction."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M13-L03-R01",
+   "t": "Racheter : flow J+30 pour les consommables",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Pour un produit consommé en un mois, un flow déclenché par l'achat relance le client vers J+30, avec une condition qui l'exclut s'il a déjà racheté.",
+   "ts": "03:00"
+  }
+ ]
+}

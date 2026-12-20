@@ -1,0 +1,36 @@
+{
+ "id": "M13-L05",
+ "titre": "Les trois types de newsletters",
+ "video": "Campagne Newsletter",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Alterner trois types : **promo** (ventes, nouveautés, stock bas réel), **contenu** lié aux produits (conseils, problème/solution), **engagement** (questionnaire, concours, VIP).",
+ "bref": [
+  [
+   "💸",
+   "Promo : vente flash, nouveauté, stock limité (s'il l'est vraiment)."
+  ],
+  [
+   "📚",
+   "Info : conseils et guides liés à la niche, avec lien vers le produit."
+  ],
+  [
+   "👆",
+   "Engagement : questionnaire, concours, liste VIP → clics → délivrabilité."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M13-L05-R01",
+   "t": "Alterner vente, contenu et engagement",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "email"
+   ],
+   "r": "Mélanger campagnes de vente, campagnes de contenu liées à la niche (qui renvoient vers les produits) et campagnes d'engagement (questionnaire avec cadeau, concours, liste VIP) qui font cliquer et améliorent la délivrabilité.",
+   "ts": "00:00 · 03:21"
+  }
+ ]
+}

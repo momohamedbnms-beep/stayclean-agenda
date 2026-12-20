@@ -1,0 +1,47 @@
+{
+ "id": "M14-L18",
+ "titre": "Analyse : quand ça marche bof",
+ "video": "Analyse : Ca marche bof, quoi faire ?",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "ROAS proche du **seuil de rentabilité** : couper ce qui ne vend pas, améliorer **accroche et appel à l'action**, ajouter un **flow panier abandonné**, relancer au **même budget**.",
+ "bref": [
+  [
+   "⚖️",
+   "« Bof » = ROAS proche du ROAS de rentabilité."
+  ],
+  [
+   "✂️",
+   "Trier par dépense : couper ce qui ne vend pas, analyser pourquoi."
+  ],
+  [
+   "🛒",
+   "Bon taux d'ajout au panier → travailler checkout et e-mails."
+  ],
+  [
+   "🔁",
+   "Même budget la semaine suivante."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "L'intervenant propose des codes promo de 10 puis 20 puis 25 % dans les relances : à adapter à ta marge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L18-R01",
+   "t": "Ça marche bof : corriger sans augmenter",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Trier les pubs par dépense, couper celles sans ventes ou sous le seuil, comprendre pourquoi (accroche, script, copy), garder et améliorer les gagnantes (accroche, appel à l'action plus fort). Si l'ajout au panier est bon, soigner le checkout et lancer un flow panier abandonné. Relancer au même budget.",
+   "ts": "00:00 · 05:01 · 10:01"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "M13-L09",
+ "titre": "Déléguer l'e-mailing (offre de l'intervenant)",
+ "video": "Déléguer à une équipe",
+ "duree": "3 min",
+ "date": "2026-12-20",
+ "idee": "Présentation commerciale de l'agence de l'intervenant : gestion complète des e-mails pour un abonnement mensuel. Optionnel, pas une étape de la méthode.",
+ "bref": [
+  [
+   "💼",
+   "Offre de l'agence de l'intervenant."
+  ],
+  [
+   "📅",
+   "Abonnement mensuel, sans engagement annoncé."
+  ],
+  [
+   "⚠️",
+   "Optionnel."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M13-L09-R01",
+   "t": "Déléguer l'e-mailing : optionnel",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "email"
+   ],
+   "r": "L'intervenant propose son agence pour gérer les e-mails contre un abonnement mensuel. C'est une offre commerciale, pas une étape de la méthode.",
+   "ts": "00:00"
+  }
+ ]
+}

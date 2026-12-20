@@ -1,0 +1,43 @@
+{
+ "id": "M13-L01",
+ "titre": "E-mailing : présentation du module",
+ "video": "Introduction PART 1",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "Module donné par **Romain**, intervenant e-mailing (partenaire Klaviyo) : flows, campagnes, segmentation, erreurs. Selon lui, les e-mails font souvent **30 à 50 %** du CA.",
+ "bref": [
+  [
+   "👤",
+   "Intervenant invité : Romain, pas Yass."
+  ],
+  [
+   "📈",
+   "E-mails : souvent 30 à 50 % du CA d'après son agence."
+  ],
+  [
+   "🧭",
+   "Plan : flows, campagnes, segmentation, erreurs."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Un lien sous la vidéo propose de déléguer l'e-mailing (offre payante de l'intervenant)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M13-L01-R01",
+   "t": "Module e-mailing : intervenant invité",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "email"
+   ],
+   "r": "Les leçons M13 sont de Romain (e-mailing, Klaviyo). Chiffres annoncés : e-mails = souvent 30 à 50 % du CA chez ses clients.",
+   "ts": "00:01"
+  }
+ ]
+}
