@@ -1,0 +1,43 @@
+{
+ "id": "M01-L03",
+ "titre": "Prioriser : l'essentiel d'abord",
+ "video": "Maîtrisez l'art de la priorisation",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Une to-do liste ne vaut que si ses tâches mènent à l'objectif. Loi de Pareto : **20 % des actions font 80 % des résultats**. Ne pas chercher la perfection avant de commencer.",
+ "bref": [
+  [
+   "📊",
+   "20 % des tâches donnent 80 % des résultats."
+  ],
+  [
+   "🚫",
+   "Le perfectionnisme retarde le démarrage."
+  ],
+  [
+   "🎓",
+   "Se former chez quelqu'un qui a les résultats, puis agir vite."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M01-L03-R01",
+   "t": "Prioriser les 20 % qui comptent",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Choisir les tâches qui rapprochent vraiment de l'objectif (les 20 % qui font 80 % du résultat), commencer sans attendre des conditions parfaites, et apprendre auprès de quelqu'un qui a déjà les résultats visés.",
+   "ts": "note"
+  }
+ ]
+}

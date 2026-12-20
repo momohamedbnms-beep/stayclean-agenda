@@ -1,0 +1,43 @@
+{
+ "id": "M01-L02",
+ "titre": "Planifier son succès : objectifs découpés",
+ "video": "Planifier votre succès",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Un objectif à 1 an **un peu au-dessus** du réaliste, puis **découpé** (6 mois, 3 mois, mois, jour) jusqu'à des tâches quotidiennes. Découpé, un gros objectif devient atteignable.",
+ "bref": [
+  [
+   "🎯",
+   "Objectif annuel légèrement ambitieux, pas irréaliste."
+  ],
+  [
+   "✂️",
+   "Le découper jusqu'au mois et au jour."
+  ],
+  [
+   "📝",
+   "Tâches quotidiennes reliées à l'objectif (to-do liste)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M01-L02-R01",
+   "t": "Objectif annuel découpé en tâches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Fixer un objectif sur un an un peu au-dessus de ce qui semble réaliste, le découper (6 mois, 3 mois, mois, jour), puis en tirer une liste de tâches quotidiennes.",
+   "ts": "note"
+  }
+ ]
+}

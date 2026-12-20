@@ -1,7 +1,7 @@
 {
- "v": 109,
+ "v": 120,
  "date": "2026-12-20",
- "build": "20261220020603",
+ "build": "20261220022350",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -155,6 +155,24 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M01-L02": {
+   "t": "Planifier son succès : objectifs découpés",
+   "video": "Planifier votre succès",
+   "duree": "14 min",
+   "m": 1,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M01-L03": {
+   "t": "Prioriser : l'essentiel d'abord",
+   "video": "Maîtrisez l'art de la priorisation",
+   "duree": "11 min",
+   "m": 1,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M01-L04": {
    "t": "Changer ses croyances par des preuves vécues",
    "video": "Le secret des affirmations",
@@ -173,12 +191,39 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M02-L01": {
+   "t": "Créer son entreprise et domicilier son adresse",
+   "video": "Créer son entreprise en 5 minutes",
+   "duree": "4 min",
+   "m": 2,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M02-L03": {
    "t": "Prérequis juridiques avant de vendre",
    "video": "Prérequis juridiques",
    "duree": "17 min",
    "m": 2,
    "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L04": {
+   "t": "La micro-entreprise (France)",
+   "video": "Micro entreprise",
+   "duree": "23 min",
+   "m": 2,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L05": {
+   "t": "Société commerciale : avantages et contraintes",
+   "video": "Société commerciale",
+   "duree": "11 min",
+   "m": 2,
+   "i": 5,
    "date": "2026-12-20",
    "nb": 1
   },
@@ -191,12 +236,39 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M02-L07": {
+   "t": "SARL / EURL",
+   "video": "SARL EURL",
+   "duree": "4 min",
+   "m": 2,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L08": {
+   "t": "SAS / SASU",
+   "video": "SAS SASU",
+   "duree": "5 min",
+   "m": 2,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M02-L09": {
    "t": "La TVA en e-commerce",
    "video": "TVA",
    "duree": "31 min",
    "m": 2,
    "i": 9,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M02-L10": {
+   "t": "Juridique : ce qu'il faut retenir",
+   "video": "Conclusion",
+   "duree": "6 min",
+   "m": 2,
+   "i": 10,
    "date": "2026-12-20",
    "nb": 1
   },
@@ -758,6 +830,24 @@
    "date": "2026-12-20",
    "nb": 16
   },
+  "M10-L01": {
+   "t": "Search : principes et niveau de qualité",
+   "video": "Mise en place de la Stratégie Fox",
+   "duree": "13 min",
+   "m": 10,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M10-L04": {
+   "t": "Campagne marque (branding)",
+   "video": "Renforcer notre notoriété grâce aux campagnes Branding",
+   "duree": "11 min",
+   "m": 10,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M11-L01": {
    "t": "Scaling : présentation de Charles",
    "video": "Intro",
@@ -856,6 +946,15 @@
    "i": 11,
    "date": "2026-12-20",
    "nb": 9
+  },
+  "M12-L04": {
+   "t": "SEO : optimiser les descriptions de collection",
+   "video": "Optimisation des Collections",
+   "duree": "10 min",
+   "m": 12,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M13-L01": {
    "t": "E-mailing : présentation du module",
@@ -1088,9 +1187,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 21,
+   "nb": 22,
    "etat": "base",
-   "maj": 107
+   "maj": 120
   },
   {
    "id": "niche",
@@ -1259,9 +1358,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 50,
+   "nb": 54,
    "etat": "pret",
-   "maj": 81
+   "maj": 119
   },
   {
    "id": "comptes",
@@ -1314,9 +1413,9 @@
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 38,
+   "nb": 39,
    "etat": "pret",
-   "maj": 98
+   "maj": 115
   },
   {
    "id": "boutique",
@@ -1375,9 +1474,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 74,
+   "nb": 75,
    "etat": "pret",
-   "maj": 105
+   "maj": 112
   },
   {
    "id": "offre",
@@ -1596,20 +1695,18 @@
     "Semrush : mots-clés et annonces des concurrents"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 2,
     "total": 6
    },
    "reste": [
-    "Mise en place de la Stratégie Fox",
     "Choisir les mots clés les plus pertinents pour votre produit",
     "Création d'annonces percutantes",
-    "Renforcer notre notoriété grâce aux campagnes Branding",
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 15,
-   "etat": "partiel",
-   "maj": 105
+   "nb": 18,
+   "etat": "pret",
+   "maj": 111
   },
   {
    "id": "scaling",
@@ -1663,9 +1760,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 77,
+   "nb": 78,
    "etat": "pret",
-   "maj": 109
+   "maj": 111
   },
   {
    "id": "seo",
@@ -1706,20 +1803,19 @@
     "Shopify : titres et descriptions des pages"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 1,
     "total": 6
    },
    "reste": [
     "Introduction",
     "Les Mots clés en SEO",
     "Optimisation des Fiches Produits",
-    "Optimisation des Collections",
     "Optimisation des Images Produits",
     "Les Backlinks"
    ],
-   "nb": 14,
-   "etat": "partiel",
-   "maj": 37
+   "nb": 15,
+   "etat": "pret",
+   "maj": 112
   },
   {
    "id": "email",
@@ -1929,21 +2025,15 @@
     "Sites officiels des administrations concernées"
    ],
    "couv": {
-    "faites": 3,
+    "faites": 9,
     "total": 10
    },
    "reste": [
-    "Créer son entreprise en 5 minutes",
-    "Créer son entreprise en 5 minutes - Guillaume",
-    "Micro entreprise",
-    "Société commerciale",
-    "SARL EURL",
-    "SAS SASU",
-    "Conclusion"
+    "Créer son entreprise en 5 minutes - Guillaume"
    ],
-   "nb": 6,
+   "nb": 13,
    "etat": "pret",
-   "maj": 102
+   "maj": 120
   },
   {
    "id": "perso",
@@ -1972,16 +2062,13 @@
     "organisation"
    ],
    "couv": {
-    "faites": 7,
+    "faites": 9,
     "total": 9
    },
-   "reste": [
-    "Planifier votre succès",
-    "Maîtrisez l'art de la priorisation"
-   ],
-   "nb": 15,
+   "reste": [],
+   "nb": 17,
    "etat": "hors",
-   "maj": 104
+   "maj": 114
   }
  ],
  "mesures": {
@@ -2204,6 +2291,32 @@
    "v": 78
   },
   {
+   "id": "M01-L02-R01",
+   "t": "Objectif annuel découpé en tâches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Fixer un objectif sur un an un peu au-dessus de ce qui semble réaliste, le découper (6 mois, 3 mois, mois, jour), puis en tirer une liste de tâches quotidiennes.",
+   "ts": "note",
+   "l": "M01-L02",
+   "v": 113
+  },
+  {
+   "id": "M01-L03-R01",
+   "t": "Prioriser les 20 % qui comptent",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "perso"
+   ],
+   "r": "Choisir les tâches qui rapprochent vraiment de l'objectif (les 20 % qui font 80 % du résultat), commencer sans attendre des conditions parfaites, et apprendre auprès de quelqu'un qui a déjà les résultats visés.",
+   "ts": "note",
+   "l": "M01-L03",
+   "v": 114
+  },
+  {
    "id": "M01-L04-R01",
    "t": "Affirmation ancrée + action",
    "type": "methode",
@@ -2230,6 +2343,20 @@
    "v": 77
   },
   {
+   "id": "M02-L01-R01",
+   "t": "Adresse définitive dès le départ",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "comptes"
+   ],
+   "r": "Choisir dès le lancement l'adresse qui figurera sur le site et dans Google (domiciliation si l'on ne veut pas afficher son adresse personnelle), pour éviter des changements d'informations qui peuvent déclencher des contrôles.",
+   "ts": "note",
+   "l": "M02-L01",
+   "v": 115
+  },
+  {
    "id": "M02-L03-R01",
    "t": "Vendre en règle dès le départ",
    "type": "regle",
@@ -2241,6 +2368,34 @@
    "ts": "note",
    "l": "M02-L03",
    "v": 79
+  },
+  {
+   "id": "M02-L04-R01",
+   "t": "Micro-entreprise : bon pour démarrer, piège ensuite",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En micro-entreprise, cotisations et impôt se calculent sur le chiffre d'affaires sans déduire pub ni achats : avec des marges e-commerce, on peut payer en étant en perte. Bien pour démarrer petit ; passer en société quand le volume monte.",
+   "ts": "note",
+   "l": "M02-L04",
+   "v": 116
+  },
+  {
+   "id": "M02-L05-R01",
+   "t": "Société : l'argent n'est pas à soi",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En société, l'argent appartient à la société : on ne le sort que par salaire ou dividendes ; prélever sans cadre est un délit. En échange, les charges se déduisent et l'impôt ne porte que sur le bénéfice.",
+   "ts": "note",
+   "l": "M02-L05",
+   "v": 117
   },
   {
    "id": "M02-L06-R01",
@@ -2257,6 +2412,34 @@
    "v": 80
   },
   {
+   "id": "M02-L07-R01",
+   "t": "SARL si salaire, SAS si dividendes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "Selon le cabinet : SARL/EURL si l'on se rémunère surtout par un salaire mensuel ; SAS/SASU si l'on veut des dividendes ou un mix petit salaire + dividendes.",
+   "ts": "note",
+   "l": "M02-L07",
+   "v": 118
+  },
+  {
+   "id": "M02-L08-R01",
+   "t": "SAS pour se payer en dividendes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "Selon le cabinet, la SAS/SASU est le choix de la plupart des e-commerçants : salaire coûteux en cotisations, mais dividendes sans cotisations sociales (flat tax ou barème, à simuler). Petit salaire mensuel + dividendes en fin d'année est le schéma courant.",
+   "ts": "note",
+   "l": "M02-L08",
+   "v": 119
+  },
+  {
    "id": "M02-L09-R01",
    "t": "TVA : bases à connaître",
    "type": "regle",
@@ -2269,6 +2452,20 @@
    "ts": "note",
    "l": "M02-L09",
    "v": 81
+  },
+  {
+   "id": "M02-L10-R01",
+   "t": "D'abord vendre, ensuite optimiser",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "socle"
+   ],
+   "r": "Être en règle dès le premier euro (immatriculation, TVA au-delà des seuils) et concentrer son énergie sur les ventes ; l'optimisation fiscale ne se pense qu'à partir de plusieurs centaines de milliers d'euros. Vérifier que l'expert-comptable ou l'avocat est inscrit à son ordre.",
+   "ts": "note",
+   "l": "M02-L10",
+   "v": 120
   },
   {
    "id": "M03-L02-R01",
@@ -9379,6 +9576,47 @@
    "v": 32
   },
   {
+   "id": "M10-L01-R01",
+   "t": "Soigner le niveau de qualité Search",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Le niveau de qualité (1 à 10) combine CTR attendu, pertinence de l'annonce et expérience de la page de destination ; plus il est bas, plus le clic coûte cher. Choisir des mots clés précis, les reprendre dans l'annonce, envoyer vers une page qui y répond, et laisser ~10 jours avant de juger.",
+   "ts": "note",
+   "l": "M10-L01",
+   "v": 110
+  },
+  {
+   "id": "M10-L04-R01",
+   "t": "Campagne marque toujours active",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Créer une campagne Search sur son nom de marque (et ses variantes « avis », « témoignage ») en taux d'impression cible 100 % en haut de page, enchère maximale vers 0,50 €, avec une annonce qui rappelle simplement l'offre. Elle récupère les visiteurs qui reviennent et rassure.",
+   "ts": "note",
+   "l": "M10-L04",
+   "v": 111
+  },
+  {
+   "id": "M10-L04-R02",
+   "t": "Pas de faux site « indépendant »",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "search",
+    "cadre"
+   ],
+   "r": "Ne pas créer soi-même un second site ou blog présenté comme indépendant pour faire l'éloge de sa marque (faux avis). Une campagne vers un article tiers n'est acceptable que si l'article est réel et sa relation commerciale signalée.",
+   "ts": "note",
+   "l": "M10-L04",
+   "v": 111
+  },
+  {
    "id": "M11-L01-R01",
    "t": "Module scaling : intervenant invité",
    "type": "regle",
@@ -9892,6 +10130,27 @@
    "ts": "01:03:18 · 01:06:18",
    "l": "M11-L11",
    "v": 48
+  },
+  {
+   "id": "M12-L04-R01",
+   "t": "Description de collection SEO",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Écrire 400 à 800 mots par collection (pas plus, risque de sur-optimisation), au moins 4 H2 avec 100-200 mots chacun puis une conclusion, riche en vocabulaire de la niche, réécrit à la main en grande partie. Court texte au-dessus, le reste sous les produits ; 2 liens internes maximum ; beaucoup de produits et des filtres.",
+   "ts": "note",
+   "seuil": {
+    "op": "entre",
+    "v": 400,
+    "v2": 800,
+    "u": "mots",
+    "sur": "longueur d'une description de collection"
+   },
+   "l": "M12-L04",
+   "v": 112
   },
   {
    "id": "M13-L01-R01",
@@ -12769,6 +13028,150 @@
    "modif": [],
    "moins": [],
    "total": 564
+  },
+  {
+   "v": 110,
+   "date": "2026-12-20",
+   "lecons": [
+    "M10-L01"
+   ],
+   "plus": [
+    "M10-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 565
+  },
+  {
+   "v": 111,
+   "date": "2026-12-20",
+   "lecons": [
+    "M10-L04"
+   ],
+   "plus": [
+    "M10-L04-R01",
+    "M10-L04-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 567
+  },
+  {
+   "v": 112,
+   "date": "2026-12-20",
+   "lecons": [
+    "M12-L04"
+   ],
+   "plus": [
+    "M12-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 568
+  },
+  {
+   "v": 113,
+   "date": "2026-12-20",
+   "lecons": [
+    "M01-L02"
+   ],
+   "plus": [
+    "M01-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 569
+  },
+  {
+   "v": 114,
+   "date": "2026-12-20",
+   "lecons": [
+    "M01-L03"
+   ],
+   "plus": [
+    "M01-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 570
+  },
+  {
+   "v": 115,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L01"
+   ],
+   "plus": [
+    "M02-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 571
+  },
+  {
+   "v": 116,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L04"
+   ],
+   "plus": [
+    "M02-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 572
+  },
+  {
+   "v": 117,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L05"
+   ],
+   "plus": [
+    "M02-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 573
+  },
+  {
+   "v": 118,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L07"
+   ],
+   "plus": [
+    "M02-L07-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 574
+  },
+  {
+   "v": 119,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L08"
+   ],
+   "plus": [
+    "M02-L08-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 575
+  },
+  {
+   "v": 120,
+   "date": "2026-12-20",
+   "lecons": [
+    "M02-L10"
+   ],
+   "plus": [
+    "M02-L10-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 576
   }
  ]
 }

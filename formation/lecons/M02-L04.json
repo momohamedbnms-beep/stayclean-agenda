@@ -1,0 +1,45 @@
+{
+ "id": "M02-L04",
+ "titre": "La micro-entreprise (France)",
+ "video": "Micro entreprise",
+ "duree": "23 min",
+ "date": "2026-12-20",
+ "idee": "Gratuite et simple, mais cotisations et impôt calculés sur le **chiffre d'affaires**, même en perte ; plafonds de CA ; patrimoine non séparé ; pas d'associé. TVA possible malgré tout.",
+ "bref": [
+  [
+   "✅",
+   "Création gratuite, déclarations simples, cumul possible avec un emploi."
+  ],
+  [
+   "⚠️",
+   "Payé sur le CA, pas sur le bénéfice : dangereux en e-commerce."
+  ],
+  [
+   "📏",
+   "Plafond de CA (176 200 € en vente, chiffre de l'époque)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Droit français, chiffres de 2021-2022 : à revérifier ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L04-R01",
+   "t": "Micro-entreprise : bon pour démarrer, piège ensuite",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En micro-entreprise, cotisations et impôt se calculent sur le chiffre d'affaires sans déduire pub ni achats : avec des marges e-commerce, on peut payer en étant en perte. Bien pour démarrer petit ; passer en société quand le volume monte.",
+   "ts": "note"
+  }
+ ]
+}

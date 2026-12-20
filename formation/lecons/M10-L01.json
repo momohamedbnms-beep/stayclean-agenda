@@ -1,0 +1,48 @@
+{
+ "id": "M10-L01",
+ "titre": "Search : principes et niveau de qualité",
+ "video": "Mise en place de la Stratégie Fox",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Search = annonces texte sur des mots clés. Le prix du clic dépend du **niveau de qualité** (1 à 10) : CTR attendu, pertinence, page de destination. Mauvais score = clic plus cher.",
+ "bref": [
+  [
+   "🔤",
+   "Annonce qui reprend le mot clé, page qui répond à la recherche."
+  ],
+  [
+   "⭐",
+   "Niveau de qualité : CTR attendu, pertinence, page de destination."
+  ],
+  [
+   "⏳",
+   "Bas au début : laisser ~10 jours, il monte en quelques semaines."
+  ],
+  [
+   "📋",
+   "Plan : produit choisi → site optimisé → mots clés précis → campagne → analyse."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Les pénalités chiffrées (×2 à ×4 à 1/10, neutre vers 6/10) sont citées « de mémoire » par Yass : ordres de grandeur."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L01-R01",
+   "t": "Soigner le niveau de qualité Search",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Le niveau de qualité (1 à 10) combine CTR attendu, pertinence de l'annonce et expérience de la page de destination ; plus il est bas, plus le clic coûte cher. Choisir des mots clés précis, les reprendre dans l'annonce, envoyer vers une page qui y répond, et laisser ~10 jours avant de juger.",
+   "ts": "note"
+  }
+ ]
+}

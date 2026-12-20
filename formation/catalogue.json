@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220020603",
+ "build": "20261220022350",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1235,6 +1235,18 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M01-L02": {
+   "titre": "Planifier son succès : objectifs découpés",
+   "idee": "Un objectif à 1 an **un peu au-dessus** du réaliste, puis **découpé** (6 mois, 3 mois, mois, jour) jusqu'à des tâches quotidiennes. Découpé, un gros objectif devient atteignable.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M01-L03": {
+   "titre": "Prioriser : l'essentiel d'abord",
+   "idee": "Une to-do liste ne vaut que si ses tâches mènent à l'objectif. Loi de Pareto : **20 % des actions font 80 % des résultats**. Ne pas chercher la perfection avant de commencer.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M01-L04": {
    "titre": "Changer ses croyances par des preuves vécues",
    "idee": "Plutôt que répéter une affirmation dans le vide, Yass l'**ancre dans un souvenir réel** où on a réussi, puis **agit** pour créer de nouvelles preuves : la confiance se renforce en boucle.",
@@ -1247,9 +1259,27 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M02-L01": {
+   "titre": "Créer son entreprise et domicilier son adresse",
+   "idee": "Micro-entreprise (France) à créer soi-même ou via un partenaire. Une **domiciliation** évite d'afficher son adresse perso, idéalement **dès le début** pour Google.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M02-L03": {
    "titre": "Prérequis juridiques avant de vendre",
    "idee": "Cabinet comptable invité : **immatriculé avant la 1re vente**, CGV, mentions légales, cookies, et **pas de faux minuteur, faux stock ni faux prix barré**. Déposer sa marque.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L04": {
+   "titre": "La micro-entreprise (France)",
+   "idee": "Gratuite et simple, mais cotisations et impôt calculés sur le **chiffre d'affaires**, même en perte ; plafonds de CA ; patrimoine non séparé ; pas d'associé. TVA possible malgré tout.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L05": {
+   "titre": "Société commerciale : avantages et contraintes",
+   "idee": "Société : **charges déductibles**, impôt sur le **bénéfice** seulement, patrimoine séparé, associés possibles. Mais création payante, **expert-comptable obligatoire**.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1259,9 +1289,27 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M02-L07": {
+   "titre": "SARL / EURL",
+   "idee": "SARL/EURL : cotisations sur **salaire** plus faibles qu'en SAS, mais **dividendes** chargés au-delà de 10 % du capital. Pour qui se paie surtout en salaire.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L08": {
+   "titre": "SAS / SASU",
+   "idee": "SAS (SASU si seul) : président, statuts libres, salaire **plus chargé** (~80 %) mais **dividendes sans cotisations** (flat tax max 30 %). Choisie par ~95 % des e-commerçants du cabinet.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M02-L09": {
    "titre": "La TVA en e-commerce",
    "idee": "TVA due = **collectée − déductible**. Franchise possible sous un seuil de CA ; au-delà, TVA due dès le 1er jour du mois. Règles UE depuis le **1er juillet 2021**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M02-L10": {
+   "titre": "Juridique : ce qu'il faut retenir",
+   "idee": "S'immatriculer **dès le 1er euro**, déclarer la TVA au-delà des seuils. **Pas d'optimisation fiscale au début** : d'abord vendre. Vérifier que le comptable est inscrit à l'ordre.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1637,6 +1685,18 @@
    "min": 3,
    "date": "2026-12-20"
   },
+  "M10-L01": {
+   "titre": "Search : principes et niveau de qualité",
+   "idee": "Search = annonces texte sur des mots clés. Le prix du clic dépend du **niveau de qualité** (1 à 10) : CTR attendu, pertinence, page de destination. Mauvais score = clic plus cher.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M10-L04": {
+   "titre": "Campagne marque (branding)",
+   "idee": "Campagne Search sur **son propre nom de marque** : rattrape les visiteurs qui reviennent te chercher et rassure. Taux d'impression **100 % en haut de page**, enchère max ~0,50 €.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M11-L01": {
    "titre": "Scaling : présentation de Charles",
    "idee": "Le module scaling est donné par **Charles**, intervenant invité (3 ans de Google Ads, 30 M€ de CA générés pour ses clients) : Shopping, Performance Max, routines d'optimisation.",
@@ -1700,6 +1760,12 @@
   "M11-L11": {
    "titre": "Masterclass : le flux produit",
    "idee": "Environ **90 %** de la perf Shopping et PMax se joue dans le **flux** : titres, catégorie Google, GTIN, images, **custom labels** et **règles de flux**, entretenus chaque semaine.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M12-L04": {
+   "titre": "SEO : optimiser les descriptions de collection",
+   "idee": "Collection SEO : **400 à 800 mots**, **4 H2** minimum, sémantique de la niche, **réécrite à la main**, texte **sous les produits**, **2 liens internes max**, filtres.",
    "min": 2,
    "date": "2026-12-20"
   },

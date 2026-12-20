@@ -1,0 +1,45 @@
+{
+ "id": "M02-L05",
+ "titre": "Société commerciale : avantages et contraintes",
+ "video": "Société commerciale",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Société : **charges déductibles**, impôt sur le **bénéfice** seulement, patrimoine séparé, associés possibles. Mais création payante, **expert-comptable obligatoire**.",
+ "bref": [
+  [
+   "💡",
+   "Le cabinet y voit « la première optimisation fiscale »."
+  ],
+  [
+   "📒",
+   "Expert-comptable et suivi des factures indispensables."
+  ],
+  [
+   "🚫",
+   "Prendre l'argent de la société = abus de biens sociaux."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Droit français, chiffres de 2021-2022 : à revérifier ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L05-R01",
+   "t": "Société : l'argent n'est pas à soi",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "En société, l'argent appartient à la société : on ne le sort que par salaire ou dividendes ; prélever sans cadre est un délit. En échange, les charges se déduisent et l'impôt ne porte que sur le bénéfice.",
+   "ts": "note"
+  }
+ ]
+}

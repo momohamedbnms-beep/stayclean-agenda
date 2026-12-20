@@ -1,0 +1,49 @@
+{
+ "id": "M02-L01",
+ "titre": "Créer son entreprise et domicilier son adresse",
+ "video": "Créer son entreprise en 5 minutes",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "Micro-entreprise (France) à créer soi-même ou via un partenaire. Une **domiciliation** évite d'afficher son adresse perso, idéalement **dès le début** pour Google.",
+ "bref": [
+  [
+   "🏢",
+   "Micro-entreprise au début, société quand on scale (France)."
+  ],
+  [
+   "📮",
+   "Domiciliation : adresse pro sur le site."
+  ],
+  [
+   "🔁",
+   "Mettre la bonne adresse dès le départ : moins de changements côté Google."
+  ],
+  [
+   "💼",
+   "Lien partenaire commissionné : optionnel."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Règles françaises ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L01-R01",
+   "t": "Adresse définitive dès le départ",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "comptes"
+   ],
+   "r": "Choisir dès le lancement l'adresse qui figurera sur le site et dans Google (domiciliation si l'on ne veut pas afficher son adresse personnelle), pour éviter des changements d'informations qui peuvent déclencher des contrôles.",
+   "ts": "note"
+  }
+ ]
+}

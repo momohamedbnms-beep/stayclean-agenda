@@ -1,0 +1,49 @@
+{
+ "id": "M02-L10",
+ "titre": "Juridique : ce qu'il faut retenir",
+ "video": "Conclusion",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "S'immatriculer **dès le 1er euro**, déclarer la TVA au-delà des seuils. **Pas d'optimisation fiscale au début** : d'abord vendre. Vérifier que le comptable est inscrit à l'ordre.",
+ "bref": [
+  [
+   "🏛️",
+   "Immatriculation obligatoire dès la 1re vente."
+  ],
+  [
+   "⚖️",
+   "Contrôles fiscaux réels pour TVA non déclarée ou plafonds dépassés."
+  ],
+  [
+   "🎯",
+   "Optimisation fiscale : quand on fait des centaines de milliers d'euros."
+  ],
+  [
+   "🔎",
+   "Vérifier l'inscription du comptable ou de l'avocat."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Droit français, chiffres de 2021-2022 : à revérifier ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L10-R01",
+   "t": "D'abord vendre, ensuite optimiser",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "socle"
+   ],
+   "r": "Être en règle dès le premier euro (immatriculation, TVA au-delà des seuils) et concentrer son énergie sur les ventes ; l'optimisation fiscale ne se pense qu'à partir de plusieurs centaines de milliers d'euros. Vérifier que l'expert-comptable ou l'avocat est inscrit à son ordre.",
+   "ts": "note"
+  }
+ ]
+}

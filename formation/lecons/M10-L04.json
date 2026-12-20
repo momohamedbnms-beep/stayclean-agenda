@@ -1,0 +1,61 @@
+{
+ "id": "M10-L04",
+ "titre": "Campagne marque (branding)",
+ "video": "Renforcer notre notoriété grâce aux campagnes Branding",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Campagne Search sur **son propre nom de marque** : rattrape les visiteurs qui reviennent te chercher et rassure. Taux d'impression **100 % en haut de page**, enchère max ~0,50 €.",
+ "bref": [
+  [
+   "🏷️",
+   "Mots clés : la marque (+ « avis », « témoignage »)."
+  ],
+  [
+   "🔝",
+   "Stratégie : taux d'impression cible 100 %, haut de page."
+  ],
+  [
+   "📝",
+   "Annonce simple : qui on est, ce qu'on vend."
+  ],
+  [
+   "⚠️",
+   "« Branding spécifique » via un faux blog : à ne pas suivre."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "« Branding spécifique » vers un second site créé par soi pour se faire des louanges = faux avis indépendant : trompeur, à ne pas suivre. Seul un vrai article tiers est acceptable."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L04-R01",
+   "t": "Campagne marque toujours active",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Créer une campagne Search sur son nom de marque (et ses variantes « avis », « témoignage ») en taux d'impression cible 100 % en haut de page, enchère maximale vers 0,50 €, avec une annonce qui rappelle simplement l'offre. Elle récupère les visiteurs qui reviennent et rassure.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L04-R02",
+   "t": "Pas de faux site « indépendant »",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "search",
+    "cadre"
+   ],
+   "r": "Ne pas créer soi-même un second site ou blog présenté comme indépendant pour faire l'éloge de sa marque (faux avis). Une campagne vers un article tiers n'est acceptable que si l'article est réel et sa relation commerciale signalée.",
+   "ts": "note"
+  }
+ ]
+}

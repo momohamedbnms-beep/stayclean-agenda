@@ -1,0 +1,60 @@
+{
+ "id": "M12-L04",
+ "titre": "SEO : optimiser les descriptions de collection",
+ "video": "Optimisation des Collections",
+ "duree": "10 min",
+ "date": "2026-12-20",
+ "idee": "Collection SEO : **400 à 800 mots**, **4 H2** minimum, sémantique de la niche, **réécrite à la main**, texte **sous les produits**, **2 liens internes max**, filtres.",
+ "bref": [
+  [
+   "📏",
+   "400-800 mots, structure H2 + paragraphes + conclusion."
+  ],
+  [
+   "🔍",
+   "Sémantique : outil SEO + mots suggérés par Google Images."
+  ],
+  [
+   "✍️",
+   "Réécrire à la main au moins 60-70 % du texte généré par IA."
+  ],
+  [
+   "⬇️",
+   "Court chapeau en haut, le gros du texte sous les produits."
+  ],
+  [
+   "🔗",
+   "1 à 2 liens internes (collection ou produit phare)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "La part manuelle est donnée à 60 % puis 70 % dans la même vidéo."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M12-L04-R01",
+   "t": "Description de collection SEO",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo",
+    "boutique"
+   ],
+   "r": "Écrire 400 à 800 mots par collection (pas plus, risque de sur-optimisation), au moins 4 H2 avec 100-200 mots chacun puis une conclusion, riche en vocabulaire de la niche, réécrit à la main en grande partie. Court texte au-dessus, le reste sous les produits ; 2 liens internes maximum ; beaucoup de produits et des filtres.",
+   "ts": "note",
+   "seuil": {
+    "op": "entre",
+    "v": 400,
+    "v2": 800,
+    "u": "mots",
+    "sur": "longueur d'une description de collection"
+   }
+  }
+ ]
+}

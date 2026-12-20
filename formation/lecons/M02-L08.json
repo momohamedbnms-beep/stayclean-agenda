@@ -1,0 +1,45 @@
+{
+ "id": "M02-L08",
+ "titre": "SAS / SASU",
+ "video": "SAS SASU",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "SAS (SASU si seul) : président, statuts libres, salaire **plus chargé** (~80 %) mais **dividendes sans cotisations** (flat tax max 30 %). Choisie par ~95 % des e-commerçants du cabinet.",
+ "bref": [
+  [
+   "👔",
+   "Président, assimilé salarié, bulletin de paie mensuel."
+  ],
+  [
+   "💶",
+   "Dividendes : 0 cotisation, flat tax ou barème."
+  ],
+  [
+   "📊",
+   "Petit salaire + dividendes : la combinaison la plus courante."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Droit français, chiffres de 2021-2022 : à revérifier ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L08-R01",
+   "t": "SAS pour se payer en dividendes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "Selon le cabinet, la SAS/SASU est le choix de la plupart des e-commerçants : salaire coûteux en cotisations, mais dividendes sans cotisations sociales (flat tax ou barème, à simuler). Petit salaire mensuel + dividendes en fin d'année est le schéma courant.",
+   "ts": "note"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "M02-L07",
+ "titre": "SARL / EURL",
+ "video": "SARL EURL",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "SARL/EURL : cotisations sur **salaire** plus faibles qu'en SAS, mais **dividendes** chargés au-delà de 10 % du capital. Pour qui se paie surtout en salaire.",
+ "bref": [
+  [
+   "👔",
+   "Gérant, travailleur non salarié."
+  ],
+  [
+   "💶",
+   "Salaire moins cher en cotisations qu'en SAS."
+  ],
+  [
+   "⚠️",
+   "Dividendes vite chargés : préférer la SAS si dividendes."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Droit français, chiffres de 2021-2022 : à revérifier ; Mohamed vend via une entreprise belge."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M02-L07-R01",
+   "t": "SARL si salaire, SAS si dividendes",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "cadre",
+    "finance"
+   ],
+   "r": "Selon le cabinet : SARL/EURL si l'on se rémunère surtout par un salaire mensuel ; SAS/SASU si l'on veut des dividendes ou un mix petit salaire + dividendes.",
+   "ts": "note"
+  }
+ ]
+}
