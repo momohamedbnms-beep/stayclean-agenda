@@ -1,0 +1,48 @@
+{
+ "id": "M14-L13",
+ "titre": "Meta : le texte de la publicité",
+ "video": "CREA : Le copy",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Le texte de la pub est un **second hook** : 1re phrase qui donne envie de lire la suite, **3 bénéfices chiffrés** en puces, preuve, CTA ; titre = douleur, description = offre.",
+ "bref": [
+  [
+   "🪝",
+   "La 1re phrase doit donner envie de lire la 2e."
+  ],
+  [
+   "•",
+   "3 puces, avec des chiffres précis."
+  ],
+  [
+   "🎁",
+   "Offre forte en description et répétée dans le texte."
+  ],
+  [
+   "🔎",
+   "S'inspirer des marques qui dépensent le plus."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Urgence et rareté citées comme accroches : seulement si elles sont réelles (règle du projet : pas de fausse urgence ni de faux stock)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L13-R01",
+   "t": "Structure du texte publicitaire",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Première phrase courte et accrocheuse (question, citation, promesse, chiffre), puis problème, solution, trois bénéfices en puces chiffrées avec emoji, preuve sociale, objection, appel à l'action ; titre sur la douleur, description sur l'offre. Tester plusieurs versions.",
+   "ts": "note"
+  }
+ ]
+}

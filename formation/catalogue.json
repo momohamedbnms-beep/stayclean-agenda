@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220072556",
+ "build": "20261220073850",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -2069,15 +2069,45 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M14-L11": {
+   "titre": "Meta : écrire le script d'une créa",
+   "idee": "Une page par créa : format, concept, inspiration, puis chaque partie (hook, problème, solution, bénéfices, preuve, objections, CTA) avec **ce qui est dit** et **ce qu'on voit**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M14-L12": {
    "titre": "Brief et créateurs UGC",
    "idee": "Le brief = le script. Créateur UGC **qui ressemble à la cible**, **plusieurs scripts** (un par angle) et **15 à 20 petits plans** en bonus pour une banque de contenu.",
    "min": 2,
    "date": "2026-12-20"
   },
+  "M14-L13": {
+   "titre": "Meta : le texte de la publicité",
+   "idee": "Le texte de la pub est un **second hook** : 1re phrase qui donne envie de lire la suite, **3 bénéfices chiffrés** en puces, preuve, CTA ; titre = douleur, description = offre.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M14-L14": {
    "titre": "Se former en continu sur la créa",
    "idee": "Conseil de méthode : **30 à 45 min par jour** à suivre des experts créa (surtout américains, sur X) et noter ce qu'on veut appliquer.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L15": {
+   "titre": "Meta : la stratégie de lancement",
+   "idee": "Campagne **ABO**, un ensemble **large** 18-65 France, **9 créas** (3 angles × 3 formats : 6 vidéos, 3 visuels), **50 €/jour**, 5 jours sans rien toucher, puis analyse.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L16": {
+   "titre": "Meta : quel est ton objectif ?",
+   "idee": "Avant de lancer Meta, savoir **pourquoi** : objectif et vision de la marque. Ce pourquoi guide la stratégie et la lecture des chiffres ; les débuts difficiles servent à apprendre.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L17": {
+   "titre": "Meta : analyser quand ça ne marche pas",
+   "idee": "Test non rentable : lire le tunnel. Diffusion mauvaise (CPM, CPC, arrêt du scroll) → **refaire les créas**. Diffusion bonne sans achats → **créa pas vendeuse** ou **site** à revoir.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -2090,6 +2120,12 @@
   "M14-L19": {
    "titre": "Analyse : quand ça marche bien",
    "idee": "ROAS ≈ **2× le seuil de rentabilité** : mêmes corrections, puis **budget ×2** la semaine suivante. Si ça s'effondre en montant, la créa n'était pas solide.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M14-L20": {
+   "titre": "Meta : comment scaler",
+   "idee": "Scaler avec **plusieurs canaux**. Sur Meta : test ABO ~250 €/semaine ; créas prouvées après 1 à 1,5 semaine → **CBO** à 500 €/semaine, doublée si ça tient.",
    "min": 2,
    "date": "2026-12-20"
   },

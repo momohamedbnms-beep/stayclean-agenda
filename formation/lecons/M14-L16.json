@@ -1,0 +1,44 @@
+{
+ "id": "M14-L16",
+ "titre": "Meta : quel est ton objectif ?",
+ "video": "C'est quoi ton objectif ?",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Avant de lancer Meta, savoir **pourquoi** : objectif et vision de la marque. Ce pourquoi guide la stratégie et la lecture des chiffres ; les débuts difficiles servent à apprendre.",
+ "bref": [
+  [
+   "🧭",
+   "Définir l'objectif de la marque et de Meta."
+  ],
+  [
+   "📊",
+   "Juger les stats selon cet objectif."
+  ],
+  [
+   "📉",
+   "Les mauvais débuts apprennent à réagir."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L16-R01",
+   "t": "Objectif avant stratégie",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "cadre"
+   ],
+   "r": "Écrire l'objectif précis de la marque sur Meta (ventes rentables, notoriété, écouler un stock…) et juger chaque résultat par rapport à lui, pas dans l'absolu.",
+   "ts": "note"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "M14-L11",
+ "titre": "Meta : écrire le script d'une créa",
+ "video": "CREA : Ecrire son script",
+ "duree": "29 min",
+ "date": "2026-12-20",
+ "idee": "Une page par créa : format, concept, inspiration, puis chaque partie (hook, problème, solution, bénéfices, preuve, objections, CTA) avec **ce qui est dit** et **ce qu'on voit**.",
+ "bref": [
+  [
+   "📄",
+   "Une page = une créa, avec texte et visuel pour chaque partie."
+  ],
+  [
+   "🗣️",
+   "Reprendre les mots exacts de la cible."
+  ],
+  [
+   "🧭",
+   "Montrer quand, où et comment on utilise le produit."
+  ],
+  [
+   "🔢",
+   "Chiffres et dates précis, mais vrais."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Les chiffres de preuve sociale de l'exemple (« 2 500 clientes depuis janvier ») sont inventés pour la démo : n'utiliser que des chiffres réels."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L11-R01",
+   "t": "Script d'une créa",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Écrire chaque créa sur sa propre page : format, concept, inspiration, puis pour chaque partie (hook, problème agité, solution, bénéfices et tuto, preuve sociale, objections, appel à l'action) la phrase dite et le visuel. Le même document sert de brief à un créateur.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L11-R02",
+   "t": "Parler comme la cible",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "offre"
+   ],
+   "r": "Reprendre le vocabulaire et les formulations de la cible (avis, commentaires) et montrer la situation réelle d'usage du produit (moment, pièce, étapes) ; les détails chiffrés renforcent, à condition d'être exacts.",
+   "ts": "note"
+  }
+ ]
+}

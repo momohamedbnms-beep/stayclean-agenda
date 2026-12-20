@@ -1,0 +1,65 @@
+{
+ "id": "M14-L15",
+ "titre": "Meta : la stratégie de lancement",
+ "video": "Stratégie de lancement",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Campagne **ABO**, un ensemble **large** 18-65 France, **9 créas** (3 angles × 3 formats : 6 vidéos, 3 visuels), **50 €/jour**, 5 jours sans rien toucher, puis analyse.",
+ "bref": [
+  [
+   "🧪",
+   "1 ensemble large, 9 créas, 50 €/jour."
+  ],
+  [
+   "⏳",
+   "5 jours sans toucher (~250 €)."
+  ],
+  [
+   "✂️",
+   "Couper les créas qui ne marchent pas, garder les autres."
+  ],
+  [
+   "🚀",
+   "Après ~2 semaines : gagnantes en CBO à 100 €/jour."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Le formateur dit CBO pour la campagne de scaling et ABO pour le test."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L15-R01",
+   "t": "Test de lancement Meta",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Campagne ABO, un seul ensemble large (18-65 ans, pays de vente, sans intérêt), 9 créas : 3 angles × 3 concepts, dont au moins un visuel fixe par angle (≈ 6 vidéos, 3 images), formats story et carré, 50 €/jour.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L15-R02",
+   "t": "Durée du test sans toucher",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "meta"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 5,
+    "u": "jours",
+    "sur": "test Meta sans modification avant analyse"
+   },
+   "r": "Laisser tourner au moins 5 jours (≈ 250 €) sans rien modifier, puis couper les créas perdantes ; après environ deux semaines, passer les gagnantes dans une campagne CBO de scaling à 100 €/jour.",
+   "ts": "note"
+  }
+ ]
+}

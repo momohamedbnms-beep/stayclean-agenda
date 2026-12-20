@@ -1,0 +1,71 @@
+{
+ "id": "M14-L20",
+ "titre": "Meta : comment scaler",
+ "video": "Scaling : Comment scaler ?",
+ "duree": "9 min",
+ "date": "2026-12-20",
+ "idee": "Scaler avec **plusieurs canaux**. Sur Meta : test ABO ~250 €/semaine ; créas prouvées après 1 à 1,5 semaine → **CBO** à 500 €/semaine, doublée si ça tient.",
+ "bref": [
+  [
+   "🐎",
+   "Plusieurs canaux d'acquisition : moins de risque, plus de confiance."
+  ],
+  [
+   "🧪",
+   "ABO test : nouvelles créas chaque semaine."
+  ],
+  [
+   "📈",
+   "CBO scaling : budget ×2 par semaine tant que c'est rentable."
+  ],
+  [
+   "🔁",
+   "80 % de déclinaisons de ce qui marche, 20 % de nouveautés."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M14-L20-R01",
+   "t": "Scaling Meta en deux campagnes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "scaling"
+   ],
+   "r": "Garder une campagne ABO de test (~250 €/semaine, nouvelles créas chaque semaine) ; une créa rentable pendant 1 à 1,5 semaine passe dans une CBO de scaling à ~500 €/semaine, budget doublé chaque semaine tant que le résultat suit, arrêté sinon.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L20-R02",
+   "t": "Règle 80/20 des nouvelles créas",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta"
+   ],
+   "r": "Une fois une créa gagnante trouvée, faire environ 80 % des nouvelles créas en déclinant ce qui marche (hook, visuels, angle, structure) et 20 % en vraies nouveautés.",
+   "ts": "note"
+  },
+  {
+   "id": "M14-L20-R03",
+   "t": "Présence organique active",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "meta",
+    "boutique"
+   ],
+   "r": "Tenir un compte Instagram/Facebook actif (stories régulières, bio claire, stories à la une qui répondent aux objections) : les prospects le consultent avant d'acheter.",
+   "ts": "note"
+  }
+ ]
+}
