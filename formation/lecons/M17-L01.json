@@ -1,0 +1,67 @@
+{
+ "id": "M17-L01",
+ "titre": "Les bases du SAV en dropshipping",
+ "video": "Fondamentaux du SAV en E-commerce",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Le SAV fidélise et différencie : **politiques claires**, e-mail dédié, formulaire et chat, **2-3 indicateurs**, réponses prêtes aux problèmes typiques du dropshipping.",
+ "bref": [
+  [
+   "📜",
+   "Politiques de retour, remboursement, confidentialité, CGV : claires et accessibles."
+  ],
+  [
+   "📬",
+   "E-mail SAV, formulaire visible, chat (Shopify Inbox gratuit)."
+  ],
+  [
+   "📊",
+   "2-3 indicateurs : résolution au 1er contact, délai de réponse, satisfaction."
+  ],
+  [
+   "📦",
+   "Anticiper : délais, écart photo/produit, ruptures, suivi de colis."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Écart entre photo fournisseur et produit",
+     "d": "Commander des échantillons, faire ses photos, cadrer les attentes."
+    },
+    {
+     "t": "Retard non annoncé",
+     "d": "Prévenir avant que le client s'inquiète, délais affichés sur la fiche."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M17-L01-R01",
+   "t": "Les bases du SAV à poser dès le départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Pages de politiques claires et accessibles, adresse e-mail dédiée, formulaire de contact visible, chat en direct, process simple (qui traite, en combien de temps) et 2 ou 3 indicateurs suivis.",
+   "ts": "00:00 · 02:32"
+  },
+  {
+   "id": "M17-L01-R02",
+   "t": "Réponses aux problèmes typiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Délais : transparence sur la fiche et communication proactive. Écart photo/produit : échantillons et vraies photos. Rupture fournisseur : synchronisation du stock, alternative ou remboursement rapide. Suivi : lien de suivi et enquête si colis perdu.",
+   "ts": "02:32 · 05:05"
+  }
+ ]
+}

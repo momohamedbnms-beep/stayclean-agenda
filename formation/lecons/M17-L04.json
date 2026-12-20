@@ -1,0 +1,66 @@
+{
+ "id": "M17-L04",
+ "titre": "Prévenir et gagner les litiges de paiement",
+ "video": "Gagner vos litiges Paypal et Stripe",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Prévenir : **documenter**, décrire **honnêtement**, annoncer des délais **réalistes**, repérer les commandes à risque. Répondre vite, preuves à l'appui.",
+ "bref": [
+  [
+   "🗂️",
+   "Garder échanges, confirmations, suivi, preuves de livraison."
+  ],
+  [
+   "⏱️",
+   "PayPal : environ **10 jours** pour répondre ; Stripe : environ **7 jours**."
+  ],
+  [
+   "✍️",
+   "Signature à la livraison au-delà d'environ **200 €** (Stripe), **750 €** (PayPal)."
+  ],
+  [
+   "🔍",
+   "Après chaque litige : cause racine, corriger fiche, fournisseur ou transporteur."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Embellir le produit",
+     "d": "Une description exagérée alimente les litiges « non conforme »."
+    },
+    {
+     "t": "Promettre une livraison rapide",
+     "d": "Annoncer un délai réaliste."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M17-L04-R01",
+   "t": "Prévenir les litiges",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Documenter chaque transaction, décrire honnêtement le produit (vraies photos, dimensions, matières, limites), annoncer des délais réalistes, informer le client à chaque étape, vérifier les commandes à risque (adresses différentes, montant inhabituel, paiements échoués).",
+   "ts": "00:00 · 03:01"
+  },
+  {
+   "id": "M17-L04-R02",
+   "t": "Répondre à un litige",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Répondre vite (PayPal environ 10 jours, Stripe environ 7 jours), sans émotion : résumé, chronologie, preuves numérotées (suivi, échanges, description d'origine, photos), demande de rejet. Non reçu : le suivi ; non conforme : comparaison avec la description.",
+   "ts": "03:01 · 06:01"
+  }
+ ]
+}

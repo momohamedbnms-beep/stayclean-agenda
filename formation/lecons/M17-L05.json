@@ -1,0 +1,71 @@
+{
+ "id": "M17-L05",
+ "titre": "Récolter et gérer les avis",
+ "video": "Récolter des avis clients positifs",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Demander l'avis **7-10 jours après la livraison**, récompense **non conditionnée** à une bonne note ; avis négatif : réponse sous **24-48 h**, réglé en privé.",
+ "bref": [
+  [
+   "⏰",
+   "Demande d'avis 7-10 jours après la livraison estimée, automatisée."
+  ],
+  [
+   "🎁",
+   "Récompense possible, jamais conditionnée à un avis positif."
+  ],
+  [
+   "💬",
+   "Avis négatif : réponse calme sous 24-48 h, résolution en privé."
+  ],
+  [
+   "📣",
+   "Réutiliser les avis : fiches, e-mails, réseaux, page témoignages."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Afficher des avis sur les fiches dépend du stade du compte Google : voir le warm up anti-ban (avis réels, ajoutés après environ 1 000 € dépensés)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M17-L05-R01",
+   "t": "Quand et comment demander un avis",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "7 à 10 jours après la date de livraison estimée, d'abord aux clients sans problème, message personnalisé (prénom, produit), séquence automatique ; une récompense possible mais jamais conditionnée à un avis positif.",
+   "ts": "03:00"
+  },
+  {
+   "id": "M17-L05-R02",
+   "t": "Répondre aux avis négatifs",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Réponse publique calme sous 24-48 h, puis résolution en privé ; une fois réglé, demander si le client veut mettre à jour son avis ; analyser les problèmes récurrents.",
+   "ts": "06:02"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M17-L05-N01",
+   "t": "Avis sur la fiche : oui, non, ou plus tard ?",
+   "note": "Le module SAV conseille d'afficher les avis sur chaque fiche. La leçon page produit dit qu'une section d'avis peut faire bannir du Merchant Center (M05-L16-R08) et le warm up autorise des avis réels seulement, ajoutés progressivement après environ 1 000 € dépensés (M04-L01-R09). À suivre : réels, progressifs, après le warm up.",
+   "ids": [
+    "M05-L16-R08",
+    "M04-L01-R09",
+    "M17-L05-R01"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "v": 47,
+ "v": 60,
  "date": "2026-12-20",
- "build": "20261220015052",
+ "build": "20261220015356",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -110,6 +110,42 @@
   }
  ],
  "lecons": {
+  "M00-L01": {
+   "t": "Bienvenue : les 4 critères de l'accompagnement",
+   "video": "Introduction",
+   "duree": "4 min",
+   "m": 0,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M00-L02": {
+   "t": "Le déroulement de l'accompagnement",
+   "video": "Déroulement de l'accompagnement",
+   "duree": "12 min",
+   "m": 0,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M00-L03": {
+   "t": "L'équipe (anciens élèves)",
+   "video": "Présentation de Hakan, Mohamed & Yassir (Équipe Ecom Durability)",
+   "duree": "3 min",
+   "m": 0,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M00-L04": {
+   "t": "Syrim et Fadel : parcours des associés",
+   "video": "Présentation de Syrim & Fadel (Associés Ecom Durability)",
+   "duree": "5 min",
+   "m": 0,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M03-L03": {
    "t": "Le bon état d'esprit pour trouver sa niche",
    "video": "Le Mindset que vous devez absolument avoir (Niche)",
@@ -317,6 +353,15 @@
    "date": "2026-12-20",
    "nb": 4
   },
+  "M07-L04": {
+   "t": "Bundles et upsells (démo d'application)",
+   "video": "Mettre en place des Upsell efficaces",
+   "duree": "12 min",
+   "m": 7,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M08-L01": {
    "t": "Créer le compte Google Ads (admin + sous-compte)",
    "video": "Configuration Compte Google ADS",
@@ -514,6 +559,69 @@
    "i": 10,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M11-L11": {
+   "t": "Masterclass : le flux produit",
+   "video": "Masterclass: Google Feed",
+   "duree": "73 min",
+   "m": 11,
+   "i": 11,
+   "date": "2026-12-20",
+   "nb": 9
+  },
+  "M16-L01": {
+   "t": "Dupliquer sa boutique à l'étranger",
+   "video": "Scale sa boutique à l'étranger",
+   "duree": "8 min",
+   "m": 16,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M17-L01": {
+   "t": "Les bases du SAV en dropshipping",
+   "video": "Fondamentaux du SAV en E-commerce",
+   "duree": "7 min",
+   "m": 17,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M17-L02": {
+   "t": "Écrire ses procédures SAV (SOP)",
+   "video": "Optimisation des Process (SOPs)",
+   "duree": "9 min",
+   "m": 17,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M17-L03": {
+   "t": "Bien communiquer avec ses clients",
+   "video": "Comment communiquer avec vos clients",
+   "duree": "12 min",
+   "m": 17,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M17-L04": {
+   "t": "Prévenir et gagner les litiges de paiement",
+   "video": "Gagner vos litiges Paypal et Stripe",
+   "duree": "12 min",
+   "m": 17,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 2
+  },
+  "M17-L05": {
+   "t": "Récolter et gérer les avis",
+   "video": "Récolter des avis clients positifs",
+   "duree": "12 min",
+   "m": 17,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 2
   }
  },
  "missions": [
@@ -539,9 +647,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 16,
+   "nb": 18,
    "etat": "base",
-   "maj": 32
+   "maj": 57
   },
   {
    "id": "niche",
@@ -606,9 +714,9 @@
     "3 Stratégies",
     "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
    ],
-   "nb": 220,
+   "nb": 223,
    "etat": "pret",
-   "maj": 32
+   "maj": 60
   },
   {
    "id": "produits",
@@ -665,9 +773,9 @@
     "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
     "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 103,
+   "nb": 105,
    "etat": "pret",
-   "maj": 32
+   "maj": 50
   },
   {
    "id": "finance",
@@ -712,9 +820,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 47,
+   "nb": 48,
    "etat": "pret",
-   "maj": 34
+   "maj": 49
   },
   {
    "id": "comptes",
@@ -768,9 +876,9 @@
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 31,
+   "nb": 32,
    "etat": "pret",
-   "maj": 41
+   "maj": 48
   },
   {
    "id": "boutique",
@@ -845,9 +953,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 46,
+   "nb": 50,
    "etat": "pret",
-   "maj": 43
+   "maj": 52
   },
   {
    "id": "offre",
@@ -896,14 +1004,13 @@
     "Trendtrack : offres et annonces des concurrents"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 1,
     "total": 13
    },
    "reste": [
     "Créer une Offre Irrésistible",
     "Gagner la confiance du client pour vendre",
     "Convertir sans devoir afficher -80%",
-    "Mettre en place des Upsell efficaces",
     "L'Advertorial (High Ticket)",
     "Vendre le même produit que tout le monde et Chiffrer",
     "Introduction au CRO",
@@ -914,9 +1021,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 31,
-   "etat": "partiel",
-   "maj": 45
+   "nb": 32,
+   "etat": "pret",
+   "maj": 59
   },
   {
    "id": "miseenplace",
@@ -1032,9 +1139,9 @@
     "Pourquoi ma niche n'a pas fonctionné?",
     "CAS: Problème de Tracking des conversions"
    ],
-   "nb": 66,
+   "nb": 72,
    "etat": "pret",
-   "maj": 47
+   "maj": 48
   },
   {
    "id": "search",
@@ -1134,18 +1241,16 @@
     "Centre de transparence des annonces Google : concurrents par pays"
    ],
    "couv": {
-    "faites": 10,
+    "faites": 12,
     "total": 14
    },
    "reste": [
-    "Masterclass: Google Feed",
-    "Scale sa boutique à l'étranger",
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 62,
+   "nb": 69,
    "etat": "pret",
-   "maj": 47
+   "maj": 60
   },
   {
    "id": "seo",
@@ -1254,9 +1359,9 @@
     "Bilan",
     "Déléguer à une équipe"
    ],
-   "nb": 4,
+   "nb": 6,
    "etat": "avenir",
-   "maj": 31
+   "maj": 53
   },
   {
    "id": "meta",
@@ -1375,23 +1480,18 @@
     "Les plateformes d'avis"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 5,
     "total": 9
    },
    "reste": [
-    "Fondamentaux du SAV en E-commerce",
-    "Optimisation des Process (SOPs)",
-    "Comment communiquer avec vos clients",
-    "Gagner vos litiges Paypal et Stripe",
-    "Récolter des avis clients positifs",
     "Introduction",
     "Appels des paniers abandonnés",
     "Recevoir des appels sur son E-commerce",
     "Les astuces gagnantes"
    ],
-   "nb": 11,
-   "etat": "partiel",
-   "maj": 41
+   "nb": 22,
+   "etat": "pret",
+   "maj": 53
   },
   {
    "id": "cadre",
@@ -1477,23 +1577,19 @@
     "organisation"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 4,
     "total": 9
    },
    "reste": [
-    "Introduction",
-    "Déroulement de l'accompagnement",
-    "Présentation de Hakan, Mohamed & Yassir (Équipe Ecom Durability)",
-    "Présentation de Syrim & Fadel (Associés Ecom Durability)",
     "L'état d'esprit gagnant pour réussir",
     "Planifier votre succès",
     "Maîtrisez l'art de la priorisation",
     "Le secret des affirmations",
     "Clarifiez et atteignez vos objectifs ultimes"
    ],
-   "nb": 8,
+   "nb": 11,
    "etat": "hors",
-   "maj": 37
+   "maj": 58
   }
  ],
  "mesures": {
@@ -1615,6 +1711,92 @@
   }
  ],
  "regles": [
+  {
+   "id": "M00-L01-R01",
+   "t": "Patience et temps : les conditions de départ",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Compter souvent un an ou plus avant un bénéfice stable (exemple d'élève : 2 600 €/mois net au bout de 15 mois), au moins 3 heures par jour, un budget publicité prévu.",
+   "ts": "00:01",
+   "seuil": {
+    "op": ">=",
+    "v": 3,
+    "u": "heures par jour",
+    "sur": "temps de travail minimum"
+   },
+   "l": "M00-L01",
+   "v": 56
+  },
+  {
+   "id": "M00-L02-R01",
+   "t": "Validation obligatoire à chaque étape",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche"
+   ],
+   "r": "On ne passe pas à l'étape suivante sans validation : niche validée par Yass (après l'appel avec les coachs), puis boutique, puis campagnes.",
+   "ts": "03:01",
+   "l": "M00-L02",
+   "v": 57
+  },
+  {
+   "id": "M00-L02-R02",
+   "t": "Préparer 10 niches avant l'appel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Arriver à l'appel de validation avec environ 10 niches à fort potentiel déjà analysées ; les coachs expliquent lesquelles tombent et pourquoi, et en gardent environ 3.",
+   "ts": "03:01 · 09:03",
+   "l": "M00-L02",
+   "v": 57
+  },
+  {
+   "id": "M00-L02-R03",
+   "t": "Toujours lire sous la vidéo",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle"
+   ],
+   "r": "Les mises à jour et précisions sont souvent sous les vidéos, pas dans la vidéo.",
+   "ts": "03:01",
+   "l": "M00-L02",
+   "v": 57
+  },
+  {
+   "id": "M00-L03-R01",
+   "t": "Ordres de grandeur annoncés",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Exemples de l'équipe : environ 400 k€ de CA en 3 ans ; 10 à 15 k€/mois de CA après environ 18 mois ; plus de 100 k€ de CA et environ 3 000 €/mois de bénéfice après 2 ans. Témoignages, pas des promesses.",
+   "ts": "00:00",
+   "l": "M00-L03",
+   "v": 54
+  },
+  {
+   "id": "M00-L04-R01",
+   "t": "Première boutique : compter environ 6 mois",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Exemple des associés : à 2-4 h par jour à côté d'un emploi, la première boutique a pris vers 6 mois, plusieurs boutiques ont échoué, démission un an après le début. Juger en bénéfice et en marge (40-50 % chez eux), pas en chiffre d'affaires.",
+   "ts": "00:00 · 02:30",
+   "l": "M00-L04",
+   "v": 55,
+   "maj": 58
+  },
   {
    "id": "M03-L03-R01",
    "t": "Durée d'une recherche de niche",
@@ -6942,6 +7124,19 @@
    "v": 24
   },
   {
+   "id": "M07-L04-R01",
+   "t": "Monter le panier moyen avec des bundles",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Proposer 2 ou 3 unités avec une remise par unité et des cadeaux complémentaires, un abonnement pour les produits consommables, des produits complémentaires au panier, éventuellement un upsell après achat.",
+   "ts": "00:00 · 02:31 · 05:01",
+   "l": "M07-L04",
+   "v": 59
+  },
+  {
    "id": "M08-L01-R01",
    "t": "Anti-ban avant la création des comptes",
    "type": "regle",
@@ -8483,6 +8678,317 @@
    "ts": "00:00",
    "l": "M11-L10",
    "v": 44
+  },
+  {
+   "id": "M11-L11-R01",
+   "t": "Le flux décide de la performance Shopping",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "En Shopping on ne choisit pas de mots-clés : Google associe les recherches aux informations du flux, qui conditionnent aussi le Quality Score caché, donc le CPC. En PMax, le flux est presque le seul levier. Environ 90 % de la performance s'y joue.",
+   "ts": "03:03 · 06:04",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R02",
+   "t": "Titre de flux : produit, attributs, marque",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Mot-clé principal → attributs clés (taille, couleur, matière, dimensions) → marque à la fin. L'essentiel dans les 70 premiers caractères, utiliser jusqu'à 150. Pas de bourrage de mots-clés. Le titre du Merchant Center peut différer du titre Shopify et c'est lui qui compte.",
+   "ts": "06:04 · 12:04 · 15:06 · 48:14",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R03",
+   "t": "Catégorie Google, GTIN, product type",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "comptes"
+   ],
+   "r": "Remplir google_product_category avec la catégorie officielle la plus précise (sinon Google devine, faux dans 20-30 % des cas). GTIN si le produit en a un (Google utilise alors la donnée des concurrents). Product type = ses collections, pour structurer.",
+   "ts": "09:04 · 12:04 · 39:13",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R04",
+   "t": "Custom labels : créer tôt, tenir à jour",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Créer dès le départ des labels marge, performance, prix, collection, saison/promo, stock (5 disponibles) : leurs données ne s'accumulent qu'à partir de leur création. Les recalculer régulièrement (ex. dépense > 50 € et ROAS > 2 = best-seller) par règles de flux ou Google Sheets.",
+   "ts": "15:06 · 18:06 · 45:14 · 54:17",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R05",
+   "t": "Règles de flux du Merchant Center",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Corriger en masse sans toucher à Shopify : réécrire titres, compléter couleur ou catégorie, ajouter la marque, remplir les labels, exclure des produits (ex. accessoires sous 15 €). Partir du flux téléchargé dans Google Sheets. Vérifier chaque semaine que rien n'a cassé.",
+   "ts": "24:08 · 27:09 · 42:13",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R06",
+   "t": "Répartir le budget selon la performance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Gagnants à bonne marge : campagne dédiée avec 70-80 % du budget ; campagne « croissance » pour les produits à bonne marge peu testés, ROAS cible plus souple ; environ 10 % en test pour le reste. Exclure les produits qui ne peuvent pas être rentables.",
+   "ts": "36:13 · 45:14",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R07",
+   "t": "Smart bidding : 30 à 50 ventes par mois",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Les stratégies d'enchères intelligentes ont besoin de 30 à 50 ventes par mois par campagne. Prévoir un budget quotidien au moins égal au coût d'acquisition acceptable. N'isoler un produit que s'il peut faire seul ses 30-50 ventes.",
+   "ts": "01:00:17 · 01:03:18",
+   "seuil": {
+    "op": ">=",
+    "v": 30,
+    "u": "ventes par mois",
+    "sur": "par campagne en enchères intelligentes"
+   },
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R08",
+   "t": "PMax : feed only d'abord, 2 semaines d'apprentissage",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "L'intervenant lance d'abord une PMax feed only, puis une PMax complète pour un produit qui fait environ 50 ventes par mois et a de bonnes images et vidéos. Pas de PMax sur des produits sans données. Laisser 2 semaines d'apprentissage.",
+   "ts": "57:17 · 01:00:17",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M11-L11-R09",
+   "t": "ROAS cible : pas au lancement, baisser par paliers",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Sans données, ne pas mettre de ROAS cible. Ensuite le ROAS cible est une contrainte : plus il est bas, plus Google entre dans d'enchères ; le baisser par paliers (pas de 200 à 120 d'un coup) pour scaler.",
+   "ts": "01:03:18 · 01:06:18",
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M16-L01-R01",
+   "t": "Stabiliser avant de scaler à l'étranger",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Ne pas dupliquer la boutique à l'étranger à 500 € de bénéfice ou avec des ventes irrégulières : attendre environ 7 à 10 k€ de CA par mois (2-3 k€ de bénéfice net) et connaître ses gagnants (6-7 produits vendus presque chaque jour). Les gagnants peuvent différer selon le pays.",
+   "ts": "00:00 · 02:31",
+   "seuil": {
+    "op": ">=",
+    "v": 7000,
+    "u": "€ de CA par mois",
+    "sur": "avant de lancer à l'étranger"
+   },
+   "l": "M16-L01",
+   "v": 60
+  },
+  {
+   "id": "M16-L01-R02",
+   "t": "Choisir le pays",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "niche"
+   ],
+   "r": "Vérifier pays par pays : tendance stable ou en hausse, recherches suffisantes (France : environ 10 000-15 000), CPC cohérent avec le prix (score > 150), concurrents qui gagnent de l'argent, pouvoir d'achat élevé. Outils : Semrush, Google avec VPN, TikTok web avec VPN, ChatGPT pour l'usage d'Internet et de Google Shopping.",
+   "ts": "02:31 · 05:02",
+   "l": "M16-L01",
+   "v": 60
+  },
+  {
+   "id": "M17-L01-R01",
+   "t": "Les bases du SAV à poser dès le départ",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Pages de politiques claires et accessibles, adresse e-mail dédiée, formulaire de contact visible, chat en direct, process simple (qui traite, en combien de temps) et 2 ou 3 indicateurs suivis.",
+   "ts": "00:00 · 02:32",
+   "l": "M17-L01",
+   "v": 50
+  },
+  {
+   "id": "M17-L01-R02",
+   "t": "Réponses aux problèmes typiques",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Délais : transparence sur la fiche et communication proactive. Écart photo/produit : échantillons et vraies photos. Rupture fournisseur : synchronisation du stock, alternative ou remboursement rapide. Suivi : lien de suivi et enquête si colis perdu.",
+   "ts": "02:32 · 05:05",
+   "l": "M17-L01",
+   "v": 50
+  },
+  {
+   "id": "M17-L02-R01",
+   "t": "Une SOP par cas fréquent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Écrire une procédure pour le remboursement, le retour, l'annulation et le colis perdu ou abîmé : critères, étapes, délais (ex. réponse sous 24 h, remboursement sous 48 h), réponses types, automatisations, cas particuliers.",
+   "ts": "00:00 · 02:30",
+   "l": "M17-L02",
+   "v": 49
+  },
+  {
+   "id": "M17-L02-R02",
+   "t": "Éviter le retour physique des produits peu chers",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "finance"
+   ],
+   "r": "Pour un produit peu cher défectueux, rembourser ou renvoyer sur preuve photo ou vidéo coûte moins qu'un retour physique. Négocier dès le début avec le fournisseur ce qu'il prend en charge.",
+   "ts": "02:30",
+   "l": "M17-L02",
+   "v": 49
+  },
+  {
+   "id": "M17-L02-R03",
+   "t": "Analyser les motifs de retour",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Si un même produit revient souvent pour la même raison, revoir sa fiche, ou arrêter de le vendre.",
+   "ts": "05:00",
+   "l": "M17-L02",
+   "v": 49
+  },
+  {
+   "id": "M17-L03-R01",
+   "t": "Désamorcer un client mécontent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Reconnaître sa frustration, écouter, reformuler le problème, proposer plusieurs solutions au choix (remplacement, remboursement, réduction), puis revenir vers lui jusqu'à la résolution.",
+   "ts": "02:33",
+   "l": "M17-L03",
+   "v": 51
+  },
+  {
+   "id": "M17-L03-R02",
+   "t": "Prévenir plutôt que répondre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Messages automatiques aux étapes clés (commande, paiement, transmission au fournisseur, expédition), séquence après achat jusqu'à la demande d'avis : cela réduit fortement les demandes « où est ma commande ».",
+   "ts": "07:34 · 10:04",
+   "l": "M17-L03",
+   "v": 51
+  },
+  {
+   "id": "M17-L04-R01",
+   "t": "Prévenir les litiges",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "boutique"
+   ],
+   "r": "Documenter chaque transaction, décrire honnêtement le produit (vraies photos, dimensions, matières, limites), annoncer des délais réalistes, informer le client à chaque étape, vérifier les commandes à risque (adresses différentes, montant inhabituel, paiements échoués).",
+   "ts": "00:00 · 03:01",
+   "l": "M17-L04",
+   "v": 52
+  },
+  {
+   "id": "M17-L04-R02",
+   "t": "Répondre à un litige",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Répondre vite (PayPal environ 10 jours, Stripe environ 7 jours), sans émotion : résumé, chronologie, preuves numérotées (suivi, échanges, description d'origine, photos), demande de rejet. Non reçu : le suivi ; non conforme : comparaison avec la description.",
+   "ts": "03:01 · 06:01",
+   "l": "M17-L04",
+   "v": 52
+  },
+  {
+   "id": "M17-L05-R01",
+   "t": "Quand et comment demander un avis",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "7 à 10 jours après la date de livraison estimée, d'abord aux clients sans problème, message personnalisé (prénom, produit), séquence automatique ; une récompense possible mais jamais conditionnée à un avis positif.",
+   "ts": "03:00",
+   "l": "M17-L05",
+   "v": 53
+  },
+  {
+   "id": "M17-L05-R02",
+   "t": "Répondre aux avis négatifs",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Réponse publique calme sous 24-48 h, puis résolution en privé ; une fois réglé, demander si le client veut mettre à jour son avis ; analyser les problèmes récurrents.",
+   "ts": "06:02",
+   "l": "M17-L05",
+   "v": 53
   }
  ],
  "nuances": [
@@ -8840,6 +9346,17 @@
    "v": 21
   },
   {
+   "id": "M07-L04-N01",
+   "t": "Upsell après achat : oui ou non ?",
+   "note": "Cette démo pousse l'upsell après achat en un clic. Yass dit avoir eu des ventes non suivies avec les upsells après achat et met les siens au panier, avant l'achat (M09-L19-R14). Tester en surveillant le suivi des conversions.",
+   "ids": [
+    "M09-L19-R14",
+    "M07-L04-R01"
+   ],
+   "l": "M07-L04",
+   "v": 59
+  },
+  {
    "id": "M09-L18-N01",
    "t": "Remarketing dynamique : dès le lancement ou plus tard ?",
    "note": "La leçon de lancement (M09-L04-R08) crée un remarketing dynamique à 5 €/jour dès le départ. Dans ce live, Yass dit qu'il ne le recommande pas tout de suite : sans consentement cookies, la campagne ne dépense pas et la mise en place est compliquée. Les deux restent valables : à créer quand le consentement est en place.",
@@ -8871,6 +9388,29 @@
    ],
    "l": "M11-L08",
    "v": 46
+  },
+  {
+   "id": "M11-L11-N01",
+   "t": "Quand isoler un produit ?",
+   "note": "Yass isole vers 150 clics, 3 ventes et un ROAS au-dessus de 1,3 × break-even (M09-L19-R07). Charles n'isole un produit que s'il peut faire seul 30 à 50 ventes par mois, sinon l'enchère intelligente manque de données. Yass dit lui-même que les deux avis se rejoignent à 90 % et diffèrent sur l'isolement.",
+   "ids": [
+    "M09-L19-R07",
+    "M11-L11-R07"
+   ],
+   "l": "M11-L11",
+   "v": 48
+  },
+  {
+   "id": "M17-L05-N01",
+   "t": "Avis sur la fiche : oui, non, ou plus tard ?",
+   "note": "Le module SAV conseille d'afficher les avis sur chaque fiche. La leçon page produit dit qu'une section d'avis peut faire bannir du Merchant Center (M05-L16-R08) et le warm up autorise des avis réels seulement, ajoutés progressivement après environ 1 000 € dépensés (M04-L01-R09). À suivre : réels, progressifs, après le warm up.",
+   "ids": [
+    "M05-L16-R08",
+    "M04-L01-R09",
+    "M17-L05-R01"
+   ],
+   "l": "M17-L05",
+   "v": 53
   }
  ],
  "versions": [
@@ -9899,6 +10439,192 @@
    "modif": [],
    "moins": [],
    "total": 459
+  },
+  {
+   "v": 48,
+   "date": "2026-12-20",
+   "lecons": [
+    "M11-L11"
+   ],
+   "plus": [
+    "M11-L11-R01",
+    "M11-L11-R02",
+    "M11-L11-R03",
+    "M11-L11-R04",
+    "M11-L11-R05",
+    "M11-L11-R06",
+    "M11-L11-R07",
+    "M11-L11-R08",
+    "M11-L11-R09"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 468
+  },
+  {
+   "v": 49,
+   "date": "2026-12-20",
+   "lecons": [
+    "M17-L02"
+   ],
+   "plus": [
+    "M17-L02-R01",
+    "M17-L02-R02",
+    "M17-L02-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 471
+  },
+  {
+   "v": 50,
+   "date": "2026-12-20",
+   "lecons": [
+    "M17-L01"
+   ],
+   "plus": [
+    "M17-L01-R01",
+    "M17-L01-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 473
+  },
+  {
+   "v": 51,
+   "date": "2026-12-20",
+   "lecons": [
+    "M17-L03"
+   ],
+   "plus": [
+    "M17-L03-R01",
+    "M17-L03-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 475
+  },
+  {
+   "v": 52,
+   "date": "2026-12-20",
+   "lecons": [
+    "M17-L04"
+   ],
+   "plus": [
+    "M17-L04-R01",
+    "M17-L04-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 477
+  },
+  {
+   "v": 53,
+   "date": "2026-12-20",
+   "lecons": [
+    "M17-L05"
+   ],
+   "plus": [
+    "M17-L05-R01",
+    "M17-L05-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 479
+  },
+  {
+   "v": 54,
+   "date": "2026-12-20",
+   "lecons": [
+    "M00-L03"
+   ],
+   "plus": [
+    "M00-L03-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 480
+  },
+  {
+   "v": 55,
+   "date": "2026-12-20",
+   "lecons": [
+    "M00-L04"
+   ],
+   "plus": [
+    "M00-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 481
+  },
+  {
+   "v": 56,
+   "date": "2026-12-20",
+   "lecons": [
+    "M00-L01"
+   ],
+   "plus": [
+    "M00-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 482
+  },
+  {
+   "v": 57,
+   "date": "2026-12-20",
+   "lecons": [
+    "M00-L02"
+   ],
+   "plus": [
+    "M00-L02-R01",
+    "M00-L02-R02",
+    "M00-L02-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 485
+  },
+  {
+   "v": 58,
+   "date": "2026-12-20",
+   "lecons": [
+    "M00-L04"
+   ],
+   "plus": [],
+   "modif": [
+    "M00-L04-R01"
+   ],
+   "moins": [],
+   "total": 485
+  },
+  {
+   "v": 59,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L04"
+   ],
+   "plus": [
+    "M07-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 486
+  },
+  {
+   "v": 60,
+   "date": "2026-12-20",
+   "lecons": [
+    "M16-L01"
+   ],
+   "plus": [
+    "M16-L01-R01",
+    "M16-L01-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 488
   }
  ]
 }

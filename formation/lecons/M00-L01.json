@@ -1,0 +1,62 @@
+{
+ "id": "M00-L01",
+ "titre": "Bienvenue : les 4 critères de l'accompagnement",
+ "video": "Introduction",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "Objectif : des boutiques durables (**4 à 10 k€/mois** de bénéfice). 4 critères : un vrai business difficile, **patience** (souvent 1 an +), **3 h/jour** minimum, un budget.",
+ "bref": [
+  [
+   "🧱",
+   "L'e-commerce est un vrai business, difficile."
+  ],
+  [
+   "⏳",
+   "Patience : le formateur a mis **un an** avant son 1er euro de bénéfice."
+  ],
+  [
+   "🕒",
+   "Au moins **3 heures par jour** de travail."
+  ],
+  [
+   "💶",
+   "Un budget formation et un budget publicité."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "3 h/jour",
+     "l": "temps minimum",
+     "n": "Critère de sélection."
+    },
+    {
+     "v": "1 à 3 ans",
+     "l": "avant des résultats stables",
+     "n": "Exemples d'élèves : 8 mois, 15 mois, 18 mois."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M00-L01-R01",
+   "t": "Patience et temps : les conditions de départ",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Compter souvent un an ou plus avant un bénéfice stable (exemple d'élève : 2 600 €/mois net au bout de 15 mois), au moins 3 heures par jour, un budget publicité prévu.",
+   "ts": "00:01",
+   "seuil": {
+    "op": ">=",
+    "v": 3,
+    "u": "heures par jour",
+    "sur": "temps de travail minimum"
+   }
+  }
+ ]
+}

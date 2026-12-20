@@ -1,0 +1,244 @@
+{
+ "id": "M11-L11",
+ "titre": "Masterclass : le flux produit",
+ "video": "Masterclass: Google Feed",
+ "duree": "73 min",
+ "date": "2026-12-20",
+ "idee": "Environ **90 %** de la perf Shopping et PMax se joue dans le **flux** : titres, catégorie Google, GTIN, images, **custom labels** et **règles de flux**, entretenus chaque semaine.",
+ "bref": [
+  [
+   "🧾",
+   "Titre : produit → attributs → marque ; l'essentiel dans les **70** premiers caractères."
+  ],
+  [
+   "🗂️",
+   "Toujours remplir **google_product_category** (Google se trompe 20-30 % du temps)."
+  ],
+  [
+   "🏷️",
+   "Créer les **custom labels dès maintenant** : la donnée ne s'accumule qu'après."
+  ],
+  [
+   "🧠",
+   "Smart bidding : **30 à 50 ventes par mois** ; budget ≥ 1 coût d'acquisition par jour."
+  ],
+  [
+   "🎯",
+   "ROAS cible = **contrainte** : sans données, n'en mettre aucun."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "≈ 90 %",
+     "l": "de la perf Shopping/PMax dans le flux",
+     "n": "Une fois offre et prix compétitifs en place."
+    },
+    {
+     "v": "70 / 150",
+     "l": "caractères visibles / autorisés",
+     "n": "Titre Shopping."
+    },
+    {
+     "v": "30 à 50",
+     "l": "ventes par mois pour le smart bidding",
+     "n": "Par campagne, quel que soit le prix."
+    },
+    {
+     "v": "2 semaines",
+     "l": "d'apprentissage d'une PMax",
+     "n": "Ne pas juger avant."
+    },
+    {
+     "v": "50 € et ROAS 2",
+     "l": "exemple de paliers de performance",
+     "n": "Au-dessus des deux = best-seller."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Auditer le flux",
+     "d": "Onglet diagnostics, produits rejetés et avertissements ; télécharger le flux dans Google Sheets."
+    },
+    {
+     "t": "Réécrire les titres",
+     "d": "Commencer par les 10 % de produits qui font le CA."
+    },
+    {
+     "t": "Créer les custom labels",
+     "d": "Marge, performance, prix, collection, saison/promo, stock — par règles ou par Google Sheets."
+    },
+    {
+     "t": "Exclure",
+     "d": "Produits sans stock, sans marge, trop peu chers par rapport au CPC."
+    },
+    {
+     "t": "Restructurer",
+     "d": "Gagnants à forte marge isolés avec 70-80 % du budget ; une campagne « croissance » ; ~10 % en test."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Titre bourré de mots-clés",
+     "d": "Un titre propre ; un 2e mot-clé peut aller en fin de titre ou dans un flux dupliqué."
+    },
+    {
+     "t": "Custom labels figés",
+     "d": "Les mettre à jour (performance, marge, stock, saison)."
+    },
+    {
+     "t": "Produits rejetés ignorés",
+     "d": "Un best-seller peut s'y cacher : vérifier chaque semaine."
+    },
+    {
+     "t": "PMax sans données",
+     "d": "« Un fusil à un aveugle » : garder la main au début."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi créer les custom labels avant d'en avoir besoin ?",
+     "r": "Parce que Google n'enregistre les performances par label qu'à partir de leur création."
+    },
+    {
+     "q": "Quand isoler un produit d'après l'intervenant ?",
+     "r": "Seulement s'il peut faire seul ses 30 à 50 ventes par mois dans sa campagne."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M11-L11-R01",
+   "t": "Le flux décide de la performance Shopping",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "En Shopping on ne choisit pas de mots-clés : Google associe les recherches aux informations du flux, qui conditionnent aussi le Quality Score caché, donc le CPC. En PMax, le flux est presque le seul levier. Environ 90 % de la performance s'y joue.",
+   "ts": "03:03 · 06:04"
+  },
+  {
+   "id": "M11-L11-R02",
+   "t": "Titre de flux : produit, attributs, marque",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "boutique"
+   ],
+   "r": "Mot-clé principal → attributs clés (taille, couleur, matière, dimensions) → marque à la fin. L'essentiel dans les 70 premiers caractères, utiliser jusqu'à 150. Pas de bourrage de mots-clés. Le titre du Merchant Center peut différer du titre Shopify et c'est lui qui compte.",
+   "ts": "06:04 · 12:04 · 15:06 · 48:14"
+  },
+  {
+   "id": "M11-L11-R03",
+   "t": "Catégorie Google, GTIN, product type",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "comptes"
+   ],
+   "r": "Remplir google_product_category avec la catégorie officielle la plus précise (sinon Google devine, faux dans 20-30 % des cas). GTIN si le produit en a un (Google utilise alors la donnée des concurrents). Product type = ses collections, pour structurer.",
+   "ts": "09:04 · 12:04 · 39:13"
+  },
+  {
+   "id": "M11-L11-R04",
+   "t": "Custom labels : créer tôt, tenir à jour",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Créer dès le départ des labels marge, performance, prix, collection, saison/promo, stock (5 disponibles) : leurs données ne s'accumulent qu'à partir de leur création. Les recalculer régulièrement (ex. dépense > 50 € et ROAS > 2 = best-seller) par règles de flux ou Google Sheets.",
+   "ts": "15:06 · 18:06 · 45:14 · 54:17"
+  },
+  {
+   "id": "M11-L11-R05",
+   "t": "Règles de flux du Merchant Center",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Corriger en masse sans toucher à Shopify : réécrire titres, compléter couleur ou catégorie, ajouter la marque, remplir les labels, exclure des produits (ex. accessoires sous 15 €). Partir du flux téléchargé dans Google Sheets. Vérifier chaque semaine que rien n'a cassé.",
+   "ts": "24:08 · 27:09 · 42:13"
+  },
+  {
+   "id": "M11-L11-R06",
+   "t": "Répartir le budget selon la performance",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Gagnants à bonne marge : campagne dédiée avec 70-80 % du budget ; campagne « croissance » pour les produits à bonne marge peu testés, ROAS cible plus souple ; environ 10 % en test pour le reste. Exclure les produits qui ne peuvent pas être rentables.",
+   "ts": "36:13 · 45:14"
+  },
+  {
+   "id": "M11-L11-R07",
+   "t": "Smart bidding : 30 à 50 ventes par mois",
+   "type": "seuil",
+   "force": "prerequis",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Les stratégies d'enchères intelligentes ont besoin de 30 à 50 ventes par mois par campagne. Prévoir un budget quotidien au moins égal au coût d'acquisition acceptable. N'isoler un produit que s'il peut faire seul ses 30-50 ventes.",
+   "ts": "01:00:17 · 01:03:18",
+   "seuil": {
+    "op": ">=",
+    "v": 30,
+    "u": "ventes par mois",
+    "sur": "par campagne en enchères intelligentes"
+   }
+  },
+  {
+   "id": "M11-L11-R08",
+   "t": "PMax : feed only d'abord, 2 semaines d'apprentissage",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "L'intervenant lance d'abord une PMax feed only, puis une PMax complète pour un produit qui fait environ 50 ventes par mois et a de bonnes images et vidéos. Pas de PMax sur des produits sans données. Laisser 2 semaines d'apprentissage.",
+   "ts": "57:17 · 01:00:17"
+  },
+  {
+   "id": "M11-L11-R09",
+   "t": "ROAS cible : pas au lancement, baisser par paliers",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Sans données, ne pas mettre de ROAS cible. Ensuite le ROAS cible est une contrainte : plus il est bas, plus Google entre dans d'enchères ; le baisser par paliers (pas de 200 à 120 d'un coup) pour scaler.",
+   "ts": "01:03:18 · 01:06:18"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M11-L11-N01",
+   "t": "Quand isoler un produit ?",
+   "note": "Yass isole vers 150 clics, 3 ventes et un ROAS au-dessus de 1,3 × break-even (M09-L19-R07). Charles n'isole un produit que s'il peut faire seul 30 à 50 ventes par mois, sinon l'enchère intelligente manque de données. Yass dit lui-même que les deux avis se rejoignent à 90 % et diffèrent sur l'isolement.",
+   "ids": [
+    "M09-L19-R07",
+    "M11-L11-R07"
+   ]
+  }
+ ]
+}

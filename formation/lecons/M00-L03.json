@@ -1,0 +1,36 @@
+{
+ "id": "M00-L03",
+ "titre": "L'équipe (anciens élèves)",
+ "video": "Présentation de Hakan, Mohamed & Yassir (Équipe Ecom Durability)",
+ "duree": "3 min",
+ "date": "2026-12-20",
+ "idee": "L'équipe est composée d'anciens élèves : environ 400 k€ de CA en 3 ans, 10-15 k€/mois de CA en un an et demi, plus de 100 k€ de CA avec environ 3 000 € de bénéfice mensuel.",
+ "bref": [
+  [
+   "👥",
+   "Trois anciens élèves devenus membres de l'équipe."
+  ],
+  [
+   "📈",
+   "Résultats annoncés : 400 k€, 10-15 k€/mois, 100 k€+ de CA."
+  ],
+  [
+   "🧱",
+   "Tous évoquent des blocages avant d'y arriver."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M00-L03-R01",
+   "t": "Ordres de grandeur annoncés",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Exemples de l'équipe : environ 400 k€ de CA en 3 ans ; 10 à 15 k€/mois de CA après environ 18 mois ; plus de 100 k€ de CA et environ 3 000 €/mois de bénéfice après 2 ans. Témoignages, pas des promesses.",
+   "ts": "00:00"
+  }
+ ]
+}

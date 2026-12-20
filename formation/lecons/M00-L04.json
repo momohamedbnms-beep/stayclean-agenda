@@ -1,0 +1,47 @@
+{
+ "id": "M00-L04",
+ "titre": "Syrim et Fadel : parcours des associés",
+ "video": "Présentation de Syrim & Fadel (Associés Ecom Durability)",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Anciens élèves devenus associés : **2 à 4 h/jour** à côté d'un emploi, 1re boutique rentable vers **6 mois**, démission à **un an**. Parler en **bénéfice**, pas en CA.",
+ "bref": [
+  [
+   "⏱️",
+   "2 à 4 h par jour, le soir, pendant leur emploi."
+  ],
+  [
+   "🏪",
+   "3 boutiques ont marché, 2-3 ont échoué."
+  ],
+  [
+   "📅",
+   "1re boutique rentable vers **6 mois**, démission à **1 an**."
+  ],
+  [
+   "💶",
+   "Raisonner en bénéfice : marge de **40 à 50 %** sur leur grosse boutique."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Le chiffre d'août cité dans la vidéo est mal prononcé (« 300 000 € de chiffre d'affaires… de marge ») : ordre de grandeur non fiable."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M00-L04-R01",
+   "t": "Première boutique : compter environ 6 mois",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Exemple des associés : à 2-4 h par jour à côté d'un emploi, la première boutique a pris vers 6 mois, plusieurs boutiques ont échoué, démission un an après le début. Juger en bénéfice et en marge (40-50 % chez eux), pas en chiffre d'affaires.",
+   "ts": "00:00 · 02:30"
+  }
+ ]
+}

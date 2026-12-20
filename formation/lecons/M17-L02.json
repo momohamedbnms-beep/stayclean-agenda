@@ -1,0 +1,85 @@
+{
+ "id": "M17-L02",
+ "titre": "Écrire ses procédures SAV (SOP)",
+ "video": "Optimisation des Process (SOPs)",
+ "duree": "9 min",
+ "date": "2026-12-20",
+ "idee": "Une **SOP** par situation fréquente (remboursement, retour, annulation, colis perdu) : objectif, étapes numérotées, délais, cas particuliers, réponses types et automatisations.",
+ "bref": [
+  [
+   "📋",
+   "SOP claire, concise, actionnable, sur Google Docs ou Notion, mise à jour."
+  ],
+  [
+   "💸",
+   "Remboursement : critères, réponse sous **24 h**, remboursement sous **48 h**."
+  ],
+  [
+   "📸",
+   "Produit peu cher défectueux : rembourser ou renvoyer **sur preuve photo**, sans retour physique."
+  ],
+  [
+   "📭",
+   "Colis perdu : par exemple **30 jours** sans mise à jour de suivi."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "24 h",
+     "l": "pour répondre à une demande",
+     "n": "Exemple de délai interne."
+    },
+    {
+     "v": "48 h",
+     "l": "pour rembourser après validation",
+     "n": "Exemple de délai interne."
+    },
+    {
+     "v": "30 jours",
+     "l": "sans suivi = colis perdu",
+     "n": "Exemple à fixer dans la SOP."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M17-L02-R01",
+   "t": "Une SOP par cas fréquent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Écrire une procédure pour le remboursement, le retour, l'annulation et le colis perdu ou abîmé : critères, étapes, délais (ex. réponse sous 24 h, remboursement sous 48 h), réponses types, automatisations, cas particuliers.",
+   "ts": "00:00 · 02:30"
+  },
+  {
+   "id": "M17-L02-R02",
+   "t": "Éviter le retour physique des produits peu chers",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "finance"
+   ],
+   "r": "Pour un produit peu cher défectueux, rembourser ou renvoyer sur preuve photo ou vidéo coûte moins qu'un retour physique. Négocier dès le début avec le fournisseur ce qu'il prend en charge.",
+   "ts": "02:30"
+  },
+  {
+   "id": "M17-L02-R03",
+   "t": "Analyser les motifs de retour",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "produits"
+   ],
+   "r": "Si un même produit revient souvent pour la même raison, revoir sa fiche, ou arrêter de le vendre.",
+   "ts": "05:00"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220015052",
+ "build": "20261220015356",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1205,6 +1205,30 @@
   }
  ],
  "fiches": {
+  "M00-L01": {
+   "titre": "Bienvenue : les 4 critères de l'accompagnement",
+   "idee": "Objectif : des boutiques durables (**4 à 10 k€/mois** de bénéfice). 4 critères : un vrai business difficile, **patience** (souvent 1 an +), **3 h/jour** minimum, un budget.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M00-L02": {
+   "titre": "Le déroulement de l'accompagnement",
+   "idee": "Trois piliers : la **roadmap** (5 étapes datées), l'écosystème (formation, communauté, GPT, coaching groupé) et l'**accompagnement privé** avec un appel de validation par étape.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M00-L03": {
+   "titre": "L'équipe (anciens élèves)",
+   "idee": "L'équipe est composée d'anciens élèves : environ 400 k€ de CA en 3 ans, 10-15 k€/mois de CA en un an et demi, plus de 100 k€ de CA avec environ 3 000 € de bénéfice mensuel.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M00-L04": {
+   "titre": "Syrim et Fadel : parcours des associés",
+   "idee": "Anciens élèves devenus associés : **2 à 4 h/jour** à côté d'un emploi, 1re boutique rentable vers **6 mois**, démission à **un an**. Parler en **bénéfice**, pas en CA.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M03-L03": {
    "titre": "Le bon état d'esprit pour trouver sa niche",
    "idee": "Tu cherches une niche pour les **10 prochaines années**, pas un produit pour cette semaine : y passer **30 à 45 jours** est normal.",
@@ -1343,6 +1367,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M07-L04": {
+   "titre": "Bundles et upsells (démo d'application)",
+   "idee": "Présentation d'une application d'offres : **bundles** par quantité avec cadeaux, **abonnement** pour les consommables, recommandations au **panier** et upsell **après achat** en un clic.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M08-L01": {
    "titre": "Créer le compte Google Ads (admin + sous-compte)",
    "idee": "Un **compte admin**, puis **24 h après** un **sous-compte par boutique**, même Gmail ancien, infos complètes, carte de crédit approvisionnée, puis **validation de l'annonceur**.",
@@ -1472,6 +1502,48 @@
   "M11-L10": {
    "titre": "Fin du module scaling",
    "idee": "Récapitulatif du module de Charles : scaling Shopping et Search, optimisations du GMC, A/B tests, astuces. Il propose ensuite son outil et la délégation de campagnes.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M11-L11": {
+   "titre": "Masterclass : le flux produit",
+   "idee": "Environ **90 %** de la perf Shopping et PMax se joue dans le **flux** : titres, catégorie Google, GTIN, images, **custom labels** et **règles de flux**, entretenus chaque semaine.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M16-L01": {
+   "titre": "Dupliquer sa boutique à l'étranger",
+   "idee": "Dupliquer la boutique à l'étranger seulement quand elle est **stable** (≈ 7-10 k€ de CA/mois) avec des **gagnants connus** ; choisir le pays : tendance, recherches, CPC, pouvoir d'achat.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M17-L01": {
+   "titre": "Les bases du SAV en dropshipping",
+   "idee": "Le SAV fidélise et différencie : **politiques claires**, e-mail dédié, formulaire et chat, **2-3 indicateurs**, réponses prêtes aux problèmes typiques du dropshipping.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M17-L02": {
+   "titre": "Écrire ses procédures SAV (SOP)",
+   "idee": "Une **SOP** par situation fréquente (remboursement, retour, annulation, colis perdu) : objectif, étapes numérotées, délais, cas particuliers, réponses types et automatisations.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M17-L03": {
+   "titre": "Bien communiquer avec ses clients",
+   "idee": "Réponses **courtes**, empathiques, **proactives** ; face à la colère : reconnaître, reformuler, proposer **plusieurs solutions**, suivre ; automatiser les notifications.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M17-L04": {
+   "titre": "Prévenir et gagner les litiges de paiement",
+   "idee": "Prévenir : **documenter**, décrire **honnêtement**, annoncer des délais **réalistes**, repérer les commandes à risque. Répondre vite, preuves à l'appui.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M17-L05": {
+   "titre": "Récolter et gérer les avis",
+   "idee": "Demander l'avis **7-10 jours après la livraison**, récompense **non conditionnée** à une bonne note ; avis négatif : réponse sous **24-48 h**, réglé en privé.",
    "min": 2,
    "date": "2026-12-20"
   }

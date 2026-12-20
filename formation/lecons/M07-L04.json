@@ -1,0 +1,58 @@
+{
+ "id": "M07-L04",
+ "titre": "Bundles et upsells (démo d'application)",
+ "video": "Mettre en place des Upsell efficaces",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Présentation d'une application d'offres : **bundles** par quantité avec cadeaux, **abonnement** pour les consommables, recommandations au **panier** et upsell **après achat** en un clic.",
+ "bref": [
+  [
+   "📦",
+   "Bundle : 2 ou 3 unités moins chères + cadeaux complémentaires."
+  ],
+  [
+   "🔁",
+   "Consommable : proposer 2-3 mois ou un abonnement."
+  ],
+  [
+   "🛒",
+   "Panier : produits complémentaires ajoutables en un clic."
+  ],
+  [
+   "⚠️",
+   "Démo commerciale de l'éditeur de l'application."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Vidéo présentée par l'éditeur de l'application (lien d'affiliation sous la vidéo)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L04-R01",
+   "t": "Monter le panier moyen avec des bundles",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Proposer 2 ou 3 unités avec une remise par unité et des cadeaux complémentaires, un abonnement pour les produits consommables, des produits complémentaires au panier, éventuellement un upsell après achat.",
+   "ts": "00:00 · 02:31 · 05:01"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M07-L04-N01",
+   "t": "Upsell après achat : oui ou non ?",
+   "note": "Cette démo pousse l'upsell après achat en un clic. Yass dit avoir eu des ventes non suivies avec les upsells après achat et met les siens au panier, avant l'achat (M09-L19-R14). Tester en surveillant le suivi des conversions.",
+   "ids": [
+    "M09-L19-R14",
+    "M07-L04-R01"
+   ]
+  }
+ ]
+}

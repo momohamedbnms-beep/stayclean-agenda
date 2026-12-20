@@ -1,0 +1,85 @@
+{
+ "id": "M00-L02",
+ "titre": "Le déroulement de l'accompagnement",
+ "video": "Déroulement de l'accompagnement",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Trois piliers : la **roadmap** (5 étapes datées), l'écosystème (formation, communauté, GPT, coaching groupé) et l'**accompagnement privé** avec un appel de validation par étape.",
+ "bref": [
+  [
+   "🗺️",
+   "Roadmap en 5 étapes datées : niche (≈ 14 j), boutique (≈ 30 j), campagnes, optimisation, scaling."
+  ],
+  [
+   "✅",
+   "Chaque étape est **validée par Yass** avant la suivante."
+  ],
+  [
+   "📞",
+   "Appels : onboarding, validation niche, boutique, optimisation, scaling."
+  ],
+  [
+   "🧠",
+   "Arriver à l'appel niche avec **10 niches** déjà travaillées."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Démarrage",
+     "d": "Appel d'onboarding, mindset, société, recherche de 10 niches, appel de validation, sourcing."
+    },
+    {
+     "t": "Boutique",
+     "d": "Création, puis validation de la boutique."
+    },
+    {
+     "t": "Campagnes",
+     "d": "Lancement et optimisation, validés en appel."
+    },
+    {
+     "t": "Scaling",
+     "d": "Appel de scaling."
+    }
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M00-L02-R01",
+   "t": "Validation obligatoire à chaque étape",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "socle",
+    "niche"
+   ],
+   "r": "On ne passe pas à l'étape suivante sans validation : niche validée par Yass (après l'appel avec les coachs), puis boutique, puis campagnes.",
+   "ts": "03:01"
+  },
+  {
+   "id": "M00-L02-R02",
+   "t": "Préparer 10 niches avant l'appel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Arriver à l'appel de validation avec environ 10 niches à fort potentiel déjà analysées ; les coachs expliquent lesquelles tombent et pourquoi, et en gardent environ 3.",
+   "ts": "03:01 · 09:03"
+  },
+  {
+   "id": "M00-L02-R03",
+   "t": "Toujours lire sous la vidéo",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle"
+   ],
+   "r": "Les mises à jour et précisions sont souvent sous les vidéos, pas dans la vidéo.",
+   "ts": "03:01"
+  }
+ ]
+}

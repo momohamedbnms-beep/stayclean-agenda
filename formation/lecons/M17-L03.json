@@ -1,0 +1,52 @@
+{
+ "id": "M17-L03",
+ "titre": "Bien communiquer avec ses clients",
+ "video": "Comment communiquer avec vos clients",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Réponses **courtes**, empathiques, **proactives** ; face à la colère : reconnaître, reformuler, proposer **plusieurs solutions**, suivre ; automatiser les notifications.",
+ "bref": [
+  [
+   "✍️",
+   "5-6 phrases maximum, prénom, référence de commande."
+  ],
+  [
+   "🔁",
+   "Client en colère : reconnaître → reformuler → 2-3 solutions au choix → suivi."
+  ],
+  [
+   "📨",
+   "Notifications automatiques à chaque étape : moins de « où est ma commande ? »."
+  ],
+  [
+   "🤖",
+   "Chatbot pour les questions simples, humain pour le délicat."
+  ]
+ ],
+ "blocs": [],
+ "regles": [
+  {
+   "id": "M17-L03-R01",
+   "t": "Désamorcer un client mécontent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "sav"
+   ],
+   "r": "Reconnaître sa frustration, écouter, reformuler le problème, proposer plusieurs solutions au choix (remplacement, remboursement, réduction), puis revenir vers lui jusqu'à la résolution.",
+   "ts": "02:33"
+  },
+  {
+   "id": "M17-L03-R02",
+   "t": "Prévenir plutôt que répondre",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "sav",
+    "email"
+   ],
+   "r": "Messages automatiques aux étapes clés (commande, paiement, transmission au fournisseur, expédition), séquence après achat jusqu'à la demande d'avis : cela réduit fortement les demandes « où est ma commande ».",
+   "ts": "07:34 · 10:04"
+  }
+ ]
+}
