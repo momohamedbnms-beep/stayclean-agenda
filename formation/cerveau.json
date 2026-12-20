@@ -1,7 +1,7 @@
 {
- "v": 139,
+ "v": 143,
  "date": "2026-12-20",
- "build": "20261220025748",
+ "build": "20261220030942",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -947,6 +947,24 @@
    "date": "2026-12-20",
    "nb": 5
   },
+  "M09-L12": {
+   "t": "Scaling : campagne DSA (annonces dynamiques)",
+   "video": "Scaling - DSA",
+   "duree": "5 min",
+   "m": 9,
+   "i": 12,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M09-L13": {
+   "t": "Pourquoi ma niche n'a pas fonctionné ?",
+   "video": "Pourquoi ma niche n'a pas fonctionné?",
+   "duree": "5 min",
+   "m": 9,
+   "i": 13,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M09-L14": {
    "t": "Pas rentable après des mois : le ROAS cible global",
    "video": "Je ne suis pas rentable après des mois de data",
@@ -1009,6 +1027,24 @@
    "i": 1,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M10-L02": {
+   "t": "Search : choisir les mots-clés",
+   "video": "Choisir les mots clés les plus pertinents pour votre produit",
+   "duree": "21 min",
+   "m": 10,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M10-L03": {
+   "t": "Search : créer les campagnes et annonces",
+   "video": "Création d'annonces percutantes",
+   "duree": "47 min",
+   "m": 10,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 5
   },
   "M10-L04": {
    "t": "Campagne marque (branding)",
@@ -1421,9 +1457,9 @@
     "total": 18
    },
    "reste": [],
-   "nb": 233,
+   "nb": 236,
    "etat": "pret",
-   "maj": 136
+   "maj": 142
   },
   {
    "id": "produits",
@@ -1476,9 +1512,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 121,
+   "nb": 123,
    "etat": "pret",
-   "maj": 139
+   "maj": 141
   },
   {
    "id": "finance",
@@ -1633,9 +1669,9 @@
    "reste": [
     "Front End"
    ],
-   "nb": 80,
+   "nb": 81,
    "etat": "pret",
-   "maj": 136
+   "maj": 141
   },
   {
    "id": "offre",
@@ -1794,13 +1830,10 @@
     "Boutique : ventes et panier moyen réels"
    ],
    "couv": {
-    "faites": 17,
+    "faites": 19,
     "total": 19
    },
-   "reste": [
-    "Scaling - DSA",
-    "Pourquoi ma niche n'a pas fonctionné?"
-   ],
+   "reste": [],
    "nb": 93,
    "etat": "pret",
    "maj": 139
@@ -1843,18 +1876,16 @@
     "Semrush : mots-clés et annonces des concurrents"
    ],
    "couv": {
-    "faites": 2,
+    "faites": 4,
     "total": 6
    },
    "reste": [
-    "Choisir les mots clés les plus pertinents pour votre produit",
-    "Création d'annonces percutantes",
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 19,
+   "nb": 28,
    "etat": "pret",
-   "maj": 124
+   "maj": 143
   },
   {
    "id": "scaling",
@@ -1908,9 +1939,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 87,
+   "nb": 88,
    "etat": "pret",
-   "maj": 139
+   "maj": 140
   },
   {
    "id": "seo",
@@ -9513,6 +9544,49 @@
    "v": 29
   },
   {
+   "id": "M09-L12-R01",
+   "t": "DSA seulement en phase de scaling",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Une fois le scaling atteint, lancer une campagne Search DSA : stratégie valeur de conversion avec ROAS cible proche de celui des campagnes rentables, toutes les pages du site, 10 à 15 €/jour au départ.",
+   "ts": "note",
+   "l": "M09-L12",
+   "v": 140
+  },
+  {
+   "id": "M09-L13-R01",
+   "t": "Diagnostic d'une niche qui ne marche pas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "boutique",
+    "produits"
+   ],
+   "r": "Vérifier dans l'ordre : concurrence et CPC, pages produits (objections tirées des avis clients du marché, au moins 5 images de qualité), prix face aux concurrents rentables, choix des produits.",
+   "ts": "note",
+   "l": "M09-L13",
+   "v": 141
+  },
+  {
+   "id": "M09-L13-R02",
+   "t": "Recentrer ou changer de niche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Si 1 à 3 produits sont rentables, refondre la boutique autour d'eux (collection ou même nom dédié) ; si aucun ne l'est après environ un mois et assez de produits testés, passer à une autre niche.",
+   "ts": "note",
+   "l": "M09-L13",
+   "v": 141
+  },
+  {
    "id": "M09-L14-R01",
    "t": "ROAS cible global : seulement en cas extrême",
    "type": "regle",
@@ -10179,6 +10253,124 @@
    "ts": "note",
    "l": "M10-L01",
    "v": 110
+  },
+  {
+   "id": "M10-L02-R01",
+   "t": "Volume minimum d'un mot-clé secondaire",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 500,
+    "u": "recherches/mois",
+    "sur": "un mot-clé secondaire en test Search"
+   },
+   "r": "Ne garder en test que des mots-clés d'au moins 500 recherches par mois, l'ensemble devant approcher 5 000 ; en dessous, trop peu de visiteurs pour convertir.",
+   "ts": "note",
+   "l": "M10-L02",
+   "v": 142
+  },
+  {
+   "id": "M10-L02-R02",
+   "t": "CPC de départ par moyenne d'outils",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "niche"
+   ],
+   "r": "Relever le CPC d'un mot-clé dans plusieurs outils (Semrush, Keyword Planner, Ubersuggest) et partir de leur moyenne : ce sont des estimations, le vrai CPC se règle ensuite à la hausse ou à la baisse.",
+   "ts": "note",
+   "l": "M10-L02",
+   "v": 142
+  },
+  {
+   "id": "M10-L02-R03",
+   "t": "Contourner une forte concurrence",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Si les mots-clés principaux sont saturés, viser des mots-clés plus précis et moins concurrentiels, avec une annonce et une page de destination entièrement alignées sur chacun.",
+   "ts": "note",
+   "l": "M10-L02",
+   "v": 142
+  },
+  {
+   "id": "M10-L03-R01",
+   "t": "Pas de requête large",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Ne jamais utiliser la requête large : elle déclenche des recherches sans rapport. Expression exacte pour la campagne tendance et la MCT, mot-clé exact pour la SKAG (il couvre pluriels et variantes d'écriture).",
+   "ts": "note",
+   "l": "M10-L03",
+   "v": 143
+  },
+  {
+   "id": "M10-L03-R02",
+   "t": "Budget de test SKAG + MCT",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 0.7,
+    "v2": 1,
+    "u": "× prix du produit",
+    "sur": "dépense totale SKAG + MCT sur 7 à 10 jours de test"
+   },
+   "r": "Test classique : SKAG à 30 €/jour et MCT à 10 €/jour pendant 7 à 10 jours, jusqu'à dépenser 0,7 à 1 fois le prix du produit ; campagne tendance : 50 €/jour sur 3 à 5 jours.",
+   "ts": "note",
+   "l": "M10-L03",
+   "v": 143
+  },
+  {
+   "id": "M10-L03-R03",
+   "t": "Exclure les mots SKAG de la MCT",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Mettre les mots-clés de la SKAG en exclusion exacte dans la MCT ; un terme qui vend dans la MCT est ensuite exclu de la MCT et reçoit son propre groupe d'annonces optimisé dans la SKAG.",
+   "ts": "note",
+   "l": "M10-L03",
+   "v": 143
+  },
+  {
+   "id": "M10-L03-R04",
+   "t": "Réglages d'une campagne Search",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Décocher partenaires du Réseau de Recherche et Display, cibler la présence dans le pays, lancer le lendemain ; SKAG en CPC manuel réglé par mot-clé, tendance en maximiser les clics avec un CPC limite.",
+   "ts": "note",
+   "l": "M10-L03",
+   "v": 143
+  },
+  {
+   "id": "M10-L03-R05",
+   "t": "Structure des annonces",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Au moins 6 titres (idéalement 9 et plus) épinglés par trois : position 1 le produit avec le mot-clé, 2 un argument ou une offre, 3 un bénéfice ; descriptions tirées du texte de la page ; ajouter liens annexes ou composant promotion.",
+   "ts": "note",
+   "l": "M10-L03",
+   "v": 143
   },
   {
    "id": "M10-L04-R01",
@@ -11708,6 +11900,16 @@
    ],
    "l": "M09-L18",
    "v": 31
+  },
+  {
+   "id": "M10-L03-N01",
+   "t": "Promo et « vu sur TikTok » seulement si vrais",
+   "note": "L'exemple de la vidéo affiche « −37 % aujourd'hui », un composant Black Friday et « vu sur TikTok ». Pour Lampe et Maison, n'afficher une réduction que si elle existe vraiment, et aucune mention invérifiable (règle du projet : pas de faux prix barré).",
+   "ids": [
+    "M10-L03-R05"
+   ],
+   "l": "M10-L03",
+   "v": 143
   },
   {
    "id": "M11-L07-N01",
@@ -14033,6 +14235,65 @@
    "modif": [],
    "moins": [],
    "total": 606
+  },
+  {
+   "v": 140,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L12"
+   ],
+   "plus": [
+    "M09-L12-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 607
+  },
+  {
+   "v": 141,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L13"
+   ],
+   "plus": [
+    "M09-L13-R01",
+    "M09-L13-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 609
+  },
+  {
+   "v": 142,
+   "date": "2026-12-20",
+   "lecons": [
+    "M10-L02"
+   ],
+   "plus": [
+    "M10-L02-R01",
+    "M10-L02-R02",
+    "M10-L02-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 612
+  },
+  {
+   "v": 143,
+   "date": "2026-12-20",
+   "lecons": [
+    "M10-L03"
+   ],
+   "plus": [
+    "M10-L03-R01",
+    "M10-L03-R02",
+    "M10-L03-R03",
+    "M10-L03-R04",
+    "M10-L03-R05"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 617
   }
  ]
 }

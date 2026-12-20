@@ -1,0 +1,61 @@
+{
+ "id": "M09-L13",
+ "titre": "Pourquoi ma niche n'a pas fonctionné ?",
+ "video": "Pourquoi ma niche n'a pas fonctionné?",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Quatre causes : **concurrence** (CPC élevé), **pages produits** faibles, **prix** trop haut, **mauvais produits**. Sans produit rentable après ~1 mois : corriger ou changer.",
+ "bref": [
+  [
+   "⚔️",
+   "Toute niche peut marcher : la concurrence change le temps et l'argent."
+  ],
+  [
+   "📄",
+   "Objections traitées, 5 images de qualité minimum."
+  ],
+  [
+   "💶",
+   "Prix au-dessus du marché = client plus cher à acquérir."
+  ],
+  [
+   "🔁",
+   "1 à 3 produits rentables : recentrer la boutique dessus."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L13-R01",
+   "t": "Diagnostic d'une niche qui ne marche pas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "boutique",
+    "produits"
+   ],
+   "r": "Vérifier dans l'ordre : concurrence et CPC, pages produits (objections tirées des avis clients du marché, au moins 5 images de qualité), prix face aux concurrents rentables, choix des produits.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L13-R02",
+   "t": "Recentrer ou changer de niche",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "produits"
+   ],
+   "r": "Si 1 à 3 produits sont rentables, refondre la boutique autour d'eux (collection ou même nom dédié) ; si aucun ne l'est après environ un mois et assez de produits testés, passer à une autre niche.",
+   "ts": "note"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "M10-L02",
+ "titre": "Search : choisir les mots-clés",
+ "video": "Choisir les mots clés les plus pertinents pour votre produit",
+ "duree": "21 min",
+ "date": "2026-12-20",
+ "idee": "En test, viser les **5 à 10 mots-clés principaux** du produit. Croiser Semrush, Keyword Planner et Ubersuggest. Face à trop de concurrence : mots-clés **précis**, annonce et page dédiées.",
+ "bref": [
+  [
+   "🎯",
+   "5 à 10 mots-clés principaux dans ~80 % des cas."
+  ],
+  [
+   "📊",
+   "Secondaires : 500 recherches/mois mini, total proche de 5 000."
+  ],
+  [
+   "🧮",
+   "Les outils donnent des CPC différents : faire la moyenne."
+  ],
+  [
+   "🔍",
+   "Trop de concurrence : mot-clé précis + annonce + page qui collent."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L02-R01",
+   "t": "Volume minimum d'un mot-clé secondaire",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 500,
+    "u": "recherches/mois",
+    "sur": "un mot-clé secondaire en test Search"
+   },
+   "r": "Ne garder en test que des mots-clés d'au moins 500 recherches par mois, l'ensemble devant approcher 5 000 ; en dessous, trop peu de visiteurs pour convertir.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L02-R02",
+   "t": "CPC de départ par moyenne d'outils",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "niche"
+   ],
+   "r": "Relever le CPC d'un mot-clé dans plusieurs outils (Semrush, Keyword Planner, Ubersuggest) et partir de leur moyenne : ce sont des estimations, le vrai CPC se règle ensuite à la hausse ou à la baisse.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L02-R03",
+   "t": "Contourner une forte concurrence",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Si les mots-clés principaux sont saturés, viser des mots-clés plus précis et moins concurrentiels, avec une annonce et une page de destination entièrement alignées sur chacun.",
+   "ts": "note"
+  }
+ ]
+}

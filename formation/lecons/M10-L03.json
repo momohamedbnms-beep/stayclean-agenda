@@ -1,0 +1,108 @@
+{
+ "id": "M10-L03",
+ "titre": "Search : créer les campagnes et annonces",
+ "video": "Création d'annonces percutantes",
+ "duree": "47 min",
+ "date": "2026-12-20",
+ "idee": "Jamais de **requête large**. Tendance : expression exacte, 50 €/jour, 3–5 jours. Classique : **SKAG** (1 mot-clé exact par groupe, 30 €/j) + **MCT** (expression, 10 €/j, mots SKAG exclus).",
+ "bref": [
+  [
+   "🚫",
+   "Requête large jamais ; expression ou exact."
+  ],
+  [
+   "📦",
+   "SKAG : un mot-clé exact, une annonce, un CPC manuel chacun."
+  ],
+  [
+   "🧪",
+   "MCT : trouver de nouveaux mots-clés, puis les passer en SKAG."
+  ],
+  [
+   "✍️",
+   "6 à 9 titres+, épinglés 1 produit / 2 argument / 3 bénéfice."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M10-L03-R01",
+   "t": "Pas de requête large",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Ne jamais utiliser la requête large : elle déclenche des recherches sans rapport. Expression exacte pour la campagne tendance et la MCT, mot-clé exact pour la SKAG (il couvre pluriels et variantes d'écriture).",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L03-R02",
+   "t": "Budget de test SKAG + MCT",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "search"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 0.7,
+    "v2": 1,
+    "u": "× prix du produit",
+    "sur": "dépense totale SKAG + MCT sur 7 à 10 jours de test"
+   },
+   "r": "Test classique : SKAG à 30 €/jour et MCT à 10 €/jour pendant 7 à 10 jours, jusqu'à dépenser 0,7 à 1 fois le prix du produit ; campagne tendance : 50 €/jour sur 3 à 5 jours.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L03-R03",
+   "t": "Exclure les mots SKAG de la MCT",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "search"
+   ],
+   "r": "Mettre les mots-clés de la SKAG en exclusion exacte dans la MCT ; un terme qui vend dans la MCT est ensuite exclu de la MCT et reçoit son propre groupe d'annonces optimisé dans la SKAG.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L03-R04",
+   "t": "Réglages d'une campagne Search",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Décocher partenaires du Réseau de Recherche et Display, cibler la présence dans le pays, lancer le lendemain ; SKAG en CPC manuel réglé par mot-clé, tendance en maximiser les clics avec un CPC limite.",
+   "ts": "note"
+  },
+  {
+   "id": "M10-L03-R05",
+   "t": "Structure des annonces",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search"
+   ],
+   "r": "Au moins 6 titres (idéalement 9 et plus) épinglés par trois : position 1 le produit avec le mot-clé, 2 un argument ou une offre, 3 un bénéfice ; descriptions tirées du texte de la page ; ajouter liens annexes ou composant promotion.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M10-L03-N01",
+   "t": "Promo et « vu sur TikTok » seulement si vrais",
+   "note": "L'exemple de la vidéo affiche « −37 % aujourd'hui », un composant Black Friday et « vu sur TikTok ». Pour Lampe et Maison, n'afficher une réduction que si elle existe vraiment, et aucune mention invérifiable (règle du projet : pas de faux prix barré).",
+   "ids": [
+    "M10-L03-R05"
+   ]
+  }
+ ]
+}

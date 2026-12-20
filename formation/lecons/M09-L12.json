@@ -1,0 +1,48 @@
+{
+ "id": "M09-L12",
+ "titre": "Scaling : campagne DSA (annonces dynamiques)",
+ "video": "Scaling - DSA",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "En scaling, une campagne **DSA** laisse Google choisir requêtes et page : **valeur de conversion + ROAS cible**, toutes les pages, 10–15 €/jour au départ.",
+ "bref": [
+  [
+   "🤖",
+   "Pas de mots-clés : Google lit le site et crée les annonces."
+  ],
+  [
+   "🎯",
+   "Valeur de conversion + ROAS cible (prix variés)."
+  ],
+  [
+   "🌐",
+   "Cibler toutes les pages, 2 descriptions générales."
+  ],
+  [
+   "💶",
+   "Départ 10 à 15 €/jour, une fois le scaling atteint."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L12-R01",
+   "t": "DSA seulement en phase de scaling",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "search",
+    "scaling"
+   ],
+   "r": "Une fois le scaling atteint, lancer une campagne Search DSA : stratégie valeur de conversion avec ROAS cible proche de celui des campagnes rentables, toutes les pages du site, 10 à 15 €/jour au départ.",
+   "ts": "note"
+  }
+ ]
+}

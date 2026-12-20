@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220025748",
+ "build": "20261220030942",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1763,6 +1763,18 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M09-L12": {
+   "titre": "Scaling : campagne DSA (annonces dynamiques)",
+   "idee": "En scaling, une campagne **DSA** laisse Google choisir requêtes et page : **valeur de conversion + ROAS cible**, toutes les pages, 10–15 €/jour au départ.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L13": {
+   "titre": "Pourquoi ma niche n'a pas fonctionné ?",
+   "idee": "Quatre causes : **concurrence** (CPC élevé), **pages produits** faibles, **prix** trop haut, **mauvais produits**. Sans produit rentable après ~1 mois : corriger ou changer.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M09-L14": {
    "titre": "Pas rentable après des mois : le ROAS cible global",
    "idee": "Cas extrême seulement : après des mois, ROAS global **stable ou en baisse** malgré tout le travail. On arrête d'isoler et on passe la campagne de test en **ROAS cible 180-220 %**.",
@@ -1802,6 +1814,18 @@
   "M10-L01": {
    "titre": "Search : principes et niveau de qualité",
    "idee": "Search = annonces texte sur des mots clés. Le prix du clic dépend du **niveau de qualité** (1 à 10) : CTR attendu, pertinence, page de destination. Mauvais score = clic plus cher.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M10-L02": {
+   "titre": "Search : choisir les mots-clés",
+   "idee": "En test, viser les **5 à 10 mots-clés principaux** du produit. Croiser Semrush, Keyword Planner et Ubersuggest. Face à trop de concurrence : mots-clés **précis**, annonce et page dédiées.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M10-L03": {
+   "titre": "Search : créer les campagnes et annonces",
+   "idee": "Jamais de **requête large**. Tendance : expression exacte, 50 €/jour, 3–5 jours. Classique : **SKAG** (1 mot-clé exact par groupe, 30 €/j) + **MCT** (expression, 10 €/j, mots SKAG exclus).",
    "min": 2,
    "date": "2026-12-20"
   },
