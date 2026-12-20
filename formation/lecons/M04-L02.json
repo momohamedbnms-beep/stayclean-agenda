@@ -1,0 +1,62 @@
+{
+ "id": "M04-L02",
+ "titre": "Éviter les bans Google (version initiale)",
+ "video": "Evitez les bans de Google Ads et du Merchant Center",
+ "duree": "15 min",
+ "date": "2026-12-20",
+ "idee": "Pied de page complet (**2 contacts sur 3**, e-mail pro). 1er site **sans prix barrés**, pas de faux avis. Infos **identiques** site / Ads / Merchant Center. Fond blanc.",
+ "bref": [
+  [
+   "📇",
+   "Adresse, téléphone, e-mail pro : au moins deux, idéalement les trois."
+  ],
+  [
+   "🏷️",
+   "1er site : prix normaux, pas de −80 %."
+  ],
+  [
+   "🔁",
+   "Mêmes infos partout (société, pays, contacts)."
+  ],
+  [
+   "⬜",
+   "Image principale sur fond blanc pour la 1re boutique."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Vidéo plus ancienne que M04-L03 (2025) : logos de paiement et garantie traités différemment, voir la nuance.",
+    "« Sous-comptes de secours si un compte saute » et « importer des avis » : contraires aux règles du projet."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M04-L02-R01",
+   "t": "Premier site sobre pour la validation",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique",
+    "offre"
+   ],
+   "r": "Pour la première validation : pied de page avec CGV, mentions légales, politiques et au moins deux moyens de contact (adresse, téléphone, e-mail pro) ; prix normaux sans prix barrés ni grosses remises ; aucun faux avis ; informations identiques entre site, Google Ads et Merchant Center ; photos principales sur fond blanc.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M04-L02-N01",
+   "t": "Logos de paiement et garantie avant validation ?",
+   "note": "La vidéo initiale (M04-L02) conseille de ne mettre ni garantie, ni logos de paiement, ni Apple/Google Pay avant l'approbation ; la mise à jour 2025 (M04-L03) dit que les logos de paiement sont désormais attendus. Suivre la version 2025 et n'afficher que les moyens de paiement réellement actifs.",
+   "ids": [
+    "M04-L02-R01",
+    "M04-L03-R01"
+   ]
+  }
+ ]
+}

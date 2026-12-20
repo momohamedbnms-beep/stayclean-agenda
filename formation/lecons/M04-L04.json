@@ -1,0 +1,48 @@
+{
+ "id": "M04-L04",
+ "titre": "Se faire débannir (Google Ads, Merchant Center)",
+ "video": "Dé-bannir votre compte Google-GMC",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Ban souvent dû au **robot** (incohérence, paiement raté). **Tout corriger avant** une demande d'examen (limitées). Mail **pro** au support qui montre que la cause est comprise.",
+ "bref": [
+  [
+   "🤖",
+   "~80 % des bans : robot (infos incohérentes, paiements en retard)."
+  ],
+  [
+   "🛑",
+   "Pas de demande d'examen tant que tout n'est pas corrigé."
+  ],
+  [
+   "✉️",
+   "Mail court et pro, au nom de la société."
+  ],
+  [
+   "🧹",
+   "Merchant Center : flux nettoyé, titres simples, fond blanc."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Règle du projet : 3 demandes d'examen maximum, et jamais sans l'accord de Mohamed."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M04-L04-R01",
+   "t": "Corriger avant toute demande d'examen",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Après un ban, identifier la cause (incohérence d'informations, paiement, produit interdit, images), tout corriger, puis seulement demander un examen ou écrire au support un mail professionnel au nom de la société expliquant ce qui a été corrigé. Les demandes ratées font perdre du temps et peuvent être bloquées.",
+   "ts": "note"
+  }
+ ]
+}

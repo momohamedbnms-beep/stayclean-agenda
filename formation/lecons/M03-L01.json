@@ -1,0 +1,48 @@
+{
+ "id": "M03-L01",
+ "titre": "Google Ads vs Meta/TikTok : les bases",
+ "video": "Google ads vs FB-Tiktok ads - Les bases",
+ "duree": "11 min",
+ "date": "2026-12-20",
+ "idee": "Sur Google, **le client cherche** : vendre des **produits déjà recherchés**, pas des nouveautés. Paiement au clic. Différence faite par le **site, le branding et l'angle**.",
+ "bref": [
+  [
+   "🔎",
+   "Le prospect vient à nous : intention d'achat."
+  ],
+  [
+   "🛍️",
+   "Shopping (image + prix) : visiteurs plus qualifiés."
+  ],
+  [
+   "🚫",
+   "Produit nouveau sans recherches = invendable sur Google."
+  ],
+  [
+   "💡",
+   "Même produit que les autres, mieux présenté (ou plus cher mais mieux brandé)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L01-R01",
+   "t": "Google : produits recherchés, différenciation par le site",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "niche"
+   ],
+   "r": "Sur Google, vendre des produits déjà recherchés (produits du quotidien), pas des nouveautés sans requêtes. La différence se fait sur l'image, le titre, le site, le branding et l'angle marketing, pas uniquement sur le prix ou le CPC.",
+   "ts": "note"
+  }
+ ]
+}

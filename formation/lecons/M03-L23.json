@@ -1,0 +1,49 @@
+{
+ "id": "M03-L23",
+ "titre": "Recherche de produit F-Cash : la théorie",
+ "video": "La Recherche de Produit F-Ca$h- Théorie",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "3 tendances : **viral**, **actualité**, **saison**. Les gens le tapent sur Google : se placer vite en **Search + Shopping**, sans attendre les volumes des outils (en retard).",
+ "bref": [
+  [
+   "⚡",
+   "Se positionner dans les heures qui suivent la vidéo virale."
+  ],
+  [
+   "🗓️",
+   "Saisonniers : gants chauffants, climatiseurs… chaque année."
+  ],
+  [
+   "⚠️",
+   "Attention aux licences (événements sportifs, marques)."
+  ],
+  [
+   "🏪",
+   "Boutique mono dédiée ou mini-boutique F-Cash de 5-10 produits."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L23-R01",
+   "t": "F-Cash : vite, Search + Shopping, sans attendre les volumes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "search",
+    "shopping"
+   ],
+   "r": "Sur un produit viral, d'actualité ou saisonnier, lancer vite à la fois Search et Shopping (mise en place rapide), sans se fier aux volumes mensuels des outils qui sont des moyennes en retard ; vérifier qu'aucune licence ou marque n'est en jeu.",
+   "ts": "note"
+  }
+ ]
+}

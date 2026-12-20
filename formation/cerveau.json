@@ -1,7 +1,7 @@
 {
- "v": 120,
+ "v": 128,
  "date": "2026-12-20",
- "build": "20261220022350",
+ "build": "20261220024336",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -272,6 +272,15 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M03-L01": {
+   "t": "Google Ads vs Meta/TikTok : les bases",
+   "video": "Google ads vs FB-Tiktok ads - Les bases",
+   "duree": "11 min",
+   "m": 3,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M03-L02": {
    "t": "Les 3 stratégies : Durabilité, Fast Cash, High Ticket",
    "video": "Les 3 stratégies",
@@ -316,6 +325,15 @@
    "i": 6,
    "date": "2026-12-18",
    "nb": 31
+  },
+  "M03-L07": {
+   "t": "Recherche de niche en pratique (Temu, sites généralistes)",
+   "video": "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)",
+   "duree": "45 min",
+   "m": 3,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M03-L08": {
    "t": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
@@ -416,6 +434,15 @@
    "date": "2026-12-18",
    "nb": 5
   },
+  "M03-L19": {
+   "t": "Sourcer des produits gagnants (Durabilité)",
+   "video": "Durability - Sourcer des produits WINNERS",
+   "duree": "13 min",
+   "m": 3,
+   "i": 19,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M03-L20": {
    "t": "Sourcer des produits gagnants (Durabilité, suite)",
    "video": "Durability - Sourcer des produits WINNERS - Stratégie n°2 (suite)",
@@ -442,6 +469,15 @@
    "i": 22,
    "date": "2026-12-18",
    "nb": 8
+  },
+  "M03-L23": {
+   "t": "Recherche de produit F-Cash : la théorie",
+   "video": "La Recherche de Produit F-Ca$h- Théorie",
+   "duree": "13 min",
+   "m": 3,
+   "i": 23,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M03-L24": {
    "t": "Produits de tendance : la stratégie « F-Cash » en pratique",
@@ -470,6 +506,15 @@
    "date": "2026-12-20",
    "nb": 12
   },
+  "M04-L02": {
+   "t": "Éviter les bans Google (version initiale)",
+   "video": "Evitez les bans de Google Ads et du Merchant Center",
+   "duree": "15 min",
+   "m": 4,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M04-L03": {
    "t": "Éviter les bannissements Google (mise à jour 2025)",
    "video": "Évitez les bans Google et Merchant Center (2025)",
@@ -478,6 +523,24 @@
    "i": 3,
    "date": "2026-12-20",
    "nb": 3
+  },
+  "M04-L04": {
+   "t": "Se faire débannir (Google Ads, Merchant Center)",
+   "video": "Dé-bannir votre compte Google-GMC",
+   "duree": "14 min",
+   "m": 4,
+   "i": 4,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M04-L05": {
+   "t": "Débannir : mise à jour 2025 (contrôle auto ou manuel)",
+   "video": "Dé-bannir votre compte Google-GMC - Maj",
+   "duree": "7 min",
+   "m": 4,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M05-L01": {
    "t": "État d'esprit pour créer la boutique",
@@ -649,6 +712,15 @@
    "i": 20,
    "date": "2026-12-20",
    "nb": 3
+  },
+  "M06-L01": {
+   "t": "Rendre son activité licite (pour musulmans)",
+   "video": "Rendre son activité licite (pour musulmans)",
+   "duree": "4 min",
+   "m": 6,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
   },
   "M07-L01": {
    "t": "Créer une offre irrésistible",
@@ -1187,9 +1259,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 22,
+   "nb": 23,
    "etat": "base",
-   "maj": 120
+   "maj": 121
   },
   {
    "id": "niche",
@@ -1246,16 +1318,13 @@
     "trouver"
    ],
    "couv": {
-    "faites": 16,
+    "faites": 18,
     "total": 18
    },
-   "reste": [
-    "Google ads vs FB-Tiktok ads - Les bases",
-    "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)"
-   ],
-   "nb": 226,
+   "reste": [],
+   "nb": 231,
    "etat": "pret",
-   "maj": 85
+   "maj": 124
   },
   {
    "id": "produits",
@@ -1304,16 +1373,13 @@
     "agent"
    ],
    "couv": {
-    "faites": 5,
+    "faites": 7,
     "total": 7
    },
-   "reste": [
-    "Durability - Sourcer des produits WINNERS",
-    "La Recherche de Produit F-Ca$h- Théorie"
-   ],
-   "nb": 116,
+   "reste": [],
+   "nb": 117,
    "etat": "pret",
-   "maj": 103
+   "maj": 123
   },
   {
    "id": "finance",
@@ -1358,9 +1424,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 54,
+   "nb": 55,
    "etat": "pret",
-   "maj": 119
+   "maj": 122
   },
   {
    "id": "comptes",
@@ -1405,17 +1471,13 @@
     "Règles officielles de Google Merchant Center et de Google Ads"
    ],
    "couv": {
-    "faites": 2,
+    "faites": 5,
     "total": 5
    },
-   "reste": [
-    "Evitez les bans de Google Ads et du Merchant Center",
-    "Dé-bannir votre compte Google-GMC",
-    "Dé-bannir votre compte Google-GMC - Maj"
-   ],
-   "nb": 39,
+   "reste": [],
+   "nb": 43,
    "etat": "pret",
-   "maj": 115
+   "maj": 127
   },
   {
    "id": "boutique",
@@ -1466,17 +1528,16 @@
     "Le site vu sur téléphone"
    ],
    "couv": {
-    "faites": 19,
+    "faites": 20,
     "total": 22
    },
    "reste": [
     "Front End",
-    "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 75,
+   "nb": 76,
    "etat": "pret",
-   "maj": 112
+   "maj": 125
   },
   {
    "id": "offre",
@@ -1540,9 +1601,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 42,
+   "nb": 43,
    "etat": "pret",
-   "maj": 105
+   "maj": 125
   },
   {
    "id": "miseenplace",
@@ -1653,9 +1714,9 @@
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 84,
+   "nb": 85,
    "etat": "pret",
-   "maj": 109
+   "maj": 124
   },
   {
    "id": "search",
@@ -1704,9 +1765,9 @@
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 18,
+   "nb": 19,
    "etat": "pret",
-   "maj": 111
+   "maj": 124
   },
   {
    "id": "scaling",
@@ -2031,9 +2092,9 @@
    "reste": [
     "Créer son entreprise en 5 minutes - Guillaume"
    ],
-   "nb": 13,
+   "nb": 15,
    "etat": "pret",
-   "maj": 120
+   "maj": 128
   },
   {
    "id": "perso",
@@ -2066,9 +2127,9 @@
     "total": 9
    },
    "reste": [],
-   "nb": 17,
+   "nb": 18,
    "etat": "hors",
-   "maj": 114
+   "maj": 128
   }
  ],
  "mesures": {
@@ -2466,6 +2527,20 @@
    "ts": "note",
    "l": "M02-L10",
    "v": 120
+  },
+  {
+   "id": "M03-L01-R01",
+   "t": "Google : produits recherchés, différenciation par le site",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "socle",
+    "niche"
+   ],
+   "r": "Sur Google, vendre des produits déjà recherchés (produits du quotidien), pas des nouveautés sans requêtes. La différence se fait sur l'image, le titre, le site, le branding et l'angle marketing, pas uniquement sur le prix ou le CPC.",
+   "ts": "note",
+   "l": "M03-L01",
+   "v": 121
   },
   {
    "id": "M03-L02-R01",
@@ -3909,6 +3984,39 @@
    "ts": "reponse",
    "l": "M03-L06",
    "v": 9
+  },
+  {
+   "id": "M03-L07-R01",
+   "t": "Sources d'idées de niches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Chercher des idées dans les meilleures ventes Temu (30, 14, 7 jours et par catégorie), sur des sites généralistes de gadgets et via l'IA pour décliner une niche en micro-niches ; puis valider chaque idée dans le tableau (recherches par collection, CPC, marge, sourcing, concurrents, tendance).",
+   "ts": "note",
+   "l": "M03-L07",
+   "v": 122
+  },
+  {
+   "id": "M03-L07-R02",
+   "t": "Panier moyen : viser ~70 €",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Repère donné en démonstration : un panier moyen autour de 70 € est bien, 40 € est le minimum.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 40,
+    "u": "€",
+    "sur": "panier moyen minimum d'une niche"
+   },
+   "l": "M03-L07",
+   "v": 122
   },
   {
    "id": "M03-L08-R01",
@@ -6628,6 +6736,20 @@
    "v": 8
   },
   {
+   "id": "M03-L19-R01",
+   "t": "Sourcer d'après les mots clés de la collection",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Pour chaque collection, lister dans Semrush (requête large) les variantes réellement cherchées et sourcer ces produits ; confirmer avec les annonces Shopping et le centre de transparence des annonces Google qu'un concurrent les pousse ; choisir un fournisseur bien noté (≥ 4,5) avec de vraies ventes.",
+   "ts": "note",
+   "l": "M03-L19",
+   "v": 123
+  },
+  {
    "id": "M03-L20-R01",
    "t": "Sourcing 80 % donnée, 20 % instinct",
    "type": "methode",
@@ -6980,6 +7102,21 @@
    "ts": "02:34",
    "l": "M03-L22",
    "v": 19
+  },
+  {
+   "id": "M03-L23-R01",
+   "t": "F-Cash : vite, Search + Shopping, sans attendre les volumes",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "search",
+    "shopping"
+   ],
+   "r": "Sur un produit viral, d'actualité ou saisonnier, lancer vite à la fois Search et Shopping (mise en place rapide), sans se fier aux volumes mensuels des outils qui sont des moyennes en retard ; vérifier qu'aucune licence ou marque n'est en jeu.",
+   "ts": "note",
+   "l": "M03-L23",
+   "v": 124
   },
   {
    "id": "M03-L24-R01",
@@ -7667,6 +7804,21 @@
    "v": 37
   },
   {
+   "id": "M04-L02-R01",
+   "t": "Premier site sobre pour la validation",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "boutique",
+    "offre"
+   ],
+   "r": "Pour la première validation : pied de page avec CGV, mentions légales, politiques et au moins deux moyens de contact (adresse, téléphone, e-mail pro) ; prix normaux sans prix barrés ni grosses remises ; aucun faux avis ; informations identiques entre site, Google Ads et Merchant Center ; photos principales sur fond blanc.",
+   "ts": "note",
+   "l": "M04-L02",
+   "v": 125
+  },
+  {
    "id": "M04-L03-R01",
    "t": "Cohérence mot pour mot site ↔ Merchant Center",
    "type": "regle",
@@ -7706,6 +7858,46 @@
    "ts": "note",
    "l": "M04-L03",
    "v": 84
+  },
+  {
+   "id": "M04-L04-R01",
+   "t": "Corriger avant toute demande d'examen",
+   "type": "methode",
+   "force": "prerequis",
+   "m": [
+    "comptes"
+   ],
+   "r": "Après un ban, identifier la cause (incohérence d'informations, paiement, produit interdit, images), tout corriger, puis seulement demander un examen ou écrire au support un mail professionnel au nom de la société expliquant ce qui a été corrigé. Les demandes ratées font perdre du temps et peuvent être bloquées.",
+   "ts": "note",
+   "l": "M04-L04",
+   "v": 126
+  },
+  {
+   "id": "M04-L05-R01",
+   "t": "Ban automatique ou manuel : réagir selon le cas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Dans Merchant Center, lire si le contrôle est automatique ou manuel. Automatique : corriger l'incohérence (texte différent, lien cassé) puis faire appel. Manuel : retrouver la session de l'agent dans Clarity, voir la page où il s'attarde, corriger, puis faire appel. Une fois débloqué, attendre 7 jours avant de relancer.",
+   "ts": "note",
+   "l": "M04-L05",
+   "v": 127
+  },
+  {
+   "id": "M04-L05-R02",
+   "t": "Jamais de nouveau compte pour contourner",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "cadre"
+   ],
+   "r": "Le formateur évoque, en dernier recours, un nouveau Merchant Center avec un nouveau domaine : c'est un contournement que Google peut sanctionner et qui est exclu dans le projet (un seul compte Merchant Center et Google Ads).",
+   "ts": "note",
+   "l": "M04-L05",
+   "v": 127
   },
   {
    "id": "M05-L01-R01",
@@ -8221,6 +8413,20 @@
    "ts": "56:07",
    "l": "M05-L20",
    "v": 101
+  },
+  {
+   "id": "M06-L01-R01",
+   "t": "Cadre licite selon le formateur",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "perso"
+   ],
+   "r": "Selon ses recherches : vendre par contrat de type salam (description exacte, date de livraison précise et tenue, paiement intégral, pas de paiement fractionné, contrat écrit avec l'agent, transparence sur l'absence de stock), ou mieux, détenir du stock, au moins des produits gagnants. À confirmer auprès d'un savant.",
+   "ts": "note",
+   "l": "M06-L01",
+   "v": 128
   },
   {
    "id": "M07-L01-R01",
@@ -11062,6 +11268,17 @@
    "v": 21
   },
   {
+   "id": "M04-L02-N01",
+   "t": "Logos de paiement et garantie avant validation ?",
+   "note": "La vidéo initiale (M04-L02) conseille de ne mettre ni garantie, ni logos de paiement, ni Apple/Google Pay avant l'approbation ; la mise à jour 2025 (M04-L03) dit que les logos de paiement sont désormais attendus. Suivre la version 2025 et n'afficher que les moyens de paiement réellement actifs.",
+   "ids": [
+    "M04-L02-R01",
+    "M04-L03-R01"
+   ],
+   "l": "M04-L02",
+   "v": 125
+  },
+  {
    "id": "M07-L04-N01",
    "t": "Upsell après achat : oui ou non ?",
    "note": "Cette démo pousse l'upsell après achat en un clic. Yass dit avoir eu des ventes non suivies avec les upsells après achat et met les siens au panier, avant l'achat (M09-L19-R14). Tester en surveillant le suivi des conversions.",
@@ -13172,6 +13389,112 @@
    "modif": [],
    "moins": [],
    "total": 576
+  },
+  {
+   "v": 121,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L01"
+   ],
+   "plus": [
+    "M03-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 577
+  },
+  {
+   "v": 122,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L07"
+   ],
+   "plus": [
+    "M03-L07-R01",
+    "M03-L07-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 579
+  },
+  {
+   "v": 123,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L19"
+   ],
+   "plus": [
+    "M03-L19-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 580
+  },
+  {
+   "v": 124,
+   "date": "2026-12-20",
+   "lecons": [
+    "M03-L23"
+   ],
+   "plus": [
+    "M03-L23-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 581
+  },
+  {
+   "v": 125,
+   "date": "2026-12-20",
+   "lecons": [
+    "M04-L02"
+   ],
+   "plus": [
+    "M04-L02-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 582
+  },
+  {
+   "v": 126,
+   "date": "2026-12-20",
+   "lecons": [
+    "M04-L04"
+   ],
+   "plus": [
+    "M04-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 583
+  },
+  {
+   "v": 127,
+   "date": "2026-12-20",
+   "lecons": [
+    "M04-L05"
+   ],
+   "plus": [
+    "M04-L05-R01",
+    "M04-L05-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 585
+  },
+  {
+   "v": 128,
+   "date": "2026-12-20",
+   "lecons": [
+    "M06-L01"
+   ],
+   "plus": [
+    "M06-L01-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 586
   }
  ]
 }

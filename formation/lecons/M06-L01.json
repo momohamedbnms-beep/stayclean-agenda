@@ -1,0 +1,49 @@
+{
+ "id": "M06-L01",
+ "titre": "Rendre son activité licite (pour musulmans)",
+ "video": "Rendre son activité licite (pour musulmans)",
+ "duree": "4 min",
+ "date": "2026-12-20",
+ "idee": "Selon Yass, vendre ce qu'on ne possède pas pose problème. Deux voies : contrat **salam** (description exacte, date précise, paiement total, contrat avec l'agent) ou **le stock**.",
+ "bref": [
+  [
+   "📜",
+   "Salam : produit décrit à l'identique, date de livraison annoncée et tenue."
+  ],
+  [
+   "💳",
+   "Paiement en une fois, pas de paiement fractionné."
+  ],
+  [
+   "🤝",
+   "Contrat écrit avec l'agent ; dire sur le site qu'on ne détient pas le stock."
+  ],
+  [
+   "📦",
+   "Le mieux : stocker au moins les produits gagnants."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Avis personnel du formateur, qui invite à faire ses propres recherches et à consulter un savant : ce n'est pas un avis religieux."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M06-L01-R01",
+   "t": "Cadre licite selon le formateur",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "cadre",
+    "perso"
+   ],
+   "r": "Selon ses recherches : vendre par contrat de type salam (description exacte, date de livraison précise et tenue, paiement intégral, pas de paiement fractionné, contrat écrit avec l'agent, transparence sur l'absence de stock), ou mieux, détenir du stock, au moins des produits gagnants. À confirmer auprès d'un savant.",
+   "ts": "note"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "M03-L19",
+ "titre": "Sourcer des produits gagnants (Durabilité)",
+ "video": "Durability - Sourcer des produits WINNERS",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Partir des **mots clés de la collection** (Semrush) pour choisir les produits, vérifier qu'un concurrent les pousse (**centre de transparence Google**), puis un fournisseur fiable.",
+ "bref": [
+  [
+   "🔑",
+   "Les variantes cherchées (lot de 2/4/6, bois…) dictent les produits."
+  ],
+  [
+   "👀",
+   "Centre de transparence des annonces : impressions d'un concurrent sur ce produit."
+  ],
+  [
+   "⭐",
+   "Fournisseur : note ≥ 4,5, volumes de ventes réels."
+  ],
+  [
+   "✖️5",
+   "Exemple : produit à 9 € revendu ~60 €."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L19-R01",
+   "t": "Sourcer d'après les mots clés de la collection",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "niche"
+   ],
+   "r": "Pour chaque collection, lister dans Semrush (requête large) les variantes réellement cherchées et sourcer ces produits ; confirmer avec les annonces Shopping et le centre de transparence des annonces Google qu'un concurrent les pousse ; choisir un fournisseur bien noté (≥ 4,5) avec de vraies ventes.",
+   "ts": "note"
+  }
+ ]
+}

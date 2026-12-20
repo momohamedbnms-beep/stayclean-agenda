@@ -1,0 +1,60 @@
+{
+ "id": "M04-L05",
+ "titre": "Débannir : mise à jour 2025 (contrôle auto ou manuel)",
+ "video": "Dé-bannir votre compte Google-GMC - Maj",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Contrôle **automatique** : corriger l'incohérence puis faire appel. **Manuel** : retrouver l'agent dans **Clarity**, voir où il bloque, corriger. Débloqué : **attendre 7 jours**.",
+ "bref": [
+  [
+   "🤖",
+   "Automatique : corriger le texte incohérent ou le lien cassé, puis appel."
+  ],
+  [
+   "🕵️",
+   "Manuel : session Clarity de l'agent (Chrome OS, depuis l'étranger)."
+  ],
+  [
+   "⏳",
+   "Débloqué : 7 jours avant de relancer budgets et produits."
+  ],
+  [
+   "⚠️",
+   "Nouveau compte + nouveau domaine après 3 échecs : à ne pas suivre."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Créer un nouveau Merchant Center et changer de domaine est vu comme un contournement (M03-L12-R39) et interdit par les règles du projet."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M04-L05-R01",
+   "t": "Ban automatique ou manuel : réagir selon le cas",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "comptes"
+   ],
+   "r": "Dans Merchant Center, lire si le contrôle est automatique ou manuel. Automatique : corriger l'incohérence (texte différent, lien cassé) puis faire appel. Manuel : retrouver la session de l'agent dans Clarity, voir la page où il s'attarde, corriger, puis faire appel. Une fois débloqué, attendre 7 jours avant de relancer.",
+   "ts": "note"
+  },
+  {
+   "id": "M04-L05-R02",
+   "t": "Jamais de nouveau compte pour contourner",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "comptes",
+    "cadre"
+   ],
+   "r": "Le formateur évoque, en dernier recours, un nouveau Merchant Center avec un nouveau domaine : c'est un contournement que Google peut sanctionner et qui est exclu dans le projet (un seul compte Merchant Center et Google Ads).",
+   "ts": "note"
+  }
+ ]
+}

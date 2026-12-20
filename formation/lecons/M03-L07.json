@@ -1,0 +1,66 @@
+{
+ "id": "M03-L07",
+ "titre": "Recherche de niche en pratique (Temu, sites généralistes)",
+ "video": "La Recherche de Niche Durability - Pratique - Stratégie n°2 (Classique - suite)",
+ "duree": "45 min",
+ "date": "2026-12-20",
+ "idee": "Idées de niches : **meilleures ventes Temu**, **sites généralistes**, IA pour sous-nicher, puis validation dans le **tableau** (recherches, CPC, marge, sourcing, concurrents).",
+ "bref": [
+  [
+   "🛒",
+   "Temu : meilleures ventes par période et catégorie = idées de niches."
+  ],
+  [
+   "🧭",
+   "Sites généralistes : leurs gadgets révèlent des niches."
+  ],
+  [
+   "🤖",
+   "IA pour décliner une niche en micro-niches, puis vérifier dans Semrush."
+  ],
+  [
+   "💶",
+   "Panier moyen visé ~70 €, 40 € minimum (repère de la vidéo)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Lecture partielle (passages échantillonnés d'une vidéo de 45 min)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M03-L07-R01",
+   "t": "Sources d'idées de niches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "niche"
+   ],
+   "r": "Chercher des idées dans les meilleures ventes Temu (30, 14, 7 jours et par catégorie), sur des sites généralistes de gadgets et via l'IA pour décliner une niche en micro-niches ; puis valider chaque idée dans le tableau (recherches par collection, CPC, marge, sourcing, concurrents, tendance).",
+   "ts": "note"
+  },
+  {
+   "id": "M03-L07-R02",
+   "t": "Panier moyen : viser ~70 €",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "niche",
+    "finance"
+   ],
+   "r": "Repère donné en démonstration : un panier moyen autour de 70 € est bien, 40 € est le minimum.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 40,
+    "u": "€",
+    "sur": "panier moyen minimum d'une niche"
+   }
+  }
+ ]
+}

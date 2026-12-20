@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220022350",
+ "build": "20261220024336",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1313,6 +1313,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M03-L01": {
+   "titre": "Google Ads vs Meta/TikTok : les bases",
+   "idee": "Sur Google, **le client cherche** : vendre des **produits déjà recherchés**, pas des nouveautés. Paiement au clic. Différence faite par le **site, le branding et l'angle**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M03-L02": {
    "titre": "Les 3 stratégies : Durabilité, Fast Cash, High Ticket",
    "idee": "**Durabilité** (micro-niche, 30 à 200 produits, ~80 % du temps), **Fast Cash** (tendance, quelques semaines), **High Ticket** (mono-produit ≥ 80 €, avec expérience et budget).",
@@ -1342,6 +1348,12 @@
    "idee": "Pars d'Amazon dans Semrush pour trouver des idées, lis les **collections** dans les mots-clés, puis valide dans l'ordre : chiffres, marge, sourcing, concurrents.",
    "min": 7,
    "date": "2026-12-18"
+  },
+  "M03-L07": {
+   "titre": "Recherche de niche en pratique (Temu, sites généralistes)",
+   "idee": "Idées de niches : **meilleures ventes Temu**, **sites généralistes**, IA pour sous-nicher, puis validation dans le **tableau** (recherches, CPC, marge, sourcing, concurrents).",
+   "min": 2,
+   "date": "2026-12-20"
   },
   "M03-L08": {
    "titre": "Stratégie 3 : des idées avec l'IA, puis recherche inversée",
@@ -1409,6 +1421,12 @@
    "min": 2,
    "date": "2026-12-18"
   },
+  "M03-L19": {
+   "titre": "Sourcer des produits gagnants (Durabilité)",
+   "idee": "Partir des **mots clés de la collection** (Semrush) pour choisir les produits, vérifier qu'un concurrent les pousse (**centre de transparence Google**), puis un fournisseur fiable.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M03-L20": {
    "titre": "Sourcer des produits gagnants (Durabilité, suite)",
    "idee": "Sourcer **50 à 200 produits** : **~80 %** prouvés (meilleures ventes Temu/AliExpress, concurrents, TikTok), **~20 %** à l'instinct. Produits lourds : fournisseur en **Europe**.",
@@ -1426,6 +1444,12 @@
    "idee": "Trois sources pour remplir chaque collection : les **best-sellers** des concurrents en Shopping, ceux des premiers sites naturels, puis AliExpress pour compléter.",
    "min": 4,
    "date": "2026-12-18"
+  },
+  "M03-L23": {
+   "titre": "Recherche de produit F-Cash : la théorie",
+   "idee": "3 tendances : **viral**, **actualité**, **saison**. Les gens le tapent sur Google : se placer vite en **Search + Shopping**, sans attendre les volumes des outils (en retard).",
+   "min": 2,
+   "date": "2026-12-20"
   },
   "M03-L24": {
    "titre": "Produits de tendance : la stratégie « F-Cash » en pratique",
@@ -1445,9 +1469,27 @@
    "min": 3,
    "date": "2026-12-20"
   },
+  "M04-L02": {
+   "titre": "Éviter les bans Google (version initiale)",
+   "idee": "Pied de page complet (**2 contacts sur 3**, e-mail pro). 1er site **sans prix barrés**, pas de faux avis. Infos **identiques** site / Ads / Merchant Center. Fond blanc.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M04-L03": {
    "titre": "Éviter les bannissements Google (mise à jour 2025)",
    "idee": "Ban = surtout **incohérence** site / Merchant Center / Ads. Délais écrits **mot pour mot** pareil, politiques complètes, contacts en pied de page, **liens qui marchent**, Clarity.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M04-L04": {
+   "titre": "Se faire débannir (Google Ads, Merchant Center)",
+   "idee": "Ban souvent dû au **robot** (incohérence, paiement raté). **Tout corriger avant** une demande d'examen (limitées). Mail **pro** au support qui montre que la cause est comprise.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M04-L05": {
+   "titre": "Débannir : mise à jour 2025 (contrôle auto ou manuel)",
+   "idee": "Contrôle **automatique** : corriger l'incohérence puis faire appel. **Manuel** : retrouver l'agent dans **Clarity**, voir où il bloque, corriger. Débloqué : **attendre 7 jours**.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1562,6 +1604,12 @@
   "M05-L20": {
    "titre": "Live : analyse d'une boutique qui cartonne",
    "idee": "Souvent absent : **l'âme de la boutique** (univers, humains avec le produit). Images avec personnes, **≤ 5 variantes** si le style compte, **témoignages** dès le début.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M06-L01": {
+   "titre": "Rendre son activité licite (pour musulmans)",
+   "idee": "Selon Yass, vendre ce qu'on ne possède pas pose problème. Deux voies : contrat **salam** (description exacte, date précise, paiement total, contrat avec l'agent) ou **le stock**.",
    "min": 2,
    "date": "2026-12-20"
   },
