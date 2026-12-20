@@ -1,7 +1,7 @@
 {
- "v": 134,
+ "v": 139,
  "date": "2026-12-20",
- "build": "20261220025106",
+ "build": "20261220025748",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -857,6 +857,15 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M09-L02": {
+   "t": "Stratégie Shopping : le plan d'action",
+   "video": "Déploiement du Plan d'action",
+   "duree": "12 min",
+   "m": 9,
+   "i": 2,
+   "date": "2026-12-20",
+   "nb": 3
+  },
   "M09-L03": {
    "t": "Lancer le Shopping Durability : la théorie",
    "video": "Lancement campagne Shopping Durability - Théorie",
@@ -875,6 +884,24 @@
    "date": "2026-12-20",
    "nb": 10
   },
+  "M09-L05": {
+   "t": "Optimisation 1 (J+15) : l'arbre par produit",
+   "video": "Optimisation 1 (après 15j)",
+   "duree": "15 min",
+   "m": 9,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M09-L06": {
+   "t": "Optimisation 2 (J+25) : isoler et ajuster par appareil",
+   "video": "Optimisation 2 (10j après Opti 1)",
+   "duree": "2 min",
+   "m": 9,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M09-L07": {
    "t": "Optimisation 3 (7 à 10 jours après l'optimisation 2)",
    "video": "Optimisation 3 (10j après Opti 2)",
@@ -883,6 +910,24 @@
    "i": 7,
    "date": "2026-12-20",
    "nb": 1
+  },
+  "M09-L08": {
+   "t": "Scaling 1 : passer les winners en ROAS cible",
+   "video": "Scaling 1 - Isolement des Winners",
+   "duree": "7 min",
+   "m": 9,
+   "i": 8,
+   "date": "2026-12-20",
+   "nb": 4
+  },
+  "M09-L09": {
+   "t": "Scaling 2 : remplir les campagnes ROAS cible",
+   "video": "Scaling 2 - ROAS Cible",
+   "duree": "3 min",
+   "m": 9,
+   "i": 9,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M09-L10": {
    "t": "Scaling 3 : Performance Max",
@@ -1376,9 +1421,9 @@
     "total": 18
    },
    "reste": [],
-   "nb": 232,
+   "nb": 233,
    "etat": "pret",
-   "maj": 132
+   "maj": 136
   },
   {
    "id": "produits",
@@ -1431,9 +1476,9 @@
     "total": 7
    },
    "reste": [],
-   "nb": 119,
+   "nb": 121,
    "etat": "pret",
-   "maj": 132
+   "maj": 139
   },
   {
    "id": "finance",
@@ -1588,9 +1633,9 @@
    "reste": [
     "Front End"
    ],
-   "nb": 79,
+   "nb": 80,
    "etat": "pret",
-   "maj": 131
+   "maj": 136
   },
   {
    "id": "offre",
@@ -1749,21 +1794,16 @@
     "Boutique : ventes et panier moyen réels"
    ],
    "couv": {
-    "faites": 12,
+    "faites": 17,
     "total": 19
    },
    "reste": [
-    "Déploiement du Plan d'action",
-    "Optimisation 1 (après 15j)",
-    "Optimisation 2 (10j après Opti 1)",
-    "Scaling 1 - Isolement des Winners",
-    "Scaling 2 - ROAS Cible",
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 85,
+   "nb": 93,
    "etat": "pret",
-   "maj": 124
+   "maj": 139
   },
   {
    "id": "search",
@@ -1868,9 +1908,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 78,
+   "nb": 87,
    "etat": "pret",
-   "maj": 111
+   "maj": 139
   },
   {
    "id": "seo",
@@ -8951,6 +8991,47 @@
    "v": 25
   },
   {
+   "id": "M09-L02-R01",
+   "t": "CPC de départ par collection",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Diviser la campagne Shopping par collection (custom label 0) et donner à chaque collection un CPC max proche du CPC moyen Semrush de sa requête ; baisser les collections qui dépensent trop, monter celles qui ne diffusent pas.",
+   "ts": "note",
+   "l": "M09-L02",
+   "v": 136
+  },
+  {
+   "id": "M09-L02-R02",
+   "t": "Positionnement spécialiste, prix dans la moyenne",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "boutique"
+   ],
+   "r": "Rarement jouer sur le prix le plus bas : se placer dans la moyenne des autres annonceurs (parfois au-dessus) et se démarquer comme spécialiste de la niche, avec un univers de marque cohérent.",
+   "ts": "note",
+   "l": "M09-L02",
+   "v": 136
+  },
+  {
+   "id": "M09-L02-R03",
+   "t": "Garder les gagnants, élargir autour",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "scaling"
+   ],
+   "r": "Couper les produits non rentables, garder les rentables, puis ajouter des produits similaires à ceux qui ont marché ; ROAS cible et PMax viennent ensuite.",
+   "ts": "note",
+   "l": "M09-L02",
+   "v": 136
+  },
+  {
    "id": "M09-L03-R01",
    "t": "Couper à 1,5 × (produit) et 1,5 × panier (terme)",
    "type": "seuil",
@@ -9138,6 +9219,85 @@
    "v": 26
   },
   {
+   "id": "M09-L05-R01",
+   "t": "Vente mais peu de dépense : CPC +10 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Produit avec au moins une vente mais moins de 1,5× son prix dépensé après 15 jours : monter son CPC de 10 % et laisser tourner jusqu'à 1,5× son prix dépensé avant de décider.",
+   "ts": "note",
+   "l": "M09-L05",
+   "v": 135
+  },
+  {
+   "id": "M09-L05-R02",
+   "t": "ROAS sous le seuil : CPC −10 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "ROAS inférieur ou égal au ROAS de rentabilité : baisser le CPC de 10 %, travailler page, offre et preuve sociale, revoir 7 jours après (couper sans vente, rebaisser si encore dessous, passer à l'optimisation si au-dessus).",
+   "ts": "note",
+   "l": "M09-L05",
+   "v": 135
+  },
+  {
+   "id": "M09-L05-R03",
+   "t": "Clics avant d'isoler un produit",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 150,
+    "u": "clics",
+    "sur": "un produit rentable avant de l'isoler en campagne winner (100 au strict minimum)"
+   },
+   "r": "N'isoler un produit rentable qu'après environ 150 clics (100 au strict minimum) ; en dessous, attendre, ou monter le CPC de 10 % s'il reçoit anormalement peu de clics.",
+   "ts": "note",
+   "l": "M09-L05",
+   "v": 135
+  },
+  {
+   "id": "M09-L05-R04",
+   "t": "Isoler à 1,3× le ROAS de rentabilité",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 1.3,
+    "u": "× ROAS de rentabilité",
+    "sur": "ROAS d'un produit avant de l'isoler"
+   },
+   "r": "Viser 1,3× le ROAS de rentabilité avant d'isoler ; sinon jouer d'abord sur la boutique (offre, prix, preuve sociale) et sur Google (photo, CPC, mots exclus), et isoler quand même vers 1,2× si rien ne bouge.",
+   "ts": "note",
+   "l": "M09-L05",
+   "v": 135
+  },
+  {
+   "id": "M09-L06-R01",
+   "t": "Enchères par appareil ±10 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Dans Insights > appareils : monter de 10 % l'enchère d'un appareil rentable qui dépense peu, baisser de 10 % celui qui dépense sans conversion. Le mobile reste de loin le plus gros.",
+   "ts": "note",
+   "l": "M09-L06",
+   "v": 137
+  },
+  {
    "id": "M09-L07-R01",
    "t": "Optimisation 3 : budget winner 75 € et campagnes par ROAS",
    "type": "methode",
@@ -9150,6 +9310,101 @@
    "ts": "note",
    "l": "M09-L07",
    "v": 108
+  },
+  {
+   "id": "M09-L08-R01",
+   "t": "Passage en ROAS cible",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 30,
+    "v2": 50,
+    "u": "conversions",
+    "sur": "une campagne winner avant de passer en ROAS cible"
+   },
+   "r": "Passer une campagne winner en ROAS cible quand Google le recommande, en général entre 30 et 50 conversions ; s'il ne le propose pas encore, c'est qu'il manque de données.",
+   "ts": "note",
+   "l": "M09-L08",
+   "v": 139
+  },
+  {
+   "id": "M09-L08-R02",
+   "t": "Cible de départ sous le ROAS réel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Régler la cible un peu sous le ROAS moyen réel des 7 derniers jours (ex. 290 % → 260 %, 400 % → 350 %), puis la monter progressivement ; budget 75 à 100 €/jour. Une cible trop haute empêche de dépenser le budget.",
+   "ts": "note",
+   "l": "M09-L08",
+   "v": 139
+  },
+  {
+   "id": "M09-L08-R03",
+   "t": "Ajouter des produits proches des winners",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "scaling"
+   ],
+   "r": "Toutes les 2 semaines, ajouter 5 à 20 produits (souvent 10) proches des winners ; ils entrent dans la campagne de test. Au-delà d'environ 50 produits d'un coup, créer une campagne de test dédiée.",
+   "ts": "note",
+   "l": "M09-L08",
+   "v": 139
+  },
+  {
+   "id": "M09-L08-R04",
+   "t": "Se méfier des recommandations Google",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Ne pas appliquer les recommandations Google Ads par défaut : la plupart ne servent pas l'annonceur ; le passage en ROAS cible quand il est proposé est l'exception retenue par le formateur.",
+   "ts": "note",
+   "l": "M09-L08",
+   "v": 139
+  },
+  {
+   "id": "M09-L09-R01",
+   "t": "Équilibre ROAS / volume",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Un CPC faible ou un ROAS cible élevé donnent une bonne marge mais un volume limité ; chercher l'équilibre (souvent 300 à 400 % plutôt que 200 ou 700 %) selon le ROAS moyen réel des produits.",
+   "ts": "note",
+   "l": "M09-L09",
+   "v": 138
+  },
+  {
+   "id": "M09-L09-R02",
+   "t": "Part d'impressions visée",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 70,
+    "v2": 75,
+    "u": "%",
+    "sur": "part d'impressions visée sur les winners"
+   },
+   "r": "Viser 70 à 75 % de part d'impressions sur les winners ; si un produit est rentable à 40 %, on privilégie la rentabilité.",
+   "ts": "note",
+   "l": "M09-L09",
+   "v": 138
   },
   {
    "id": "M09-L10-R01",
@@ -13704,6 +13959,80 @@
    "modif": [],
    "moins": [],
    "total": 592
+  },
+  {
+   "v": 135,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L05"
+   ],
+   "plus": [
+    "M09-L05-R01",
+    "M09-L05-R02",
+    "M09-L05-R03",
+    "M09-L05-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 596
+  },
+  {
+   "v": 136,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L02"
+   ],
+   "plus": [
+    "M09-L02-R01",
+    "M09-L02-R02",
+    "M09-L02-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 599
+  },
+  {
+   "v": 137,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L06"
+   ],
+   "plus": [
+    "M09-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 600
+  },
+  {
+   "v": 138,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L09"
+   ],
+   "plus": [
+    "M09-L09-R01",
+    "M09-L09-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 602
+  },
+  {
+   "v": 139,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L08"
+   ],
+   "plus": [
+    "M09-L08-R01",
+    "M09-L08-R02",
+    "M09-L08-R03",
+    "M09-L08-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 606
   }
  ]
 }

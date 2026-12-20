@@ -1,0 +1,71 @@
+{
+ "id": "M09-L02",
+ "titre": "Stratégie Shopping : le plan d'action",
+ "video": "Déploiement du Plan d'action",
+ "duree": "12 min",
+ "date": "2026-12-20",
+ "idee": "Shopping : Google choisit les requêtes via **image**, **titre** et **description**. Plan : collections, univers de spécialiste, custom labels, CPC par collection, tri des produits.",
+ "bref": [
+  [
+   "🔎",
+   "Pas de mots-clés : Google lit image, titre, description."
+  ],
+  [
+   "💶",
+   "CPC par collection, estimé avec le CPC Semrush."
+  ],
+  [
+   "🏛️",
+   "Se vendre comme spécialiste de la niche, pas par le prix."
+  ],
+  [
+   "📉",
+   "Début non rentable = normal : on achète de la donnée pas chère."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L02-R01",
+   "t": "CPC de départ par collection",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Diviser la campagne Shopping par collection (custom label 0) et donner à chaque collection un CPC max proche du CPC moyen Semrush de sa requête ; baisser les collections qui dépensent trop, monter celles qui ne diffusent pas.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L02-R02",
+   "t": "Positionnement spécialiste, prix dans la moyenne",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "niche",
+    "boutique"
+   ],
+   "r": "Rarement jouer sur le prix le plus bas : se placer dans la moyenne des autres annonceurs (parfois au-dessus) et se démarquer comme spécialiste de la niche, avec un univers de marque cohérent.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L02-R03",
+   "t": "Garder les gagnants, élargir autour",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "scaling"
+   ],
+   "r": "Couper les produits non rentables, garder les rentables, puis ajouter des produits similaires à ceux qui ont marché ; ROAS cible et PMax viennent ensuite.",
+   "ts": "note"
+  }
+ ]
+}

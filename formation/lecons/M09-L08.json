@@ -1,0 +1,89 @@
+{
+ "id": "M09-L08",
+ "titre": "Scaling 1 : passer les winners en ROAS cible",
+ "video": "Scaling 1 - Isolement des Winners",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Campagne winner → **ROAS cible** quand Google le propose (30–50 conversions), cible sous le ROAS réel, 75 → 100 €/jour, et **10 produits proches des winners** toutes les 2 semaines.",
+ "bref": [
+  [
+   "🎯",
+   "ROAS cible vers 30–50 conversions, quand Google le recommande."
+  ],
+  [
+   "📉",
+   "Cible de départ ~30–40 points sous le ROAS réel des 7 derniers jours."
+  ],
+  [
+   "💶",
+   "Budget 75 → 100 €/jour ; trop exigeant = il ne dépense pas."
+  ],
+  [
+   "➕",
+   "Toutes les 2 semaines : 5 à 20 produits proches des winners."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L08-R01",
+   "t": "Passage en ROAS cible",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "scaling"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 30,
+    "v2": 50,
+    "u": "conversions",
+    "sur": "une campagne winner avant de passer en ROAS cible"
+   },
+   "r": "Passer une campagne winner en ROAS cible quand Google le recommande, en général entre 30 et 50 conversions ; s'il ne le propose pas encore, c'est qu'il manque de données.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L08-R02",
+   "t": "Cible de départ sous le ROAS réel",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Régler la cible un peu sous le ROAS moyen réel des 7 derniers jours (ex. 290 % → 260 %, 400 % → 350 %), puis la monter progressivement ; budget 75 à 100 €/jour. Une cible trop haute empêche de dépenser le budget.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L08-R03",
+   "t": "Ajouter des produits proches des winners",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "produits",
+    "scaling"
+   ],
+   "r": "Toutes les 2 semaines, ajouter 5 à 20 produits (souvent 10) proches des winners ; ils entrent dans la campagne de test. Au-delà d'environ 50 produits d'un coup, créer une campagne de test dédiée.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L08-R04",
+   "t": "Se méfier des recommandations Google",
+   "type": "piege",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "Ne pas appliquer les recommandations Google Ads par défaut : la plupart ne servent pas l'annonceur ; le passage en ROAS cible quand il est proposé est l'exception retenue par le formateur.",
+   "ts": "note"
+  }
+ ]
+}

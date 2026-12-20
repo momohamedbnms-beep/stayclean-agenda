@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220025106",
+ "build": "20261220025748",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1703,6 +1703,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M09-L02": {
+   "titre": "Stratégie Shopping : le plan d'action",
+   "idee": "Shopping : Google choisit les requêtes via **image**, **titre** et **description**. Plan : collections, univers de spécialiste, custom labels, CPC par collection, tri des produits.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M09-L03": {
    "titre": "Lancer le Shopping Durability : la théorie",
    "idee": "Lancer en **CPC manuel** (30 à 60 €/jour) pour acheter de la donnée pas chère, puis couper produits et termes non rentables. Pas rentable le 1er mois : **normal**. 15 min par jour suffisent.",
@@ -1715,9 +1721,33 @@
    "min": 3,
    "date": "2026-12-20"
   },
+  "M09-L05": {
+   "titre": "Optimisation 1 (J+15) : l'arbre par produit",
+   "idee": "À J+15, chaque produit suit l'arbre : **couper**, **CPC +10 %**, **CPC −10 %**, **attendre** ou **isoler** selon ventes, dépense, ROAS et nombre de clics.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L06": {
+   "titre": "Optimisation 2 (J+25) : isoler et ajuster par appareil",
+   "idee": "7 à 10 jours après l'opti 1 : isoler les winners en **CPC manuel à 50 €/jour**, continuer les coupes à 1,5×, et ajuster les enchères **par appareil** de ±10 %.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M09-L07": {
    "titre": "Optimisation 3 (7 à 10 jours après l'optimisation 2)",
    "idee": "Continuer d'isoler les winners, monter la campagne **winner de 50 à 75 €/jour** si ses stats sont bonnes (sinon jouer sur le CPC, pas le budget), et créer des campagnes winners **par ROAS**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L08": {
+   "titre": "Scaling 1 : passer les winners en ROAS cible",
+   "idee": "Campagne winner → **ROAS cible** quand Google le propose (30–50 conversions), cible sous le ROAS réel, 75 → 100 €/jour, et **10 produits proches des winners** toutes les 2 semaines.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L09": {
+   "titre": "Scaling 2 : remplir les campagnes ROAS cible",
+   "idee": "7 à 10 jours après : déplacer les winners du CPC manuel vers une campagne **ROAS cible** au ROAS proche, et chercher l'**équilibre** entre rentabilité et volume.",
    "min": 2,
    "date": "2026-12-20"
   },

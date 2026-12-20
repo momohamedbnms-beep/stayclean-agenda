@@ -1,0 +1,62 @@
+{
+ "id": "M09-L09",
+ "titre": "Scaling 2 : remplir les campagnes ROAS cible",
+ "video": "Scaling 2 - ROAS Cible",
+ "duree": "3 min",
+ "date": "2026-12-20",
+ "idee": "7 à 10 jours après : déplacer les winners du CPC manuel vers une campagne **ROAS cible** au ROAS proche, et chercher l'**équilibre** entre rentabilité et volume.",
+ "bref": [
+  [
+   "➡️",
+   "Winner à 30–40 conversions : vers la ROAS cible au ROAS proche."
+  ],
+  [
+   "⚖️",
+   "Cible trop haute = grosse marge mais presque pas de volume."
+  ],
+  [
+   "📊",
+   "Viser 70–75 % de part d'impressions si la rentabilité suit."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L09-R01",
+   "t": "Équilibre ROAS / volume",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "scaling"
+   ],
+   "r": "Un CPC faible ou un ROAS cible élevé donnent une bonne marge mais un volume limité ; chercher l'équilibre (souvent 300 à 400 % plutôt que 200 ou 700 %) selon le ROAS moyen réel des produits.",
+   "ts": "note"
+  },
+  {
+   "id": "M09-L09-R02",
+   "t": "Part d'impressions visée",
+   "type": "seuil",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "seuil": {
+    "op": ">=",
+    "v": 70,
+    "v2": 75,
+    "u": "%",
+    "sur": "part d'impressions visée sur les winners"
+   },
+   "r": "Viser 70 à 75 % de part d'impressions sur les winners ; si un produit est rentable à 40 %, on privilégie la rentabilité.",
+   "ts": "note"
+  }
+ ]
+}

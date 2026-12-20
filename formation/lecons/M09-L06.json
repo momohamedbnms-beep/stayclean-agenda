@@ -1,0 +1,43 @@
+{
+ "id": "M09-L06",
+ "titre": "Optimisation 2 (J+25) : isoler et ajuster par appareil",
+ "video": "Optimisation 2 (10j après Opti 1)",
+ "duree": "2 min",
+ "date": "2026-12-20",
+ "idee": "7 à 10 jours après l'opti 1 : isoler les winners en **CPC manuel à 50 €/jour**, continuer les coupes à 1,5×, et ajuster les enchères **par appareil** de ±10 %.",
+ "bref": [
+  [
+   "🏆",
+   "Winners isolés, budget 50 €/jour, CPC à remonter si besoin."
+  ],
+  [
+   "✂️",
+   "Coupes : produit à 1,5× son prix, terme à 1,5× le panier."
+  ],
+  [
+   "💻",
+   "Appareil rentable mais peu diffusé : +10 % ; dépense sans vente : −10 %."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L06-R01",
+   "t": "Enchères par appareil ±10 %",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Dans Insights > appareils : monter de 10 % l'enchère d'un appareil rentable qui dépense peu, baisser de 10 % celui qui dépense sans conversion. Le mobile reste de loin le plus gros.",
+   "ts": "note"
+  }
+ ]
+}
