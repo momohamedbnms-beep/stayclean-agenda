@@ -1,7 +1,7 @@
 {
- "v": 101,
+ "v": 103,
  "date": "2026-12-20",
- "build": "20261220020013",
+ "build": "20261220020101",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -569,6 +569,15 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M07-L01": {
+   "t": "Créer une offre irrésistible",
+   "video": "Créer une Offre Irrésistible",
+   "duree": "28 min",
+   "m": 7,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 4
+  },
   "M07-L04": {
    "t": "Bundles et upsells (démo d'application)",
    "video": "Mettre en place des Upsell efficaces",
@@ -991,6 +1000,15 @@
    "i": 5,
    "date": "2026-12-20",
    "nb": 2
+  },
+  "M19-L01": {
+   "t": "Réussir son Black Friday (Q4) : 5 leviers",
+   "video": "Rediff - Coaching groupé - Réussir son Black Friday (2025)",
+   "duree": "1 h 11",
+   "m": 19,
+   "i": 1,
+   "date": "2026-12-20",
+   "nb": 4
   }
  },
  "missions": [
@@ -1140,9 +1158,9 @@
     "Durability - Sourcer des produits WINNERS",
     "La Recherche de Produit F-Ca$h- Théorie"
    ],
-   "nb": 114,
+   "nb": 116,
    "etat": "pret",
-   "maj": 101
+   "maj": 103
   },
   {
    "id": "finance",
@@ -1354,11 +1372,10 @@
     "Trendtrack : offres et annonces des concurrents"
    ],
    "couv": {
-    "faites": 1,
+    "faites": 2,
     "total": 13
    },
    "reste": [
-    "Créer une Offre Irrésistible",
     "Gagner la confiance du client pour vendre",
     "Convertir sans devoir afficher -80%",
     "L'Advertorial (High Ticket)",
@@ -1371,9 +1388,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 35,
+   "nb": 41,
    "etat": "pret",
-   "maj": 96
+   "maj": 103
   },
   {
    "id": "miseenplace",
@@ -1488,9 +1505,9 @@
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 76,
+   "nb": 78,
    "etat": "pret",
-   "maj": 101
+   "maj": 103
   },
   {
    "id": "search",
@@ -1597,9 +1614,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 71,
+   "nb": 74,
    "etat": "pret",
-   "maj": 100
+   "maj": 103
   },
   {
    "id": "seo",
@@ -1875,9 +1892,9 @@
     "SAS SASU",
     "Conclusion"
    ],
-   "nb": 5,
+   "nb": 6,
    "etat": "pret",
-   "maj": 99
+   "maj": 102
   },
   {
    "id": "perso",
@@ -7948,6 +7965,60 @@
    "v": 101
   },
   {
+   "id": "M07-L01-R01",
+   "t": "Les 5 piliers de l'offre",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Construire l'offre sur 5 piliers qui se complètent : valeur (branding, preuves de qualité, témoignages, storytelling), bonus (produits complémentaires offerts), urgence, rareté et garantie. Les combiner avec subtilité plutôt que d'empiler minuteur, stock et promo.",
+   "ts": "note",
+   "l": "M07-L01",
+   "v": 102
+  },
+  {
+   "id": "M07-L01-R02",
+   "t": "Pack de produits complémentaires",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "produits"
+   ],
+   "r": "Préférer un pack (produit principal + 1 ou 2 compléments peu chers du même fournisseur, envoyés dans le même colis) à une simple remise : plus de valeur perçue, meilleur taux de conversion et souvent meilleure marge. Valoriser aussi chaque complément.",
+   "ts": "note",
+   "l": "M07-L01",
+   "v": 102
+  },
+  {
+   "id": "M07-L01-R03",
+   "t": "Urgence et rareté : uniquement vraies",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "cadre"
+   ],
+   "r": "N'utiliser urgence et rareté que si elles sont réelles (offre réellement limitée dans le temps, stock ou production réellement limités). Pas de faux minuteur, faux stock ni prix barré sans prix de référence réel : c'est interdit et détruit la confiance.",
+   "ts": "note",
+   "l": "M07-L01",
+   "v": 102
+  },
+  {
+   "id": "M07-L01-R04",
+   "t": "Garantie de résultat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Une garantie liée au résultat promis (« si le produit ne vous permet pas de X, nous vous remboursons ») rassure davantage qu'un simple satisfait ou remboursé, à condition d'être tenue.",
+   "ts": "note",
+   "l": "M07-L01",
+   "v": 102
+  },
+  {
    "id": "M07-L04-R01",
    "t": "Monter le panier moyen avec des bundles",
    "type": "methode",
@@ -10142,6 +10213,68 @@
    "ts": "06:02",
    "l": "M17-L05",
    "v": 53
+  },
+  {
+   "id": "M19-L01-R01",
+   "t": "Q4 : concentrer sur les best-sellers",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "offre",
+    "produits"
+   ],
+   "r": "Avant le Q4, repérer les 3-4 produits qui se vendent le mieux (même sans être encore rentables) et pousser leurs fiches (images, objections, bénéfices) et une offre dédiée. Tester une petite campagne avec des produits typiquement Q4 (cadeaux) si la niche s'y prête.",
+   "ts": "05:24 · 10:24",
+   "l": "M19-L01",
+   "v": 103
+  },
+  {
+   "id": "M19-L01-R02",
+   "t": "Q4 : monter les budgets vite si rentable",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Au Q4, sur une campagne rentable, ne pas hésiter à augmenter le budget d'environ 50 % par jour ; monter la campagne marque à 20-30 €/jour ; baisser la campagne de test si elle perd de l'argent ; surveiller les termes de recherche chaque jour.",
+   "ts": "20:25",
+   "seuil": {
+    "op": "=",
+    "v": 50,
+    "u": "%",
+    "sur": "hausse de budget quotidienne d'une campagne rentable au Q4"
+   },
+   "l": "M19-L01",
+   "v": 103
+  },
+  {
+   "id": "M19-L01-R03",
+   "t": "Ajuster ROAS cible et CPC par paliers de 5 jours",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Si une campagne est très rentable mais ne dépense pas son budget, baisser le ROAS cible d'environ 20 % tous les 5 jours (ou monter les CPC de 20 %) jusqu'à un bon équilibre chiffre d'affaires / marge ; à l'inverse, remonter le ROAS si ça dépense sans rentabilité. Avant tout, des images, titres et CTR optimisés.",
+   "ts": "25:26",
+   "l": "M19-L01",
+   "v": 103
+  },
+  {
+   "id": "M19-L01-R04",
+   "t": "Offre Q4 : pack et urgence justifiée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Reprendre les 5 piliers pour le Q4 : urgence justifiée (Black Friday, fêtes), rareté réelle, gros pack de bonus, garantie renforcée (ex. 2 ans au lieu d'1), visuels et bannière aux couleurs Black Friday. Le prix barré du pack doit correspondre à des prix réellement pratiqués.",
+   "ts": "10:24 · 15:24",
+   "l": "M19-L01",
+   "v": 103
   }
  ],
  "nuances": [
@@ -12330,6 +12463,38 @@
    "modif": [],
    "moins": [],
    "total": 548
+  },
+  {
+   "v": 102,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L01"
+   ],
+   "plus": [
+    "M07-L01-R01",
+    "M07-L01-R02",
+    "M07-L01-R03",
+    "M07-L01-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 552
+  },
+  {
+   "v": 103,
+   "date": "2026-12-20",
+   "lecons": [
+    "M19-L01"
+   ],
+   "plus": [
+    "M19-L01-R01",
+    "M19-L01-R02",
+    "M19-L01-R03",
+    "M19-L01-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 556
   }
  ]
 }

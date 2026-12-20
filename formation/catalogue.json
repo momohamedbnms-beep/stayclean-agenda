@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220020013",
+ "build": "20261220020101",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1511,6 +1511,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M07-L01": {
+   "titre": "Créer une offre irrésistible",
+   "idee": "5 piliers : **valeur** (branding, preuves, histoire), **bonus** (compléments offerts en pack), **urgence**, **rareté**, **garantie** forte. Combinés avec subtilité, jamais empilés.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M07-L04": {
    "titre": "Bundles et upsells (démo d'application)",
    "idee": "Présentation d'une application d'offres : **bundles** par quantité avec cadeaux, **abonnement** pour les consommables, recommandations au **panier** et upsell **après achat** en un clic.",
@@ -1790,6 +1796,12 @@
   "M17-L05": {
    "titre": "Récolter et gérer les avis",
    "idee": "Demander l'avis **7-10 jours après la livraison**, récompense **non conditionnée** à une bonne note ; avis négatif : réponse sous **24-48 h**, réglé en privé.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M19-L01": {
+   "titre": "Réussir son Black Friday (Q4) : 5 leviers",
+   "idee": "Q4 = beaucoup de données vite. Leviers : **best-sellers** poussés, **offre Black Friday** justifiée, **budgets** montés vite, **enchères** ajustées par paliers, **structure**.",
    "min": 2,
    "date": "2026-12-20"
   }

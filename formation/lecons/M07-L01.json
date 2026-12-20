@@ -1,0 +1,84 @@
+{
+ "id": "M07-L01",
+ "titre": "Créer une offre irrésistible",
+ "video": "Créer une Offre Irrésistible",
+ "duree": "28 min",
+ "date": "2026-12-20",
+ "idee": "5 piliers : **valeur** (branding, preuves, histoire), **bonus** (compléments offerts en pack), **urgence**, **rareté**, **garantie** forte. Combinés avec subtilité, jamais empilés.",
+ "bref": [
+  [
+   "💎",
+   "Valeur : images retravaillées, preuves, témoignages, histoire."
+  ],
+  [
+   "🎁",
+   "Pack : produit + 1-2 compléments peu chers chez le même fournisseur."
+  ],
+  [
+   "⏳",
+   "Urgence et rareté : seulement si c'est vrai."
+  ],
+  [
+   "🛡️",
+   "Garantie de résultat plutôt que le simple « satisfait ou remboursé »."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Yass admet qu'une rareté peut être inventée : à ne pas suivre. Faux stock, faux compte à rebours et faux prix barré sont interdits (règle absolue de Lampe et Maison).",
+    "Un pack offert justifie la remise sans inventer de « prix normal »."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L01-R01",
+   "t": "Les 5 piliers de l'offre",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Construire l'offre sur 5 piliers qui se complètent : valeur (branding, preuves de qualité, témoignages, storytelling), bonus (produits complémentaires offerts), urgence, rareté et garantie. Les combiner avec subtilité plutôt que d'empiler minuteur, stock et promo.",
+   "ts": "note"
+  },
+  {
+   "id": "M07-L01-R02",
+   "t": "Pack de produits complémentaires",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "produits"
+   ],
+   "r": "Préférer un pack (produit principal + 1 ou 2 compléments peu chers du même fournisseur, envoyés dans le même colis) à une simple remise : plus de valeur perçue, meilleur taux de conversion et souvent meilleure marge. Valoriser aussi chaque complément.",
+   "ts": "note"
+  },
+  {
+   "id": "M07-L01-R03",
+   "t": "Urgence et rareté : uniquement vraies",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "offre",
+    "cadre"
+   ],
+   "r": "N'utiliser urgence et rareté que si elles sont réelles (offre réellement limitée dans le temps, stock ou production réellement limités). Pas de faux minuteur, faux stock ni prix barré sans prix de référence réel : c'est interdit et détruit la confiance.",
+   "ts": "note"
+  },
+  {
+   "id": "M07-L01-R04",
+   "t": "Garantie de résultat",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Une garantie liée au résultat promis (« si le produit ne vous permet pas de X, nous vous remboursons ») rassure davantage qu'un simple satisfait ou remboursé, à condition d'être tenue.",
+   "ts": "note"
+  }
+ ]
+}

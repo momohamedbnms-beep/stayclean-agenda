@@ -1,0 +1,120 @@
+{
+ "id": "M19-L01",
+ "titre": "Réussir son Black Friday (Q4) : 5 leviers",
+ "video": "Rediff - Coaching groupé - Réussir son Black Friday (2025)",
+ "duree": "1 h 11",
+ "date": "2026-12-20",
+ "idee": "Q4 = beaucoup de données vite. Leviers : **best-sellers** poussés, **offre Black Friday** justifiée, **budgets** montés vite, **enchères** ajustées par paliers, **structure**.",
+ "bref": [
+  [
+   "🏆",
+   "Pousser les 3-4 produits qui se vendent déjà : images, objections, offre dédiée."
+  ],
+  [
+   "🎁",
+   "Pack offert = remise justifiée ; urgence liée au Black Friday."
+  ],
+  [
+   "📈",
+   "Si rentable : budget +50 %/jour ; campagne marque 20-30 €/jour."
+  ],
+  [
+   "🎯",
+   "Si le budget ne part pas et que c'est très rentable : ROAS cible −20 % tous les 5 jours."
+  ],
+  [
+   "🔍",
+   "Surveiller les termes de recherche chaque jour."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "+50 %",
+     "l": "hausse de budget par jour au Q4",
+     "n": "Seulement sur les campagnes rentables."
+    },
+    {
+     "v": "−20 % / 5 j",
+     "l": "baisse du ROAS cible",
+     "n": "Si très rentable et budget non dépensé."
+    },
+    {
+     "v": "+20 % / 5 j",
+     "l": "hausse des CPC",
+     "n": "Campagnes CPC qui performent."
+    },
+    {
+     "v": "20-30 €/j",
+     "l": "campagne marque au Q4",
+     "n": "Pour ne pas perdre les recherches de marque."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Lecture partielle d'un live de 1 h 11 (FAQ non lue).",
+    "Prix barré d'un pack = somme de prix réellement pratiqués, sinon interdit. Promotions Shopping : prix stable 30-60 jours avant. Avis : vrais uniquement."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M19-L01-R01",
+   "t": "Q4 : concentrer sur les best-sellers",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "offre",
+    "produits"
+   ],
+   "r": "Avant le Q4, repérer les 3-4 produits qui se vendent le mieux (même sans être encore rentables) et pousser leurs fiches (images, objections, bénéfices) et une offre dédiée. Tester une petite campagne avec des produits typiquement Q4 (cadeaux) si la niche s'y prête.",
+   "ts": "05:24 · 10:24"
+  },
+  {
+   "id": "M19-L01-R02",
+   "t": "Q4 : monter les budgets vite si rentable",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Au Q4, sur une campagne rentable, ne pas hésiter à augmenter le budget d'environ 50 % par jour ; monter la campagne marque à 20-30 €/jour ; baisser la campagne de test si elle perd de l'argent ; surveiller les termes de recherche chaque jour.",
+   "ts": "20:25",
+   "seuil": {
+    "op": "=",
+    "v": 50,
+    "u": "%",
+    "sur": "hausse de budget quotidienne d'une campagne rentable au Q4"
+   }
+  },
+  {
+   "id": "M19-L01-R03",
+   "t": "Ajuster ROAS cible et CPC par paliers de 5 jours",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Si une campagne est très rentable mais ne dépense pas son budget, baisser le ROAS cible d'environ 20 % tous les 5 jours (ou monter les CPC de 20 %) jusqu'à un bon équilibre chiffre d'affaires / marge ; à l'inverse, remonter le ROAS si ça dépense sans rentabilité. Avant tout, des images, titres et CTR optimisés.",
+   "ts": "25:26"
+  },
+  {
+   "id": "M19-L01-R04",
+   "t": "Offre Q4 : pack et urgence justifiée",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre"
+   ],
+   "r": "Reprendre les 5 piliers pour le Q4 : urgence justifiée (Black Friday, fêtes), rareté réelle, gros pack de bonus, garantie renforcée (ex. 2 ans au lieu d'1), visuels et bannière aux couleurs Black Friday. Le prix barré du pack doit correspondre à des prix réellement pratiqués.",
+   "ts": "10:24 · 15:24"
+  }
+ ]
+}
