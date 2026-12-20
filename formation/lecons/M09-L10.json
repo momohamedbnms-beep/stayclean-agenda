@@ -1,0 +1,66 @@
+{
+ "id": "M09-L10",
+ "titre": "Scaling 3 : Performance Max",
+ "video": "Scaling 3 - PMAX",
+ "duree": "7 min",
+ "date": "2026-12-20",
+ "idee": "Après **~100 ventes** sur des produits au ROAS proche, créer une **PMax** pour eux. Parcours d'un produit : test → CPC manuel → ROAS cible → PMax.",
+ "bref": [
+  [
+   "🎯",
+   "PMax dès ~100 ventes cumulées sur des produits au ROAS similaire."
+  ],
+  [
+   "🧩",
+   "Micro-niche classique : PMax par type de produit et ROAS ; mono : tous ensemble."
+  ],
+  [
+   "📈",
+   "Budgets +20 % (tous les jours ou tous les 7 jours en PMax)."
+  ],
+  [
+   "↘️",
+   "Produit qui ne dépense plus en PMax : le sortir vers un ROAS plus bas."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L10-R01",
+   "t": "Passer en PMax après ~100 ventes",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Quand un ensemble de produits au ROAS similaire cumule environ 100 ventes, créer une Performance Max dédiée (par type de produit et ROAS en micro-niche classique ; un best-seller peut avoir sa PMax seul avec des créas dédiées). Monter les budgets d'environ 20 % ; sortir un produit qui ne dépense plus vers une campagne au ROAS plus bas.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 100,
+    "u": "ventes",
+    "sur": "cumulées sur un groupe de produits avant de créer une PMax"
+   }
+  },
+  {
+   "id": "M09-L10-R02",
+   "t": "Le parcours d'un produit",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Chaque produit passe de la campagne de test à une campagne CPC manuel (winner), puis ROAS cible, puis PMax ; en parallèle on coupe les perdants, on ajoute des produits, on travaille SEO, e-mails et boutique, puis on duplique la méthode sur d'autres boutiques.",
+   "ts": "note"
+  }
+ ]
+}

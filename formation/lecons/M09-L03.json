@@ -1,0 +1,78 @@
+{
+ "id": "M09-L03",
+ "titre": "Lancer le Shopping Durability : la théorie",
+ "video": "Lancement campagne Shopping Durability - Théorie",
+ "duree": "5 min",
+ "date": "2026-12-20",
+ "idee": "Lancer en **CPC manuel** (30 à 60 €/jour) pour acheter de la donnée pas chère, puis couper produits et termes non rentables. Pas rentable le 1er mois : **normal**. 15 min par jour suffisent.",
+ "bref": [
+  [
+   "💶",
+   "Budget de lancement : 30 à 60 €/jour selon le catalogue."
+  ],
+  [
+   "✂️",
+   "Couper un produit à 1,5 × son prix ; un terme à 1,5 × le panier moyen."
+  ],
+  [
+   "🚫",
+   "Mots clés hors sujet bannis dès le lancement, même sans dépense."
+  ],
+  [
+   "⏱️",
+   "15 min par jour (ou tous les 2-3 jours au début)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Seuil de coupe : 1,5 × ici, 0,5 × dans la pratique (M09-L04-R10) : voir la nuance."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L03-R01",
+   "t": "Couper à 1,5 × (produit) et 1,5 × panier (terme)",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Couper un produit qui a dépensé 1,5 fois son prix de vente sans être rentable, et un terme de recherche qui a dépensé 1,5 fois le panier moyen. Un terme clairement hors sujet peut être exclu tout de suite.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 1.5,
+    "u": "× prix de vente",
+    "sur": "dépense d'un produit non rentable avant de le couper (théorie)"
+   }
+  },
+  {
+   "id": "M09-L03-R02",
+   "t": "Premier mois non rentable : normal",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "socle"
+   ],
+   "r": "Le premier mois sert à échanger du budget contre des données (CPC manuel, 30 à 60 €/jour) ; taux de conversion bas et absence de rentabilité sont normaux. Optimiser ensuite les CPC par collection selon la rentabilité.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M09-L03-N01",
+   "t": "Couper à 1,5 × ou 0,5 × le prix ?",
+   "note": "La théorie (M09-L03) et M03-L16 disent 1,5 fois le prix de vente ; la pratique (M09-L04) dit environ 0,5 fois. Pour un petit budget, 0,5 × coupe plus tôt et protège l'argent ; 1,5 × laisse plus de chances au produit. Choisir un seuil et s'y tenir.",
+   "ids": [
+    "M09-L03-R01",
+    "M09-L04-R10",
+    "M03-L16-R20"
+   ]
+  }
+ ]
+}

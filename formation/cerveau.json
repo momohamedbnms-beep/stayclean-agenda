@@ -1,7 +1,7 @@
 {
- "v": 103,
+ "v": 109,
  "date": "2026-12-20",
- "build": "20261220020101",
+ "build": "20261220020603",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -152,6 +152,15 @@
    "duree": "40 min",
    "m": 1,
    "i": 1,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M01-L04": {
+   "t": "Changer ses croyances par des preuves vécues",
+   "video": "Le secret des affirmations",
+   "duree": "11 min",
+   "m": 1,
+   "i": 4,
    "date": "2026-12-20",
    "nb": 1
   },
@@ -587,6 +596,15 @@
    "date": "2026-12-20",
    "nb": 1
   },
+  "M07-L05": {
+   "t": "L'advertorial (High Ticket)",
+   "video": "L'Advertorial (High Ticket)",
+   "duree": "14 min",
+   "m": 7,
+   "i": 5,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M08-L01": {
    "t": "Créer le compte Google Ads (admin + sous-compte)",
    "video": "Configuration Compte Google ADS",
@@ -623,6 +641,15 @@
    "date": "2026-12-20",
    "nb": 2
   },
+  "M08-L06": {
+   "t": "Suivi des conversions automatique (2025)",
+   "video": "Configuration du suivi de conversion (Automatique)",
+   "duree": "6 min",
+   "m": 8,
+   "i": 6,
+   "date": "2026-12-20",
+   "nb": 1
+  },
   "M09-L01": {
    "t": "L'état d'esprit avant les campagnes",
    "video": "Le Mindset que vous devez absolument avoir (Ads)",
@@ -632,6 +659,15 @@
    "date": "2026-12-20",
    "nb": 3
   },
+  "M09-L03": {
+   "t": "Lancer le Shopping Durability : la théorie",
+   "video": "Lancement campagne Shopping Durability - Théorie",
+   "duree": "5 min",
+   "m": 9,
+   "i": 3,
+   "date": "2026-12-20",
+   "nb": 2
+  },
   "M09-L04": {
    "t": "Lancer la campagne Shopping Durability",
    "video": "Lancement campagne Shopping Durability - Pratique",
@@ -640,6 +676,24 @@
    "i": 4,
    "date": "2026-12-20",
    "nb": 10
+  },
+  "M09-L07": {
+   "t": "Optimisation 3 (7 à 10 jours après l'optimisation 2)",
+   "video": "Optimisation 3 (10j après Opti 2)",
+   "duree": "2 min",
+   "m": 9,
+   "i": 7,
+   "date": "2026-12-20",
+   "nb": 1
+  },
+  "M09-L10": {
+   "t": "Scaling 3 : Performance Max",
+   "video": "Scaling 3 - PMAX",
+   "duree": "7 min",
+   "m": 9,
+   "i": 10,
+   "date": "2026-12-20",
+   "nb": 2
   },
   "M09-L11": {
    "t": "Lancer une Performance Max",
@@ -1034,9 +1088,9 @@
     "total": 0
    },
    "reste": [],
-   "nb": 20,
+   "nb": 21,
    "etat": "base",
-   "maj": 83
+   "maj": 107
   },
   {
    "id": "niche",
@@ -1321,9 +1375,9 @@
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 73,
+   "nb": 74,
    "etat": "pret",
-   "maj": 101
+   "maj": 105
   },
   {
    "id": "offre",
@@ -1372,13 +1426,12 @@
     "Trendtrack : offres et annonces des concurrents"
    ],
    "couv": {
-    "faites": 2,
+    "faites": 3,
     "total": 13
    },
    "reste": [
     "Gagner la confiance du client pour vendre",
     "Convertir sans devoir afficher -80%",
-    "L'Advertorial (High Ticket)",
     "Vendre le même produit que tout le monde et Chiffrer",
     "Introduction au CRO",
     "Phase 1 : Bugs et incohérences",
@@ -1388,9 +1441,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 41,
+   "nb": 42,
    "etat": "pret",
-   "maj": 103
+   "maj": 105
   },
   {
    "id": "miseenplace",
@@ -1434,17 +1487,16 @@
     "Shopify : application Google et pixels"
    ],
    "couv": {
-    "faites": 4,
+    "faites": 5,
     "total": 7
    },
    "reste": [
     "Création et Configuration du Compte Google Merchant Center et Importation produits - Théorie",
-    "Configuration du suivi de conversion (Automatique)",
     "Configuration Google Analytics"
    ],
-   "nb": 12,
+   "nb": 13,
    "etat": "pret",
-   "maj": 88
+   "maj": 106
   },
   {
    "id": "shopping",
@@ -1490,24 +1542,21 @@
     "Boutique : ventes et panier moyen réels"
    ],
    "couv": {
-    "faites": 9,
+    "faites": 12,
     "total": 19
    },
    "reste": [
     "Déploiement du Plan d'action",
-    "Lancement campagne Shopping Durability - Théorie",
     "Optimisation 1 (après 15j)",
     "Optimisation 2 (10j après Opti 1)",
-    "Optimisation 3 (10j après Opti 2)",
     "Scaling 1 - Isolement des Winners",
     "Scaling 2 - ROAS Cible",
-    "Scaling 3 - PMAX",
     "Scaling - DSA",
     "Pourquoi ma niche n'a pas fonctionné?"
    ],
-   "nb": 78,
+   "nb": 84,
    "etat": "pret",
-   "maj": 103
+   "maj": 109
   },
   {
    "id": "search",
@@ -1558,9 +1607,9 @@
     "Analyse des résultats et optimisation",
     "Scaling"
    ],
-   "nb": 14,
+   "nb": 15,
    "etat": "partiel",
-   "maj": 46
+   "maj": 105
   },
   {
    "id": "scaling",
@@ -1614,9 +1663,9 @@
     "Scaling de votre Boutique",
     "Le Passage en Marque"
    ],
-   "nb": 74,
+   "nb": 77,
    "etat": "pret",
-   "maj": 103
+   "maj": 109
   },
   {
    "id": "seo",
@@ -1923,17 +1972,16 @@
     "organisation"
    ],
    "couv": {
-    "faites": 6,
+    "faites": 7,
     "total": 9
    },
    "reste": [
     "Planifier votre succès",
-    "Maîtrisez l'art de la priorisation",
-    "Le secret des affirmations"
+    "Maîtrisez l'art de la priorisation"
    ],
-   "nb": 14,
+   "nb": 15,
    "etat": "hors",
-   "maj": 78
+   "maj": 104
   }
  ],
  "mesures": {
@@ -2154,6 +2202,19 @@
    "ts": "note",
    "l": "M01-L01",
    "v": 78
+  },
+  {
+   "id": "M01-L04-R01",
+   "t": "Affirmation ancrée + action",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "perso"
+   ],
+   "r": "Pour lever une croyance limitante, s'appuyer sur un souvenir réel de réussite (noter ses accomplissements passés), le rappeler chaque jour, puis passer à l'action pour accumuler de nouvelles preuves, même si beaucoup d'essais ratent.",
+   "ts": "00:01 · 05:03 · 10:05",
+   "l": "M01-L04",
+   "v": 104
   },
   {
    "id": "M01-L05-R01",
@@ -8032,6 +8093,21 @@
    "v": 59
   },
   {
+   "id": "M07-L05-R01",
+   "t": "Advertorial pour produits chers ou à histoire",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "search",
+    "boutique"
+   ],
+   "r": "Pour un produit à histoire ou vendu au-delà d'environ 300-400 €, créer une page de type article qui raconte une histoire vraie (origine, fondateur, conception) et se termine par l'achat. La tester ensuite sur des mots clés plus larges et moins chers que les mots clés d'achat. Pas d'histoire inventée.",
+   "ts": "note",
+   "l": "M07-L05",
+   "v": 105
+  },
+  {
    "id": "M08-L01-R01",
    "t": "Anti-ban avant la création des comptes",
    "type": "regle",
@@ -8278,6 +8354,20 @@
    "v": 35
   },
   {
+   "id": "M08-L06-R01",
+   "t": "Optimiser les campagnes sur l'achat seul",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "miseenplace",
+    "shopping"
+   ],
+   "r": "Suivre achat, ajout au panier et paiement initié, mais dans chaque campagne ne garder que l'achat comme objectif de conversion ; activer les conversions améliorées. Utiliser une appli de suivi maintenue à jour plutôt qu'une installation manuelle.",
+   "ts": "note",
+   "l": "M08-L06",
+   "v": 106
+  },
+  {
    "id": "M09-L01-R01",
    "t": "Pas rentable au début : c'est normal",
    "type": "regle",
@@ -8325,6 +8415,39 @@
    "ts": "00:30 · 02:30",
    "l": "M09-L01",
    "v": 25
+  },
+  {
+   "id": "M09-L03-R01",
+   "t": "Couper à 1,5 × (produit) et 1,5 × panier (terme)",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "shopping"
+   ],
+   "r": "Couper un produit qui a dépensé 1,5 fois son prix de vente sans être rentable, et un terme de recherche qui a dépensé 1,5 fois le panier moyen. Un terme clairement hors sujet peut être exclu tout de suite.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 1.5,
+    "u": "× prix de vente",
+    "sur": "dépense d'un produit non rentable avant de le couper (théorie)"
+   },
+   "l": "M09-L03",
+   "v": 107
+  },
+  {
+   "id": "M09-L03-R02",
+   "t": "Premier mois non rentable : normal",
+   "type": "regle",
+   "force": "repere",
+   "m": [
+    "shopping",
+    "socle"
+   ],
+   "r": "Le premier mois sert à échanger du budget contre des données (CPC manuel, 30 à 60 €/jour) ; taux de conversion bas et absence de rentabilité sont normaux. Optimiser ensuite les CPC par collection selon la rentabilité.",
+   "ts": "note",
+   "l": "M09-L03",
+   "v": 107
   },
   {
    "id": "M09-L04-R01",
@@ -8479,6 +8602,54 @@
    },
    "l": "M09-L04",
    "v": 26
+  },
+  {
+   "id": "M09-L07-R01",
+   "t": "Optimisation 3 : budget winner 75 € et campagnes par ROAS",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "7 à 10 jours après l'optimisation 2 : ajouter les nouveaux winners, passer la campagne winner de 50 à 75 €/jour si ses stats sont bonnes (sinon ajuster le CPC, pas le budget), et grouper les winners en campagnes par niveau de ROAS avec des budgets prudents (~30 €/jour chacune).",
+   "ts": "note",
+   "l": "M09-L07",
+   "v": 108
+  },
+  {
+   "id": "M09-L10-R01",
+   "t": "Passer en PMax après ~100 ventes",
+   "type": "seuil",
+   "force": "conseil",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Quand un ensemble de produits au ROAS similaire cumule environ 100 ventes, créer une Performance Max dédiée (par type de produit et ROAS en micro-niche classique ; un best-seller peut avoir sa PMax seul avec des créas dédiées). Monter les budgets d'environ 20 % ; sortir un produit qui ne dépense plus vers une campagne au ROAS plus bas.",
+   "ts": "note",
+   "seuil": {
+    "op": ">=",
+    "v": 100,
+    "u": "ventes",
+    "sur": "cumulées sur un groupe de produits avant de créer une PMax"
+   },
+   "l": "M09-L10",
+   "v": 109
+  },
+  {
+   "id": "M09-L10-R02",
+   "t": "Le parcours d'un produit",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "scaling",
+    "shopping"
+   ],
+   "r": "Chaque produit passe de la campagne de test à une campagne CPC manuel (winner), puis ROAS cible, puis PMax ; en parallèle on coupe les perdants, on ajoute des produits, on travaille SEO, e-mails et boutique, puis on duplique la méthode sur d'autres boutiques.",
+   "ts": "note",
+   "l": "M09-L10",
+   "v": 109
   },
   {
    "id": "M09-L11-R01",
@@ -10643,6 +10814,29 @@
    "v": 59
   },
   {
+   "id": "M08-L06-N01",
+   "t": "Appli de suivi : NABU ou Symprosis ?",
+   "note": "La vidéo 2025 de la partie 8 passe à NABU après des soucis de suivi ; le quiz de la partie 8 et la vidéo M09-L17 parlent de Symprosis. Choisir une seule appli et vérifier l'écart avec les ventes Shopify après 48 h.",
+   "ids": [
+    "M08-L06-R01",
+    "M09-L17-R01"
+   ],
+   "l": "M08-L06",
+   "v": 106
+  },
+  {
+   "id": "M09-L03-N01",
+   "t": "Couper à 1,5 × ou 0,5 × le prix ?",
+   "note": "La théorie (M09-L03) et M03-L16 disent 1,5 fois le prix de vente ; la pratique (M09-L04) dit environ 0,5 fois. Pour un petit budget, 0,5 × coupe plus tôt et protège l'argent ; 1,5 × laisse plus de chances au produit. Choisir un seuil et s'y tenir.",
+   "ids": [
+    "M09-L03-R01",
+    "M09-L04-R10",
+    "M03-L16-R20"
+   ],
+   "l": "M09-L03",
+   "v": 107
+  },
+  {
    "id": "M09-L18-N01",
    "t": "Remarketing dynamique : dès le lancement ou plus tard ?",
    "note": "La leçon de lancement (M09-L04-R08) crée un remarketing dynamique à 5 €/jour dès le départ. Dans ce live, Yass dit qu'il ne le recommande pas tout de suite : sans consentement cookies, la campagne ne dépense pas et la mise en place est compliquée. Les deux restent valables : à créer quand le consentement est en place.",
@@ -12495,6 +12689,86 @@
    "modif": [],
    "moins": [],
    "total": 556
+  },
+  {
+   "v": 104,
+   "date": "2026-12-20",
+   "lecons": [
+    "M01-L04"
+   ],
+   "plus": [
+    "M01-L04-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 557
+  },
+  {
+   "v": 105,
+   "date": "2026-12-20",
+   "lecons": [
+    "M07-L05"
+   ],
+   "plus": [
+    "M07-L05-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 558
+  },
+  {
+   "v": 106,
+   "date": "2026-12-20",
+   "lecons": [
+    "M08-L06"
+   ],
+   "plus": [
+    "M08-L06-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 559
+  },
+  {
+   "v": 107,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L03"
+   ],
+   "plus": [
+    "M09-L03-R01",
+    "M09-L03-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 561
+  },
+  {
+   "v": 108,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L07"
+   ],
+   "plus": [
+    "M09-L07-R01"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 562
+  },
+  {
+   "v": 109,
+   "date": "2026-12-20",
+   "lecons": [
+    "M09-L10"
+   ],
+   "plus": [
+    "M09-L10-R01",
+    "M09-L10-R02"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 564
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261220020101",
+ "build": "20261220020603",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1235,6 +1235,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M01-L04": {
+   "titre": "Changer ses croyances par des preuves vécues",
+   "idee": "Plutôt que répéter une affirmation dans le vide, Yass l'**ancre dans un souvenir réel** où on a réussi, puis **agit** pour créer de nouvelles preuves : la confiance se renforce en boucle.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M01-L05": {
    "titre": "Clarifier et atteindre ses objectifs",
    "idee": "Écrire son **pourquoi** (ce qui motive vraiment), des **objectifs à 1 an, 6 mois, 3 mois** et, à 3 mois, des **disciplines** (heures de travail, sommeil, sport).",
@@ -1523,6 +1529,12 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M07-L05": {
+   "titre": "L'advertorial (High Ticket)",
+   "idee": "Advertorial = page de **blog qui raconte l'histoire** du produit puis vend en bas. Pour un produit à histoire ou **au-delà de 300-400 €**. Mots clés plus larges, CPC plus bas.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M08-L01": {
    "titre": "Créer le compte Google Ads (admin + sous-compte)",
    "idee": "Un **compte admin**, puis **24 h après** un **sous-compte par boutique**, même Gmail ancien, infos complètes, carte de crédit approvisionnée, puis **validation de l'annonceur**.",
@@ -1547,9 +1559,21 @@
    "min": 2,
    "date": "2026-12-20"
   },
+  "M08-L06": {
+   "titre": "Suivi des conversions automatique (2025)",
+   "idee": "Suivi des conversions via une **appli dédiée** (NABU dans la vidéo) qui se met à jour seule. Suivre achat, panier et paiement, mais **optimiser la campagne sur l'achat uniquement**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
   "M09-L01": {
    "titre": "L'état d'esprit avant les campagnes",
    "idee": "Sur Google, on vend du basique : **pas rentable au début**, c'est normal. On vise un **ROAS d'environ 0,5** au départ et la rentabilité après **3 à 5 mois** de données.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L03": {
+   "titre": "Lancer le Shopping Durability : la théorie",
+   "idee": "Lancer en **CPC manuel** (30 à 60 €/jour) pour acheter de la donnée pas chère, puis couper produits et termes non rentables. Pas rentable le 1er mois : **normal**. 15 min par jour suffisent.",
    "min": 2,
    "date": "2026-12-20"
   },
@@ -1557,6 +1581,18 @@
    "titre": "Lancer la campagne Shopping Durability",
    "idee": "Shopping **standard** en **CPC manuel optimisé**, **30 à 60 €/jour** selon le catalogue, un CPC **par collection**, plus une campagne **branding** et un **remarketing dynamique**.",
    "min": 3,
+   "date": "2026-12-20"
+  },
+  "M09-L07": {
+   "titre": "Optimisation 3 (7 à 10 jours après l'optimisation 2)",
+   "idee": "Continuer d'isoler les winners, monter la campagne **winner de 50 à 75 €/jour** si ses stats sont bonnes (sinon jouer sur le CPC, pas le budget), et créer des campagnes winners **par ROAS**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M09-L10": {
+   "titre": "Scaling 3 : Performance Max",
+   "idee": "Après **~100 ventes** sur des produits au ROAS proche, créer une **PMax** pour eux. Parcours d'un produit : test → CPC manuel → ROAS cible → PMax.",
+   "min": 2,
    "date": "2026-12-20"
   },
   "M09-L11": {

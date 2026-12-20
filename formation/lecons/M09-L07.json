@@ -1,0 +1,44 @@
+{
+ "id": "M09-L07",
+ "titre": "Optimisation 3 (7 à 10 jours après l'optimisation 2)",
+ "video": "Optimisation 3 (10j après Opti 2)",
+ "duree": "2 min",
+ "date": "2026-12-20",
+ "idee": "Continuer d'isoler les winners, monter la campagne **winner de 50 à 75 €/jour** si ses stats sont bonnes (sinon jouer sur le CPC, pas le budget), et créer des campagnes winners **par ROAS**.",
+ "bref": [
+  [
+   "📈",
+   "Winner : 50 → 75 €/jour si les stats sont bonnes (~70 % des cas)."
+  ],
+  [
+   "🐢",
+   "Stats moyennes : patienter, ajuster le CPC, pas le budget."
+  ],
+  [
+   "🗂️",
+   "Plusieurs campagnes winners groupées par ROAS (ex. 250 %, 400 %)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper)."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M09-L07-R01",
+   "t": "Optimisation 3 : budget winner 75 € et campagnes par ROAS",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "shopping",
+    "scaling"
+   ],
+   "r": "7 à 10 jours après l'optimisation 2 : ajouter les nouveaux winners, passer la campagne winner de 50 à 75 €/jour si ses stats sont bonnes (sinon ajuster le CPC, pas le budget), et grouper les winners en campagnes par niveau de ROAS avec des budgets prudents (~30 €/jour chacune).",
+   "ts": "note"
+  }
+ ]
+}

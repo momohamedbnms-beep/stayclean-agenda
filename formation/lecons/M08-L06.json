@@ -1,0 +1,60 @@
+{
+ "id": "M08-L06",
+ "titre": "Suivi des conversions automatique (2025)",
+ "video": "Configuration du suivi de conversion (Automatique)",
+ "duree": "6 min",
+ "date": "2026-12-20",
+ "idee": "Suivi des conversions via une **appli dédiée** (NABU dans la vidéo) qui se met à jour seule. Suivre achat, panier et paiement, mais **optimiser la campagne sur l'achat uniquement**.",
+ "bref": [
+  [
+   "🧩",
+   "Appli de suivi : gratuite jusqu'à ~10 commandes/mois (selon la vidéo)."
+  ],
+  [
+   "✅",
+   "Conversions améliorées activées."
+  ],
+  [
+   "🎯",
+   "Objectif de campagne : achat seul (retirer ajout panier et paiement initié)."
+  ],
+  [
+   "📊",
+   "Les premiers mois servent à récolter des données : sans suivi fiable, on paie pour rien."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper).",
+    "Contradiction : cette vidéo conseille NABU, le quiz de la partie 8 et M09-L17 citent Symprosis."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M08-L06-R01",
+   "t": "Optimiser les campagnes sur l'achat seul",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "miseenplace",
+    "shopping"
+   ],
+   "r": "Suivre achat, ajout au panier et paiement initié, mais dans chaque campagne ne garder que l'achat comme objectif de conversion ; activer les conversions améliorées. Utiliser une appli de suivi maintenue à jour plutôt qu'une installation manuelle.",
+   "ts": "note"
+  }
+ ],
+ "nuances": [
+  {
+   "id": "M08-L06-N01",
+   "t": "Appli de suivi : NABU ou Symprosis ?",
+   "note": "La vidéo 2025 de la partie 8 passe à NABU après des soucis de suivi ; le quiz de la partie 8 et la vidéo M09-L17 parlent de Symprosis. Choisir une seule appli et vérifier l'écart avec les ventes Shopify après 48 h.",
+   "ids": [
+    "M08-L06-R01",
+    "M09-L17-R01"
+   ]
+  }
+ ]
+}

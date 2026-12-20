@@ -1,0 +1,49 @@
+{
+ "id": "M07-L05",
+ "titre": "L'advertorial (High Ticket)",
+ "video": "L'Advertorial (High Ticket)",
+ "duree": "14 min",
+ "date": "2026-12-20",
+ "idee": "Advertorial = page de **blog qui raconte l'histoire** du produit puis vend en bas. Pour un produit à histoire ou **au-delà de 300-400 €**. Mots clés plus larges, CPC plus bas.",
+ "bref": [
+  [
+   "📖",
+   "Histoire vraie : origine, fondateur, recherche et développement."
+  ],
+  [
+   "🛒",
+   "Tout sur une page : récit puis bouton d'achat."
+  ],
+  [
+   "🎯",
+   "Testé après les mots clés d'achat, pour aller chercher plus large."
+  ],
+  [
+   "💰",
+   "Indispensable selon Yass à partir de ~300-400 €."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "verifier",
+   "items": [
+    "Transcription automatique (Whisper). L'appli de pages citée est mal reconnue dans la transcription."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M07-L05-R01",
+   "t": "Advertorial pour produits chers ou à histoire",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "offre",
+    "search",
+    "boutique"
+   ],
+   "r": "Pour un produit à histoire ou vendu au-delà d'environ 300-400 €, créer une page de type article qui raconte une histoire vraie (origine, fondateur, conception) et se termine par l'achat. La tester ensuite sur des mots clés plus larges et moins chers que les mots clés d'achat. Pas d'histoire inventée.",
+   "ts": "note"
+  }
+ ]
+}
