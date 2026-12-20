@@ -1,7 +1,7 @@
 {
- "v": 21,
- "date": "2026-12-18",
- "build": "20261218131928",
+ "v": 24,
+ "date": "2026-12-20",
+ "build": "20261220010756",
  "formation": {
   "t": "Ecom Durability",
   "by": "Yass · Google Ads e-commerce",
@@ -280,6 +280,33 @@
    "i": 25,
    "date": "2026-12-18",
    "nb": 19
+  },
+  "M05-L16": {
+   "t": "Configurer une fiche produit Shopify",
+   "video": "Page produit",
+   "duree": "18 min",
+   "m": 5,
+   "i": 16,
+   "date": "2026-12-20",
+   "nb": 8
+  },
+  "M05-L17": {
+   "t": "Créer des images produit en série avec l'IA",
+   "video": "Booster vos images avec l’IA - SEAM UI",
+   "duree": "21 min",
+   "m": 5,
+   "i": 17,
+   "date": "2026-12-20",
+   "nb": 3
+  },
+  "M05-L18": {
+   "t": "Méta titres, descriptions et balises en masse",
+   "video": "Création Meta titre/description & Balises",
+   "duree": "13 min",
+   "m": 5,
+   "i": 18,
+   "date": "2026-12-20",
+   "nb": 4
   }
  },
  "missions": [
@@ -535,9 +562,9 @@
     "Dé-bannir votre compte Google-GMC",
     "Dé-bannir votre compte Google-GMC - Maj"
    ],
-   "nb": 2,
+   "nb": 5,
    "etat": "avenir",
-   "maj": 11
+   "maj": 22
   },
   {
    "id": "boutique",
@@ -588,7 +615,7 @@
     "Le site vu sur téléphone"
    ],
    "couv": {
-    "faites": 0,
+    "faites": 3,
     "total": 22
    },
    "reste": [
@@ -607,17 +634,14 @@
     "Frond End avec Claude code",
     "Créer une Boutique de 0 avec l'IA Claude (LIVE 2H)",
     "Front End",
-    "Page produit",
-    "Booster vos images avec l’IA - SEAM UI",
-    "Création Meta titre/description & Balises",
     "Coaching groupé - Analyse et Optimisation Shops élèves en LIVE (rediff live)",
     "Coaching groupé - Analyse d'une boutique qui cartonne en LIVE (rediff live)",
     "Rendre son activité licite (pour musulmans)",
     "Créer son branding en 2min avec les IA"
    ],
-   "nb": 15,
-   "etat": "partiel",
-   "maj": 21
+   "nb": 29,
+   "etat": "pret",
+   "maj": 24
   },
   {
    "id": "offre",
@@ -684,9 +708,9 @@
     "Conclusion : Une vision client-centric",
     "Optimisations avancées"
    ],
-   "nb": 12,
+   "nb": 13,
    "etat": "partiel",
-   "maj": 21
+   "maj": 22
   },
   {
    "id": "miseenplace",
@@ -814,9 +838,9 @@
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE (rediff live)",
     "Optimisation d'une boutique réel sur un compte Google Ads en LIVE 2 (rediff live)"
    ],
-   "nb": 16,
+   "nb": 17,
    "etat": "partiel",
-   "maj": 19
+   "maj": 24
   },
   {
    "id": "search",
@@ -989,9 +1013,9 @@
     "Optimisation des Images Produits",
     "Les Backlinks"
    ],
-   "nb": 7,
-   "etat": "avenir",
-   "maj": 15
+   "nb": 11,
+   "etat": "partiel",
+   "maj": 24
   },
   {
    "id": "email",
@@ -6341,6 +6365,209 @@
    "ts": "19:00 · 19:30",
    "l": "M03-L25",
    "v": 21
+  },
+  {
+   "id": "M05-L16-R01",
+   "t": "Titre produit : clair, sans référence, avec une marque",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Donner la capture du produit à l'IA et demander 10 idées de titres. Retirer les termes trop techniques et la référence fournisseur (le client la retrouverait sur AliExpress), ajouter un nom de marque.",
+   "ts": "00:08 · 01:12",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R02",
+   "t": "Description courte, détails en métadonnées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Mettre une description courte sur la fiche et les caractéristiques techniques dans une métadonnée texte sur plusieurs lignes, reliée au bloc du thème par une source dynamique.",
+   "ts": "01:21 · 03:12 · 16:52",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R03",
+   "t": "Effacer la partie fournisseur importée",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Après l'import, traduire ou supprimer les variantes inutiles et effacer le texte fournisseur de la description.",
+   "ts": "01:52 · 02:10",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R04",
+   "t": "Prix barré : seulement un vrai prix",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Un prix barré (prix avant réduction) doit être réel.",
+   "ts": "02:20",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R05",
+   "t": "URL et méta : jamais l'URL AliExpress",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Vérifier l'aperçu moteur de recherche : titre de page, méta-description et URL. Remplacer au minimum l'URL importée d'AliExpress par le titre du produit, puis améliorer avec le temps.",
+   "ts": "04:18 · 04:50",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R06",
+   "t": "Première image réelle, jamais IA",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "La première image doit être réaliste et venir d'AliExpress ou du fournisseur. Une image générée par IA en première position risque de bloquer le Merchant Center.",
+   "ts": "06:00 · 06:13",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R07",
+   "t": "3 à 5 images qui informent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Au moins 3 à 5 images carrées. Retravailler l'image fournisseur (Canva : points forts courts reliés par des flèches, ou modèle existant) et ajouter des scènes générées par IA à partir du produit.",
+   "ts": "06:58 · 15:44",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L16-R08",
+   "t": "Le module anti-ban prime",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Des sections design comme les avis clients peuvent faire bannir du Merchant Center. Avant d'envoyer le site au GMC, appliquer le module anti-ban de Yass, qui passe avant cette leçon.",
+   "ts": "06:15 · 17:56",
+   "l": "M05-L16",
+   "v": 22
+  },
+  {
+   "id": "M05-L17-R01",
+   "t": "Images par API plutôt qu'abonnement",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Générer les images avec un outil branché sur ses propres clés d'API (ou un agrégateur) : on paie quelques centimes par image, sans abonnement ni limite quotidienne, et on compare plusieurs modèles en parallèle.",
+   "ts": "00:21 · 03:01",
+   "l": "M05-L17",
+   "v": 23
+  },
+  {
+   "id": "M05-L17-R02",
+   "t": "Variantes en série avec un CSV",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Pour montrer un produit dans toutes ses couleurs et sous plusieurs angles sans nouvelles photos du fournisseur : faire générer par une IA un CSV des variantes, puis un seul prompt à variables avec la photo en référence.",
+   "ts": "15:15 · 19:05",
+   "l": "M05-L17",
+   "v": 23
+  },
+  {
+   "id": "M05-L17-R03",
+   "t": "Ranger les images par projet",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Un projet par boutique, produit ou catégorie, et des prompts sauvegardés pour les réutiliser.",
+   "ts": "07:38 · 13:22",
+   "l": "M05-L17",
+   "v": 23
+  },
+  {
+   "id": "M05-L18-R01",
+   "t": "SEO des produits en masse par CSV",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Exporter les produits en CSV, les ouvrir dans Google Sheets, remplir balises, titres SEO et méta-descriptions, puis réimporter en remplaçant les produits existants.",
+   "ts": "00:15 · 09:21",
+   "l": "M05-L18",
+   "v": 24
+  },
+  {
+   "id": "M05-L18-R02",
+   "t": "Titre et méta bâtis sur les recherches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Chercher dans Semrush les mots-clés recherchés autour du produit et de sa collection, les mettre dans le titre SEO avec le nom de la marque ou du produit, et dans la méta-description avec environ un tiers de storytelling et de marque.",
+   "ts": "03:03 · 08:40",
+   "l": "M05-L18",
+   "v": 24
+  },
+  {
+   "id": "M05-L18-R03",
+   "t": "Balises structurées par collection",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "shopping"
+   ],
+   "r": "Avec 30 à 40 produits, des balises structurées par collection (couleur, matière…) : elles servent aux collections automatiques et ensuite aux custom labels.",
+   "ts": "02:07 · 10:04",
+   "l": "M05-L18",
+   "v": 24
+  },
+  {
+   "id": "M05-L18-R04",
+   "t": "Collection nommée comme le mot-clé exact",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Créer les collections en automatique (condition : balise égale à…) et leur donner exactement le nom du mot-clé trouvé lors de la recherche de niche, par exemple 2 400 recherches à 0,35 € de CPC.",
+   "ts": "10:13 · 11:48",
+   "l": "M05-L18",
+   "v": 24
   }
  ],
  "nuances": [
@@ -7280,6 +7507,57 @@
    "modif": [],
    "moins": [],
    "total": 327
+  },
+  {
+   "v": 22,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L16"
+   ],
+   "plus": [
+    "M05-L16-R01",
+    "M05-L16-R02",
+    "M05-L16-R03",
+    "M05-L16-R04",
+    "M05-L16-R05",
+    "M05-L16-R06",
+    "M05-L16-R07",
+    "M05-L16-R08"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 335
+  },
+  {
+   "v": 23,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L17"
+   ],
+   "plus": [
+    "M05-L17-R01",
+    "M05-L17-R02",
+    "M05-L17-R03"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 338
+  },
+  {
+   "v": 24,
+   "date": "2026-12-20",
+   "lecons": [
+    "M05-L18"
+   ],
+   "plus": [
+    "M05-L18-R01",
+    "M05-L18-R02",
+    "M05-L18-R03",
+    "M05-L18-R04"
+   ],
+   "modif": [],
+   "moins": [],
+   "total": 342
   }
  ]
 }

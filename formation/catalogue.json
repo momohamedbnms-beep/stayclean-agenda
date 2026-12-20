@@ -1,6 +1,6 @@
 {
  "app": "2026-12-18f",
- "build": "20261218131928",
+ "build": "20261220010756",
  "formation": {
   "id": "ecom-durability",
   "t": "Ecom Durability",
@@ -1318,6 +1318,24 @@
    "idee": "Un seul produit **cher et de qualité**, avec une particularité, vendu sur une vraie page de vente : 3 ventes par jour suffisent, donc 5 000 recherches aussi.",
    "min": 6,
    "date": "2026-12-18"
+  },
+  "M05-L16": {
+   "titre": "Configurer une fiche produit Shopify",
+   "idee": "Une fiche prête pour Google : un **titre clair avec un nom de marque**, une description courte, des caractéristiques en métadonnées, une URL propre et **3 à 5 images** informatives.",
+   "min": 3,
+   "date": "2026-12-20"
+  },
+  "M05-L17": {
+   "titre": "Créer des images produit en série avec l'IA",
+   "idee": "Plutôt qu'un chat IA à abonnement, un outil d'images branché sur des **clés d'API** : on paie à l'image, on compare les modèles et on génère **des dizaines d'images d'un coup**.",
+   "min": 2,
+   "date": "2026-12-20"
+  },
+  "M05-L18": {
+   "titre": "Méta titres, descriptions et balises en masse",
+   "idee": "Exporter les produits en CSV, remplir **titres SEO, méta et balises** à partir des mots-clés recherchés, réimporter, puis créer des **collections automatiques** par balise.",
+   "min": 2,
+   "date": "2026-12-20"
   }
  }
 }

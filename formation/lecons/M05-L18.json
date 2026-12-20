@@ -1,0 +1,138 @@
+{
+ "id": "M05-L18",
+ "titre": "Méta titres, descriptions et balises en masse",
+ "video": "Création Meta titre/description & Balises",
+ "duree": "13 min",
+ "date": "2026-12-20",
+ "idee": "Exporter les produits en CSV, remplir **titres SEO, méta et balises** à partir des mots-clés recherchés, réimporter, puis créer des **collections automatiques** par balise.",
+ "bref": [
+  [
+   "📤",
+   "Export CSV des produits, édition dans **Google Sheets**, réimport en remplaçant les valeurs."
+  ],
+  [
+   "🔎",
+   "Titres et descriptions SEO bâtis sur les **mots-clés recherchés** (Semrush)."
+  ],
+  [
+   "🏷️",
+   "Balises structurées **par collection** : elles serviront aux collections et aux custom labels."
+  ],
+  [
+   "🗂️",
+   "Collection automatique : la balise = la condition ; **titre = le mot-clé exact** trouvé."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Exporter",
+     "d": "Produits sélectionnés → export CSV, l'ouvrir via Google Drive dans Google Sheets."
+    },
+    {
+     "t": "Balises",
+     "d": "Une balise par collection (ex. couleur, matière) sur chaque produit."
+    },
+    {
+     "t": "Titre SEO",
+     "d": "Mots-clés recherchés + nom du produit ou de la marque."
+    },
+    {
+     "t": "Méta-description",
+     "d": "Mots-clés recherchés + un tiers de storytelling et de marque."
+    },
+    {
+     "t": "Réimporter",
+     "d": "Télécharger en CSV, importer en cochant « remplacer les produits existants »."
+    },
+    {
+     "t": "Collection automatique",
+     "d": "Condition : balise égale à…, titre = mot-clé exact de la collection."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Balises en vrac",
+     "d": "Avec 30 à 40 produits, il faut des balises structurées par collection."
+    },
+    {
+     "t": "Mettre en avant « pas cher »",
+     "d": "Ça fait cheap : préférer un mot-clé recherché qui sert la marque."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Comment nommer une collection ?",
+     "r": "Exactement comme le mot-clé trouvé dans Semrush (recherches correctes, CPC faible), par exemple « chaise scandinave blanche »."
+    },
+    {
+     "q": "Que mettre dans une méta-description ?",
+     "r": "Les mots-clés recherchés autour du produit et environ un tiers de storytelling et de marque."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "L'utilité des balises pour les custom labels est annoncée pour l'étape suivante : pas encore reçue."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L18-R01",
+   "t": "SEO des produits en masse par CSV",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Exporter les produits en CSV, les ouvrir dans Google Sheets, remplir balises, titres SEO et méta-descriptions, puis réimporter en remplaçant les produits existants.",
+   "ts": "00:15 · 09:21"
+  },
+  {
+   "id": "M05-L18-R02",
+   "t": "Titre et méta bâtis sur les recherches",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "seo"
+   ],
+   "r": "Chercher dans Semrush les mots-clés recherchés autour du produit et de sa collection, les mettre dans le titre SEO avec le nom de la marque ou du produit, et dans la méta-description avec environ un tiers de storytelling et de marque.",
+   "ts": "03:03 · 08:40"
+  },
+  {
+   "id": "M05-L18-R03",
+   "t": "Balises structurées par collection",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "shopping"
+   ],
+   "r": "Avec 30 à 40 produits, des balises structurées par collection (couleur, matière…) : elles servent aux collections automatiques et ensuite aux custom labels.",
+   "ts": "02:07 · 10:04"
+  },
+  {
+   "id": "M05-L18-R04",
+   "t": "Collection nommée comme le mot-clé exact",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Créer les collections en automatique (condition : balise égale à…) et leur donner exactement le nom du mot-clé trouvé lors de la recherche de niche, par exemple 2 400 recherches à 0,35 € de CPC.",
+   "ts": "10:13 · 11:48"
+  }
+ ]
+}

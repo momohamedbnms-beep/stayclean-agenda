@@ -1,0 +1,224 @@
+{
+ "id": "M05-L16",
+ "titre": "Configurer une fiche produit Shopify",
+ "video": "Page produit",
+ "duree": "18 min",
+ "date": "2026-12-20",
+ "idee": "Une fiche prête pour Google : un **titre clair avec un nom de marque**, une description courte, des caractéristiques en métadonnées, une URL propre et **3 à 5 images** informatives.",
+ "bref": [
+  [
+   "🏷️",
+   "Titre : 10 idées par l'IA, **sans référence fournisseur**, plus un nom de marque."
+  ],
+  [
+   "🔗",
+   "URL et méta : **remplacer l'URL AliExpress** par le titre du produit."
+  ],
+  [
+   "🖼️",
+   "1re image **réelle** (fournisseur), jamais générée par IA : risque de blocage GMC."
+  ],
+  [
+   "📸",
+   "3 à 5 images minimum, carrées, qui **informent** (points forts fléchés)."
+  ],
+  [
+   "🛡️",
+   "Le module anti-ban de Yass **prime** sur cette leçon (avis, etc.)."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "10",
+     "l": "idées de titre à demander à l'IA",
+     "n": "Garder la plus claire, retirer la référence fournisseur."
+    },
+    {
+     "v": "3 à 5",
+     "l": "images minimum par fiche",
+     "n": "Format carré, informatives."
+    },
+    {
+     "v": "2 ou 3",
+     "l": "points forts fléchés sur une image",
+     "n": "Courts, pour qu'ils tiennent sur l'image."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Titre",
+     "d": "Capture du produit AliExpress à l'IA, 10 idées, retirer la référence, ajouter un nom de marque."
+    },
+    {
+     "t": "Description courte",
+     "d": "Sous le prix ; la version détaillée va dans une métadonnée « technique » sur plusieurs lignes."
+    },
+    {
+     "t": "Variantes et texte fournisseur",
+     "d": "Traduire ou supprimer les variantes ; effacer la partie fournisseur importée."
+    },
+    {
+     "t": "Prix",
+     "d": "Prix barré seulement s'il est réel (prix avant réduction)."
+    },
+    {
+     "t": "Référencement",
+     "d": "Titre de page, méta-description, URL : jamais l'URL AliExpress."
+    },
+    {
+     "t": "Images",
+     "d": "1re image réelle du fournisseur, puis images retravaillées (Canva) et scènes IA ; format carré."
+    },
+    {
+     "t": "Relier les métadonnées",
+     "d": "Dans l'éditeur du thème, connecter la source dynamique au bloc caractéristiques."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Garder la référence du fournisseur",
+     "d": "Le client la tape et retrouve le produit sur AliExpress."
+    },
+    {
+     "t": "Une image IA en première position",
+     "d": "Risque de blocage Merchant Center : la 1re doit venir du fournisseur."
+    },
+    {
+     "t": "Des faux avis sur la fiche",
+     "d": "Ban Merchant Center direct d'après la leçon : suivre le module anti-ban."
+    },
+    {
+     "t": "Un prix barré inventé",
+     "d": "Le prix barré doit être un vrai prix pratiqué."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Pourquoi retirer la référence fournisseur du titre ?",
+     "r": "Parce que le client peut la taper sur Google et tomber sur le même produit chez AliExpress."
+    },
+    {
+     "q": "Quelle image ne doit jamais être générée par IA ?",
+     "r": "La première : elle doit être réelle et venir du fournisseur, sinon risque de blocage Merchant Center."
+    },
+    {
+     "q": "Que faire de l'URL importée ?",
+     "r": "La remplacer par le titre du produit (ou mieux) : ne jamais garder l'URL AliExpress."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Leçon de Nathan (équipe boutique) : en cas de doute, le module anti-ban de Yass passe avant."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L16-R01",
+   "t": "Titre produit : clair, sans référence, avec une marque",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Donner la capture du produit à l'IA et demander 10 idées de titres. Retirer les termes trop techniques et la référence fournisseur (le client la retrouverait sur AliExpress), ajouter un nom de marque.",
+   "ts": "00:08 · 01:12"
+  },
+  {
+   "id": "M05-L16-R02",
+   "t": "Description courte, détails en métadonnées",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Mettre une description courte sur la fiche et les caractéristiques techniques dans une métadonnée texte sur plusieurs lignes, reliée au bloc du thème par une source dynamique.",
+   "ts": "01:21 · 03:12 · 16:52"
+  },
+  {
+   "id": "M05-L16-R03",
+   "t": "Effacer la partie fournisseur importée",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Après l'import, traduire ou supprimer les variantes inutiles et effacer le texte fournisseur de la description.",
+   "ts": "01:52 · 02:10"
+  },
+  {
+   "id": "M05-L16-R04",
+   "t": "Prix barré : seulement un vrai prix",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Un prix barré (prix avant réduction) doit être réel.",
+   "ts": "02:20"
+  },
+  {
+   "id": "M05-L16-R05",
+   "t": "URL et méta : jamais l'URL AliExpress",
+   "type": "regle",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "seo"
+   ],
+   "r": "Vérifier l'aperçu moteur de recherche : titre de page, méta-description et URL. Remplacer au minimum l'URL importée d'AliExpress par le titre du produit, puis améliorer avec le temps.",
+   "ts": "04:18 · 04:50"
+  },
+  {
+   "id": "M05-L16-R06",
+   "t": "Première image réelle, jamais IA",
+   "type": "regle",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "La première image doit être réaliste et venir d'AliExpress ou du fournisseur. Une image générée par IA en première position risque de bloquer le Merchant Center.",
+   "ts": "06:00 · 06:13"
+  },
+  {
+   "id": "M05-L16-R07",
+   "t": "3 à 5 images qui informent",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique",
+    "offre"
+   ],
+   "r": "Au moins 3 à 5 images carrées. Retravailler l'image fournisseur (Canva : points forts courts reliés par des flèches, ou modèle existant) et ajouter des scènes générées par IA à partir du produit.",
+   "ts": "06:58 · 15:44"
+  },
+  {
+   "id": "M05-L16-R08",
+   "t": "Le module anti-ban prime",
+   "type": "piege",
+   "force": "prerequis",
+   "m": [
+    "boutique",
+    "comptes"
+   ],
+   "r": "Des sections design comme les avis clients peuvent faire bannir du Merchant Center. Avant d'envoyer le site au GMC, appliquer le module anti-ban de Yass, qui passe avant cette leçon.",
+   "ts": "06:15 · 17:56"
+  }
+ ]
+}

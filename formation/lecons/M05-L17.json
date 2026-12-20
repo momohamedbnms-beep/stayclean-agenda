@@ -1,0 +1,135 @@
+{
+ "id": "M05-L17",
+ "titre": "Créer des images produit en série avec l'IA",
+ "video": "Booster vos images avec l’IA - SEAM UI",
+ "duree": "21 min",
+ "date": "2026-12-20",
+ "idee": "Plutôt qu'un chat IA à abonnement, un outil d'images branché sur des **clés d'API** : on paie à l'image, on compare les modèles et on génère **des dizaines d'images d'un coup**.",
+ "bref": [
+  [
+   "💸",
+   "Clés d'API : on paie **à l'image** (quelques centimes), pas d'abonnement."
+  ],
+  [
+   "🔀",
+   "Un agrégateur donne **tous les modèles** avec une seule clé."
+  ],
+  [
+   "🗂️",
+   "Un projet par boutique ou par produit : on ne perd plus ses images."
+  ],
+  [
+   "📊",
+   "Un CSV (couleurs × angles) + 1 prompt = **20 images d'un coup**."
+  ]
+ ],
+ "blocs": [
+  {
+   "k": "chiffres",
+   "items": [
+    {
+     "v": "2 à 8 cts",
+     "l": "coût d'une image par API",
+     "n": "Selon le modèle, d'après la démo."
+    },
+    {
+     "v": "20",
+     "l": "images d'un coup en CSV",
+     "n": "5 couleurs × 4 angles, un seul prompt."
+    }
+   ]
+  },
+  {
+   "k": "etapes",
+   "items": [
+    {
+     "t": "Créer une clé d'API",
+     "d": "Chez un agrégateur de modèles, une clé par logiciel."
+    },
+    {
+     "t": "La coller dans l'outil",
+     "d": "Accès à tous les modèles d'images avec leurs vrais réglages (format 16:9, etc.)."
+    },
+    {
+     "t": "Image de référence + prompt",
+     "d": "Photo du produit fournisseur, puis la scène voulue ; comparer plusieurs modèles en parallèle."
+    },
+    {
+     "t": "Une image = un prompt",
+     "d": "Plusieurs prompts (demandés à une IA) sur la même référence en une fois."
+    },
+    {
+     "t": "Génération par CSV",
+     "d": "Tableau des variantes (couleur, angle) + un prompt à variables = toutes les images."
+    }
+   ]
+  },
+  {
+   "k": "pieges",
+   "items": [
+    {
+     "t": "Prompts trop vagues",
+     "d": "Détailler angle et position, sinon l'IA invente (deux chaussures au lieu d'une)."
+    },
+    {
+     "t": "Payer un abonnement inutile",
+     "d": "Avec l'API, un mois sans image ne coûte rien."
+    }
+   ]
+  },
+  {
+   "k": "quiz",
+   "items": [
+    {
+     "q": "Quel est l'intérêt d'une clé d'API par rapport à un abonnement ?",
+     "r": "On ne paie que les images générées, quelques centimes chacune, sans limite quotidienne."
+    },
+    {
+     "q": "À quoi sert la génération par CSV ?",
+     "r": "À produire toutes les variantes (couleurs × angles) d'un produit avec un seul prompt à variables."
+    }
+   ]
+  },
+  {
+   "k": "verifier",
+   "items": [
+    "Codes promo et tarifs de l'outil : non repris ici, à vérifier sur la page de la leçon."
+   ]
+  }
+ ],
+ "regles": [
+  {
+   "id": "M05-L17-R01",
+   "t": "Images par API plutôt qu'abonnement",
+   "type": "outil",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Générer les images avec un outil branché sur ses propres clés d'API (ou un agrégateur) : on paie quelques centimes par image, sans abonnement ni limite quotidienne, et on compare plusieurs modèles en parallèle.",
+   "ts": "00:21 · 03:01"
+  },
+  {
+   "id": "M05-L17-R02",
+   "t": "Variantes en série avec un CSV",
+   "type": "methode",
+   "force": "conseil",
+   "m": [
+    "boutique"
+   ],
+   "r": "Pour montrer un produit dans toutes ses couleurs et sous plusieurs angles sans nouvelles photos du fournisseur : faire générer par une IA un CSV des variantes, puis un seul prompt à variables avec la photo en référence.",
+   "ts": "15:15 · 19:05"
+  },
+  {
+   "id": "M05-L17-R03",
+   "t": "Ranger les images par projet",
+   "type": "methode",
+   "force": "repere",
+   "m": [
+    "boutique"
+   ],
+   "r": "Un projet par boutique, produit ou catégorie, et des prompts sauvegardés pour les réutiliser.",
+   "ts": "07:38 · 13:22"
+  }
+ ]
+}
