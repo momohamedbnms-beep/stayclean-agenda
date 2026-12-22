@@ -5036,6 +5036,15 @@ function msgVeille(b) {
     ". Est-ce que c'est toujours OK pour vous ?";
   /* 17/11 : seulement sans facture — paiement en espèces, dit avec l'émoji 💶 */
   if (!bkHorsCash(b)) t += "\n\nPetite information : le paiement se fait uniquement en espèces 💶, le jour même après le nettoyage.";
+  /* 22/12/2026 : préparation selon ce qui est nettoyé, pour éviter les questions */
+  var noms = (b.prestations || []).map(function (x) { return x.nom || ""; }).join(" ").toLowerCase();
+  var prep = [], voit = /voiture|véhicule|vehicule|si[eè]ges? auto|formule (si[eè]ges|compl)/.test(noms);
+  if (/canap|fauteuil|chaise|pouf|salon/.test(noms)) prep.push("🛋️ Retirez plaids, coussins décoratifs et objets posés dessus. Si votre canapé d'angle se sépare, vous pouvez détacher les éléments à l'avance.");
+  if (/matelas|lit complet/.test(noms)) prep.push("🛏️ Retirez draps, couette et protège-matelas. Comptez 12 à 24 h de séchage.");
+  if (/tapis|moquette/.test(noms)) prep.push("🧶 Dégagez les petits meubles et objets posés sur le tapis.");
+  if (voit) prep.push("🚗 Le véhicule doit être garé juste en face de chez vous ou dans un parking ou garage privé, avec une prise électrique à proximité. Nous nettoyons uniquement le tissu (pas le cuir).");
+  if (!voit || prep.length > 1) prep.push("🔌 Il nous faut juste une prise électrique à proximité, nous apportons tout le reste.");
+  if (!b.repassage) t += "\n\nPour bien préparer notre passage :\n" + prep.join("\n");
   t += "\n\nMerci et à demain !\nStayClean";
   return t;
 }
@@ -8084,7 +8093,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-18c";
+var APP_BUILD = "2026-12-22a";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
