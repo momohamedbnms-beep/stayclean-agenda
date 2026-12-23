@@ -407,6 +407,35 @@ nav button{font-size:12px;padding:10px 2px}
 .postpone button{flex:1;padding:11px 4px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--pale);color:var(--bleu-dark)}
 .tdv{display:block;width:100%;text-align:left;margin-top:8px;background:#fff;border:1px solid var(--bordure);border-left:3px solid var(--bleu);border-radius:12px;padding:9px 12px}
 .tdv.perso{border-left-color:#A855F7}
+/* 23/12/2026 : appels / visios / rendez-vous — vert d'eau, discret */
+.tdv.ap{border-left-color:#14A097;background:#F2FBFA}
+.dbadge.ap{background:#D5F3EF;color:#0B6E66}
+.mday .dts i.ap{background:#14A097!important}
+.quickbar.q4 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;font-size:12px;line-height:1.15}
+.quickbar.q4 button .e{font-size:17px;line-height:1}
+.quickbar button.ap{border-color:#9FDCD5;color:#0B6E66;background:#F2FBFA}
+.apjour{margin:0 0 12px;padding:10px 14px 4px;border-radius:16px;background:#F2FBFA;border:1.5px solid #9FDCD5}
+.apjour .vh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.apjour .vh b{font-size:14.5px;font-weight:800;color:#0B6E66}
+.apjour .vh span{font-size:12px;font-weight:700;color:#3E8C85}
+.apjour button.aprow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #CDEDE9;padding:9px 0}
+.apjour button.aprow:first-of-type{border-top:0}
+.apjour .aprow b{font-size:14px;color:var(--encre)}
+.apjour .aprow small{display:block;font-size:12px;color:#4B6B68;margin-top:1px}
+.apjour .aprow.passe{opacity:.55}
+.apsheet .kinds{display:flex;gap:6px;margin:0 0 12px}
+.apsheet .kinds button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid var(--bordure);background:#fff;font-size:13px;font-weight:700;color:var(--encre)}
+.apsheet .kinds button.on{border-color:#14A097;background:#E3F6F3;color:#0B6E66}
+.apsheet .dire{display:flex;gap:8px;margin:0 0 6px}
+.apsheet .dire input{flex:1;min-width:0}
+.apsheet .dire button{flex:none;padding:0 14px;border-radius:12px;border:0;background:#14A097;color:#fff;font-weight:800;font-size:13px}
+.apsheet .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.apsheet .chips button{padding:7px 11px;border-radius:999px;border:1.5px solid var(--bordure);background:#fff;font-size:12.5px;font-weight:700;color:var(--encre)}
+.apsheet .chips button.on{border-color:#14A097;background:#E3F6F3;color:#0B6E66}
+.apsheet .lbl2{font-size:12.5px;font-weight:700;color:#5B7387;margin:0 0 6px}
+.apsheet .btn-main.apsave{background:#14A097}
+.apnotif{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;font-size:12.5px;color:#92400E}
+.apnotif button{margin-left:6px;padding:5px 10px;border-radius:999px;border:0;background:#B45309;color:#fff;font-weight:800;font-size:12px}
 .tdv .l1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
 .tdv .l1 .hh{font-weight:700}
 .tdv .ti2{font-size:13.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2003,7 +2032,65 @@ var PRIO = [
   { v: 1, dot: "p1", label: "Important" },
   { v: 2, dot: "p2", label: "Critique" }
 ];
-var TYPE_LABEL = { tache: "Tâche", rdv: "RDV", rappel: "Rappel" };
+var TYPE_LABEL = { tache: "Tâche", rdv: "RDV", rappel: "Rappel", appel: "Appel" };
+/* 23/12/2026 : appels, visios et rendez-vous dans le planning (type « appel », couleur vert d'eau).
+   Rangés dans DB.todos (déjà synchronisé entre appareils) ; ne comptent ni dans le CA ni dans les confirmations. */
+var AP_KINDS = { appel: { e: "📞", l: "Appel" }, visio: { e: "🎥", l: "Visio" }, rdv: { e: "🤝", l: "Rendez-vous" } };
+function apKind(t) { return AP_KINDS[t && t.kind] || AP_KINDS.appel; }
+function apTitre(a) {
+  var k = AP_KINDS[a.kind] || AP_KINDS.appel;
+  return k.l + (a.avec ? " avec " + a.avec : "") + (a.pour ? " — " + a.pour : "");
+}
+function apDebut(t) { return t.date && t.heure ? new Date(t.date + "T" + t.heure + ":00").getTime() : 0; }
+function appelsDuJour(d) {
+  return (DB.todos || []).filter(function (t) { return t.type === "appel" && t.date === d; })
+    .sort(function (a, b) { return toMin(a.heure || "23:59") - toMin(b.heure || "23:59"); });
+}
+function tdvCls(t) { return t.type === "appel" ? " ap" : (t.dom === "perso" ? " perso" : ""); }
+function tdvBadge(t) {
+  if (t.type === "appel") { var k = apKind(t); return '<span class="dbadge ap">' + k.e + " " + k.l + "</span>"; }
+  return '<span class="dbadge ' + (t.dom === "perso" ? "perso" : "pro") + '">' + (t.dom === "perso" ? "Perso" : "StayClean") + "</span>";
+}
+/* « Appel demain 14h avec Karim pour le devis du bureau » → champs remplis */
+function parseAppel(txt) {
+  var r = parseQuickText(txt || ""), low = norm(txt || ""), o = { date: r.date, heure: r.heure, kind: null, avec: "", pour: "" };
+  if (/\b(visio|zoom|teams|meet|facetime|video|vidéo)\b/.test(low)) o.kind = "visio";
+  else if (/\b(rdv|rendez[- ]vous|reunion|réunion|meeting|rencontre)\b/.test(low)) o.kind = "rdv";
+  else if (/\b(appel|appeler|telephone|téléphone|call)\b/.test(low)) o.kind = "appel";
+  var t = String(r.titre || "");
+  var mp = t.match(/\b(?:pour|concernant|au sujet d[eu]|à propos d[eu])\s+(.+)$/i);
+  if (mp) { o.pour = mp[1].trim(); t = t.slice(0, mp.index).trim(); }
+  var ma = t.match(/\bavec\s+(.+)$/i);
+  if (ma) { o.avec = ma[1].replace(/\s+(à|a|le|la)$/i, "").trim(); t = t.slice(0, ma.index).trim(); }
+  if (!o.avec && !o.pour) {
+    t = t.replace(/^(un |une )?(appel|visio|rdv|rendez[- ]vous|réunion|reunion|meeting|call)\b/i, "").trim();
+    if (t) o.pour = t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  if (o.avec) o.avec = o.avec.charAt(0).toUpperCase() + o.avec.slice(1);
+  if (o.pour) o.pour = o.pour.charAt(0).toUpperCase() + o.pour.slice(1);
+  return o;
+}
+function apRappelTxt(m) { return !m ? "Pas de rappel" : m < 60 ? m + " min avant" : m === 60 ? "1 h avant" : m === 1440 ? "la veille" : (m / 60) + " h avant"; }
+/* pastille sur l'icône de l'app (iPhone 16.4+ installée sur l'écran d'accueil, Android, Mac) :
+   demandes à traiter + appels/RDV encore à venir aujourd'hui */
+function majPastille() {
+  try {
+    if (!("setAppBadge" in navigator)) return;
+    var now = Date.now();
+    var n = (typeof demNouvelles === "function" ? demNouvelles().length : 0) +
+      appelsDuJour(todayStr()).filter(function (t) { return !t.done && apDebut(t) > now; }).length;
+    if (n) navigator.setAppBadge(n).catch(function () {}); else navigator.clearAppBadge().catch(function () {});
+  } catch (e) {}
+}
+function notifPossible() { return "Notification" in window && "serviceWorker" in navigator; }
+function apNotifier(titre, corps) {
+  try {
+    if (!notifPossible() || Notification.permission !== "granted") return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.showNotification(titre, { body: corps, icon: "icon-192.png", badge: "icon-192.png", tag: "sc-" + titre, data: { url: "./" } });
+    }).catch(function () {});
+  } catch (e) {}
+}
 
 function uidTd() { return "td_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function findTd(id) { return (DB.todos || []).find(function (t) { return t.id === id; }); }
@@ -2013,7 +2100,7 @@ function todosOn(date) { return todosActive().filter(function (t) { return t.dat
 function todosDoneOn(date) { return (DB.todos || []).filter(function (t) { return t.done === date; }); }
 function todosLate() {
   var td = todayStr();
-  return todosActive().filter(function (t) { return t.date && t.date < td; });
+  return todosActive().filter(function (t) { return t.date && t.date < td && t.type !== "appel"; });
 }
 function todosUnplanned() { return todosActive().filter(function (t) { return !t.date; }); }
 
@@ -4218,6 +4305,7 @@ function siteFenetresJour(jour) {
   });
   todosOn(jour).forEach(function (t) {
     if (!t.heure) return;
+    if (t.type === "appel" && !t.bloque) return;
     var td = toMin(t.heure);
     retirer(td - tampon, td + (t.dur || 60) + tampon);
   });
@@ -5168,16 +5256,18 @@ function renderPlanning() {
   var isPro = ui.space === "pro";
   var h = "";
   if (isPro) {
-    h += '<div class="quickbar">' +
-      '<button class="warn" data-act="cg-open">🚫 Bloquer</button>' +
-      '<button data-act="sync-all">🔄 Actualiser</button>' +
-      '<button data-act="go-today">📅 Aujourd’hui</button></div>';
+    h += '<div class="quickbar q4">' +
+      '<button class="warn" data-act="cg-open"><span class="e">🚫</span>Bloquer</button>' +
+      '<button class="ap" data-act="ap-open"><span class="e">📞</span>Appel</button>' +
+      '<button data-act="sync-all"><span class="e">🔄</span>Actualiser</button>' +
+      '<button data-act="go-today"><span class="e">📅</span>Aujourd’hui</button></div>';
     var nDemP = demNouvelles().length;
     h += '<button class="demgo' + (nDemP ? " on" : "") + '" data-act="tab" data-tab="demandes">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>' +
       "<span>Demandes</span><b>" + (nDemP ? nDemP + " à traiter" : "aucune en attente") + "</b><i>›</i></button>";
     h += orphelinesHtml();
     h += journeeHtml();
+    h += appelsJourHtml();
     h += annulesRecentsHtml();
     h += veilleHtml();
     if (window.SCB && SCB.stripHtml) h += SCB.stripHtml();
@@ -5200,6 +5290,20 @@ function renderPlanning() {
   if (ui.calView === "jour") return h + renderPlanningJour(st);
   if (ui.calView === "mois") return h + renderPlanningMois(st);
   return h + renderPlanningSemaine(st);
+}
+
+/* 23/12/2026 : appels / visios / RDV d'aujourd'hui (et de demain s'il n'y en a plus aujourd'hui) */
+function appelsJourHtml() {
+  var td = todayStr(), now = Date.now(), L = appelsDuJour(td).filter(function (t) { return !t.done; }), lbl = "Aujourd’hui";
+  if (!L.filter(function (t) { return apDebut(t) + 3600000 > now; }).length) { L = appelsDuJour(addDaysStr(td, 1)).filter(function (t) { return !t.done; }); lbl = "Demain"; }
+  if (!L.length) return "";
+  var h = '<section class="apjour"><div class="vh"><b>📞 Appels et rendez-vous</b><span>' + lbl + "</span></div>";
+  L.forEach(function (t) {
+    var k = apKind(t), passe = lbl === "Aujourd’hui" && apDebut(t) + (t.dur || 30) * 60000 < now;
+    h += '<button class="aprow' + (passe ? " passe" : "") + '" data-act="td-open" data-id="' + esc(t.id) + '"><b>' + esc(t.heure || "—") + " · " + k.e + " " + esc(k.l) + (t.avec ? " avec " + esc(t.avec) : "") + "</b>" +
+      "<small>" + (t.pour ? esc(t.pour) + " · " : "") + fmtH(t.dur || 30) + (t.rappel ? " · ⏰ " + apRappelTxt(t.rappel) : "") + "</small></button>";
+  });
+  return h + "</section>";
 }
 
 function renderPlanningJour(st) {
@@ -5261,10 +5365,11 @@ function renderPlanningJour(st) {
     }
   });
   if (!isPerso && !cgJ) h += '<button class="addday" data-act="add-on-day" data-d="' + d + '">+ Ajouter une réservation ce jour</button>';
+  if (!isPerso) h += '<button class="linkline" style="margin:6px auto 0;display:block;color:#0B6E66" data-act="ap-open" data-d="' + d + '">📞 Ajouter un appel ou un RDV ce jour</button>';
   dayT.sort(function (a, b) { return toMin(a.heure || "23:59") - toMin(b.heure || "23:59"); })
     .forEach(function (t) {
-      h += '<button class="tdv' + (t.dom === "perso" ? " perso" : "") + (t.done ? " done2" : "") + '" data-act="td-open" data-id="' + t.id + '">' +
-        '<span class="l1"><span class="hh tnum">' + (t.heure ? esc(t.heure) : "\u2014") + '</span><span class="dbadge ' + (t.dom === "perso" ? "perso" : "pro") + '">' + (t.dom === "perso" ? "Perso" : "StayClean") + "</span></span>" +
+      h += '<button class="tdv' + tdvCls(t) + (t.done ? " done2" : "") + '" data-act="td-open" data-id="' + t.id + '">' +
+        '<span class="l1"><span class="hh tnum">' + (t.heure ? esc(t.heure) : "\u2014") + "</span>" + tdvBadge(t) + "</span>" +
         '<span class="ti2">' + (t.done ? "✓ " : "") + esc(t.titre) + "</span></button>";
     });
   return h;
@@ -5304,6 +5409,7 @@ function renderPlanningMois(st) {
     else {
       h += '<span class="dts">';
       for (var k = 0; k < Math.min(dayB.length, 3); k++) h += (dayB[k] && dayB[k].repassage ? '<i class="rp"></i>' : "<i></i>");
+      if (!isPersoM) { var nAp = appelsDuJour(d).filter(function (t) { return !t.done; }).length; for (var ka = 0; ka < Math.min(nAp, 2); ka++) h += '<i class="ap"></i>'; }
       h += "</span>";
       if (sum > 0) h += '<span class="amt tnum">' + sum + "\u20ac</span>";
     }
@@ -5385,8 +5491,8 @@ function renderPlanningSemaine(st) {
     }
     var dTds = todosOnSpace(d).sort(function (a, b) { return toMin(a.heure || "23:59") - toMin(b.heure || "23:59"); });
     dTds.forEach(function (t) {
-      h += '<button class="tdv' + (t.dom === "perso" ? " perso" : "") + '" data-act="td-open" data-id="' + t.id + '">' +
-        '<span class="l1"><span class="hh tnum">' + (t.heure ? esc(t.heure) : "—") + '</span><span class="dbadge ' + (t.dom === "perso" ? "perso" : "pro") + '">' + (t.dom === "perso" ? "Perso" : "StayClean") + "</span></span>" +
+      h += '<button class="tdv' + tdvCls(t) + '" data-act="td-open" data-id="' + t.id + '">' +
+        '<span class="l1"><span class="hh tnum">' + (t.heure ? esc(t.heure) : "—") + "</span>" + tdvBadge(t) + "</span>" +
         '<span class="ti2">' + esc(t.titre) + "</span></button>";
     });
     if (cancelled.length) h += '<div class="annnote">' + cancelled.length + " annulée" + (cancelled.length > 1 ? "s" : "") + " — voir Revenus</div>";
@@ -6134,6 +6240,29 @@ function renderModals() {
       "</div></div>";
   }
 
+  /* ---- appel / visio / rendez-vous (23/12/2026) ---- */
+  if (ui.ap) {
+    var A = ui.ap, KA = AP_KINDS[A.kind] || AP_KINDS.appel;
+    h += '<div class="overlay" id="ov-ap"><div class="sheet apsheet">' +
+      '<div class="sheet-head"><h2>' + (A.id ? "✏️ " : "") + KA.e + " " + (A.id ? KA.l : "Nouvel appel ou RDV") + '</h2><button class="x" data-act="ap-close">×</button></div>' +
+      (A.id ? "" : '<p class="lbl2">🎤 Dis-le simplement (touche le micro du clavier pour dicter)</p>' +
+        '<div class="dire"><input id="ap-txt" value="' + esc(A.txt || "") + '" placeholder="Appel demain 14h avec Karim pour le devis du bureau"><button data-act="ap-parse">Remplir</button></div>' +
+        '<p class="note" style="margin:0 0 12px">Ou remplis directement les cases ci-dessous.</p>') +
+      '<div class="kinds">' + Object.keys(AP_KINDS).map(function (k) { return '<button class="' + (A.kind === k ? "on" : "") + '" data-act="ap-kind" data-v="' + k + '">' + AP_KINDS[k].e + " " + AP_KINDS[k].l + "</button>"; }).join("") + "</div>" +
+      '<div class="two"><div class="fld"><label>Avec qui</label><input id="ap-avec" value="' + esc(A.avec || "") + '" placeholder="Karim, comptable, agence…"></div>' +
+      '<div class="fld"><label>C’est pour quoi</label><input id="ap-pour" value="' + esc(A.pour || "") + '" placeholder="Devis bureau, partenariat…"></div></div>' +
+      '<div class="two"><div class="fld"><label>Date</label><input id="ap-date" type="date" value="' + esc(A.date || "") + '"></div>' +
+      '<div class="fld small"><label>Heure</label><input id="ap-heure" type="time" value="' + esc(A.heure || "") + '"></div></div>' +
+      '<p class="lbl2">Durée</p><div class="chips">' + [15, 30, 45, 60, 90, 120].map(function (v) { return '<button class="' + (+A.dur === v ? "on" : "") + '" data-act="ap-dur" data-v="' + v + '">' + fmtH(v) + "</button>"; }).join("") + "</div>" +
+      '<p class="lbl2">⏰ Rappel</p><div class="chips">' + [0, 10, 30, 60, 1440].map(function (v) { return '<button class="' + (+A.rappel === v ? "on" : "") + '" data-act="ap-rappel" data-v="' + v + '">' + apRappelTxt(v) + "</button>"; }).join("") + "</div>" +
+      (A.kind === "rdv" ? '<label class="chk" style="display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:13px"><input type="checkbox" id="ap-bloque"' + (A.bloque ? " checked" : "") + "> Bloquer ce créneau sur le site (je ne suis pas disponible pour nettoyer)</label>" : "") +
+      (+A.rappel && notifPossible() && Notification.permission === "default" ? '<div class="apnotif">🔔 Pour recevoir le rappel même quand l’app est en arrière-plan, autorise les notifications.<button data-act="notif-on">Autoriser</button></div>' : "") +
+      (+A.rappel && !notifPossible() ? '<div class="apnotif">🔔 Sur iPhone, les notifications marchent quand l’app est ajoutée à l’écran d’accueil (Partager → Sur l’écran d’accueil). Sinon, le rappel s’affiche dans l’app.</div>' : "") +
+      '<button class="btn-main apsave" data-act="ap-save">' + (A.id ? "Enregistrer" : "Ajouter au planning") + "</button>" +
+      (A.id ? '<div class="acts2" style="margin-top:10px"><button class="b-done" data-act="ap-done">✓ Fait</button><button class="b-cancel" data-act="ap-del">Supprimer</button></div>' : "") +
+      "</div></div>";
+  }
+
   /* ---- fiche tâche ---- */
   var tdo = ui.todoId ? findTd(ui.todoId) : null;
   if (tdo) {
@@ -6476,6 +6605,7 @@ document.addEventListener("click", function (e) {
     var ov = e.target.classList && e.target.classList.contains("overlay") ? e.target : null;
     if (ov && ov.id === "ov-detail") { ui.detailId = null; ui.dImgs = []; renderAll(); }
     if (ov && ov.id === "ov-todo") { ui.todoId = null; renderAll(); }
+    if (ov && ov.id === "ov-ap") { ui.ap = null; renderModals(); }
     if (ov && ov.id === "ov-quick") { ui.showQuick = false; ui.qa = null; renderModals(); }
     if (ov && ov.id === "ov-fac") { ui.facId = null; renderAll(); }
     if (ov && ov.id === "ov-facdraft") { ui.facDraft = null; renderModals(); }
@@ -7200,7 +7330,60 @@ document.addEventListener("click", function (e) {
       renderAll();
       break;
     }
-    case "td-open": ui.todoId = el.getAttribute("data-id"); renderModals(); break;
+    case "td-open": {
+      var tdA = findTd(el.getAttribute("data-id"));
+      if (tdA && tdA.type === "appel") {
+        ui.ap = { id: tdA.id, kind: tdA.kind || "appel", avec: tdA.avec || "", pour: tdA.pour || "", date: tdA.date || "", heure: tdA.heure || "", dur: tdA.dur || 30, rappel: tdA.rappel || 0, bloque: !!tdA.bloque };
+        renderModals(); break;
+      }
+      ui.todoId = el.getAttribute("data-id"); renderModals(); break;
+    }
+    case "ap-open": ui.ap = { kind: "appel", avec: "", pour: "", date: el.getAttribute("data-d") || jourCible(), heure: "", dur: 30, rappel: 30, bloque: false, txt: "" }; renderModals(); break;
+    case "ap-close": ui.ap = null; renderModals(); break;
+    case "ap-kind": if (ui.ap) { apLire(); ui.ap.kind = el.getAttribute("data-v"); if (ui.ap.kind === "rdv" && !ui.ap.id) { ui.ap.bloque = true; if (+ui.ap.dur < 60) ui.ap.dur = 60; } renderModals(); } break;
+    case "ap-dur": if (ui.ap) { apLire(); ui.ap.dur = +el.getAttribute("data-v"); renderModals(); } break;
+    case "ap-rappel": if (ui.ap) { apLire(); ui.ap.rappel = +el.getAttribute("data-v"); renderModals(); } break;
+    case "ap-parse": {
+      if (!ui.ap) break; apLire();
+      var oP = parseAppel(ui.ap.txt);
+      if (oP.kind) { ui.ap.kind = oP.kind; if (oP.kind === "rdv") { ui.ap.bloque = true; if (+ui.ap.dur < 60) ui.ap.dur = 60; } }
+      if (oP.date) ui.ap.date = oP.date;
+      if (oP.heure) ui.ap.heure = oP.heure;
+      if (oP.avec) ui.ap.avec = oP.avec;
+      if (oP.pour) ui.ap.pour = oP.pour;
+      renderModals();
+      if (!oP.heure) toast("err", ["Je n’ai pas trouvé l’heure : choisis-la dans la case « Heure »."]);
+      break;
+    }
+    case "notif-on":
+      try { Notification.requestPermission().then(function (p) { toast(p === "granted" ? "ok" : "err", [p === "granted" ? "🔔 Notifications activées sur cet appareil." : "Notifications refusées : tu les réactives dans les réglages du téléphone (Notifications → l’app)."]); majPastille(); renderModals(); }); } catch (e) {}
+      break;
+    case "ap-save": {
+      if (!ui.ap) break; apLire();
+      var AS = ui.ap;
+      if (!AS.date || !AS.heure) { toast("err", ["Choisis la date et l’heure."]); break; }
+      if (!AS.avec && !AS.pour) { toast("err", ["Écris avec qui ou pour quoi, pour t’y retrouver."]); break; }
+      DB.todos = DB.todos || [];
+      var tS = AS.id ? findTd(AS.id) : null;
+      if (!tS) { tS = { id: uidTd(), type: "appel", dom: "pro", prio: 0, done: null, reports: 0, creeLe: todayStr() }; DB.todos.push(tS); }
+      tS.kind = AS.kind; tS.avec = AS.avec; tS.pour = AS.pour; tS.date = AS.date; tS.heure = AS.heure;
+      tS.dur = +AS.dur || 30; tS.rappel = +AS.rappel || 0; tS.bloque = AS.kind === "rdv" && !!AS.bloque; tS.titre = apTitre(AS);
+      var nouveau = !AS.id;
+      save();
+      ui.ap = null;
+      toast("ok", [(AP_KINDS[tS.kind] || AP_KINDS.appel).e + " " + tS.titre, humanDate(tS.date) + " à " + tS.heure + (tS.rappel ? " · rappel " + apRappelTxt(tS.rappel) : "")]);
+      if (nouveau && tS.rappel && notifPossible() && Notification.permission === "default") { try { Notification.requestPermission().then(function () { majPastille(); }); } catch (e) {} }
+      majPastille(); renderAll();
+      break;
+    }
+    case "ap-done": { var tD = ui.ap && findTd(ui.ap.id); if (tD) { tD.done = todayStr(); save(); } ui.ap = null; majPastille(); renderAll(); break; }
+    case "ap-del": {
+      var tX = ui.ap && findTd(ui.ap.id); if (!tX) break;
+      if (!confirm("Supprimer « " + tX.titre + " » ?")) break;
+      DB.todos = DB.todos.filter(function (t) { return t.id !== tX.id; });
+      save(); ui.ap = null; majPastille(); renderAll();
+      break;
+    }
     case "td-close": ui.todoId = null; renderAll(); break;
     case "td-toggle": e.stopPropagation(); toggleTodo(el.getAttribute("data-id")); break;
     case "td-done": toggleTodo(el.getAttribute("data-id")); ui.todoId = null; renderAll(); break;
@@ -7565,6 +7748,17 @@ function syncQText() {
 
 /* Synchronise l'ajout rapide : texte tapé → parse → champs (sans écraser
    les choix manuels de l'utilisateur). */
+function apLire() {
+  var A = ui.ap; if (!A) return;
+  function v(id) { var e = document.getElementById(id); return e ? e.value : null; }
+  var x;
+  if ((x = v("ap-txt")) !== null) A.txt = x;
+  if ((x = v("ap-avec")) !== null) A.avec = x.trim();
+  if ((x = v("ap-pour")) !== null) A.pour = x.trim();
+  if ((x = v("ap-date")) !== null) A.date = x;
+  if ((x = v("ap-heure")) !== null) A.heure = x;
+  var b = document.getElementById("ap-bloque"); if (b) A.bloque = b.checked;
+}
 function syncQa() {
   var qa = ui.qa; if (!qa) return;
   var tEl = document.getElementById("qa-text");
@@ -8087,13 +8281,38 @@ if (sbConfigured()) initSync(); else setCloud("off");
   setInterval(tick, 180000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
 })();
+/* 23/12/2026 : rappels des appels / RDV. Sur cet appareil, une seule fois par rappel (mémoire locale, pas de synchro). */
+(function () {
+  function deja() { try { return JSON.parse(localStorage.getItem("sc.apRappels") || "{}"); } catch (e) { return {}; } }
+  function tick() {
+    try {
+      var now = Date.now(), vus = deja(), chg = false;
+      (DB.todos || []).forEach(function (t) {
+        if (t.type !== "appel" || t.done || !t.rappel) return;
+        var deb = apDebut(t); if (!deb) return;
+        var cle = t.id + "|" + t.date + "|" + t.heure + "|" + t.rappel;
+        if (vus[cle] || now < deb - t.rappel * 60000 || now > deb + 15 * 60000) return;
+        vus[cle] = now; chg = true;
+        var k = apKind(t), dans = Math.round((deb - now) / 60000);
+        var quand = dans <= 0 ? "maintenant" : dans < 60 ? "dans " + dans + " min" : dans < 1440 ? "à " + t.heure : "demain à " + t.heure;
+        toast("ok", ["⏰ " + k.e + " " + t.titre, quand.charAt(0).toUpperCase() + quand.slice(1)], { duree: 9000 });
+        apNotifier(k.e + " " + k.l + " " + quand, t.titre);
+      });
+      if (chg) { var lim = now - 3 * 86400000; Object.keys(vus).forEach(function (c) { if (vus[c] < lim) delete vus[c]; }); try { localStorage.setItem("sc.apRappels", JSON.stringify(vus)); } catch (e) {} }
+      majPastille();
+    } catch (e) {}
+  }
+  setInterval(tick, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) setTimeout(tick, 1500); });
+  setTimeout(tick, 4000);
+})();
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-22a";
+var APP_BUILD = "2026-12-23a";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
