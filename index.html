@@ -435,6 +435,16 @@ nav button{font-size:12px;padding:10px 2px}
 .apsheet .lbl2{font-size:12.5px;font-weight:700;color:#5B7387;margin:0 0 6px}
 .apsheet .btn-main.apsave{background:#14A097}
 .apnotif{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;font-size:12.5px;color:#92400E}
+.jrbtn,.apjbtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:#fff;color:var(--encre);font-size:14px;font-weight:700;text-align:left;white-space:nowrap}
+.jrbtn{border:1.5px solid #A7F3D0}
+.apjbtn{border:1.5px solid #9FDCD5;background:#F2FBFA;color:#0B6E66}
+.jrbtn em,.apjbtn em{font-style:normal;font-size:12.5px;font-weight:700;color:#5B7387;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.jrbtn b,.apjbtn b{margin-left:auto;flex:none;min-width:24px;height:24px;border-radius:999px;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.jrbtn b{background:#D1FAE5;color:#047857}
+.apjbtn b{background:#D5F3EF;color:#0B6E66}
+.jrbtn i,.apjbtn i{font-style:normal;font-size:18px;color:#5B7387;flex:none}
+.jour1 .vh .vex,.apjour .vh .vex{background:none;border:0;color:#047857;font-size:13px;font-weight:700;padding:0;margin-left:8px}
+.apjour .vh .vex{color:#0B6E66}
 .apnotif button{margin-left:6px;padding:5px 10px;border-radius:999px;border:0;background:#B45309;color:#fff;font-weight:800;font-size:12px}
 .tdv .l1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
 .tdv .l1 .hh{font-weight:700}
@@ -5174,7 +5184,13 @@ function journeeHtml() {
   var L = DB.bookings.filter(function (b) { return b.date === td && b.statut !== "annule"; }).sort(function (a, b) { return toMin(a.heure) - toMin(b.heure); });
   if (!L.length) return "";
   var faits = L.filter(function (b) { return b.statut === "termine"; }).length;
-  var h = '<section class="jour1"><div class="vh"><b>🚐 Ta journée</b><span>' + faits + "/" + L.length + " fait" + (faits > 1 ? "s" : "") + " · " + euro(L.reduce(function (s, b) { return s + (b.total || 0); }, 0)) + "</span></div>";
+  var resumeJ = faits + "/" + L.length + " fait" + (faits > 1 ? "s" : "") + " · " + euro(L.reduce(function (s, b) { return s + (b.total || 0); }, 0));
+  /* 23/12/2026 : petit bouton, la carte s'ouvre seulement quand on le touche (comme Annulés / Confirmations) */
+  if (!ui.jrOpen) {
+    var proch = L.filter(function (b) { return b.statut !== "termine"; })[0];
+    return '<button class="jrbtn" data-act="jr-toggle">🚐 Ta journée' + (proch ? " <em>· " + esc(proch.heure || "") + " " + esc(prenomBk(proch) || proch.client || "") + "</em>" : "") + "<b>" + resumeJ + "</b><i>›</i></button>";
+  }
+  var h = '<section class="jour1"><div class="vh"><b>🚐 Ta journée</b><span>' + resumeJ + '<button class="vex" data-act="jr-toggle">Fermer ✕</button></span></div>';
   L.forEach(function (b) {
     var fini = b.statut === "termine", tel = telWaBk(b), fin = fromMin(Math.min(toMin(b.heure) + (b.durationMin || 120), 1439));
     h += '<div class="j1row' + (fini ? " fini" : "") + (b.repassage ? " rp" : "") + '">' +
@@ -5256,11 +5272,10 @@ function renderPlanning() {
   var isPro = ui.space === "pro";
   var h = "";
   if (isPro) {
-    h += '<div class="quickbar q4">' +
-      '<button class="warn" data-act="cg-open"><span class="e">🚫</span>Bloquer</button>' +
-      '<button class="ap" data-act="ap-open"><span class="e">📞</span>Appel</button>' +
-      '<button data-act="sync-all"><span class="e">🔄</span>Actualiser</button>' +
-      '<button data-act="go-today"><span class="e">📅</span>Aujourd’hui</button></div>';
+    h += '<div class="quickbar">' +
+      '<button class="warn" data-act="cg-open">🚫 Bloquer</button>' +
+      '<button data-act="sync-all">🔄 Actualiser</button>' +
+      '<button data-act="go-today">📅 Aujourd’hui</button></div>';
     var nDemP = demNouvelles().length;
     h += '<button class="demgo' + (nDemP ? " on" : "") + '" data-act="tab" data-tab="demandes">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>' +
@@ -5297,7 +5312,11 @@ function appelsJourHtml() {
   var td = todayStr(), now = Date.now(), L = appelsDuJour(td).filter(function (t) { return !t.done; }), lbl = "Aujourd’hui";
   if (!L.filter(function (t) { return apDebut(t) + 3600000 > now; }).length) { L = appelsDuJour(addDaysStr(td, 1)).filter(function (t) { return !t.done; }); lbl = "Demain"; }
   if (!L.length) return "";
-  var h = '<section class="apjour"><div class="vh"><b>📞 Appels et rendez-vous</b><span>' + lbl + "</span></div>";
+  if (!ui.apjOpen) {
+    var p1 = L.filter(function (t) { return lbl !== "Aujourd’hui" || apDebut(t) + (t.dur || 30) * 60000 >= now; })[0] || L[0];
+    return '<button class="apjbtn" data-act="apj-toggle">📞 Appels <em>· ' + (lbl === "Demain" ? "demain " : "") + esc(p1.heure || "") + (p1.avec ? " " + esc(p1.avec) : "") + "</em><b>" + L.length + "</b><i>›</i></button>";
+  }
+  var h = '<section class="apjour"><div class="vh"><b>📞 Appels et rendez-vous</b><span>' + lbl + '<button class="vex" data-act="apj-toggle">Fermer ✕</button></span></div>';
   L.forEach(function (t) {
     var k = apKind(t), passe = lbl === "Aujourd’hui" && apDebut(t) + (t.dur || 30) * 60000 < now;
     h += '<button class="aprow' + (passe ? " passe" : "") + '" data-act="td-open" data-id="' + esc(t.id) + '"><b>' + esc(t.heure || "—") + " · " + k.e + " " + esc(k.l) + (t.avec ? " avec " + esc(t.avec) : "") + "</b>" +
@@ -6110,6 +6129,7 @@ function renderModals() {
       (ui.busy ? "Analyse en cours…" : "Analyser et planifier") + "</button>";
     if (ui.busy) h += '<p class="busy">Lecture, séparation des demandes, placement au meilleur créneau…</p>';
     h += '<button class="linkline" data-act="open-manuel">ou saisir un RDV manuellement</button>';
+    h += '<button class="linkline" style="color:#0B6E66" data-act="ap-open">📞 ou ajouter un appel, une visio ou un rendez-vous</button>';
     h += "</div></div>";
   }
 
@@ -7338,8 +7358,10 @@ document.addEventListener("click", function (e) {
       }
       ui.todoId = el.getAttribute("data-id"); renderModals(); break;
     }
-    case "ap-open": ui.ap = { kind: "appel", avec: "", pour: "", date: el.getAttribute("data-d") || jourCible(), heure: "", dur: 30, rappel: 30, bloque: false, txt: "" }; renderModals(); break;
+    case "ap-open": ui.showDevis = false; ui.ap = { kind: "appel", avec: "", pour: "", date: el.getAttribute("data-d") || jourCible(), heure: "", dur: 30, rappel: 30, bloque: false, txt: "" }; renderModals(); break;
     case "ap-close": ui.ap = null; renderModals(); break;
+    case "jr-toggle": ui.jrOpen = !ui.jrOpen; renderMain(); break;
+    case "apj-toggle": ui.apjOpen = !ui.apjOpen; renderMain(); break;
     case "ap-kind": if (ui.ap) { apLire(); ui.ap.kind = el.getAttribute("data-v"); if (ui.ap.kind === "rdv" && !ui.ap.id) { ui.ap.bloque = true; if (+ui.ap.dur < 60) ui.ap.dur = 60; } renderModals(); } break;
     case "ap-dur": if (ui.ap) { apLire(); ui.ap.dur = +el.getAttribute("data-v"); renderModals(); } break;
     case "ap-rappel": if (ui.ap) { apLire(); ui.ap.rappel = +el.getAttribute("data-v"); renderModals(); } break;
@@ -8312,7 +8334,7 @@ if ("serviceWorker" in navigator) {
 /* 4/11/2026 : l'app sur l'écran d'accueil de l'iPhone reste ouverte en mémoire et gardait l'ancienne version.
    À chaque retour dans l'app (max 1 fois / 2 min), on regarde si une nouvelle version est en ligne ;
    si oui, on recharge — jamais pendant une saisie en cours. */
-var APP_BUILD = "2026-12-23a";
+var APP_BUILD = "2026-12-23b";
 (function () {
   /* 5/11/2026 : si une nouvelle version est en ligne, on recharge UNIQUEMENT au moment où l'app revient
      à l'écran (avant que le doigt touche quoi que ce soit) — jamais pendant que tu utilises l'app. */
